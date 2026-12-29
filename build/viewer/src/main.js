@@ -31,7 +31,8 @@ const keys = {}, groups = {}, bounds = [-6000, -6000, 6000, 6000], EYE = BODY.ey
 // ---------- terrain ----------
 const grid = (g, x, y) => { const u = clamp((x - g.x0) / g.step, 0, g.n[0] - 1.001), v = clamp((y - g.y0) / g.step, 0, g.n[1] - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j, z = g.z, n = g.n[0]; return (z[j * n + i] * (1 - a) + z[j * n + i + 1] * a) * (1 - b) + (z[(j + 1) * n + i] * (1 - a) + z[(j + 1) * n + i + 1] * a) * b; };
 const inInner = (x, y) => { const g = L.inner; return x > g.x0 && y > g.y0 && x < g.x0 + g.n[0] - 1 && y < g.y0 + g.n[1] - 1; };
-const groundZ = (x, y) => inInner(x, y) ? grid(L.inner, x, y) : x > L.cover[0] && x < L.cover[2] && y > L.cover[1] && y < L.cover[3] ? grid(L.outer, x, y) : grid(L.far, x, y);
+const inDetail = (x, y) => { const g=L.detail; return !!g && x>=g.x0 && y>=g.y0 && x<=g.x0+(g.n[0]-1)*g.step && y<=g.y0+(g.n[1]-1)*g.step; };
+const groundZ = (x, y) => inDetail(x, y) ? grid(L.detail, x, y) : inInner(x, y) ? grid(L.inner, x, y) : x > L.cover[0] && x < L.cover[2] && y > L.cover[1] && y < L.cover[3] ? grid(L.outer, x, y) : grid(L.far, x, y);
 const inFoot = (x, y) => { const g = L.inner, w = g.n[0] - 1; if (!inInner(x, y)) return false; return footPx.data[4 * ((Math.min(1023, (1 - (y - g.y0) / w) * 1024) | 0) * 1024 + ((x - g.x0) / w * 1024 | 0))] > 127; };
 const W = makeWorld({ groundZ, inFoot, bounds, indoors: (x, y, z) => [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].some(([a, b]) => roomAt(x + a, y + b, z + .3)) });
 function gridGeo(g, skip, dz) {
@@ -61,7 +62,9 @@ async function terrain(tex) {
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=dR;').replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(dN.x,0.,-dN.y,0.)).xyz);');
   };
   const add = (n, geo, mat) => { const o = new THREE.Mesh(geo, mat); o.name = n; o.receiveShadow = true; o.renderOrder = /^Terrain/.test(n) ? 2 : 0; scene.add(o); return o; }; // the ground is drawn after the house, so rooms do not pay for it
-  add('TerrainInner', gridGeo(I), m); add('TerrainOuter', gridGeo(L.outer, (x, y) => x >= I.x0 && y >= I.y0 && x < I.x0 + w && y < I.y0 + w), m);
+  const D = L.detail;
+  add('TerrainInner', gridGeo(I, D ? (x, y) => x >= D.x0 && y >= D.y0 && x < D.x0 + (D.n[0]-1)*D.step && y < D.y0 + (D.n[1]-1)*D.step : undefined), m);
+  if (D) add('TerrainDetail', gridGeo(D), m); add('TerrainOuter', gridGeo(L.outer, (x, y) => x >= I.x0 && y >= I.y0 && x < I.x0 + w && y < I.y0 + w), m);
   const fm = new THREE.MeshStandardMaterial({ roughness: 1 }); // hills beyond the estate: invented field pattern, real heights
   fm.onBeforeCompile = s => {
     s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
@@ -82,16 +85,26 @@ async function terrain(tex) {
   const pole = [], fl = []; for (const [x, y] of L.pins) { const z = groundZ(x, y), a = new THREE.CylinderGeometry(.015, .015, 2.2, 6), f = new THREE.PlaneGeometry(.5, .34); a.translate(x, z + 1.1, -y); f.translate(x + .26, z + 2, -y); pole.push(a); fl.push(f); W.addTrunk(x, -y, z, z + 2.2, .02); } solid('Pins', pole, new THREE.MeshStandardMaterial({ color: 0xf4f1e6 })); solid('Flags', fl, new THREE.MeshStandardMaterial({ color: 0xc3271d, side: THREE.DoubleSide }));
 }
 function grassBlades() { // blades wrap round the camera; height and cover are read from textures
+  const DG = L.detail || L.inner;
+  const detailHeightTexture = new THREE.DataTexture(new Float32Array(DG.z), DG.n[0], DG.n[1], THREE.RedFormat, THREE.FloatType);
+  detailHeightTexture.minFilter = detailHeightTexture.magFilter = THREE.NearestFilter; detailHeightTexture.needsUpdate = true;
   const g = L.inner, n = g.n[0], h = new THREE.DataTexture(new Float32Array(g.z), n, n, THREE.RedFormat, THREE.FloatType); h.minFilter = h.magFilter = THREE.NearestFilter; h.needsUpdate = true;
   const N = 46000, b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute([-.013, 0, 0, .013, 0, 0, .008, .55, 0, -.008, .55, 0, 0, 1, 0], 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(Array(5).fill([0, 1, 0]).flat(), 3)); b.setIndex([0, 1, 2, 0, 2, 3, 3, 2, 4]);
   const ig = new THREE.InstancedBufferGeometry().copy(b), r = new Float32Array(N * 4); for (let i = 0; i < r.length; i++) r[i] = Math.random(); ig.setAttribute('rn', new THREE.InstancedBufferAttribute(r, 4)); ig.instanceCount = N;
   const cam2 = { value: V(0, 0, 0) }, tx = new THREE.TextureLoader(), m1 = tx.load(A + 'mask.png'), m2 = tx.load(A + 'mask2.png'), ft = tx.load(A + 'foot.png'), gT = tx.load(A + 'ground.jpg'); gT.colorSpace = THREE.SRGBColorSpace; const C = L.cover;
   const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .8 });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { hT: { value: h }, m1: { value: m1 }, m2: { value: m2 }, ft: { value: ft }, gT: { value: gT }, cp: cam2, uT: wind });
-    s.vertexShader = 'attribute vec4 rn; uniform sampler2D hT,m1,m2,ft,gT; uniform vec3 cp; uniform float uT; varying vec3 gc;\n' + s.vertexShader.replace('#include <begin_vertex>', `
+    Object.assign(s.uniforms, { hT: { value: h }, dT: { value: detailHeightTexture }, m1: { value: m1 }, m2: { value: m2 }, ft: { value: ft }, gT: { value: gT }, cp: cam2, uT: wind });
+    s.vertexShader = 'attribute vec4 rn; uniform sampler2D hT,dT,m1,m2,ft,gT; uniform vec3 cp; uniform float uT; varying vec3 gc;\n' + s.vertexShader.replace('#include <begin_vertex>', `
       const float S=22.; vec2 c=vec2(cp.x,-cp.z), q=c+mod(rn.xy*S-c,S)-S*.5, o=vec2(${g.x0.toFixed(1)},${g.y0.toFixed(1)}), u=q-o; float W=${(n - 1).toFixed(1)}; ivec2 i0=ivec2(clamp(u,vec2(0.),vec2(W-1.))); vec2 fr=clamp(u-vec2(i0),0.,1.);
       float z=mix(mix(texelFetch(hT,i0,0).r,texelFetch(hT,i0+ivec2(1,0),0).r,fr.x),mix(texelFetch(hT,i0+ivec2(0,1),0).r,texelFetch(hT,i0+ivec2(1,1),0).r,fr.x),fr.y);
+       { vec2 du=(q-vec2(${DG.x0.toFixed(1)},${DG.y0.toFixed(1)}))/${DG.step.toFixed(3)};
+         vec2 dn=vec2(${(DG.n[0]-1).toFixed(1)},${(DG.n[1]-1).toFixed(1)});
+         if(du.x>=0. && du.y>=0. && du.x<=dn.x && du.y<=dn.y){
+           ivec2 di=ivec2(min(floor(du),dn-1.)); vec2 df=du-vec2(di);
+           z=mix(mix(texelFetch(dT,di,0).r,texelFetch(dT,di+ivec2(1,0),0).r,df.x),mix(texelFetch(dT,di+ivec2(0,1),0).r,texelFetch(dT,di+ivec2(1,1),0).r,df.x),df.y);
+         }
+       }
       vec2 cu=(q-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}); vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; float on=step(0.,u.x)*step(0.,u.y)*step(u.x,W)*step(u.y,W)*(1.-step(.5,texture2D(ft,u/W).r))*step(max(max(a.r,a.b),max(b.g,b.b)),.35)*step(rn.w,1.-a.g*.9);
       float H=mix(.13,.045,b.r)*(.5+rn.z)*on*(1.-smoothstep(S*.33,S*.5,distance(q,c))); float an=rn.w*6.283; vec3 transformed=vec3(position.x*cos(an)*step(.001,H),position.y*H,position.x*sin(an)*step(.001,H)); float bd=position.y*position.y*H; transformed.xz+=vec2(cos(an*3.),sin(an*3.))*bd*.6+vec2(sin(uT*1.7+q.x*.7),cos(uT*1.3+q.y*.6))*bd*.12; transformed+=vec3(q.x,z,-q.y);
       gc=texture2D(gT,cu).rgb*(.75+.65*position.y)*(.85+.3*rn.z);`);

@@ -13,11 +13,11 @@ def PB(i,x0,y0,x1,y1): a=P(i,x0,y0);b=P(i,x1,y1);return box(min(a[0],b[0]),min(a
 def F1(px,py): return (275.5-px*72/110)/8.965,(py*72/110-106.9)/8.965      # from the 110-dpi sheet-1 raster
 G_S=2.75                       # south forecourt level
 LV={'MainHouse':{1:(0,3.5),2:(3.5,8.5),3:(8.5,12.6)},'EastWing':{1:(-.7,3.5),2:(3.5,8.5)},'WestWing':{1:(0,3.5),2:(3.5,7.3),3:(7.3,10.7)},
-    'MiddleYard':{1:(-1.1,3.3),2:(3.3,6.1)},'OuterYard':{1:(0,3.0),2:(3.0,5.3)}}
+    'MiddleYard':{1:(0,3.3),2:(3.3,6.1)},'OuterYard':{1:(0,3.0),2:(3.0,5.3)}}
 SL=.3
 sl=lambda w,i: .5 if (w,i)==('MainHouse',2) else SL      # ceiling-to-floor depth; scan: principal rooms 4.48-4.52 clear in 5.00
 WIN={('MainHouse',1):(.85,2.48),('MainHouse',2):(.67,3.50),('MainHouse',3):(.75,3.00),('EastWing',1):(.57,3.35),('EastWing',2):(.78,3.54),
- ('WestWing',1):(1.0,2.7),('WestWing',2):(.65,3.03),('WestWing',3):(.67,2.60),('MiddleYard',1):(1.35,3.40),('MiddleYard',2):(.6,2.0),('OuterYard',1):(.95,2.2),('OuterYard',2):(.6,1.8)}
+ ('WestWing',1):(1.0,2.7),('WestWing',2):(.65,3.03),('WestWing',3):(.67,2.60),('MiddleYard',1):(.25,2.30),('MiddleYard',2):(.6,2.0),('OuterYard',1):(.95,2.2),('OuterYard',2):(.6,1.8)}
 NEWOPS=[dict(kind='window',quad=[[a,39.78],[b,39.78],[b,38.66],[a,38.66]],w=b-a,u=[1.,0.],out=[0.,1.],c=[(a+b)/2,39.5],arc=0,z=(-.59,.88)) for a,b in ((12.64,13.58),(15.16,16.06))]   # East Wing stair hall, North Entrance photo
 WWOPS=[dict(kind='window',quad=[[a,41.49],[b,41.49],[b,40.34],[a,40.34]],w=b-a,u=[1.,0.],out=[0.,1.],c=[(a+b)/2,41.0],arc=0,z=(.05,1.92)) for a,b in ((-3.50,-2.47),(-7.2,-5.95))]      # West Wing barred windows to the north court
 def _sh(i,x,y,dx,dy):      # copies of drawn openings, moved to where the photographs show one that the plan leaves out
@@ -206,7 +206,7 @@ for i in (1,2,3):
                 h=DOOR.get((w,i),2.1)
                 if w=='MainHouse' and i==2: h=next((c for a,b,c in HEADS if np.hypot(e['A0'][0]/4+e['B0'][0]/4+e['A1'][0]/4+e['B1'][0]/4-a,e['A0'][1]/4+e['B0'][1]/4+e['A1'][1]/4+e['B1'][1]/4-b)<.4),2.25)   # joinery: heads measured by Survey A; the doors it did not reach take 2.25
                 if w=='MainHouse' and i==2 and np.hypot(o['c'][0]-15.53,o['c'][1]-7.9)<.4: k='door';h=2.25;o['arc']=1;e['outv']=np.array([0.,1.]);Q_=q.bounds;e.update(A0=np.array([Q_[0],Q_[3]]),B0=np.array([Q_[2],Q_[3]]),A1=np.array([Q_[0],Q_[1]]),B1=np.array([Q_[2],Q_[1]]))   # joinery: Library to Dining Room door under the bookcase, head scaled from Library_night.jpeg
-                if k=='extdoor': h={'MiddleYard':3.47,'MainHouse':3.27 if i==2 else 2.2,'EastWing':2.7}.get(w,2.3)
+                if k=='extdoor': h={'MiddleYard':2.37,'MainHouse':3.27 if i==2 else 2.2,'EastWing':2.7}.get(w,2.3)
                 if k=='extdoor' and w=='EastWing' and i==1 and np.hypot((e['A0'][0]+e['B0'][0])/2-25.91,(e['A0'][1]+e['B0'][1])/2-28.591)<.3: h=WIN[('EastWing',1)][1]       # glazed bay door: head level with the heads of the adjacent sash windows
                 gal=w=='MainHouse' and i==3 and 5.6<o['c'][0]<14.6 and 7.6<o['c'][1]<16.2 and o['w']>.8
                 if gal:
@@ -442,6 +442,15 @@ for e in EL:
 
 for e in EL:
     pass
+# The lower East Wing meets the common inner courtyard through an internal landing and steps.
+for d in DOORS:
+    if d['wing']=='EastWing' and d['floor']==1 and d['ext'] and abs((d['a'][0]+d['b'][0])/2-11.25)<.1 and abs((d['a'][1]+d['b'][1])/2-27.73)<.1:
+        old=d['z0'];d['z0']=0.0
+        ya,yb=sorted((d['a'][1],d['b'][1]))
+        add('EastWing',1,'Stairs',box(11.20,ya,12.25,yb),old-.10,-.005,'stone','Inner courtyard threshold')
+        for j in range(1,4):
+            x=12.25+(j-1)*.28
+            add('EastWing',1,'Stairs',box(x,ya,x+.28,yb),old-.10,-.005+j*(old+.005)/4,'stone','Inner courtyard internal step')
 DOORS.append(dict(wing='EastWing',floor=1,name='EastWing-L1-north-door',a=[20.86,42.65],b=[19.24,42.65],ai=[20.86,42.25],bi=[19.24,42.25],out=[0.,1.],z0=-.93,z1=1.70,ext=True,dbl=True,arcs=2,wide=False,fan=False))      # north doorway: leaves and frame by joinery, doorcase and overlight by detail_stone
 json.dump(dict(elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
 import collections;print(len(EL),'solids',len(WINS),'windows',len(DOORS),'doors',len(ROOMS),'rooms');print({k:round(sum(r['area'] for r in ROOMS if r['wing']==k)) for k in LV});print('EW x',ex0,exm,ex1,'N',eyn,eyN,'MY',yb,xW1,xE0,yr,'OY',s,w_,n1,n2)

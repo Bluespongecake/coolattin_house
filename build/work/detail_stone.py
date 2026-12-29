@@ -493,7 +493,7 @@ def court(g):
     fr2=[back[-1]]+fr+[back[0]];sweep(rf,fr2[::-1] if False else fr2,[(0,1.5),(0,1.78),(-.28,1.78),(-.28,1.5)],'stoneg')
     for x,y in ((-1.35,58.05),(-.35,57.1)): lathe(rf,x,y,[(.55,1.55),(.55,1.75),(.02,2.05)],'glass' if False else 'leadw',4)
 # ---------------------------------------------------------------- Middle Yard. C = Survey C (solved owner photo, +-7 cm in the yard; E = by eye); PLAN for wall planes
-YL=dict(set=-1.10,band=(2.37,2.67),bed=6.0,top=6.43,ridge=8.10,sill=(3.90,5.30),wall=1.30)
+YL=dict(set=-.10,band=(2.37,2.67),bed=6.0,top=6.43,ridge=8.10,sill=(3.90,5.30),wall=1.30)
 YF=dict(Sin=('y',1,38.55,-38.76,-17.18,'yashlar'),Ein=('x',-1,-17.18,38.55,64.28,'yashlar'),Win=('x',1,-38.76,38.55,64.28,'yashlar'),Smid=('y',-1,30.66,-38.95,-17.05,'yashlar'),SgW=('y',-1,30.36,-46.60,-38.95,'yashlar'),SgE=('y',-1,30.36,-17.05,-9.60,'yashlar'),
  Eout=('x',1,-9.50,41.52,64.28,'rubbleg'),Wout=('x',-1,-46.60,30.36,64.28,'rubbleg'),NgE=('y',1,64.28,-17.18,-9.50,'yashlar'),NgW=('y',1,64.28,-46.60,-38.76,'yashlar'))      # facing axis, sign, plane, from, to, stone
 YB=[('Sin',-23.10,1.09,*YL['sill']),('Sin',-32.80,1.09,*YL['sill']),('Ein',58.6,1.09,*YL['sill']),('Win',58.5,1.09,*YL['sill']),('NgE',-11.45,1.15,.2,2.1),('NgE',-15.05,1.15,.2,2.1),('Wout',33.0,1.1,*YL['sill'])]       # blind panels, C
@@ -566,9 +566,9 @@ def yard(g):
     cx=(q['x0']+q['x1'])/2;gates(bld('SiteWalls',1,'Gates'),q['x0'],q['x1'],ym,gd+.07,lambda x:gd+1.35+.55*(abs(x-cx)/2.2)**2);bx(sc_,q['x0'],q['x1'],ym-.6,ym+.6,gd-.25,gd+.02,'stoneg')
     # setts in panels, granite kerb lines to the corners, drain
     pv=bld('SiteWalls',1,'Paving');z=gd;X0,X1,Y0,Y1=-38.76,-17.18,38.55,63.2;mx,my=-28.0,50.8
-    for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z),(*c,z),(mx,my,z-.05)],'setts')
-    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.02),(mx,my,z-.03),.30,'stoneg',r=.004)
-    bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z-.02,'iron')
+    for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z+.005),(*c,z+.005),(mx,my,z+.005)],'setts')
+    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.30,'stoneg',r=.004)
+    bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z+.007,'iron')
     # garden door: fixed. It stands at lawn level, between the two floors, so nothing behind it can be placed
     y=30.66;bx(t1,-28.52,-27.48,y-.03,y,1.66,3.22,'stoneg');bx(t1,-28.40,-27.60,y-.05,y-.03,1.70,3.12,'paint');bx(t1,-28.75,-27.25,y-.42,y,3.34,3.46,'stoneg')
     for x in (-28.62,-27.50): t1.box((x,y,3.06),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
