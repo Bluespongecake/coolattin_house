@@ -207,6 +207,7 @@ for i in (1,2,3):
                 if w=='MainHouse' and i==2: h=next((c for a,b,c in HEADS if np.hypot(e['A0'][0]/4+e['B0'][0]/4+e['A1'][0]/4+e['B1'][0]/4-a,e['A0'][1]/4+e['B0'][1]/4+e['A1'][1]/4+e['B1'][1]/4-b)<.4),2.25)   # joinery: heads measured by Survey A; the doors it did not reach take 2.25
                 if w=='MainHouse' and i==2 and np.hypot(o['c'][0]-15.53,o['c'][1]-7.9)<.4: k='door';h=2.25;o['arc']=1;e['outv']=np.array([0.,1.]);Q_=q.bounds;e.update(A0=np.array([Q_[0],Q_[3]]),B0=np.array([Q_[2],Q_[3]]),A1=np.array([Q_[0],Q_[1]]),B1=np.array([Q_[2],Q_[1]]))   # joinery: Library to Dining Room door under the bookcase, head scaled from Library_night.jpeg
                 if k=='extdoor': h={'MiddleYard':3.47,'MainHouse':3.27 if i==2 else 2.2,'EastWing':2.7}.get(w,2.3)
+                if k=='extdoor' and w=='EastWing' and i==1 and np.hypot((e['A0'][0]+e['B0'][0])/2-25.91,(e['A0'][1]+e['B0'][1])/2-28.591)<.3: h=WIN[('EastWing',1)][1]       # glazed bay door: head level with the heads of the adjacent sash windows
                 gal=w=='MainHouse' and i==3 and 5.6<o['c'][0]<14.6 and 7.6<o['c'][1]<16.2 and o['w']>.8
                 if gal:
                     hw=wdt/2

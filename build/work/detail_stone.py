@@ -231,6 +231,12 @@ def _build(g):
     for z in (4.06,3.2):
         for p in cutpath(WWR,wwo,z-.05,z+.1): sweep(b,p,led,'stoneg',base=z)
     c=bld('WestWing','Roof','Cornice');sweep(c,WWR,P_WW,'stoneg',base=WWBED);sweep(c,WWR,[(.33,.24),(.40,.26),(.41,.36),(.34,.38)],'lead',base=WWBED);mods(c,WWR,False,WWBED,(.29,.12,.12,.09,.10),'stoneg')
+    # East bay glazed door: stone threshold across the reveal, level with the floor (P web_ext_eastwing_2026.jpg)
+    ew=next(d for d in M['doors'] if d['wing']=='EastWing' and d['floor']==1 and d['ext'] and math.dist(((d['a'][0]+d['b'][0])/2,(d['a'][1]+d['b'][1])/2),(25.91,28.591))<.3)
+    ea,ec=V((*ew['a'],0)),V((*ew['b'],0));eu=(ec-ea).normalized();eo=V((*ew['out'],0)).normalized()
+    ed=(V((*ew['ai'],0))-ea).length;ewid=(ec-ea).length
+    tb=bld('EastWing',1,'Trim')
+    tb.box(ea-eo*.22+V((0,0,ew['z0']-.35)),eu*ewid,eo*.46,V((0,0,.358)),'stoneg')   # outer stone sill, just under the bottom of the leaves, covering the floorboards
     surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g)
     ex=[p[0] for p in aE];ey=[p[1] for p in aE]
     for x,y,z0,z1,m in PIPES+YPIPES:

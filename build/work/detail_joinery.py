@@ -297,6 +297,7 @@ def doorcase(b,f,w,h,aw,m,kind):
     cor(x0,x1,0);cor(x0-.012,x0+.17,.028);cor(x1-.17,x1+.012,.028)
 # ---------- door leaves (build.py places and hinges them)
 LEAF={}
+def ew_bay_door(d): return d.get('wing')=='EastWing' and d.get('floor')==1 and bool(d.get('ext')) and math.dist(((d['a'][0]+d['b'][0])/2,(d['a'][1]+d['b'][1])/2),(25.91,28.591))<.3   # formerly EastWing-L1-extdoor-25; numbering shifts on rebuild
 def leaf(g,i,k,wd,ht):
     """mesh for leaf k of door i: hinge at x=0, thickness across y, origin on the floor. Cached: equal doors share one mesh. None = not ours"""
     load();d=g['M']['doors'][i]
@@ -307,13 +308,38 @@ def leaf(g,i,k,wd,ht):
         if r: col[V((*c['n'],0)).dot(Z.cross(u))>0]=r['spec'].get('wood') or '#dedad0';rs.append(r)
     dv=next(iter(col.values()),'#dedad0');cols=(col.get(True,dv),col.get(False,dv));cols=cols[::-1] if k else cols     # the second leaf is turned end for end
     is_lib_jib=(d.get('name')=='MainHouse-L2-cased-3')
-    style='lib_jib' if is_lib_jib else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
+    style='lib_jib' if is_lib_jib else 'ew_glazed' if ew_bay_door(d) else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
+    if style=='ew_glazed': cols=('#f3f1ea','#f3f1ea')
     key=(round(wd,2),round(ht,2),style,cols)
     if key in LEAF: return LEAF[key]
     b=g['B']();t=.021;ma,mb=paint(cols[0],.4),paint(cols[1],.4);y0=.012;h=ht-.018;x0,x1=.002,wd-.0005;w=x1-x0
     fa=F((x0,t,y0),(1,0,0),(0,1,0));fb=F((x0,-t,y0),(1,0,0),(0,-1,0))
     st=min(.115,w*.16);cc=[(st/w,.5-.045/w*1.0),(.5+.045/w,1-st/w)] if w>.56 else [(st/w,1-st/w)]
-    if style=='glazed':                             # P L2_drawing_S_wall_front_door.jpg: two panes by three over one panel
+    if style=='ew_glazed':                          # P ext_east_eastwing_bay_door.jpg, web_ext_eastwing_2026.jpg: two columns, four upper and four lower panes, one panel below; no fanlight
+        st=.09;gx0,gx1=.09,w-.09
+        base=d['z0']+y0
+        win=next(a for a in g['M']['windows'] if a['wing']=='EastWing' and a['floor']==1 and a['ext'] and math.dist(a['a'],(25.406,26.444))<.3)
+        S=SASH;wh=win['z1']-win['z0']
+        mid=win['z0']+.04+(wh-S['frame']-.04)/2
+        lower=(win['z0']+.04+S['bottom'],mid+S['meet']/2-S['meet'])
+        upper=(mid-S['meet']/2+S['meet'],win['z1']-S['frame']-S['top'])
+        # Door glazing extends slightly below the neighbouring window sills.
+        lo0=-.17-base;lo1=mid-.035-base;up0=mid+.035-base;up1=h-.09
+        for f,m in((fa,ma),(fb,mb)):
+            panels(b,f,0,0,w,lo0,[(st/w,1-st/w)],[(.23,.88)],m,raised=True,shade=(dim(m,.55),dim(m,.78),dim(m,.93)))
+            rect(b,f,0,lo1,w,up0,0,m);rect(b,f,0,up1,w,h,0,m)
+            rect(b,f,0,lo0,gx0,lo1,0,m);rect(b,f,gx1,lo0,w,lo1,0,m)
+            rect(b,f,0,up0,gx0,up1,0,m);rect(b,f,gx1,up0,w,up1,0,m)
+            bar=S['bar']/2
+            for gy0,gy1,(a0,a1) in ((lo0,lo1,lower),(up0,up1,upper)):
+                for (a,c_,nn) in(((gx0,gy0),(gx0,gy1),V((1,0,0))),((gx1,gy0),(gx1,gy1),V((-1,0,0))),((gx0,gy0),(gx1,gy0),Z),((gx0,gy1),(gx1,gy1),-Z)):
+                    q(b,[f(*a,0),f(*c_,0),f(*c_,-t),f(*a,-t)],nn,m)
+                sx=(gx0+gx1)/2
+                bx(b,f,sx-bar,gy0,sx+bar,gy1,-t,-.004,m,False,'lr')
+                sy=(a0+a1)/2-base
+                bx(b,f,gx0,sy-bar,gx1,sy+bar,-t,-.004,m,False,'tb')
+        rect(b,fa,gx0,lo0,gx1,lo1,-t,'glass');rect(b,fa,gx0,up0,gx1,up1,-t,'glass')
+    elif style=='glazed':                             # P L2_drawing_S_wall_front_door.jpg: two panes by three over one panel
         y=.24;gx0,gx1,gy0,gy1=st,w-st,h*.29,h-st
         for f,m in((fa,ma),(fb,mb)):
             panels(b,f,0,0,w,h*.27,[(st/w,1-st/w)],[(.28,.93)],m);rect(b,f,0,h*.27,w,gy0,0,m);rect(b,f,0,gy1,w,h,0,m);rect(b,f,0,gy0,gx0,gy1,0,m);rect(b,f,gx1,gy0,w,gy1,0,m)
@@ -345,7 +371,11 @@ def leaf(g,i,k,wd,ht):
         for f,m in((fa,ma),(fb,mb)): panels(b,f,0,0,w,h,cc,rw,m,raised=style!='plain',shade=(dim(m,.55),dim(m,.78),dim(m,.93)))   # leaves carry one flat ambient value in the viewer, so the mouldings get their shadow in paint
     if style!='lib_jib':
         for p,r,nn,m in(((x0,y0),(x0,y0+h),(-1,0,0),ma),((x1,y0),(x1,y0+h),(1,0,0),ma),((x0,y0),(x1,y0),(0,0,-1),ma),((x0,y0+h),(x1,y0+h),(0,0,1),ma)): q(b,[(p[0],-t,p[1]),(r[0],-t,r[1]),(r[0],t,r[1]),(p[0],t,p[1])],V(nn),m)
-    for s in((-1,) if style=='lib_jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
+    for s in((1,-1) if style=='ew_glazed' else ()):
+        f=F((wd-.045,s*t,1.40),(1,0,0),(0,s,0))
+        bx(b,f,-.016,-.11,.016,.11,0,.012,'j_knob',False,'lrtb')   # dark vertical latch beside the meeting rail
+        bx(b,f,-.025,.02,.025,.055,.012,.025,'j_knob',False,'lrtb')
+    for s in(() if style=='ew_glazed' else (-1,) if style=='lib_jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
         f=F((wd-.065,s*t,1.0),(1,0,0),(0,s,0));kc='j_knob';lathe(b,f(0,0,0),f.n,[(.024,0),(.024,.004),(.009,.006),(.009,.03),(.022,.036),(.027,.047),(.022,.058),(0,.062)],kc,8)
         if style=='six': bx(b,f,-.03,.1,.03,.4,0,.003,'j_knob',False,'');bx(b,f,-.008,-.1,.008,-.06,0,.004,'j_knob',False,'')
     for zz in((.25,ht-.25) if ht<2 else (.25,ht/2,ht-.25)): bx(b,F((0,t-.004,zz),(0,1,0),(-1,0,0)),-.004,-.05,.012,.05,-.004,.004,'j_brass')
@@ -365,7 +395,7 @@ def fan(b,bg,f,cx,y0,R,ry,nb,hr,m,top=None):
 def frame(z,d,bw,bg):
     """door frame and stop round the leaf, fanlight of the front door"""
     a,c=V((*d['a'],0)),V((*d['b'],0));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-a).length;p=a-o*(dep-.04 if d['name']=='MainHouse-L2-cased-3' else min(dep*.5,.25));h=d['z1']-d['z0'];r=next((ROOM.get((x['wing'],z['floor'],x['room'])) for x in z['con']),None) if z else None
-    m=wood(r);f=F(p+Z*d['z0'],u,o);e=.05;hf=2.55 if d['fan'] else h
+    m=paint('#f3f1ea',.4) if ew_bay_door(d) else wood(r);f=F(p+Z*d['z0'],u,o);e=.05;hf=2.55 if d['fan'] else h
     for s0,s1 in((0,e),(W-e,W)): bx(bw,f,s0,0,s1,h,-.055,.055,m,True,'lr')
     bx(bw,f,e,h-e,W-e,h,-.055,.055,m,True,'b')
     if d['fan']:
