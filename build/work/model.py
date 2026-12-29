@@ -166,6 +166,9 @@ for i in (1,2,3):
             if i==1 and ((17<o['c'][0]<23.4 and o['c'][1]>42.8) or (w=='WestWing' and -9.6<o['c'][0]<-2.3 and 40.3<o['c'][1]<46.4 and 'z' not in o)): continue
             if w=='WestWing' and i==3 and o['c'][1]<22.95: continue      # drawn projecting frame; the splay behind it is the opening
             if w=='EastWing' and i==1 and o['kind']=='door' and 40.0<o['c'][1]<42.0 and (abs(o['c'][0]-18.65)<.4 or abs(o['c'][0]-21.73)<.4): continue   # EW-3: drop blocked vestibule flank doors into solid portico wall
+            if w=='WestWing' and i==3 and o['kind']=='intwindow' and abs(o['c'][0]-2.69)<.4 and abs(o['c'][1]-35.88)<.4: continue  # WW-2: drop intwindow-30 overlapping door-16 at (2.69, 35.88)
+            if w=='WestWing' and i==1 and o['kind']=='intwindow' and ((abs(o['c'][0]+2.08)<.4 and abs(o['c'][1]-43.90)<.4) or (abs(o['c'][0]+9.29)<.4 and abs(o['c'][1]-25.90)<.4)): continue  # WW-3: drop L1 intwindows blocked by solid walls
+            if w=='WestWing' and i==2 and o['kind'] in ('window','intwindow') and abs(o['c'][0]+9.53)<.4 and 43.0<o['c'][1]<48.0: continue  # WW-3: drop L2 windows blocked by Middle Yard east wall
             if w=='MiddleYard' and i==1 and o['kind']=='extdoor' and o['c'][1]<32: continue          # garden door stands at lawn level: detail_stone
             if w=='MiddleYard' and i==2 and o['kind']=='door' and abs(o['c'][0]+27.85)<.3 and o['c'][1]<32: continue      # a window, not a door (SW View)
             if not rg.contains(Point(o['c'])) or not fo.buffer(.3).contains(Point(o['c'])): continue
