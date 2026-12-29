@@ -284,7 +284,8 @@ def leaf(wd,ht,m):
         b.box((wd-.09,.02*sgn,1.0),(.05,0,0),(0,.05*sgn,0),(0,0,.05),'iron')
     ob=b.obj('leafmesh',None);me=ob.data;bpy.data.objects.remove(ob);leafmesh[k]=me;return me
 for i,d in enumerate(D):
-    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*(dep-.04 if d['name']=='MainHouse-L2-cased-3' else min(dep*.5,.25));h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
+    is_jib=(d['name']=='MainHouse-L2-cased-3')
+    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
     sk=skip('door',d);fb=B() if sk else bld(d['wing'],d['floor'],'Joinery');f=.05;m='doorext' if d['ext'] else 'door';hf=h   # skipped: the frame goes to a scrap builder, the leaves below still hang
     if d['fan']:
         hf=2.55;fb.box(p-o*.05+Vector((0,0,d['z0']+hf)),u*W,o*.1,(0,0,.09),'white');gb=B() if sk else bld(d['wing'],d['floor'],'Glass');gb.face([p+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z1'])),p+Vector((0,0,d['z1']))],'glass')
@@ -295,10 +296,10 @@ for i,d in enumerate(D):
         for base,oo in ((a,o),(a-o*dep,-o)):
             for s in (-.12,W): fb.box(base+u*s+Vector((0,0,d['z0'])),u*.12,oo*.03,(0,0,h+.12),'white')
             fb.box(base-u*.16+Vector((0,0,d['z0']+h)),u*(W+.32),oo*.045,(0,0,.14),'white')
-    n=2 if d['dbl'] else 1;lw=(W-2*f)/n
+    n=2 if d['dbl'] else 1;lw=1.045 if is_jib else (W-2*f)/n
     for k in range(n):
-        lh=hf-(0 if d['fan'] else f);me=next((q for q in (x.leaf(globals(),i,k,lw,lh) for x in DM if hasattr(x,'leaf')) if q),None) or leaf(lw,lh,m);ob=bpy.data.objects.new(f"Door|{d['wing']}|{d['floor']}|{i}|{k}|{'ext' if d['ext'] else 'int'}",me);sc.collection.objects.link(ob);ob.parent=par
-        hp=p+u*(f if k==0 else W-f)+Vector((0,0,d['z0']));x=u if k==0 else -u;zz=Vector((0,0,1));y=zz.cross(x);ob.matrix_local=Matrix(((x.x,y.x,0,hp.x),(x.y,y.y,0,hp.y),(0,0,1,hp.z),(0,0,0,1)))
+        lh=2.25 if is_jib else hf-(0 if d['fan'] else f);me=next((q for q in (x.leaf(globals(),i,k,lw,lh) for x in DM if hasattr(x,'leaf')) if q),None) or leaf(lw,lh,m);ob=bpy.data.objects.new(f"Door|{d['wing']}|{d['floor']}|{i}|{k}|{'ext' if d['ext'] else 'int'}",me);sc.collection.objects.link(ob);ob.parent=par
+        hp=Vector((15.880,7.355,d['z0'])) if is_jib else p+u*(f if k==0 else W-f)+Vector((0,0,d['z0']));x=Vector((-1,0,0)) if is_jib else (u if k==0 else -u);zz=Vector((0,0,1));y=zz.cross(x);ob.matrix_local=Matrix(((x.x,y.x,0,hp.x),(x.y,y.y,0,hp.y),(0,0,1,hp.z),(0,0,0,1)))
 # ---------- gallery rail
 b=bld('MainHouse',3,'Balustrade')
 def rail(p,q,z):
