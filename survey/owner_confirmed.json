@@ -1,0 +1,6 @@
+{"_": "What the owner has confirmed in person. Outranks plan, scan and photos. unsure.py reads it: 'remove' drops matching red entries, 'names' gives rooms a use.",
+ "remove": ["WW-L2022", "WW-L2-u01", "north wall recess above the stair, west one"],
+ "names": {"MH-L3-u04": "Toilet"},
+ "log": ["2026-12-29 WW-L2022 and WW-L2-u01: taken out, originally a bathroom; the corridor now ends with the window",
+         "2026-12-29 MH-L3-u04: exists, a toilet",
+         "2026-12-29 red card 'MH-L3 gallery, north wall recess above the stair, west one': owner says this one has a door and is a bathroom. Tour capture L3_gallery_N_wall.jpg shows that arch as a blind panel over the stair void, so no door cut there; asked the owner which door is meant"]}

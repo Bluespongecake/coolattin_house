@@ -1,0 +1,288 @@
+[
+ {
+  "code": "WW-ROOF",
+  "floor": "Roof",
+  "what": "depth and floor of the hidden valley between the West Wing ridges",
+  "where": [
+   -2.85,
+   32.6,
+   11.7
+  ],
+  "status": "partial",
+  "why": "only its rim shows from the air",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MH-ROOF",
+  "floor": "Roof",
+  "what": "roof under the blue sheeting and scaffold: north slope and lead gutters",
+  "where": [
+   11.9,
+   19.5,
+   13.8
+  ],
+  "status": "partial",
+  "why": "covered in every aerial picture; built as slate like the slopes beside it",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "EW-PLAQUE",
+  "floor": 1,
+  "what": "lettering or carving on the plaque of the north wall",
+  "where": [
+   14.3,
+   39.8,
+   1.75
+  ],
+  "status": "partial",
+  "why": "too weathered to read; left blank",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MH-S-BREAK",
+  "floor": 2,
+  "what": "how far the centre of the south front stands forward",
+  "where": [
+   5.6,
+   -0.1,
+   6
+  ],
+  "status": "partial",
+  "why": "every view is nearly square on; depth read from its shadow",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "WW-GDOOR",
+  "floor": 1,
+  "what": "West Wing garden door: floor level behind it",
+  "where": [
+   -2.53,
+   23.0,
+   1.9
+  ],
+  "status": "partial",
+  "why": "seen from outside only; door is drawn fixed",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "WW-NDOOR",
+  "floor": 1,
+  "what": "West Wing north court door and the level behind it",
+  "where": [
+   -8.6,
+   41.5,
+   0
+  ],
+  "status": "partial",
+  "why": "seen from the air only; door is drawn fixed",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MY-GDOOR",
+  "floor": 1,
+  "what": "Middle Yard garden door under the centre window: leaf and what is behind",
+  "where": [
+   -28,
+   30.66,
+   2.4
+  ],
+  "status": "partial",
+  "why": "only its hood shows above the shrubs; plan draws a bridge and an upper door here instead",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "NC-WEDGE",
+  "floor": 1,
+  "what": "small lean-to against the curved screen wall: inside, door and roof",
+  "where": [
+   -0.8,
+   57,
+   1.0
+  ],
+  "status": "partial",
+  "why": "seen from the air only",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MY-WWALL",
+  "floor": "1-2",
+  "what": "west outside wall of the Middle Yard, north half",
+  "where": [
+   -46.6,
+   57,
+   3
+  ],
+  "status": "plan_only",
+  "why": "behind trees and the outer yard roofs in every picture; stone copied from the south half",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MY-WPIPES",
+  "floor": "1-2",
+  "what": "positions of the downpipes on the west range",
+  "where": [
+   -38.8,
+   50,
+   3
+  ],
+  "status": "partial",
+  "why": "few pictures; some positions estimated",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MY-ROOFLIGHTS",
+  "floor": "Roof",
+  "what": "number and size of rooflights on the yard ranges",
+  "where": [
+   -28,
+   34,
+   7.5
+  ],
+  "status": "partial",
+  "why": "lead patches and glass cannot be told apart from the air",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MY-NGATE",
+  "floor": 1,
+  "what": "pattern of the yard gates and tops of their piers",
+  "where": [
+   -28,
+   63.7,
+   0
+  ],
+  "status": "partial",
+  "why": "seen small and from above",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ },
+ {
+  "code": "MY-STACK",
+  "floor": "Roof",
+  "what": "tall chimney on the south range",
+  "where": [
+   -28,
+   34.5,
+   9.5
+  ],
+  "status": "partial",
+  "why": "stands in the 2021 pictures and is gone in the newer yard photograph; left out",
+  "sources_checked": [
+   "P SW View",
+   "P North Entrance",
+   "aerial North View",
+   "4K stills",
+   "tour stills",
+   "SURVEY/exterior.md",
+   "SURVEY/middle_yard.md",
+   "floor plans"
+  ]
+ }
+]

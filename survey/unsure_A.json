@@ -1,0 +1,155 @@
+[
+ {
+  "code": "MH-L2-u05",
+  "floor": "L2",
+  "what": "whole cubicle",
+  "where": [
+   9.4,
+   19.0,
+   3.5
+  ],
+  "status": "plan_only",
+  "why": "seen only in the scan floor plan",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2013",
+  "floor": "L2",
+  "what": "most surfaces of the closet",
+  "where": [
+   4.2,
+   9.4,
+   3.5
+  ],
+  "status": "partial",
+  "why": "patchy scan from the lobby",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2014",
+  "floor": "L2",
+  "what": "floor and lower walls",
+  "where": [
+   4.4,
+   13.7,
+   3.5
+  ],
+  "status": "partial",
+  "why": "full of stored goods",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2007",
+  "floor": "L2",
+  "what": "west wall low down, NW corner, floor",
+  "where": [
+   18.5,
+   20.5,
+   3.5
+  ],
+  "status": "partial",
+  "why": "bar, stored goods, patchy scan",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2017",
+  "floor": "L2",
+  "what": "space behind the closed pair of doors on the E wall",
+  "where": [
+   8.0,
+   16.6,
+   3.5
+  ],
+  "status": "none",
+  "why": "always shut; nothing beyond in the scan",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2016",
+  "floor": "L2",
+  "what": "east part of the WCs and their ceiling",
+  "where": [
+   10.4,
+   22.0,
+   3.5
+  ],
+  "status": "partial",
+  "why": "two views only",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2010",
+  "floor": "L2",
+  "what": "painted wallpaper behind the wardrobe and cabinets on the E wall",
+  "where": [
+   22.96,
+   5.5,
+   4.3
+  ],
+  "status": "partial",
+  "why": "furniture in front",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L2010",
+  "floor": "L2",
+  "what": "east window of the S wall with shutters open",
+  "where": [
+   20.5,
+   0.77,
+   4.3
+  ],
+  "status": "partial",
+  "why": "shutters shut in the scan",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-ST02",
+  "floor": "L2",
+  "what": "lower half of the N chimneypiece, W side",
+  "where": [
+   9.2,
+   14.8,
+   3.5
+  ],
+  "status": "partial",
+  "why": "boxes in front",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ }
+]

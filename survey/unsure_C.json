@@ -1,0 +1,154 @@
+[
+ {
+  "code": "MY-W-RANGE-N-GABLE",
+  "floor": "1-2",
+  "what": "West range north gable below the pediment: windows and any lower recesses",
+  "where": [
+   -42.7,
+   64.2,
+   2.5
+  ],
+  "status": "partial",
+  "why": "Pediment and roundel seen; the wall below is behind tall shrubs and ivy in every view. The east gable is the likely pattern.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "MY-W-RANGE-W-WALL",
+  "floor": "1",
+  "what": "Foot of the west range's outer wall, about y 50 to 62",
+  "where": [
+   -46.5,
+   56,
+   0.5
+  ],
+  "status": "partial",
+  "why": "Upper wall seen from the tour's Stable yard stop; bushes and a lean-to hide the ground storey.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "MY-S-FRONT-LOWER",
+  "floor": "1",
+  "what": "Lower row of windows on the yard's garden front",
+  "where": [
+   -28,
+   31,
+   1.7
+  ],
+  "status": "partial",
+  "why": "A few heads show at lawn level; the rest is hedge or below ground. Count comes from the plan.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "EW-W-WALL",
+  "floor": "1-2",
+  "what": "East Wing's west wall, facing the court between the wings: openings on both storeys",
+  "where": [
+   11.3,
+   32,
+   3.5
+  ],
+  "status": "partial",
+  "why": "Seen only at a grazing angle from the north. Model has 4 arched windows above and 3 openings below, from the plan.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "WW-E-WALL-S",
+  "floor": "1",
+  "what": "West Wing's east wall in the court, southern part of the lowest storey",
+  "where": [
+   4.1,
+   29,
+   1.8
+  ],
+  "status": "partial",
+  "why": "Upper storeys seen; scaffolding, shadow and the East Wing hide the foot.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "MH-W-BASEMENT",
+  "floor": "1",
+  "what": "Sills of the Main House west basement windows, and the south-west ones entirely",
+  "where": [
+   0,
+   4,
+   1.4
+  ],
+  "status": "partial",
+  "why": "Heads and bars show at the bow; shrubs hide the rest. Sill height exists only on the original drawing.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "MH-ROOF-N-SLOPE",
+  "floor": "roof",
+  "what": "Finished covering of the Main House north slope",
+  "where": [
+   11.9,
+   21.5,
+   14
+  ],
+  "status": "partial",
+  "why": "Under repair in the only close aerial: blue sheeting and scaffolding cover most of it.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ },
+ {
+  "code": "WW-S-DOOR",
+  "floor": "1",
+  "what": "Small door on the West Wing's south side at x -9.6",
+  "where": [
+   -9.6,
+   25.1,
+   1.1
+  ],
+  "status": "plan_only",
+  "why": "In the plan data, not found in any picture; the corner with the yard range is hidden by planting.",
+  "sources_checked": [
+   "tour",
+   "flyovers (4K stills)",
+   "web photos",
+   "owner photos",
+   "original drawings"
+  ]
+ }
+]

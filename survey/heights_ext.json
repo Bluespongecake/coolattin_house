@@ -1,0 +1,424 @@
+{
+ "frame": "z=0 at Main House L1 floor, metres, scale as in the model (not rescaled)",
+ "main_house": [
+  {
+   "element": "L1 window sill / head",
+   "z": [
+    0.85,
+    2.48
+   ],
+   "pm": 0.05,
+   "source": "4K 001, SW View"
+  },
+  {
+   "element": "L1 sill course",
+   "z": [
+    0.69,
+    0.85
+   ],
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "second band",
+   "z": [
+    3.31,
+    3.59
+   ],
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "upper string",
+   "z": [
+    3.97,
+    4.1
+   ],
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "L2 sill / head",
+   "z": [
+    4.17,
+    7.01
+   ],
+   "pm": 0.03,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "L3 sill / head",
+   "z": [
+    9.25,
+    11.48
+   ],
+   "pm": 0.04,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "cornice bed",
+   "z": 12.43,
+   "pm": 0.04,
+   "source": "bundle of owner photographs, solved camera",
+   "built": 12.36,
+   "note": "Survey C 12.36 used, as the lead asked"
+  },
+  {
+   "element": "cornice nosing",
+   "z": 12.76,
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera",
+   "survey_c": 12.74
+  },
+  {
+   "element": "lead edge",
+   "z": 12.98,
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "pediment apex",
+   "z": 15.45,
+   "pm": 0.06,
+   "source": "bundle of owner photographs, solved camera",
+   "built": 15.28,
+   "note": "mine reads 15.41-15.50, Survey C 15.26; built to C"
+  },
+  {
+   "element": "main ridge",
+   "z": 15.34,
+   "pm": 0.06,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "bow roof apex W / E",
+   "z": [
+    15.3,
+    15.21
+   ],
+   "pm": 0.1,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "south stacks, top of stone",
+   "z": 17.0,
+   "pm": 0.1,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "inner stacks",
+   "z": 16.8,
+   "pm": 0.13,
+   "source": "4K 001, aerial"
+  },
+  {
+   "element": "north wall stacks",
+   "z": 15.05,
+   "pm": 0.15,
+   "source": "aerial, NE1"
+  }
+ ],
+ "south_porch": [
+  {
+   "element": "floor",
+   "z": 3.55,
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "ceiling",
+   "z": 7.12,
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "frieze top",
+   "z": 7.6,
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "cornice top",
+   "z": 7.78,
+   "pm": 0.05,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "ridge",
+   "z": 8.72,
+   "pm": 0.06,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "fanlight head",
+   "z": 6.76,
+   "pm": 0.04,
+   "source": "bundle of owner photographs, solved camera"
+  },
+  {
+   "element": "paving",
+   "z": 2.88,
+   "pm": 0.08,
+   "source": "SOUTH2025, 4K 001"
+  }
+ ],
+ "east_wing": [
+  {
+   "element": "L1 window sill / head",
+   "z": [
+    -0.13,
+    2.65
+   ],
+   "pm": 0.06,
+   "source": "North Entrance, East Field"
+  },
+  {
+   "element": "L2 sill / head",
+   "z": [
+    4.28,
+    7.04
+   ],
+   "pm": 0.05,
+   "source": "North Entrance, East Field"
+  },
+  {
+   "element": "arched stair windows",
+   "z": [
+    3.83,
+    6.59
+   ],
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "cornice bed",
+   "z": 8.2,
+   "pm": 0.05,
+   "source": "North Entrance"
+  },
+  {
+   "element": "nosing",
+   "z": 8.51,
+   "pm": 0.05,
+   "source": "North Entrance"
+  },
+  {
+   "element": "blocking top N / E",
+   "z": [
+    8.94,
+    8.78
+   ],
+   "pm": 0.07,
+   "source": "North Entrance, East Field"
+  },
+  {
+   "element": "ridge",
+   "z": 11.26,
+   "pm": 0.15,
+   "source": "aerial"
+  },
+  {
+   "element": "stacks",
+   "z": 14.1,
+   "pm": 0.3,
+   "source": "aerial, East Field"
+  }
+ ],
+ "west_wing": [
+  {
+   "element": "L2 sill / head",
+   "z": [
+    4.15,
+    6.53
+   ],
+   "pm": 0.05,
+   "source": "SW View, 4K 001"
+  },
+  {
+   "element": "L3 sill / head",
+   "z": [
+    7.97,
+    9.9
+   ],
+   "pm": 0.05,
+   "source": "SW View, 4K 001"
+  },
+  {
+   "element": "cornice bed",
+   "z": 10.52,
+   "pm": 0.06,
+   "source": "SW View, 4K 001"
+  },
+  {
+   "element": "ridge",
+   "z": 12.88,
+   "pm": 0.12,
+   "source": "aerial"
+  },
+  {
+   "element": "stacks",
+   "z": 14.9,
+   "pm": 0.15,
+   "source": "4K 001, aerial"
+  },
+  {
+   "element": "garden door sill / head",
+   "z": [
+    0.94,
+    2.94
+   ],
+   "pm": 0.06,
+   "source": "4K 001"
+  },
+  {
+   "element": "single-storey box parapet",
+   "z": 3.45,
+   "pm": 0.1,
+   "source": "aerial North View"
+  }
+ ],
+ "north_portico": [
+  {
+   "element": "ground",
+   "z": -1.77,
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "podium",
+   "z": -1.1,
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "pedestal / floor",
+   "z": -0.95,
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "abacus top",
+   "z": 2.7,
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "frieze",
+   "z": [
+    2.99,
+    3.27
+   ],
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "corona",
+   "z": [
+    3.35,
+    3.55
+   ],
+   "pm": 0.06,
+   "source": "North Entrance"
+  },
+  {
+   "element": "blocking top",
+   "z": 4.23,
+   "pm": 0.06,
+   "source": "North Entrance"
+  }
+ ],
+ "north_court": [
+  {
+   "element": "court wall top",
+   "z": 0.55,
+   "pm": 0.1,
+   "source": "North Entrance, aerial"
+  },
+  {
+   "element": "ground",
+   "z": -1.8,
+   "pm": 0.12,
+   "source": "North Entrance, aerial"
+  },
+  {
+   "element": "screen wall pier coping",
+   "z": 2.19,
+   "pm": 0.08,
+   "source": "North Entrance"
+  }
+ ],
+ "middle_yard": [
+  {
+   "element": "setts",
+   "z": -1.1,
+   "pm": 0.15,
+   "source": "Survey C, aerial"
+  },
+  {
+   "element": "cornice bed / top",
+   "z": [
+    6.0,
+    6.43
+   ],
+   "pm": 0.1,
+   "source": "Survey C, SW View"
+  },
+  {
+   "element": "ridge",
+   "z": 8.1,
+   "pm": 0.15,
+   "source": "Survey C, SW View"
+  },
+  {
+   "element": "garden lawn",
+   "z": 1.6,
+   "pm": 0.15,
+   "source": "Survey C, SW View"
+  }
+ ],
+ "storey_levels_that_disagree": [
+  {
+   "wing": "EastWing",
+   "floor": 1,
+   "model": -0.7,
+   "measured": -0.95,
+   "pm": 0.06,
+   "why": "portico floor and door threshold"
+  },
+  {
+   "wing": "WestWing",
+   "floor": 1,
+   "model": 0,
+   "measured": "about -1 at the north door; not visible inside",
+   "pm": 0.4,
+   "why": "the barred windows, court ground at -1.8 and north door all sit low"
+  },
+  {
+   "wing": "MiddleYard",
+   "floor": 1,
+   "model": 0,
+   "measured": -1.1,
+   "pm": 0.15,
+   "why": "setts and doorsteps; -1.1 is applied by patch_stone.py"
+  },
+  {
+   "wing": "MainHouse",
+   "floor": 3,
+   "model": 8.5,
+   "measured": null,
+   "why": "agrees: sill .75 above floor, and inside ceilings of 3.85-4.35 give 12.35-12.85, under the lead edge at 12.98"
+  }
+ ],
+ "scale": {
+  "south_front_model": 23.82,
+  "mine": "24.2 +-0.3 (weak: my cameras take their scale from the plan)",
+  "evidence": [
+   "architect sheet scale bar 24.3 +-0.3",
+   "tour, east-west factor 1.015 +-0.01",
+   "tour, north-south factor 1.007",
+   "Survey C 24.4",
+   "scan survey (scale.json) 24.1 +-0.15"
+  ],
+  "conclusion": "east-west +1.5 to 2 %, north-south under 1 %: not a uniform 2.4 %. Nothing rescaled."
+ }
+}

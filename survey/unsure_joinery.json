@@ -1,0 +1,370 @@
+[
+ {
+  "code": "MH-L1016",
+  "floor": 1,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   7.87,
+   14.05,
+   1.2
+  ],
+  "status": "plan_only",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "EW-L1006",
+  "floor": 1,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   20.0,
+   24.38,
+   0.5
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "EW-L1-u02",
+  "floor": 1,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   20.14,
+   41.08,
+   0.5
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L2-u03",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   9.59,
+   19.09,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L2-u04",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   16.04,
+   20.09,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-ST004",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   -2.66,
+   33.35,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MY-L2010",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   -7.39,
+   34.43,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "WW-L2-u02",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   -9.15,
+   32.36,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "EW-L2-u03",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   13.0,
+   31.05,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "EW-L2-u04",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   13.25,
+   37.59,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "EW-L2-u05",
+  "floor": 2,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   13.0,
+   34.36,
+   4.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L3016",
+  "floor": 3,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   2.29,
+   17.09,
+   9.7
+  ],
+  "status": "plan_only",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L3011",
+  "floor": 3,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   10.25,
+   6.9,
+   9.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L3-u03",
+  "floor": 3,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   12.45,
+   6.57,
+   9.7
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L3-u04",
+  "floor": 3,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   16.76,
+   17.82,
+   9.7
+  ],
+  "status": "plan_only",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "WW-L3-u02",
+  "floor": 3,
+  "what": "finishes, joinery and fittings of the whole room",
+  "where": [
+   -1.45,
+   31.25,
+   8.5
+  ],
+  "status": "none",
+  "why": "only on the floor plan; built plain and neutral",
+  "sources_checked": [
+   "tour captures in SURVEY/img",
+   "PROJ/images",
+   "web photographs in SURVEY/img"
+  ]
+ },
+ {
+  "code": "MH-L1017",
+  "floor": 1,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "Housekeeper's Room: the pale blue room with arched cupboards in the pictures is probably this one, but the cupboards are not placed on a wall and so not built",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "WW-L1023",
+  "floor": 1,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "exact place of the kitchen range along the west wall, read off the tour floor plan (+/-.5 m); long dresser under the windows left out",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "EW-L1001",
+  "floor": 1,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "Main Hall of the East Wing: its groined vault with a central ring is in a picture but is built here as a flat ceiling",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "EW-L1002",
+  "floor": 1,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "Morning Room: only the bay is in a picture; its other walls and chimneypiece are not placed",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "MH-L2010",
+  "floor": 2,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "Library wallpaper hidden by furniture or cases: lower left of the east wall and its foot, south wall beside and above the windows, west wall round the door; filled with repeated paper from the left part of the west wall",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "MH-L2007",
+  "floor": 2,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "south and east walls of the Dressing Room (only the north end and one side are in a picture); the long bar counter is left out as a later fitting",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "EW-L2005",
+  "floor": 2,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "two East Wing bay rooms are in the pictures (one in dark worn paper, one white with a grey fluted chimneypiece); which is which is not settled, so both are plain off-white",
+  "why": "not visible in any image found"
+ },
+ {
+  "code": "EW-L2001",
+  "floor": 2,
+  "status": "partial",
+  "sources_checked": [
+   "SURVEY/img",
+   "PROJ/images"
+  ],
+  "where": null,
+  "what": "see EW-L2005: which bay room is which",
+  "why": "not visible in any image found"
+ }
+]

@@ -1,0 +1,20 @@
+# Contract for specialist builders (read BRIEF.md first, including both owner sections)
+You each work in your OWN clone, named in your task (WORK). Never edit PROJ/model or BUILD: the lead merges. Do not use Chrome tools, spawn agents or download anything. Survey agents A (principal floor), B (other floors, wings), C (outside), D (snags) are writing to SURVEY all the time: re-read their files before you fix a dimension, and again before you finish.
+
+Detail modules: one Python file, WORK/work/detail_<name>.py, called from build.py just before the "doors" section's nodes are finalised. Interface:
+  def build(g): ...          # g = build.py's globals(): g['M'] model.json, g['bld'](wing,floor,kind) -> mesh builder B with .face .box .prism .cyl, g['MT'] materials dict (add yours: name -> (texture base or None, tile m, tint, roughness)), g['Vector'], g['node'], g['empty']
+  def skip(kind,item): ...   # True if the generic builder must NOT draw this model.json item (kind = 'window','door','stair','cylinder','chimney','roof','element','rail') because you draw it
+Put every dimension in a table at the top with a comment giving its source: measured / scaled from <photo> / estimated. Model frame metres, z up, faces wound outward, closed solids where practical. Object naming and grouping by wing > floor > element must survive. New geometry must sit inside the right wing and floor node so that layer switches still work.
+Wall openings belong to model.py: if yours need moving, resizing or closing, list the exact change in SURVEY/openings_<name>.json as {"floor":,"c":[x,y],"action":"close|resize|move|retype","to":{},"source":""} and make the same patch locally in your clone so you can test.
+The model is a real-time asset: aim for clean silhouettes, instance repeated parts (linked meshes), keep small ornament in normal maps or shallow relief. Total triangle budget for each module: 250k unless your task says otherwise.
+Textures: only from SURVEY/tex, WORK/tex, owner's photos in PROJ/images, or made by you in code.
+Red marking: never invent a detail silently. Anything not visible in any photo, scan or video goes in SURVEY/unsure_<name>.json (format in BRIEF.md).
+Build and look: cd WORK; run Blender as in PROJ/model/source/build.sh (build, bake, pack, then gltf-transform and esbuild; reuse npm/ and venv/), render with node work/shot.mjs, and compare with the owner's photo from the same viewpoint, side by side. Do at least three compare-and-fix passes. Keep load light: one heavy job at a time.
+Deliver: module, any new tex files, side-by-side JPGs in SURVEY/img/detail_<name>_*.jpg, SURVEY/detail_<name>.md (what was built, sources, triangle count, known gaps, merge notes).
+
+# Core update 1 (lead)
+CORE = /Users/maxmccormack/Library/Caches/coollattin-w-core holds the corrected base. Take these files from CORE/work into your WORK/work: extract.py, plan.py, overlay.py, model.py, build.py, bake.py, raw1-3.pkl, plan1-3.json, model.json. If you had already edited one of them, re-apply your own edit on top (your module hook in build.py is fine). Read CORE, never write to it.
+What changed: false doors and windows dropped (DROP table in plan.py), missing doorways and rooms restored, arrowhead nibs gone, door records carry "arcs" (leaf count on the plan), walls stop under stair flights, lower-floor windows no longer buried behind the plinth, ceilings over the single-storey West Wing part, lintel soffits plastered, terrain kept out of the light bake.
+Item names contain an index that CHANGES whenever the plan reading changes (e.g. MainHouse-L3-door-12). In skip() and in your tables, match by wing + floor + position (within 0.25 m), never by name.
+Lead still owns: back stair MH-ST03 (L1 to L3), MH-ST004, EW L1 hall stair, plan.py, model.py. Stairhall owns the gallery arches, main stair, East Wing north stair EW-ST001 and its arcade. Stone owns roofs, including the West Wing roof that pokes into bedroom MH-L3017. Joinery owns fireplaces.
+SURVEY/check_model.py runs on any clone: BUILD=<your WORK> python check_model.py -v. Do not finish with a serious count higher than CORE's in your area.

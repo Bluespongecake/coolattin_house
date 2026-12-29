@@ -1,0 +1,2744 @@
+{
+ "MH-L1017": {
+  "wall": {
+   "colour": "#a6b6bd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d8790",
+   "finish": "boards, torn up at the E side",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#c9b0a4"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.18,
+   "colour": "#93abaa"
+  },
+  "woodwork": "#93abaa",
+  "cornice": null,
+  "evidence": "partial",
+  "source": "web_int_basement_arched_cupboard_corridor_2026.jpg, web_int_basement_arches_dumbwaiter_door_2026.jpg"
+ },
+ "MH-L1015": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1007": {
+  "wall": {
+   "colour": "#c8a95a",
+   "tex": "L1_wall_corridor_yellow.jpg",
+   "tile_m": [
+    1.09,
+    1.53
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#94887e",
+   "finish": "large hexagonal stone flags by the stair, square flags elsewhere",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#cfd0cf"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": [
+   "MHL1_corridor_W_wall.jpg",
+   "BS_L1_foot_E.jpg",
+   "MHL1_steps_to_EWL1.jpg",
+   "web_int_basement_arches_dumbwaiter_door_2026.jpg"
+  ]
+ },
+ "MH-L1008": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_east.png"
+  ]
+ },
+ "MH-L1009": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_east.png"
+  ]
+ },
+ "MH-L1010": {
+  "wall": {
+   "colour": "#bdb5a3",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#5c5148",
+   "finish": "large stone slabs",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#c9c2b2"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": [
+   "L1010_beer_cellar_E.jpg",
+   "L1010_beer_cellar_E2.jpg",
+   "L1010_steps_down_to_subcellar_S.jpg"
+  ]
+ },
+ "MH-L1012": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#7f7a80",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1014": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1011": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#3f3230",
+   "finish": "earth and coal dust",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1-u01": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_east.png"
+  ]
+ },
+ "MH-L1021": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1018": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1020": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_west.png"
+  ]
+ },
+ "MH-L1016": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "plan_only",
+  "source": null
+ },
+ "MH-L1007B": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_L1_east.png"
+  ]
+ },
+ "WW-L1030": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "WW-L1-u01": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#7d736a",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "WW-L1026": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "WW-L1029": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "WW-L1023": {
+  "wall": {
+   "colour": "#c9c2ad",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#6f6a62",
+   "finish": "large stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#d8d6ca"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.12,
+   "colour": "#4b4641"
+  },
+  "woodwork": "#766b5f",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "web_int_kitchen_range_2026.jpg, web_int_kitchen_windows_and_tunnel_2026.jpg"
+ },
+ "WW-L1027": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a8078",
+   "finish": "rubble",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "WW-L1025": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "WW-L1024": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL1_part.png"
+  ]
+ },
+ "EW-L1003": {
+  "wall": {
+   "colour": "#cdbf9d",
+   "tex": "EWL1_wall_corridor_cream.jpg",
+   "tile_m": [
+    2.09,
+    2.85
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": null,
+  "evidence": "seen",
+  "source": [
+   "EWL1_link_stair_W.jpg",
+   "EWL1_strongroom_E.jpg",
+   "EWL1_lobby_N.jpg"
+  ]
+ },
+ "EW-L1001": {
+  "wall": {
+   "colour": "#cfc6c2",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f857b",
+   "finish": "stone flags",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#cfc9bd"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2,
+   "colour": "#cfcfca"
+  },
+  "woodwork": "#e0dfd8",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "web_int_basement_room_fireplace_northhall_2026.jpg"
+ },
+ "MH-L1004": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_EWL1.png"
+  ]
+ },
+ "EW-L1005": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_EWL1.png"
+  ]
+ },
+ "EW-L1002": {
+  "wall": {
+   "colour": "#7f8c90",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#a08c80",
+   "finish": "boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#dcd9cf"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.29,
+   "colour": "#dcdad2"
+  },
+  "woodwork": "#dcdad2",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": "web_int_eastwing_bay_frenchdoor_and_walledgarden_gate_2026.jpg"
+ },
+ "EW-L1006": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "EW-L1-u02": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "MH-L2011": {
+  "wall": {
+   "colour": "#b02c1b",
+   "tex": "L2_wall_drawing_red_tile.jpg",
+   "tile_m": [
+    1.17,
+    1.04
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#5a3a28",
+   "finish": "narrow boards, dark stain, worn",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#d4cdb8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.22,
+   "colour": "#d5e8e4"
+  },
+  "woodwork": "#eceae4",
+  "cornice": {
+   "style": "W bay: roundels between fluted blocks, dentils. E bay: plain moulding under a deep cove, underside about 3.8 (scaled)",
+   "drop": 0.38,
+   "projection": 0.25,
+   "colour": "#d6ceb6"
+  },
+  "evidence": "seen",
+  "source": "L2_drawing_*.jpg, web_int_ballroom_red.jpg"
+ },
+ "MH-L2-u01": {
+  "wall": {
+   "colour": "#d9ae78",
+   "tex": "L2_wall_study_peach_tile.jpg",
+   "tile_m": [
+    0.42,
+    1.11
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d6c4f",
+   "finish": "boards, worn stain",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#c9b797"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#a02531",
+   "rail": "#dfe6e6"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#ecebe6"
+  },
+  "woodwork": "#e6e8e4",
+  "cornice": {
+   "style": "circular, scrolls and rosettes",
+   "drop": 0.35,
+   "projection": 0.3,
+   "colour": "#cfc8b8"
+  },
+  "evidence": "seen",
+  "source": "L2_study_*.jpg"
+ },
+ "MH-L2017": {
+  "wall": {
+   "colour": "#aecbc0",
+   "tex": "L2_wall_billiards_green_tile.jpg",
+   "tile_m": [
+    2.25,
+    1.47
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#b8721f",
+   "finish": "boards, orange stain",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#d9d6d0"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#8d97b4",
+   "rail": "#e9e0c6"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#ebe6da"
+  },
+  "woodwork": "#ebe6d8",
+  "cornice": {
+   "style": "small moulding, then cove to a flat panel",
+   "drop": 0.15,
+   "projection": 0.12,
+   "colour": "#e6e2d8"
+  },
+  "evidence": "seen",
+  "source": "L2_billiards_*.jpg"
+ },
+ "MH-L2014": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "L2_closet_L2014_N_fanlight"
+  ]
+ },
+ "MH-L2-u02": {
+  "wall": {
+   "colour": "#a19285",
+   "tex": "j_bareplaster.jpg",
+   "tile_m": [
+    1.8,
+    1.8
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#6b5f5c",
+   "finish": "large rectangular flags",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#c4a999"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.3,
+   "colour": "#8c8074"
+  },
+  "woodwork": "#dcd6c6",
+  "cornice": {
+   "style": "entablature with consoles",
+   "drop": 0.4,
+   "projection": 0.3,
+   "colour": "#b9a597"
+  },
+  "evidence": "seen",
+  "source": "L2_corridor_looking_*.jpg, web_int_corridor_compartmented.jpg"
+ },
+ "MH-ST02": {
+  "wall": {
+   "colour": "#c9a14e",
+   "tex": "L2_wall_hall_yellow_tile.jpg",
+   "tile_m": [
+    2.07,
+    1.28
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#acaaa3",
+   "finish": "hexagonal stone, elongated: 0.555 across flats NS, 0.784 point to point EW, rows 0.592",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#d9cfae"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.21,
+   "colour": "#ecebe6"
+  },
+  "woodwork": "#ddd8ca",
+  "cornice": {
+   "style": "dentil band under the gallery soffit",
+   "drop": 0.15,
+   "projection": 0.12,
+   "colour": "#e4e0d6"
+  },
+  "evidence": "seen",
+  "source": "dining_room_entrance_detail.jpeg"
+ },
+ "MH-L2009": {
+  "wall": {
+   "colour": "#cfb365",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a4a3c",
+   "finish": "boards, red stain",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#d8d2c6"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#d9bb9a",
+   "rail": "#e8ebea"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#e6eef0"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "leaf band, bead; moulding set in on the ceiling; follows the apse",
+   "drop": 0.4,
+   "projection": 0.3,
+   "colour": "#e0ddd4"
+  },
+  "evidence": "seen",
+  "source": "L2_dining_*.jpg, dining_room_entrance_detail.jpeg, web_int_east_bow_dining.jpg"
+ },
+ "MH-L2010": {
+  "wall": {
+   "colour": "#a98f4a",
+   "tex": "L2_library_wallpaper_strip_repeat.jpg",
+   "tile_m": [
+    3.33,
+    1.28
+   ],
+   "per_wall": {
+    "N": {
+     "tex": "j_lib_N.jpg",
+     "size_m": [
+      0,
+      3.31
+     ],
+     "from_floor": 0.85
+    },
+    "S": {
+     "tex": "j_lib_S.jpg",
+     "size_m": [
+      0,
+      3.31
+     ],
+     "from_floor": 0.85
+    },
+    "E": {
+     "tex": "j_lib_E.jpg",
+     "size_m": [
+      0,
+      3.31
+     ],
+     "from_floor": 0.85
+    },
+    "W": {
+     "tex": "j_lib_W.jpg",
+     "size_m": [
+      0,
+      3.31
+     ],
+     "from_floor": 0.85
+    }
+   }
+  },
+  "floor": {
+   "colour": "#a9713c",
+   "finish": "wide pine boards, natural",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#cbbfa8"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#6c9fb0",
+   "rail": "#e9e6dc",
+   "dentil": true
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#e8e4da"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "modelled frieze of urns and heads, leaf band, bead; projection by eye",
+   "drop": 0.38,
+   "projection": 0.25,
+   "colour": "#d8d0bf"
+  },
+  "evidence": "seen",
+  "source": "L2_library_*.jpg, Library_night.jpeg"
+ },
+ "MH-L2013": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "MH-L2016": {
+  "wall": {
+   "colour": "#cfcabc",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#77787a",
+   "finish": "vinyl, grey stone pattern",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "L2_wc_cubicle",
+   "L2_wc_from_store"
+  ]
+ },
+ "MH-L2015": {
+  "wall": {
+   "colour": "#a59c8d",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#5f5a57",
+   "finish": "vinyl, grey-brown wood pattern",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "L2_corridor_looking_N"
+  ]
+ },
+ "MH-L2-u03": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "MH-L2-u04": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "MH-L2007": {
+  "wall": {
+   "colour": "#c4c8c6",
+   "tex": "j_dresspaper.jpg",
+   "tile_m": [
+    2.1,
+    4.6
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#75685c",
+   "finish": "bare boards, grey",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#b5b7b8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.29,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "roundels and dentils",
+   "drop": 0.25,
+   "projection": 0.2,
+   "colour": "#c9c6c0"
+  },
+  "evidence": "partial",
+  "source": "L2_dressing_N.jpg, L2_dressing_from_dining.jpg"
+ },
+ "MH-ST004": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "WW-L2023": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "MY-L2010": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "WW-L2025": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "WW-L2024": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "WW-L2-u02": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "WW-L2021": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "WW-L2020": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "WW-L2019": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "WW-L2018": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8c705c",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL2.png"
+  ]
+ },
+ "EW-L2-u02": {
+  "wall": {
+   "colour": "#d3c7ac",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d8f90",
+   "finish": "painted boards, grey",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#d8d1bf"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.25,
+   "colour": "#dcd6c6"
+  },
+  "woodwork": "#e2ddd0",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "web_int_eastwing_corridor_and_library_cornice_2026.jpg"
+ },
+ "EW-L2-u03": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "EW-L2-u04": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "EW-L2-u05": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "EW-L2005": {
+  "wall": {
+   "colour": "#dcdad4",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#a07e6c",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#dad6ca"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.29,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#dcd8cc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "web_int_eastwing_bay_rooms_2026.jpg"
+ },
+ "MH-L2006": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#c28a2b",
+   "finish": "yellow-varnished boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "EW-L2003": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "EW-L2002": {
+  "wall": {
+   "colour": "#c9bcb0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a765f",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": null,
+  "evidence": "seen",
+  "source": null
+ },
+ "EW-L2001": {
+  "wall": {
+   "colour": "#cbc6ba",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#b07f63",
+   "finish": "pine boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#dad6ca"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.29,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#dcd8cc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "web_int_eastwing_bay_rooms_2026.jpg"
+ },
+ "MH-L3017": {
+  "wall": {
+   "colour": "#c98d3c",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7c6e",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": [
+   "L3017_N.jpg"
+  ]
+ },
+ "MH-L3-u01": {
+  "wall": {
+   "colour": "#d9d6cc",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#7b6a60",
+   "finish": "boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": null
+ },
+ "MH-L3016": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "plan_only",
+  "source": null
+ },
+ "MH-L3-u02": {
+  "wall": {
+   "colour": "#b98a4a",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8a5f45",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#dedacf"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#dcd6bd",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "web_int_family_corridor.jpg"
+ },
+ "MH-ST03": {
+  "wall": {
+   "colour": "#d6b765",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#9d8c7f",
+   "finish": "wide painted boards, grey-brown",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#c9c4ba"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "family_levle.jpeg"
+ },
+ "MH-L3011": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "MH-L3010": {
+  "wall": {
+   "colour": "#6fb7a6",
+   "tex": "L3_wall_L3010_teal.jpg",
+   "tile_m": [
+    5.27,
+    2.88
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#b08a72",
+   "finish": "bare boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#93bcae"
+  },
+  "dado": {
+   "h": 0.76,
+   "colour": "#93cdc8",
+   "rail": "#93cdc8"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#7fc0b0"
+  },
+  "woodwork": "#79bdb5",
+  "cornice": {
+   "style": "small plain run",
+   "colour": "#6fb7a6"
+  },
+  "evidence": "seen",
+  "source": "L3010_*.jpg"
+ },
+ "MH-L3015": {
+  "wall": {
+   "colour": "#b9cdb8",
+   "tex": "L3_wall_L3015_green.jpg",
+   "tile_m": [
+    2.43,
+    2.28
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#9c8478",
+   "finish": "bare boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#aab3a6"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#d3d1dc",
+   "rail": "#d3d1dc"
+  },
+  "skirting": {
+   "h": 0.24,
+   "colour": "#d3d1dc"
+  },
+  "woodwork": "#c2cdc8",
+  "cornice": {
+   "style": "rope moulding",
+   "colour": "#d8d8c4"
+  },
+  "evidence": "seen",
+  "source": "L3015_*.jpg"
+ },
+ "MH-L3014": {
+  "wall": {
+   "colour": "#b9c4b5",
+   "tex": "L3_wall_L3014_greygreen.jpg",
+   "tile_m": [
+    2.55,
+    2.41
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#6d4a42",
+   "finish": "boards, dark-stained border",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#cdd2c8"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#c9d3d0",
+   "rail": "#c9d3d0"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#c9d3d0"
+  },
+  "woodwork": "#c4cfc9",
+  "cornice": {
+   "style": "dentil; underside height not settled (4.05 to 4.5, camera height uncertain)",
+   "colour": "#dcdcd0"
+  },
+  "evidence": "seen",
+  "source": "L3014_*.jpg"
+ },
+ "MH-L3013": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "MH-L3018": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#a08878",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": null
+ },
+ "MH-L3002": {
+  "wall": {
+   "colour": "#a9c2ad",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#6e2f22",
+   "finish": "red carpet, dark board borders",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": null
+ },
+ "MH-L3003": {
+  "wall": {
+   "colour": "#c9b3a8",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#b9771c",
+   "finish": "orange lino",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "MH-L3005": {
+  "wall": {
+   "colour": "#b8b2a4",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8b8f98",
+   "finish": "boards, dark borders",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#d0c4a6"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "small dentil",
+   "colour": "#d8d2c4"
+  },
+  "evidence": "seen",
+  "source": [
+   "L3-u03_passage_E.jpg"
+  ]
+ },
+ "MH-L3006": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "MH-L3008": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#7a4a2e",
+   "finish": "brown carpet or lino",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": null
+ },
+ "MH-L3009": {
+  "wall": {
+   "colour": "#c9b39c",
+   "tex": "L3_wall_L3009_beige.jpg",
+   "tile_m": [
+    1.1,
+    1.59
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#b7b0a6",
+   "finish": "white-painted boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#ddd3c0"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#d8ccb8",
+   "rail": "#dedacf"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#dedacf"
+  },
+  "woodwork": "#e4e1d8",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "L3009_*.jpg"
+ },
+ "MH-L3-u03": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ },
+ "MH-L3019": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d8070",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": null
+ },
+ "MH-L3004": {
+  "wall": {
+   "colour": "#b9a27c",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#a08a72",
+   "finish": "bare boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "dentil",
+   "colour": "#e5e0d5"
+  },
+  "evidence": "seen",
+  "source": null
+ },
+ "MH-L3007": {
+  "wall": {
+   "colour": "#d9cbb0",
+   "tex": "L3_wall_L3007_cream.jpg",
+   "tile_m": [
+    1.43,
+    2.14
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#9a7b66",
+   "finish": "brown-beige carpet",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#ddd5c5"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#e3dfd6",
+   "rail": "#e3dfd6"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#e3dfd6"
+  },
+  "woodwork": "#e4e1d8",
+  "cornice": null,
+  "evidence": "seen",
+  "source": "L3007_*.jpg"
+ },
+ "MH-L3001B": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#a9848a",
+   "finish": "pink",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": {
+   "style": "plain"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "MH-L3001": {
+  "wall": {
+   "colour": "#c9a79a",
+   "tex": "L3_wall_L3001_pink_gold.jpg",
+   "tile_m": [
+    2.63,
+    1.14
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#b9b0a4",
+   "finish": "pale painted boards",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#e8e5dc"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.24,
+   "colour": "#e9e6dc"
+  },
+  "woodwork": "#e9e6dc",
+  "cornice": null,
+  "evidence": "seen",
+  "source": [
+   "L3001_N_fireplace.jpg",
+   "L3001_S.jpg",
+   "L3001_W.jpg"
+  ]
+ },
+ "MH-L3-u04": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#a58a6a",
+   "finish": "herringbone parquet, two small cubicles",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "plan_only",
+  "source": null
+ },
+ "WW-L3-u01": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#83705f",
+   "finish": "boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": null
+ },
+ "WW-L3028": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3030": {
+  "wall": {
+   "colour": "#cfd6d6",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#7d5648",
+   "finish": "stained boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": null,
+  "evidence": "seen",
+  "source": [
+   "WWL3_room_E_wall.jpg"
+  ]
+ },
+ "WW-L3029": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3027": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3020": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3021": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3022": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3019": {
+  "wall": {
+   "colour": "#d3cdbd",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8f8074",
+   "finish": "bare boards",
+   "board_dir": "NS"
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.2
+  },
+  "woodwork": "#d9d3c4",
+  "cornice": {
+   "style": "small"
+  },
+  "evidence": "partial",
+  "source": [
+   "plan2_WWL3.png"
+  ]
+ },
+ "WW-L3-u02": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
+ }
+}

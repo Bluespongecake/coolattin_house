@@ -1,0 +1,207 @@
+[
+ {
+  "code": "MH-L3 gallery, north-west arch over the stair landing",
+  "floor": 3,
+  "what": "What fills it: balustrade like its neighbour, glazing or a blind panel",
+  "where": [
+   5.99,
+   14.39,
+   8.4
+  ],
+  "status": "partial",
+  "why": "Pilaster, archivolt and bracket are visible; the opening is hidden behind the stair",
+  "sources_checked": [
+   "images/Interiors/Stairwell.jpeg",
+   "images/Interiors/family_levle.jpeg",
+   "L3_gallery_owner_photo.png",
+   "Floor 3 plan"
+  ]
+ },
+ {
+  "code": "MH-L3 gallery, north wall recess above the stair, west one",
+  "floor": 3,
+  "what": "Assumed a blind arch like the one beside it",
+  "where": [
+   7.32,
+   15.28,
+   8.4
+  ],
+  "status": "plan_only",
+  "why": "Out of shot in every photograph",
+  "sources_checked": [
+   "images/Interiors/family_levle.jpeg",
+   "images/Interiors/Stairwell.jpeg",
+   "Floor 3 plan"
+  ]
+ },
+ {
+  "code": "EW-ST001 arcade",
+  "floor": 2,
+  "what": "Whether the arches between corridor and stair have any rail",
+  "where": [
+   13.95,
+   31.0,
+   3.5
+  ],
+  "status": "partial",
+  "why": "Two photographs show the arches from below; the foot of the side openings is only partly visible",
+  "sources_checked": [
+   "images/Interiors/Northern Stairs.jpeg",
+   "images/Interiors/northern_stairs.jpeg",
+   "Floor 2 plan"
+  ]
+ },
+ {
+  "code": "MH-L2010 Library, east and west walls",
+  "floor": 2,
+  "what": "Bookcases and finish",
+  "where": [
+   22.87,
+   4.1,
+   3.5
+  ],
+  "status": "partial",
+  "why": "Library_night.jpeg shows the north wall, and part of the south wall in the mirror",
+  "sources_checked": [
+   "images/Library_night.jpeg",
+   "L2_plan_Q3_library_dining.jpg"
+  ]
+ },
+ {
+  "code": "MH-ST03 lower part",
+  "floor": 1,
+  "what": "Route from the first 7 treads to L2",
+  "where": [
+   17.1,
+   18.2,
+   0
+  ],
+  "status": "plan_only",
+  "why": "The L1 plan draws the rest as a solid block; the L1 and L2 plans do not show how they join",
+  "sources_checked": [
+   "Floor 1 plan",
+   "Floor 2 plan",
+   "L2_plan_Q4_corridor_stair2_dressing.jpg",
+   "plan_tour_floor2.jpg"
+  ]
+ },
+ {
+  "code": "MH-ST03 upper part",
+  "floor": 2,
+  "what": "Direction of climb and the treads at the north end",
+  "where": [
+   16.3,
+   20.7,
+   3.5
+  ],
+  "status": "partial",
+  "why": "Seen only from above in the scan plan",
+  "sources_checked": [
+   "Floor 2 plan",
+   "Floor 3 plan",
+   "L2_plan_Q4_corridor_stair2_dressing.jpg"
+  ]
+ },
+ {
+  "code": "EW-L1003 hall stair",
+  "floor": 1,
+  "what": "Where the treads drawn at x 8.2 to 10.0, y 24.5 to 25.4 lead",
+  "where": [
+   9.1,
+   24.95,
+   -0.7
+  ],
+  "status": "plan_only",
+  "why": "No matching flight on the Floor 2 plan at that spot",
+  "sources_checked": [
+   "Floor 1 plan",
+   "Floor 2 plan",
+   "plan_tour_floor1.jpg",
+   "plan_tour_floor2.jpg"
+  ]
+ },
+ {
+  "code": "MH-ST004 stair",
+  "floor": 2,
+  "what": "Number of risers, rail and soffit",
+  "where": [
+   6.0,
+   24.3,
+   3.5
+  ],
+  "status": "partial",
+  "why": "Seen only from above",
+  "sources_checked": [
+   "Floor 2 plan",
+   "Floor 3 plan",
+   "L2_plan_Q2_billiards_wc.jpg"
+  ]
+ },
+ {
+  "code": "MH L1 windows from outside",
+  "floor": 1,
+  "what": "Heads, sills, and whether they sit in light wells",
+  "where": [
+   -0.01,
+   4.3,
+   1.8
+  ],
+  "status": "plan_only",
+  "why": "Hidden by shrubs in the exterior images looked at",
+  "sources_checked": [
+   "ext_east_mainhouse.jpg",
+   "ext_west_front_north_half.jpg",
+   "ext_south_west_corner.jpg",
+   "ext_east_bow_low.jpg",
+   "Floor 1 plan"
+  ]
+ },
+ {
+  "code": "MH L1 internal windows",
+  "floor": 1,
+  "what": "Whether these are glazed: L1010 to L1009, L1007 stair lobby, L1021 to EW-L1003",
+  "where": [
+   18.8,
+   4.44,
+   1.8
+  ],
+  "status": "plan_only",
+  "why": "Drawn as windows; no interior view of L1 yet",
+  "sources_checked": [
+   "Floor 1 plan",
+   "plan_tour_floor2.jpg"
+  ]
+ },
+ {
+  "code": "MH-L2-u06 and MH-L2-u07",
+  "floor": 2,
+  "what": "Glazed screen between back stair and lobby",
+  "where": [
+   16.46,
+   17.51,
+   3.5
+  ],
+  "status": "plan_only",
+  "why": "Plan shows a glazed line beside the door; model has a sash with a sill",
+  "sources_checked": [
+   "Floor 2 plan",
+   "L2_plan_Q4_corridor_stair2_dressing.jpg"
+  ]
+ },
+ {
+  "code": "MH-L3003, L3-u03, L3006",
+  "floor": 3,
+  "what": "Internal window between bathroom and lobby",
+  "where": [
+   15.18,
+   10.9,
+   8.4
+  ],
+  "status": "plan_only",
+  "why": "No image",
+  "sources_checked": [
+   "Floor 3 plan",
+   "SURVEY/img"
+  ]
+ }
+]
