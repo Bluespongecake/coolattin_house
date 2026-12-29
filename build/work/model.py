@@ -13,11 +13,11 @@ def PB(i,x0,y0,x1,y1): a=P(i,x0,y0);b=P(i,x1,y1);return box(min(a[0],b[0]),min(a
 def F1(px,py): return (275.5-px*72/110)/8.965,(py*72/110-106.9)/8.965      # from the 110-dpi sheet-1 raster
 G_S=2.75                       # south forecourt level
 LV={'MainHouse':{1:(0,3.5),2:(3.5,8.5),3:(8.5,12.6)},'EastWing':{1:(-.7,3.5),2:(3.5,8.5)},'WestWing':{1:(0,3.5),2:(3.5,7.3),3:(7.3,10.7)},
-    'MiddleYard':{1:(0,3.3),2:(3.3,6.1)},'OuterYard':{1:(0,3.0),2:(3.0,5.3)}}
+    'MiddleYard':{1:(-.10,3.3),2:(3.3,6.1)},'OuterYard':{1:(0,3.0),2:(3.0,5.3)}}
 SL=.3
 sl=lambda w,i: .5 if (w,i)==('MainHouse',2) else SL      # ceiling-to-floor depth; scan: principal rooms 4.48-4.52 clear in 5.00
 WIN={('MainHouse',1):(.85,2.48),('MainHouse',2):(.67,3.50),('MainHouse',3):(.75,3.00),('EastWing',1):(.57,3.35),('EastWing',2):(.78,3.54),
- ('WestWing',1):(1.0,2.7),('WestWing',2):(.65,3.03),('WestWing',3):(.67,2.60),('MiddleYard',1):(.25,2.30),('MiddleYard',2):(.6,2.0),('OuterYard',1):(.95,2.2),('OuterYard',2):(.6,1.8)}
+ ('WestWing',1):(1.0,2.7),('WestWing',2):(.65,3.03),('WestWing',3):(.67,2.60),('MiddleYard',1):(1.00,2.50),('MiddleYard',2):(.6,2.0),('OuterYard',1):(.95,2.2),('OuterYard',2):(.6,1.8)}
 NEWOPS=[dict(kind='window',quad=[[a,39.78],[b,39.78],[b,38.66],[a,38.66]],w=b-a,u=[1.,0.],out=[0.,1.],c=[(a+b)/2,39.5],arc=0,z=(-.59,.88)) for a,b in ((12.64,13.58),(15.16,16.06))]   # East Wing stair hall, North Entrance photo
 WWOPS=[dict(kind='window',quad=[[a,41.49],[b,41.49],[b,40.34],[a,40.34]],w=b-a,u=[1.,0.],out=[0.,1.],c=[(a+b)/2,41.0],arc=0,z=(.05,1.92)) for a,b in ((-3.50,-2.47),(-7.2,-5.95))]      # West Wing barred windows to the north court
 def _sh(i,x,y,dx,dy):      # copies of drawn openings, moved to where the photographs show one that the plan leaves out
@@ -206,7 +206,7 @@ for i in (1,2,3):
                 h=DOOR.get((w,i),2.1)
                 if w=='MainHouse' and i==2: h=next((c for a,b,c in HEADS if np.hypot(e['A0'][0]/4+e['B0'][0]/4+e['A1'][0]/4+e['B1'][0]/4-a,e['A0'][1]/4+e['B0'][1]/4+e['A1'][1]/4+e['B1'][1]/4-b)<.4),2.25)   # joinery: heads measured by Survey A; the doors it did not reach take 2.25
                 if w=='MainHouse' and i==2 and np.hypot(o['c'][0]-15.53,o['c'][1]-7.9)<.4: k='door';h=2.25;o['arc']=1;e['outv']=np.array([0.,1.]);Q_=q.bounds;e.update(A0=np.array([Q_[0],Q_[3]]),B0=np.array([Q_[2],Q_[3]]),A1=np.array([Q_[0],Q_[1]]),B1=np.array([Q_[2],Q_[1]]))   # joinery: Library to Dining Room door under the bookcase, head scaled from Library_night.jpeg
-                if k=='extdoor': h={'MiddleYard':2.37,'MainHouse':3.27 if i==2 else 2.2,'EastWing':2.7}.get(w,2.3)
+                if k=='extdoor': h={'MiddleYard':2.47,'MainHouse':3.27 if i==2 else 2.2,'EastWing':2.7}.get(w,2.3)
                 if k=='extdoor' and w=='EastWing' and i==1 and np.hypot((e['A0'][0]+e['B0'][0])/2-25.91,(e['A0'][1]+e['B0'][1])/2-28.591)<.3: h=WIN[('EastWing',1)][1]       # glazed bay door: head level with the heads of the adjacent sash windows
                 gal=w=='MainHouse' and i==3 and 5.6<o['c'][0]<14.6 and 7.6<o['c'][1]<16.2 and o['w']>.8
                 if gal:

@@ -61,7 +61,8 @@ def leaf(g,i,k,wd,ht):
     """Middle Yard outside doors: vertical boards; the narrower ones stop at a transom under a glazed light"""
     d=g['M']['doors'][i]
     if d['wing']!='MiddleYard' or not d['ext']: return None
-    ht=2.34 if lite(d) else ht;q=(round(wd,2),round(ht,2))
+    ht=1.63 if lite(d) else ht   # MY pedestrian doors: boarded leaf up to the transom, glazed overlight above (Middle_yard_facing_south.jpeg)
+    q=(round(wd,2),round(ht,2))
     if q not in _LF:
         b=g['B']();n=max(2,round(wd/.14));b.box((0,-.02,.012),(wd,0,0),(0,.04,0),(0,0,ht-.02),'paint');b.box((wd-.07,-.045,1.0),(.03,0,0),(0,.09,0),(0,0,.10),'iron')
         for j in range(1,n): b.box((wd*j/n-.004,-.0205,.02),(.008,0,0),(0,.041,0),(0,0,ht-.05),'stoned')
@@ -551,7 +552,7 @@ def yard(g):
         for i in range(n):
             t=(i+.5)/n;px,py=(x-lx/2+lx*t,y) if lx>ly else (x,y-ly/2+ly*t);lathe(b,px,py,[(.13,zc-.05),(.12,zc+.05),(.10,zc+.36),(.125,zc+.39),(.125,zc+.45),(.08,zc+.45)],'pot',14,True)
     for d in [d for d in M['doors'] if lite(d)]:      # frame, transom and light, two rows of four
-        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=2.36
+        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=1.63   # transom: leaf 1.63 m, overlight up to the 2.47 m head
         for q in (0,W-.05): jb.box(p+u*q-o*.05,u*.05,o*.10,Z*h,'paint')
         for q,w_ in ((t,.08),(h-.05,.05)): jb.box(p-o*.05+Z*q,u*W,o*.10,Z*w_,'paint')
         for q in (.25,.5,.75): jb.box(p+u*(W*q-.011)-o*.02+Z*t,u*.022,o*.04,Z*(h-t),'paint')
