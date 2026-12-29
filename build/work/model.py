@@ -165,6 +165,7 @@ for i in (1,2,3):
         for o in PL[i]['ops']+(MYOPS(i) if w=='MiddleYard' else NEWOPS if w=='EastWing' and i==1 else WWOPS if w=='WestWing' and i==1 else []):
             if i==1 and ((17<o['c'][0]<23.4 and o['c'][1]>42.8) or (w=='WestWing' and -9.6<o['c'][0]<-2.3 and 40.3<o['c'][1]<46.4 and 'z' not in o)): continue
             if w=='WestWing' and i==3 and o['c'][1]<22.95: continue      # drawn projecting frame; the splay behind it is the opening
+            if w=='EastWing' and i==1 and o['kind']=='door' and 40.0<o['c'][1]<42.0 and (abs(o['c'][0]-18.65)<.4 or abs(o['c'][0]-21.73)<.4): continue   # EW-3: drop blocked vestibule flank doors into solid portico wall
             if w=='MiddleYard' and i==1 and o['kind']=='extdoor' and o['c'][1]<32: continue          # garden door stands at lawn level: detail_stone
             if w=='MiddleYard' and i==2 and o['kind']=='door' and abs(o['c'][0]+27.85)<.3 and o['c'][1]<32: continue      # a window, not a door (SW View)
             if not rg.contains(Point(o['c'])) or not fo.buffer(.3).contains(Point(o['c'])): continue
