@@ -152,17 +152,20 @@ def ends(o):
     A=Q[np.argsort(t)[:2]];B=Q[np.argsort(t)[-2:]]
     f=lambda J:sorted(J,key=lambda p:-((p-c)@out))
     A=f(A);B=f(B);return dict(A0=A[0],A1=A[1],B0=B[0],B1=B[1],outv=out)
-for i in (1,2,3):
-    RG=reg(i)
-    for w,rg in RG.items():
+from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs
+_XFORMS = align_wing_floors(FOOT, WALL, PL, reg, LV)
+_REF_OPS = {}
+for w in LV:
+    for i in FLOOR_ORDER[w]:
         if i not in LV[w]: continue
+        rg=reg(i)[w]
         z0,z1=LV[w][i];zt=z1-sl(w,i)
         fo=FOOT[i].intersection(rg)
-        if i==2 and w=='OuterYard': fo=unary_union([Polygon(p.exterior) for p in polys(WALL[2].intersection(rg).buffer(.8,join_style=2).buffer(-.8,join_style=2)) if p.area>8])
         if fo.area<3: continue
         wl=WALL[i].intersection(rg).intersection(fo.buffer(.03))
+        _raw_ops, _raw_rooms = transform_ops_and_rooms(PL[i]['ops']+(MYOPS(i) if w=='MiddleYard' else NEWOPS if w=='EastWing' and i==1 else WWOPS if w=='WestWing' and i==1 else []), PL[i]['rooms'], _XFORMS[(w, i)])
         ops=[]
-        for o in PL[i]['ops']+(MYOPS(i) if w=='MiddleYard' else NEWOPS if w=='EastWing' and i==1 else WWOPS if w=='WestWing' and i==1 else []):
+        for o in _raw_ops:
             if i==1 and ((17<o['c'][0]<23.4 and o['c'][1]>42.8) or (w=='WestWing' and -9.6<o['c'][0]<-2.3 and 40.3<o['c'][1]<46.4 and 'z' not in o)): continue
             if w=='WestWing' and i==3 and o['c'][1]<22.95: continue      # drawn projecting frame; the splay behind it is the opening
             if w=='EastWing' and i==1 and o['kind']=='door' and 40.0<o['c'][1]<42.0 and (abs(o['c'][0]-18.65)<.4 or abs(o['c'][0]-21.73)<.4): continue   # EW-3: drop blocked vestibule flank doors into solid portico wall
@@ -173,11 +176,29 @@ for i in (1,2,3):
             if w=='MiddleYard' and i==2 and o['kind']=='door' and abs(o['c'][0]+27.85)<.3 and o['c'][1]<32: continue      # a window, not a door (SW View)
             if not rg.contains(Point(o['c'])) or not fo.buffer(.3).contains(Point(o['c'])): continue
             ops.append(dict(o,kind='blind') if w=='MiddleYard' and i==2 and 37<o['c'][1]<39 and min(abs(o['c'][0]+23.1),abs(o['c'][0]+32.8))<.5 else o)
-        q_=[Polygon(o['quad']).buffer(0) for o in ops]
+        ops = [dict(o, kind='window') if (o['kind']=='gap' and o['w']<1.9 and i>1) else o for o in ops]
+        if i != REF_FLOOR[w]:
+            _old_ext = [Polygon(o['quad']).buffer(0.02, join_style=2) for o in ops if o['kind'] in ('window', 'extdoor')]
+            if _old_ext:
+                wl = wl.union(unary_union(_old_ext).intersection(fo)).buffer(0)
+            _refs = (_REF_OPS.get((w, 2), []) + _REF_OPS.get((w, 1), [])) if (w == 'WestWing' and i == 3) else _REF_OPS.get((w, REF_FLOOR[w]), [])
+            ops = snap_exterior_openings(w, i, ops, _refs, fo, ends)
+        _cur_refs = []
+        for _o in ops:
+            if _o['kind'] in ('window', 'extdoor'):
+                if w == 'MainHouse' and i == 1 and _o['c'][1] < .8: continue
+                if _o['kind'] == 'window' and w == 'EastWing' and i == 1 and _o['w'] > 1.9: continue
+                _e = ends(_o); _v = _e['B0'] - _e['A0']; _ww = float(np.hypot(*_v))
+                if _ww > 0.1:
+                    _cur_refs.append(dict(kind=_o['kind'], c=(_e['A0']+_e['B0'])/2.0, u=_v/_ww, out=_e['outv'], w=_ww))
+        if w == 'EastWing' and i == 1:
+            _cur_refs.append(dict(kind='extdoor', c=np.array([20.05, 42.65]), u=np.array([1.0, 0.0]), out=np.array([0.0, 1.0]), w=1.62))
+        _REF_OPS[(w, i)] = dedupe_refs(_cur_refs)
+        q_=[cut_quad(o, ends) for o in ops]
         wl=wl.difference(unary_union(q_)) if q_ else wl
         low=(i==1 and w=='WestWing')
         if w=='MainHouse' and i==3:
-            nb=box(2.53,-.3,3.91,.17);add(w,i,'Walls',wl.intersection(nb),z0,z0+.75);add(w,i,'Walls',wl.intersection(nb),z0+3.0,zt);wl=wl.difference(nb)
+            nb=box(2.36,-.3,3.74,.17);add(w,i,'Walls',wl.intersection(nb),z0,z0+.75);add(w,i,'Walls',wl.intersection(nb),z0+3.0,zt);wl=wl.difference(nb)
         add(w,i,'Walls',wl,z0,zt)
         for n,o in enumerate(ops):
             k=o['kind'];q=Polygon(o['quad']).buffer(0);e=ends(o);g=q
@@ -226,12 +247,12 @@ for i in (1,2,3):
             pr=fo.difference(up).buffer(-.25,join_style=2).buffer(.25,join_style=2)
             for p in polys(pr):
                 if p.area>6 and w in('WestWing','EastWing'): add(w,i,'CeilingSlab',p,zt-.02,zt);_zr=3.28 if w=='WestWing' else z1;add(w,'Roof','FlatRoof',p,_zr-.08,_zr,'lead','Flat roof');add(w,'Roof','Parapet',p.difference(p.buffer(-.35,join_style=2)).difference(up.buffer(.5)),_zr,_zr+(.17 if w=='WestWing' else .45),'ashlar')
-        for rm in PL[i]['rooms']:
+        for rm in _raw_rooms:
             p=Polygon(rm['poly'],rm['holes']).buffer(0)
             if p.area<1.2 or not rg.contains(p.representative_point()): continue
             if not fo.contains(p.representative_point()): continue
             ROOMS.append(dict(wing=w,floor=i,code=rm['code'],printed=rm['printed'],poly=rm['poly'],holes=rm['holes'],area=round(p.area,2),z0=z0,z1=zt,c=list(p.representative_point().coords[0])))
-WINS.append(dict(wing='MainHouse',floor=3,name='MainHouse-L3-dummy',a=[2.52,0],b=[3.92,0],out=[0,-1],z0=8.5+.75,z1=8.5+3.0,arch=False,ext=True,dummy=True,ai=[2.52,.3],bi=[3.92,.3]))
+WINS.append(dict(wing='MainHouse',floor=3,name='MainHouse-L3-dummy',a=[2.35,0],b=[3.75,0],out=[0,-1],z0=8.5+.75,z1=8.5+3.0,arch=False,ext=True,dummy=True,ai=[2.35,.3],bi=[3.75,.3]))
 # plans draw each opening as nested outlines (frame zone + splay): keep the outermost
 def dedupe(L):
     keep=[]
