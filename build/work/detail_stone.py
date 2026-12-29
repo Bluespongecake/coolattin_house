@@ -242,7 +242,7 @@ def surrounds(g):
     for k in M['windows']:
         if not k['ext'] or k['wing'] not in WING: continue
         a,c=V((*k['a'],0)),V((*k['b'],0));u=c-a;W=u.length;u/=W;o=V((*k['out'],0));o=(o-u*o.dot(u)).normalized();f=k['floor'];mh=k['wing']=='MainHouse';b=bld(k['wing'],f,'Trim');mid=(a+c)/2;south=mh and abs(k['a'][1])<.1 and abs(k['out'][1])>.8
-        if south and BRK[0]<k['a'][0]<BRK[1]: a=a+o*BRK[2];c=c+o*BRK[2]
+        if south: off=BRK[2] if BRK[0]<k['a'][0]<BRK[1] else .036;a=a+o*off;c=c+o*off  # S1 fix: all south flank lintels sit proud of y=-0.036 render skin
         z0,z1=V((0,0,k['z0'])),k['z1'];s='stonew' if south else 'stoneg';dep=(V((*k['ai'],0))-V((*k['a'],0))).length;ins=min(.13,dep*.4)       # only the south lintels are painted white
         if mh and k['a'][1]>23.3: continue        # yard side: plain openings in the cement, no surround
         if not(mh and f==1): b.box(a-u*.09-o*ins+z0-V((0,0,.16)),u*(W+.18),o*(ins+.10),V((0,0,.16)),'stoneg' if not k['arch'] else 'stoned')     # sill, BA: 16 cm deep
@@ -399,7 +399,8 @@ def north_portico(g):
     smooth(cb,'EastWing_Portico_Columns',g['node']('EastWing','Portico'))
 def south_porch(g):
     q=SP;b=g['bld']('MainHouse','Portico','Portico');cb=g['B']();m='stoneg';pb=-BRK[2]
-    for i,(x0,x1,y,z) in enumerate(q['steps']): bx(b,x0+.02,x1-.02,y+.02,pb,(q['ground']-.6) if i==3 else z-.16,z-.04,m);bx(b,x0,x1,y,pb,z-.04,z,m)
+    for i,(x0,x1,y,z) in enumerate(q['steps']): bx(b,x0+.02,x1-.02,y+.02,pb,0.0,z-.04,m);bx(b,x0,x1,y,pb,z-.04,z,m)  # S2 fix: solid masonry plinth down to z=0.0 so steps never float
+    bx(b,5.38,18.50,-0.45,0.05,0.0,q['ground']+.02,'granite')  # S2 fix: seal basement gap along breakfront wall beside south steps
     bx(b,11.1,12.7,pb,.3,3.3,3.545,m)       # threshold across the breakfront's depth
     for x in q['cx']: doric(cb,x,q['cy'],q['r'],q['rt'],q['z0'],q['soff'],'stonew');bx(b,x-.20,x+.20,pb-.10,pb,q['z0'],q['soff'],m);bx(b,x-.25,x+.25,pb-.14,pb,q['soff']-.14,q['soff'],m);bx(b,x-.24,x+.24,pb-.13,pb,q['z0'],q['z0']+.16,m)
     x0,x1,y=q['ent'];z=q['soff'];sweep(b,[(x0,pb),(x0,y),(x1,y),(x1,pb)],[(0,z),(0,z+.06),(.02,z+.07),(.02,z+.10),(0,z+.11),(0,q['frz']-.03),(.05,q['frz']),(.07,q['frz']+.04),(.20,q['frz']+.05),(.21,q['frz']+.12),(.25,q['cor']),(0,q['cor'])],m)

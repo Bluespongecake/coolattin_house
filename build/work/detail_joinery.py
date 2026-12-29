@@ -184,7 +184,7 @@ def embrasure(z,it,kind,bw,bf):
     top,z0=z['z1'],z['z0'];con=z['con'];C=[(V((*c['a'],0)),V((*c['b'],0)),V((*c['n'],0)),ROOM.get((c['wing'],z['floor'],c['room'])) or next((r for r in J['rooms'] if r['code']==c['room']),None)) for c in con]
     C=[c for c in C if c[3]];hallz=[c for c in C if c[3]['hall']];r0=next((c[3] for c in C if not c[3]['hall']),C[0][3] if C else None)
     if not r0: return
-    plain=r0['spec'].get('plain');m=wood(r0);zf=min(c[3]['z0'] for c in C) if kind=='window' else z0;toF=kind=='window' and z['wing']=='MainHouse' and z['floor']>1
+    plain=r0['spec'].get('plain');is_lib_jib=(it is not None and it.get('name')=='MainHouse-L2-cased-3');m='j_mahog' if is_lib_jib else wood(r0);zf=min(c[3]['z0'] for c in C) if kind=='window' else z0;toF=kind=='window' and z['wing']=='MainHouse' and z['floor']>1
     base=zf if (toF or kind!='window') else z0;cen=sum((V((*p,0)) for p in z['ring']),V((0,0,0)))/len(z['ring'])
     a=b_=None
     if it: a,b_=V((*it['a'],0)),V((*it['b'],0));o=V((*it['out'],0)).normalized();dep=(V((*it['ai'],0))-a).length
@@ -193,7 +193,7 @@ def embrasure(z,it,kind,bw,bf):
         if L<.02 or any(near(p,c[0],c[1],.08) and near(r,c[0],c[1],.08) for c in C): continue
         if kind=='window' and abs((r-p).dot(o))<L*.5 and max(-(p-a).dot(o),-(r-a).dot(o))<.3: continue      # the outer edge, square or skewed as in the bows
         if kind=='window' and (p-a).dot(o)>-dep*.9 and (r-a).dot(o)>-dep*.9 and dep<.5: continue            # box zone, hidden behind the sash frame
-        if kind!='window' and it and it.get('ext') and abs((r-p).dot(o))<L*.5 and -(p-a).dot(o)<.1: continue      # outer edge of an outside door: a lining here hides the front door
+        if kind!='window' and it and abs((r-p).dot(o))<L*.5: continue      # J1 fix: portal edges across a doorway are walk-through openings, never panelled jamb linings
         d=(r-p)/L;n=V((-d.y,d.x,0))
         if n.dot(cen-(p+r)/2)<0: n=-n
         f=F(p+Z*base,d,n)
@@ -240,6 +240,7 @@ def embrasure(z,it,kind,bw,bf):
     # architraves
     for ca,cb,n,r in C:
         if r['hall'] or (kind=='cased' and (cb-ca).length>1.75): continue
+        if is_lib_jib and r['code']=='MH-L2010': continue  # J4 fix: hidden bookshelf door has no white architrave on Library side
         if any(c.get('dup') and c['room']==r['code'] and abs(c['a'][0]-ca.x)+abs(c['a'][1]-ca.y)<.02 for c in z['con']): continue
         d=(cb-ca).normalized();w=(cb-ca).length;hh=top-r['z0'];aw=ARCHI[r['floor']];mm=wood(r);z_=r['z0'];pl=0 if (kind=='window' and not toF) else r['spec'].get('skirting',{}).get('h',.2)*1.02;b0=z0-.035 if pl==0 else z_+pl
         if top+aw>r['z1']-.05: aw=max(.05,r['z1']-.05-top)
@@ -305,7 +306,8 @@ def leaf(g,i,k,wd,ht):
         r=ROOM.get((c['wing'],z['floor'],c['room']))
         if r: col[V((*c['n'],0)).dot(Z.cross(u))>0]=r['spec'].get('wood') or '#dedad0';rs.append(r)
     dv=next(iter(col.values()),'#dedad0');cols=(col.get(True,dv),col.get(False,dv));cols=cols[::-1] if k else cols     # the second leaf is turned end for end
-    style='glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
+    is_lib_jib=(d.get('name')=='MainHouse-L2-cased-3')
+    style='lib_jib' if is_lib_jib else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
     key=(round(wd,2),round(ht,2),style,cols)
     if key in LEAF: return LEAF[key]
     b=g['B']();t=.021;ma,mb=paint(cols[0],.4),paint(cols[1],.4);y0=.012;h=ht-.018;x0,x1=.002,wd-.0005;w=x1-x0
@@ -319,11 +321,25 @@ def leaf(g,i,k,wd,ht):
             s=(gx0+gx1)/2;bx(b,f,s-.011,gy0,s+.011,gy1,-t,-.004,m,False,'lr')
             for j in(1,2): s=gy0+(gy1-gy0)*j/3;bx(b,f,gx0,s-.011,gx1,s+.011,-t,-.004,m,False,'tb')
         rect(b,fa,gx0,gy0,gx1,gy1,-t,'glass')
+    elif style=='lib_jib':                           # J4 fix: hidden jib bookshelf door (white 6-panel on Dining Room fa, mahogany dummy shelves+books on Library fb)
+        panels(b,fa,0,0,w,h,cc,DOOR_ROWS,ma,raised=True,shade=(dim(ma,.55),dim(ma,.78),dim(ma,.93)))
+        mm='j_mahog';ct=J['lib']['counter'];top=J['lib']['top'];sh=[ct+.03+(top-.1-ct-.03)*j/6 for j in range(7)]
+        rect(b,fb,0,0,w,h,0,mm)
+        bx(b,fb,0,0,w,.09,0,.32,mm);bx(b,fb,0,ct-.03,w,ct+.005,0,.34,mm)
+        bx(b,fb,0,0,.035,h,0,.28,mm);bx(b,fb,w-.035,0,w,h,0,.28,mm)
+        for y0,y1 in((.09,.52),(.545,ct-.04)):
+            bx(b,fb,.035,y1,w-.035,y1+.022,0,.28,mm)
+            rect(b,fb,.036,y0,w-.036,y1-.02,.23,'j_books',[(0.004,0.17),(0.45,0.17),(0.45,0.33),(0.004,0.33)])
+        for idx_s,(y0,y1) in enumerate(zip(sh,sh[1:])):
+            if y1>h-.02: break
+            bx(b,fb,.035,y1-.024,w-.035,y1,0,.26,mm)
+            v1=1-(idx_s%6)/6-.004;v0=v1-1/6+.008
+            rect(b,fb,.036,y0,w-.036,y1-.028,.23,'j_books',[(0.504,v0),(0.96,v0),(0.96,v1),(0.504,v1)])
     else:
         rw=[(.07,.46),(.54,.94)] if style=='plain' else DOOR_ROWS if style=='six' else [(.05,.27),(.32,.54),(.59,.78),(.83,.95)]
         for f,m in((fa,ma),(fb,mb)): panels(b,f,0,0,w,h,cc,rw,m,raised=style!='plain',shade=(dim(m,.55),dim(m,.78),dim(m,.93)))   # leaves carry one flat ambient value in the viewer, so the mouldings get their shadow in paint
     for p,r,nn,m in(((x0,y0),(x0,y0+h),(-1,0,0),ma),((x1,y0),(x1,y0+h),(1,0,0),ma),((x0,y0),(x1,y0),(0,0,-1),ma),((x0,y0+h),(x1,y0+h),(0,0,1),ma)): q(b,[(p[0],-t,p[1]),(r[0],-t,r[1]),(r[0],t,r[1]),(p[0],t,p[1])],V(nn),m)
-    for s in(1,-1):                                  # rim lock plate, knob, finger plates. P L2_hall_E_*.jpg, L2_library W door
+    for s in((1,) if style=='lib_jib' else (1,-1)):  # J4 fix: no knob on Library bookshelf face
         f=F((wd-.065,s*t,1.0),(1,0,0),(0,s,0));kc='j_knob';lathe(b,f(0,0,0),f.n,[(.024,0),(.024,.004),(.009,.006),(.009,.03),(.022,.036),(.027,.047),(.022,.058),(0,.062)],kc,8)
         if style=='six': bx(b,f,-.03,.1,.03,.4,0,.003,'j_knob',False,'');bx(b,f,-.008,-.1,.008,-.06,0,.004,'j_knob',False,'')
     for zz in((.25,ht-.25) if ht<2 else (.25,ht/2,ht-.25)): bx(b,F((0,t-.004,zz),(0,1,0),(-1,0,0)),-.004,-.05,.012,.05,-.004,.004,'j_brass')
@@ -342,7 +358,7 @@ def fan(b,bg,f,cx,y0,R,ry,nb,hr,m,top=None):
         t=math.pi*i/nb;xa,ya=cx-hr*math.cos(t),y0+hr*math.sin(t);xb,yb=cx-R*math.cos(t),y0+ry*math.sin(t);dv=u*(xb-xa)+Z*(yb-ya);l=dv.length;dv/=l;bx(b,F(f(xa,ya),dv.cross(o),o,dv),-.012,0,.012,l,-.014,.014,m,True,'lr')
 def frame(z,d,bw,bg):
     """door frame and stop round the leaf, fanlight of the front door"""
-    a,c=V((*d['a'],0)),V((*d['b'],0));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-a).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];r=next((ROOM.get((x['wing'],z['floor'],x['room'])) for x in z['con']),None) if z else None
+    a,c=V((*d['a'],0)),V((*d['b'],0));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-a).length;p=a-o*(dep-.04 if d['name']=='MainHouse-L2-cased-3' else min(dep*.5,.25));h=d['z1']-d['z0'];r=next((ROOM.get((x['wing'],z['floor'],x['room'])) for x in z['con']),None) if z else None
     m=wood(r);f=F(p+Z*d['z0'],u,o);e=.05;hf=2.55 if d['fan'] else h
     for s0,s1 in((0,e),(W-e,W)): bx(bw,f,s0,0,s1,h,-.055,.055,m,True,'lr')
     bx(bw,f,e,h-e,W-e,h,-.055,.055,m,True,'b')
@@ -551,7 +567,11 @@ def library(r):
         cornice(xa,xb,top-.085,U,i in(0,1,2),i in(0,1,4))
     a0,a1=L['bays'][0][1],L['bays'][1][0]                                              # two shelves over the Dining Room door
     dh=2.25;R(b,a0,dh,a1,dh+.035,0,U,back=False);rect(b,f,X(a1),dh,X(a0),top,.02,m);R(b,a0,(dh+top)/2-.02,a1,(dh+top)/2+.004,.02,U-.015,ends='tb');books(a0,a1,dh+.035,(dh+top)/2-.025,U-.05);books(a0,a1,(dh+top)/2+.004,top-.09,U-.05);cornice(a0,a1,top-.085,U,False,False)
-    for xa,xb in L['niche']:                                                          # recessed damask panels with quadrant shelves below
+    # J5 fix: stop niche shelves clear of marble chimneypiece flanks (17.53..19.25) and close dark slots beside mirror
+    fp_l,fp_r=17.52,19.26
+    niches=[(min(xa,fp_l),min(xb,fp_l)) if xa<18.4 else (max(xa,fp_r),max(xb,fp_r)) for xa,xb in L['niche']]
+    rect(b,f,X(fp_r+.02),1.38,X(fp_l-.02),L['eave'],.018,m)  # solid mahogany back behind mirror/niche join
+    for xa,xb in niches:                                                              # recessed damask panels with quadrant shelves below
         rect(b,f,X(xb),0,X(xa),2.66,.04,m);R(b,xa,0,xb,.09,0,.3)
         for y0,y1 in((1.5,1.98),(2.02,2.5)):
             e=.05;R(b,xa+e,y0,xb-e,y1,.04,.06);rect(b,f,X(xb-e-.03),y0+.03,X(xa+e+.03),y1-.03,.062,'j_damask',[(0,0),(1,0),(1,1.0),(0,1.0)]);R(b,xa+e,(y0+y1)/2-.008,xb-e,(y0+y1)/2+.008,.06,.07)
