@@ -1,0 +1,10 @@
+// node shot.mjs '<js using app; returns>' name ... : headless captures from the real viewer
+import puppeteer from '../npm/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';import http from 'http';import fs from 'fs';import path from 'path';
+const S=new URL('..',import.meta.url).pathname,T={html:'text/html',js:'text/javascript',json:'application/json',jpg:'image/jpeg',png:'image/png'};
+const srv=http.createServer((q,r)=>{const f=(S+'viewer'+decodeURIComponent(q.url.split('?')[0])).replace(/\/$/,'/index.html');fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();}else{r.writeHead(200,{'content-type':T[path.extname(f).slice(1)]||'application/octet-stream'});r.end(d);}});}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));
+const b=await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',userDataDir:S+'prof'+process.pid,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist','--window-size=1400,860'],defaultViewport:{width:1400,height:860}});
+const p=await b.newPage();p.on('console',m=>{if(/error|warn/.test(m.type())&&!/favicon/.test(m.text()))console.log('['+m.type()+']',m.text().slice(0,600))});p.on('pageerror',e=>console.log('PAGEERR',e.message.slice(0,500)));
+try{const t0=Date.now();await p.goto(`http://127.0.0.1:${srv.address().port}/?test`);await p.waitForFunction('window.app||/Could not/.test(document.getElementById("load").textContent)',{timeout:60000});console.log('loaded ms',Date.now()-t0,await p.$eval('#load',e=>e.textContent));
+await p.evaluate(()=>{document.body.classList.add('shot');app.go(0);window.settle=(n=40)=>{for(let i=0;i<n;i++)app.step(.05);app.render();}});
+const a=process.argv.slice(2);for(let i=0;i<a.length;i+=2){const r=await p.evaluate(`(async()=>{let r;${a[i]};settle();return [r,app.info()]})()`);console.log(a[i+1],JSON.stringify(r));if(a[i+1]!=='-')await p.screenshot({path:S+'ren/'+a[i+1]+'.jpg',type:'jpeg',quality:88});}}
+finally{await b.close();srv.close();fs.rmSync(S+'prof'+process.pid,{recursive:true,force:true});}

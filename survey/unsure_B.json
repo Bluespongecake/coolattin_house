@@ -1,0 +1,376 @@
+[
+ {
+  "code": "MH-L3011",
+  "floor": "L3",
+  "what": "whole space between the S corridor and the W corridor",
+  "where": [
+   10.0,
+   7.0,
+   8.5
+  ],
+  "status": "none",
+  "why": "dark gap in the scan plan; only its passage door is seen",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L3016",
+  "floor": "L3",
+  "what": "walls, ceiling, joinery of the bathroom",
+  "where": [
+   2.2,
+   17.1,
+   8.5
+  ],
+  "status": "plan_only",
+  "why": "seen only from above",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L3-u04",
+  "floor": "L3",
+  "what": "walls and fittings of the two small cubicles off the green corridor",
+  "where": [
+   16.4,
+   18.0,
+   8.5
+  ],
+  "status": "plan_only",
+  "why": "seen only from above",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L3013",
+  "floor": "L3",
+  "what": "walls and ceiling of the small bathroom",
+  "where": [
+   7.6,
+   6.9,
+   8.5
+  ],
+  "status": "plan_only",
+  "why": "seen only from above",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L3001B",
+  "floor": "L3",
+  "what": "lower walls and floor",
+  "where": [
+   17.6,
+   13.7,
+   8.5
+  ],
+  "status": "partial",
+  "why": "stored goods",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L3006",
+  "floor": "L3",
+  "what": "lower walls and floor",
+  "where": [
+   16.6,
+   9.6,
+   8.5
+  ],
+  "status": "partial",
+  "why": "stored goods",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L3017",
+  "floor": "L3",
+  "what": "chimneypiece and lower N wall",
+  "where": [
+   3.0,
+   22.3,
+   8.5
+  ],
+  "status": "partial",
+  "why": "doors stacked in front",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L1016",
+  "floor": "L1",
+  "what": "everything above the floor",
+  "where": [
+   7.9,
+   14.1,
+   0
+  ],
+  "status": "plan_only",
+  "why": "stored goods, seen only from above",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L1-u01",
+  "floor": "L1",
+  "what": "whole closet",
+  "where": [
+   12.1,
+   1.8,
+   0
+  ],
+  "status": "plan_only",
+  "why": "dark, seen only from above",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L1021",
+  "floor": "L1",
+  "what": "lower walls",
+  "where": [
+   9.9,
+   19.9,
+   0
+  ],
+  "status": "partial",
+  "why": "stored goods",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L1-lobby",
+  "floor": "L1",
+  "what": "which wall the dumb waiter is on, and where it comes out above",
+  "where": [
+   16.2,
+   16.7,
+   0
+  ],
+  "status": "partial",
+  "why": "one web photo; that it is this lobby is inferred from the matching 4x3 internal window",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L0-cellar",
+  "floor": "L0",
+  "what": "E end of the lower cellar",
+  "where": [
+   24.0,
+   10.6,
+   -2.4
+  ],
+  "status": "partial",
+  "why": "dark and cluttered; floor level is an estimate",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "EW-L1006",
+  "floor": "EW L1",
+  "what": "the room behind the steel strongroom door",
+  "where": [
+   20.0,
+   24.1,
+   -0.95
+  ],
+  "status": "none",
+  "why": "door shut; nothing beyond it in the scan",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-L1004",
+  "floor": "EW L1",
+  "what": "most surfaces",
+  "where": [
+   12.8,
+   33.9,
+   -0.95
+  ],
+  "status": "partial",
+  "why": "dark, broken scan",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "EW-L1005",
+  "floor": "EW L1",
+  "what": "floor and lower walls",
+  "where": [
+   13.0,
+   30.6,
+   -0.95
+  ],
+  "status": "partial",
+  "why": "full of stored timber",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "EW-L1-red-closet",
+  "floor": "EW L1",
+  "what": "closet at the N end of the corridor",
+  "where": [
+   15.7,
+   35.5,
+   -0.95
+  ],
+  "status": "plan_only",
+  "why": "seen only from above; not in the model",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "WW-L1029",
+  "floor": "WW L1",
+  "what": "walls and fittings",
+  "where": [
+   -6.4,
+   31.0,
+   0
+  ],
+  "status": "partial",
+  "why": "broken scan, stored goods",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "WW-L1027",
+  "floor": "WW L1",
+  "what": "middle of the floor",
+  "where": [
+   0.7,
+   44.4,
+   0
+  ],
+  "status": "partial",
+  "why": "rubble and blurred scan",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "WW-L2019",
+  "floor": "WW L2",
+  "what": "floor and lower walls",
+  "where": [
+   1.3,
+   31.4,
+   3.5
+  ],
+  "status": "partial",
+  "why": "stored goods",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "WW-L2020",
+  "floor": "WW L2",
+  "what": "floor and lower walls",
+  "where": [
+   0.7,
+   34.3,
+   3.5
+  ],
+  "status": "partial",
+  "why": "stored goods",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "WW-L2022 / WW-L2-u01",
+  "floor": "WW L2",
+  "what": "small rooms at the N end of the corridor",
+  "where": [
+   -2.7,
+   39.9,
+   3.5
+  ],
+  "status": "partial",
+  "why": "stored goods, partly seen",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ },
+ {
+  "code": "WW-L3-u02",
+  "floor": "WW L3",
+  "what": "closet off the top corridor",
+  "where": [
+   -1.4,
+   31.2,
+   7.2
+  ],
+  "status": "none",
+  "why": "not identified in the scan plan",
+  "sources_checked": [
+   "tour (saved stills and scan plan)",
+   "owner photos",
+   "web photos img/web_int_*"
+  ]
+ }
+]

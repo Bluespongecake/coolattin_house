@@ -1,0 +1,1669 @@
+[
+ {
+  "code": "WW-L2018",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   5.11,
+   4.36
+  ],
+  "faces_model_frame": {
+   "W": -2.03,
+   "E": 3.09,
+   "S": 25.99,
+   "N": 30.35
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.45,
+    "pos_from_left": 1.8,
+    "centre_model": {
+     "y": 27.82
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L2019",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   4.29,
+   1.93
+  ],
+  "faces_model_frame": {
+   "W": -0.97,
+   "E": 3.33,
+   "S": 30.53,
+   "N": 32.46
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L2020",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   5.11,
+   3.34
+  ],
+  "faces_model_frame": {
+   "W": -2.06,
+   "E": 3.05,
+   "S": 32.66,
+   "N": 36.0
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.39,
+    "pos_from_left": 0.28,
+    "centre_model": {
+     "y": 35.03
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L2021",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   4.81,
+   4.51
+  ],
+  "faces_model_frame": {
+   "W": -1.82,
+   "E": 2.99,
+   "S": 36.78,
+   "N": 41.28
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3-u01 stair arm",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   6.85,
+   1.39
+  ],
+  "faces_model_frame": {
+   "W": -3.61,
+   "E": 3.24,
+   "S": 24.09,
+   "N": 25.48
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "white paint",
+   "colour": "#cfd0cc",
+   "tex": null
+  },
+  "floor": {
+   "finish": "dark brown covering",
+   "colour": "#5a3a2e",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "two pairs of tall 4-panel cupboard doors",
+    "wall": "S",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "x 0.1-1.9, beside the stair head"
+   },
+   {
+    "what": "window with panelled shutters",
+    "wall": "S",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "W of the cupboards"
+   }
+  ],
+  "condition": "ceiling down, joists showing",
+  "img": [
+   "WWL3_corridor_to_stair_E.jpg",
+   "WWL3_corridor_E.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "E end of this box is the stair flight, x 2.0-3.75"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "WW-L3-u01",
+  "tour_name": "top corridor N-S",
+  "ceiling_h": null,
+  "size_measured": [
+   1.5,
+   14.66
+  ],
+  "faces_model_frame": {
+   "W": -3.61,
+   "E": -2.11,
+   "S": 24.09,
+   "N": 38.76
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#83705f",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3019",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   5.15,
+   3.25
+  ],
+  "faces_model_frame": {
+   "W": -2.03,
+   "E": 3.12,
+   "S": 26.02,
+   "N": 29.27
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.22,
+    "pos_from_left": 2.04,
+    "centre_model": {
+     "y": 28.67
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.56,
+    "pos_from_left": 0.65,
+    "centre_model": {
+     "y": 27.84
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3020",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   5.09,
+   3.2
+  ],
+  "faces_model_frame": {
+   "W": -2.03,
+   "E": 3.07,
+   "S": 29.47,
+   "N": 32.67
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 0.76,
+    "pos_from_left": 0.08,
+    "centre_model": {
+     "y": 29.94
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.27,
+    "pos_from_left": 0.79,
+    "centre_model": {
+     "y": 31.24
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3021",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   5.09,
+   3.23
+  ],
+  "faces_model_frame": {
+   "W": -2.03,
+   "E": 3.07,
+   "S": 32.87,
+   "N": 36.1
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.05,
+    "pos_from_left": 0.23,
+    "centre_model": {
+     "y": 33.62
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.81,
+    "pos_from_left": 0.0,
+    "centre_model": {
+     "y": 35.19
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3022",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.61,
+   4.56
+  ],
+  "faces_model_frame": {
+   "W": -1.57,
+   "E": 3.04,
+   "S": 36.8,
+   "N": 41.36
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 0.85,
+    "pos_from_left": 1.02,
+    "centre_model": {
+     "y": 38.25
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.42,
+    "pos_from_left": 1.64,
+    "centre_model": {
+     "y": 39.01
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3027",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.5,
+   3.74
+  ],
+  "faces_model_frame": {
+   "W": -8.9,
+   "E": -4.4,
+   "S": 37.65,
+   "N": 41.39
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 0.93,
+    "pos_from_left": 2.77,
+    "centre_model": {
+     "y": 38.15
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.7,
+    "pos_from_left": 0.45,
+    "centre_model": {
+     "y": 38.95
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3028",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.5,
+   3.91
+  ],
+  "faces_model_frame": {
+   "W": -8.85,
+   "E": -4.35,
+   "S": 33.55,
+   "N": 37.45
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 0.79,
+    "pos_from_left": 2.94,
+    "centre_model": {
+     "y": 34.11
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.13,
+    "pos_from_left": 1.16,
+    "centre_model": {
+     "y": 35.27
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3029",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.39,
+   4.19
+  ],
+  "faces_model_frame": {
+   "W": -8.79,
+   "E": -4.4,
+   "S": 29.13,
+   "N": 33.32
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 0.91,
+    "pos_from_left": 3.23,
+    "centre_model": {
+     "y": 29.64
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.7,
+    "pos_from_left": 0.48,
+    "centre_model": {
+     "y": 30.46
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#8f8074",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL3.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L3030",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.39,
+   4.73
+  ],
+  "faces_model_frame": {
+   "W": -8.76,
+   "E": -4.38,
+   "S": 24.09,
+   "N": 28.82
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 0.91,
+    "pos_from_left": 3.68,
+    "centre_model": {
+     "y": 24.69
+    },
+    "h": null,
+    "leaf": "panelled painted, cream",
+    "note": "S end, to corridor"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "S",
+    "w": 1.42,
+    "pos_from_left": 1.27,
+    "centre_model": {
+     "x": -6.36
+    },
+    "sill": null,
+    "head": null,
+    "panes": "2 wide sash",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "W",
+    "w": 1.33,
+    "pos_from_left": 1.7,
+    "centre_model": {
+     "y": 26.46
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "E",
+   "w": null,
+   "h": null,
+   "material": "white painted, swagged frieze; cast insert, red tiles",
+   "style": "Adam revival",
+   "overmantel": "cream-framed mirror",
+   "tex": "WWL3_chimneypiece_red_tiles.jpg",
+   "tex_size_m": [
+    1.59,
+    2.18
+   ]
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "very pale blue-white, worn",
+   "colour": "#cfd6d6",
+   "tex": null
+  },
+  "floor": {
+   "finish": "stained boards",
+   "colour": "#7d5648",
+   "board_dir": "NS",
+   "tex": "WWL3_floor_stained_boards.jpg",
+   "tex_size_m": [
+    2.4,
+    1.2
+   ]
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "tall 2-door cupboard, drawers under",
+    "wall": "E",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "between chimneypiece and door"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "WWL3_room_E_wall.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L1023",
+  "tour_name": "Main Kitchen",
+  "ceiling_h": null,
+  "size_measured": [
+   5.8,
+   10.05
+  ],
+  "faces_model_frame": {
+   "W": -3.51,
+   "E": 2.29,
+   "S": 26.05,
+   "N": 36.1
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.39,
+    "pos_from_left": 0.26,
+    "centre_model": {
+     "y": 35.15
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "in the NE recess"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "cream limewash above a black painted dado",
+   "colour": "#c9c2ad",
+   "tex": null
+  },
+  "floor": {
+   "finish": "large stone flags",
+   "colour": "#6f6a62",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "cast-iron range in a wide black-painted recess lined with white brick, copper-pan rail over",
+    "wall": "W",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "recess y 30.3-32.3 on the plan"
+   },
+   {
+    "what": "long dresser with cupboards and drawers, shelves over",
+    "wall": null,
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "web photo; wall not checked"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png",
+   "web_int_kitchen_range_2026.jpg",
+   "web_int_kitchen_windows_and_tunnel_2026.jpg"
+  ],
+  "unsure": [
+   {
+    "what": "range front-on, dresser wall, ceiling shape",
+    "where": "",
+    "why": "only web photos; no tour still saved"
+   }
+  ],
+  "diff_from_model": [
+   "scan reaches y 36.1, model 35.3"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "WW-L1024",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   3.2,
+   4.58
+  ],
+  "faces_model_frame": {
+   "W": -0.2,
+   "E": 3.0,
+   "S": 36.77,
+   "N": 41.35
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.61,
+    "pos_from_left": 1.67,
+    "centre_model": {
+     "y": 38.87
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "stone flags",
+   "colour": "#8f857b",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "timber racks and partitions",
+    "wall": "S",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L1025",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   3.2,
+   4.58
+  ],
+  "faces_model_frame": {
+   "W": -3.73,
+   "E": -0.53,
+   "S": 36.77,
+   "N": 41.35
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "N",
+    "w": 1.17,
+    "pos_from_left": 0.07,
+    "centre_model": {
+     "x": -3.07
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "stone flags",
+   "colour": "#8f857b",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L1027",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   5.02,
+   4.88
+  ],
+  "faces_model_frame": {
+   "W": -2.06,
+   "E": 2.96,
+   "S": 41.96,
+   "N": 46.84
+  },
+  "doors": [
+   {
+    "wall": "S",
+    "w": 0.97,
+    "pos_from_left": 2.01,
+    "centre_model": {
+     "x": 0.47
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to WW-L1024"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "rubble",
+   "colour": "#8a8078",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "floor covered in fallen plaster and rubble",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [
+   "scan reaches y 46.9, model 45.5; NE corner cut off, as in the model"
+  ],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "WW-L1-u01",
+  "tour_name": "long passage to the link stair",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   1.21
+  ],
+  "faces_model_frame": {
+   "W": -7.58,
+   "E": 3.84,
+   "S": 24.14,
+   "N": 25.34
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "stone flags",
+   "colour": "#7d736a",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "y 24.2 to 25.4; W end is outside my capture"
+  ],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "WW-L1026",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   7.01
+  ],
+  "faces_model_frame": {
+   "W": null,
+   "E": -4.44,
+   "S": 34.39,
+   "N": 41.41
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [
+   {
+    "what": "W part of the room",
+    "where": "",
+    "why": "outside my saved capture"
+   },
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L1029",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   4.79
+  ],
+  "faces_model_frame": {
+   "W": null,
+   "E": -4.53,
+   "S": 29.15,
+   "N": 33.93
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [
+   {
+    "what": "W part of the room",
+    "where": "",
+    "why": "outside my saved capture"
+   },
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L1030",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   3.23
+  ],
+  "faces_model_frame": {
+   "W": null,
+   "E": -4.44,
+   "S": 25.64,
+   "N": 28.87
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_WWL1_part.png"
+  ],
+  "unsure": [
+   {
+    "what": "W part of the room",
+    "where": "",
+    "why": "outside my saved capture"
+   },
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L2023",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   5.75
+  ],
+  "faces_model_frame": {
+   "W": null,
+   "E": -4.41,
+   "S": 35.59,
+   "N": 41.34
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "W wall, windows, chimneypiece",
+    "where": "",
+    "why": "outside my saved capture"
+   },
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L2024",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   4.73
+  ],
+  "faces_model_frame": {
+   "W": null,
+   "E": -4.41,
+   "S": 29.1,
+   "N": 33.83
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "W wall, windows, chimneypiece",
+    "where": "",
+    "why": "outside my saved capture"
+   },
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "WW-L2025",
+  "tour_name": "Nursery",
+  "ceiling_h": null,
+  "size_measured": [
+   null,
+   4.76
+  ],
+  "faces_model_frame": {
+   "W": null,
+   "E": -4.41,
+   "S": 24.04,
+   "N": 28.81
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8c705c",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [
+   "plan2_WWL2.png"
+  ],
+  "unsure": [
+   {
+    "what": "W wall, windows, chimneypiece",
+    "where": "",
+    "why": "outside my saved capture"
+   },
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ }
+]

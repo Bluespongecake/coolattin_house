@@ -1,0 +1,2086 @@
+[
+ {
+  "id": "L3-01",
+  "area": "MH-L3-u02",
+  "at": [
+   4.77,
+   14.8,
+   9.6
+  ],
+  "from": [
+   4.8,
+   11.0,
+   10.1
+  ],
+  "to": [
+   4.75,
+   14.8,
+   9.6
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "door-89, corridor to lobby: one oversized leaf about 1.5 m wide fills the whole end of the corridor. It opens and can be walked through; there is no second sheet",
+  "should": "a link passage about 1.0 m wide in the corridor end wall, with one ordinary leaf at the corridor end",
+  "evidence": "img/plan2_L3_west.png",
+  "real": "The scan plan shows a passage about 1.0 m wide, narrower than the corridor, with an ordinary leaf hinged at the corridor end.",
+  "picture": "snags/mh3_L3-01.jpg"
+ },
+ {
+  "id": "L3-02",
+  "area": "MH-L3014",
+  "at": [
+   4.76,
+   8.35,
+   9.6
+  ],
+  "from": [
+   4.7,
+   5.0,
+   10.1
+  ],
+  "to": [
+   4.75,
+   8.3,
+   9.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "door-90, bedroom to corridor: strips of the corridor's gold wall stand inside the frame either side, and one leaf about 1.5 m wide is hung at the far face, wider than the lining. It opens and can be walked through; there is no second sheet",
+  "should": "a pair of leaves hung on the bedroom side in a deep panelled reveal about 1.0 m wide; at the corridor end one ordinary leaf",
+  "same_as": "J1",
+  "evidence": "img/L3014_N.jpg, img/plan2_L3_west.png",
+  "real": "A pair of white panelled leaves opens into the bedroom; behind them a panelled reveal and the corridor. The scan plan shows the passage about 1.0 m wide.",
+  "picture": "snags/mh3_L3-02.jpg"
+ },
+ {
+  "id": "L3-03",
+  "area": "MH-L3001B",
+  "at": [
+   16.45,
+   14.25,
+   9.6
+  ],
+  "from": [
+   18.4,
+   14.2,
+   10.1
+  ],
+  "to": [
+   16.4,
+   14.2,
+   9.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "door-88: a 1.4 m door and frame in the closet's west side open on to the blank wall of the bathroom; walking into it stops dead",
+  "should": "see \"real\"",
+  "same_as": "J1",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-03.jpg"
+ },
+ {
+  "id": "L3-04",
+  "area": "MH-ST03",
+  "at": [
+   5.56,
+   9.1,
+   9.6
+  ],
+  "from": [
+   8.6,
+   9.1,
+   10.1
+  ],
+  "to": [
+   4,
+   9.1,
+   9.8
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "gallery arch W1, the way to the west corridor: a panelled sheet is drawn right across it, with a gap over the top. You can walk through it",
+  "should": "open arch, no door, SURVEY/stairs_L1_L3.md section 1",
+  "same_as": "J1",
+  "evidence": "img/web_int_family_gallery_openings.jpg, img/plan2_L3_west.png",
+  "real": "W1 is an open walk-through arch with panelled reveals; through it you see the ochre corridor.",
+  "picture": "snags/mh3_L3-04.jpg"
+ },
+ {
+  "id": "L3-05",
+  "area": "MH-L3004",
+  "at": [
+   19.03,
+   11.55,
+   9.6
+  ],
+  "from": [
+   22.2,
+   11.5,
+   10.1
+  ],
+  "to": [
+   19.1,
+   11.5,
+   9.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "door-85, Master Bedroom side: a panelled sheet with no handle is drawn across the doorway, the frame is cut off on the right, and the wall steps back above it. You can walk through it",
+  "should": "a pair of leaves opening into the bedroom, complete frame",
+  "same_as": "J1",
+  "evidence": "img/plan2_L3_east.png, rooms_L3.json MH-L3004",
+  "real": "The scan plan shows a pair of leaves standing open into the bedroom, 1.02 m wide.",
+  "picture": "snags/mh3_L3-05.jpg"
+ },
+ {
+  "id": "L3-06",
+  "area": "MH-L3008",
+  "at": [
+   17.0,
+   7.46,
+   9.6
+  ],
+  "from": [
+   15.4,
+   6.3,
+   10.1
+  ],
+  "to": [
+   17.0,
+   7.6,
+   9.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "door-8, passage side: a panelled sheet with no handle is drawn across the doorway to MH-L3006. You can walk through it",
+  "should": "open doorway with a short passage to L3006",
+  "same_as": "J1",
+  "evidence": "img/plan2_L3_east.png",
+  "real": "The scan plan shows an open way about 0.8 m wide between L3008 and L3006.",
+  "picture": "snags/mh3_L3-06.jpg"
+ },
+ {
+  "id": "L3-07",
+  "area": "MH-L3002",
+  "at": [
+   15.22,
+   17.24,
+   9.6
+  ],
+  "from": [
+   14.4,
+   16.0,
+   10.1
+  ],
+  "to": [
+   15.3,
+   17.2,
+   9.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "door-13, corridor side: the door to the back stair is a sheet with dark bands across it where the rails should be; no handle on this side",
+  "should": "an ordinary panelled leaf opening to the stair",
+  "same_as": "J1",
+  "evidence": "img/BS_flight_to_L3_S.jpg",
+  "real": "A plain white-framed doorway at the head of the stair with a white leaf standing open, green corridor beyond.",
+  "picture": "snags/mh3_L3-07.jpg"
+ },
+ {
+  "id": "L3-08",
+  "area": "MH-L3-u04",
+  "at": [
+   15.22,
+   17.3,
+   9.6
+  ],
+  "from": [
+   15.05,
+   21.9,
+   8.05
+  ],
+  "to": [
+   15.05,
+   18.4,
+   9.4
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "door-13, stair side: dark bands across the leaf, a thin strip for a frame, and a square of green corridor paint on the wall over it",
+  "should": "see 07",
+  "same_as": "J1",
+  "evidence": "img/BS_flight_to_L3_S.jpg",
+  "real": "White frame round the opening, plain plaster above.",
+  "picture": "snags/mh3_L3-08.jpg"
+ },
+ {
+  "id": "L3-09",
+  "area": "MH-L3-u03",
+  "at": [
+   11.5,
+   6.63,
+   9.8
+  ],
+  "from": [
+   13.3,
+   6.6,
+   10.05
+  ],
+  "to": [
+   11.5,
+   6.63,
+   9.9
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "door-20: the frame on this side is about 1.5 m wide, with a narrower door in it and dark blank strips either side",
+  "should": "one frame that fits its door",
+  "same_as": "J2",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-09.jpg"
+ },
+ {
+  "id": "L3-10",
+  "area": "MH-L3005",
+  "at": [
+   13.9,
+   11.5,
+   10.7
+  ],
+  "from": [
+   17.6,
+   11.5,
+   10.1
+  ],
+  "to": [
+   13.7,
+   11.5,
+   10.6
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "gallery door from the passage side: the doorcase cuts across the fanlight, the arch above is cut in steps, dark holes at both top corners",
+  "should": "plain arch or flat frame behind the fanlight",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-10.jpg"
+ },
+ {
+  "id": "L3-11",
+  "area": "MH-ST03",
+  "at": [
+   13.6,
+   10.8,
+   9.7
+  ],
+  "from": [
+   11.9,
+   11.5,
+   10.1
+  ],
+  "to": [
+   13.9,
+   11.5,
+   10.2
+  ],
+  "kind": "joinery",
+  "severity": 2,
+  "what": "gallery door E2: some panels in the two reveals are missing and show as grey blanks",
+  "should": "reveals with three complete panels each side",
+  "evidence": "stairs_L1_L3.md section 1",
+  "real": "Every arch has panelled reveals, three panels a side.",
+  "picture": "snags/mh3_L3-11.jpg"
+ },
+ {
+  "id": "L3-12",
+  "area": "MH-L3013",
+  "at": [
+   7.3,
+   7.85,
+   9.8
+  ],
+  "from": [
+   7.6,
+   6.2,
+   10.1
+  ],
+  "to": [
+   7.3,
+   8.2,
+   11.2
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "bathroom side of the gallery door: gold gallery paint in strips beside the frame, no architrave, black lines up the wall each side, saw-tooth steps round the arch head",
+  "should": "plain plaster and one frame",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-12.jpg"
+ },
+ {
+  "id": "L3-13",
+  "area": "MH-L3-u03",
+  "at": [
+   12.6,
+   8.0,
+   11.4
+  ],
+  "from": [
+   12.5,
+   6.1,
+   10.1
+  ],
+  "to": [
+   12.6,
+   8.2,
+   11.2
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "back of gallery arch S3: the head is cut in deep steps like the underside of a stair, with dark sides",
+  "should": "see \"real\"",
+  "evidence": "img/L3_gallery_S_wall.jpg",
+  "real": "Seen from the gallery only: a plain square-headed opening behind the arch, no steps.",
+  "picture": "snags/mh3_L3-13.jpg"
+ },
+ {
+  "id": "L3-14",
+  "area": "MH-L3011",
+  "at": [
+   10.0,
+   8.1,
+   11.4
+  ],
+  "from": [
+   10.3,
+   6.3,
+   10.1
+  ],
+  "to": [
+   10,
+   8.2,
+   11.2
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "back of blind arch S2: saw-tooth edge round the fanlight, a slab of wall standing proud, and a dark slot under the ceiling",
+  "should": "unknown",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-14.jpg"
+ },
+ {
+  "id": "L3-15",
+  "area": "MH-L3-u02",
+  "at": [
+   5.6,
+   11.5,
+   11.3
+  ],
+  "from": [
+   4.8,
+   9.2,
+   10.1
+  ],
+  "to": [
+   5.6,
+   13,
+   12.3
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "corridor east wall: ragged edges round the backs of the arches and black slots from floor to ceiling beside each one",
+  "should": "smooth round heads with a moulding, unbroken wall",
+  "evidence": "img/web_int_family_corridor.jpg",
+  "real": "The arches have smooth round heads with panelled reveals on the corridor side and the paper runs up to them without gaps.",
+  "picture": "snags/mh3_L3-15.jpg"
+ },
+ {
+  "id": "L3-16",
+  "area": "MH-L3002",
+  "at": [
+   12.6,
+   15.7,
+   11.2
+  ],
+  "from": [
+   12,
+   16.45,
+   10.1
+  ],
+  "to": [
+   14.5,
+   16.6,
+   12.3
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "corridor south wall over the gallery arch: stepped edge round the head and a dark slot down its side",
+  "should": "smooth opening",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-16.jpg"
+ },
+ {
+  "id": "L3-17",
+  "area": "MH-L3006",
+  "at": [
+   14.0,
+   9.3,
+   11.0
+  ],
+  "from": [
+   18.4,
+   8.6,
+   10.1
+  ],
+  "to": [
+   14.2,
+   10.4,
+   9.8
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "west wall: a doorcase round the back of blind arch E1, with a stepped hole above the panel that looks up into black",
+  "should": "see \"real\"",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-17.jpg"
+ },
+ {
+  "id": "L3-18",
+  "area": "MH-L3003",
+  "at": [
+   14.0,
+   14.1,
+   11.0
+  ],
+  "from": [
+   15.6,
+   13.6,
+   10.1
+  ],
+  "to": [
+   13.8,
+   14.0,
+   10.6
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "west wall: a doorcase round the back of blind arch E3, with a stepped hole above the panel that looks up into black",
+  "should": "see \"real\"",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-18.jpg"
+ },
+ {
+  "id": "L3-19",
+  "area": "MH-L3014",
+  "at": [
+   6.0,
+   3.6,
+   10.6
+  ],
+  "from": [
+   2.0,
+   4.2,
+   10.1
+  ],
+  "to": [
+   6.1,
+   4.2,
+   9.8
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "chimney breast set back in a slot, with a bright green strip of the next room showing through a full-height gap on its right",
+  "should": "flat unbroken wall behind the chimneypiece",
+  "evidence": "img/L3014_E.jpg",
+  "real": "The chimneypiece stands on a flat unbroken pale grey-green wall.",
+  "picture": "snags/mh3_L3-19.jpg"
+ },
+ {
+  "id": "L3-20",
+  "area": "MH-L3014",
+  "at": [
+   5.4,
+   2.9,
+   8.55
+  ],
+  "from": [
+   3.6,
+   3.6,
+   10.1
+  ],
+  "to": [
+   5.5,
+   2.8,
+   8.6
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "a second, grey slab lies along the skirting to the right of the hearth",
+  "should": "one pale stone hearth in front of the fireplace",
+  "evidence": "img/L3014_E.jpg",
+  "real": "One pale stone hearth only, centred on the fireplace.",
+  "picture": "snags/mh3_L3-20.jpg"
+ },
+ {
+  "id": "L3-21",
+  "area": "MH-L3010",
+  "at": [
+   5.8,
+   3.4,
+   9.2
+  ],
+  "from": [
+   9.4,
+   3.4,
+   10.1
+  ],
+  "to": [
+   5.8,
+   3.4,
+   9.6
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "west wall: no fireplace; a hole with a plain white sheet in it, floating wall above, open slots both sides with a view through to the next room, broken ends of dado and skirting",
+  "should": "chipped white painted timber chimneypiece on a flat wall, dark hearth",
+  "evidence": "img/L3010_N.jpg, img/L3010_W.jpg",
+  "real": "The room's only fireplace is here: chipped white timber surround with a shelf and dark hearth, on a flat wall.",
+  "picture": "snags/mh3_L3-21.jpg"
+ },
+ {
+  "id": "L3-22",
+  "area": "MH-L3010",
+  "at": [
+   13.0,
+   3.4,
+   9.2
+  ],
+  "from": [
+   10.5,
+   3.2,
+   10.1
+  ],
+  "to": [
+   13,
+   3.4,
+   9.2
+  ],
+  "kind": "truth",
+  "severity": 1,
+  "what": "east wall has a chimneypiece with a green sheet in the grate and offset squares of wall either side",
+  "should": "plain wall with dado and skirting; move the fireplace to the west wall",
+  "evidence": "img/L3010_E.jpg",
+  "real": "The east wall is plain painted plaster with dado rail and skirting.",
+  "picture": "snags/mh3_L3-22.jpg"
+ },
+ {
+  "id": "L3-23",
+  "area": "MH-L3009",
+  "at": [
+   13.8,
+   3.6,
+   9.0
+  ],
+  "from": [
+   16.8,
+   3.6,
+   10.1
+  ],
+  "to": [
+   13.8,
+   3.6,
+   9.4
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "west wall: no fireplace; a knee-high hole with a white sheet, a green strip of the next room, black slits up the wall and red-brown boards poking out over the floor",
+  "should": "white bracketed chimneypiece with cream tiles and cast grate, dark hearth",
+  "evidence": "img/L3009_W.jpg, img/L3009_N.jpg",
+  "real": "White painted chimneypiece with a bracketed shelf, cream tiled cheeks, cast iron grate and dark hearth on a flat wall.",
+  "picture": "snags/mh3_L3-23.jpg"
+ },
+ {
+  "id": "L3-24",
+  "area": "MH-L3018",
+  "at": [
+   8.5,
+   19.8,
+   9.4
+  ],
+  "from": [
+   11.2,
+   18.4,
+   10.1
+  ],
+  "to": [
+   8.2,
+   20.0,
+   9.2
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "west wall: chimney breast hangs in the air at knee height, white sheet under it, open black slot on the left, patch of red-brown boards on the floor",
+  "should": "see \"real\"",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-24.jpg"
+ },
+ {
+  "id": "L3-25",
+  "area": "MH-L3004",
+  "at": [
+   22.2,
+   8.3,
+   9.2
+  ],
+  "from": [
+   22.2,
+   12.0,
+   10.1
+  ],
+  "to": [
+   22.2,
+   8.3,
+   9.6
+  ],
+  "kind": "truth",
+  "severity": 1,
+  "what": "Master Bedroom south wall is bare: no fireplace; no dado anywhere in the room",
+  "should": "fireplace at x 22.21, 1.43 m wide, with hearth; white dado",
+  "evidence": "img/plan2_L3_east.png, rooms_L3.json MH-L3004",
+  "real": "The scan plan shows a chimneypiece and dark hearth on the south wall; the survey records a white dado and patterned buff paper.",
+  "picture": "snags/mh3_L3-25.jpg"
+ },
+ {
+  "id": "L3-26",
+  "area": "MH-L3017",
+  "at": [
+   2.43,
+   22.4,
+   9.2
+  ],
+  "from": [
+   4.2,
+   20.2,
+   10.1
+  ],
+  "to": [
+   2.4,
+   22.4,
+   9.4
+  ],
+  "kind": "truth",
+  "severity": 1,
+  "what": "north wall is bare: no fireplace, no white dado, no flowered paper",
+  "should": "white carved chimneypiece at x 2.43, white dado, flowered trellis paper in shaped panels",
+  "evidence": "img/L3017_N.jpg",
+  "real": "White carved chimneypiece, yellow wall above a white dado, and panels of flowered trellis paper with a curved edge.",
+  "picture": "snags/mh3_L3-26.jpg"
+ },
+ {
+  "id": "L3-27",
+  "area": "MH-L3001",
+  "at": [
+   20.4,
+   22.4,
+   9.2
+  ],
+  "from": [
+   20.4,
+   19.5,
+   10.1
+  ],
+  "to": [
+   20.4,
+   22.4,
+   9.4
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "chimneypiece is white with a pale hearth",
+  "should": "dark slate chimneypiece, plain Victorian, dark hearth",
+  "evidence": "img/L3001_N_fireplace.jpg",
+  "real": "Plain dark slate surround with a dark hearth.",
+  "picture": "snags/mh3_L3-27.jpg"
+ },
+ {
+  "id": "L3-28",
+  "area": "MH-L3001",
+  "at": [
+   18.0,
+   19,
+   10.2
+  ],
+  "from": [
+   21.5,
+   19.5,
+   10.1
+  ],
+  "to": [
+   18,
+   18.5,
+   10
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "walls are one flat pink",
+  "should": "pink plaster with large patches of old green-gold paper, white filler lines and bare plaster low down",
+  "evidence": "img/L3001_N_fireplace.jpg, img/L3001_W.jpg",
+  "real": "Worn pink plaster, big patches of green-gold paper, white filled cracks, a bare buff band low down.",
+  "picture": "snags/mh3_L3-28.jpg"
+ },
+ {
+  "id": "L3-29",
+  "area": "MH-L3017",
+  "at": [
+   7.6,
+   18.9,
+   8.55
+  ],
+  "from": [
+   5.5,
+   20.5,
+   10.1
+  ],
+  "to": [
+   7.8,
+   18.6,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "white slab lies along the skirting in the south-east corner",
+  "should": "boards to the skirting",
+  "evidence": "img/plan2_L3_west.png",
+  "real": "Boards run to the wall on the scan plan; no hearth in this corner.",
+  "picture": "snags/mh3_L3-29.jpg"
+ },
+ {
+  "id": "L3-30",
+  "area": "MH-L3-u01",
+  "at": [
+   7.7,
+   18.2,
+   8.55
+  ],
+  "from": [
+   5.5,
+   17.0,
+   10.1
+  ],
+  "to": [
+   7.9,
+   18.4,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "white slab lies on the floor in the north-east corner",
+  "should": "boards to the skirting",
+  "evidence": "img/plan2_L3_west.png",
+  "real": "Plain boards; the scan plan has no slab.",
+  "picture": "snags/mh3_L3-30.jpg"
+ },
+ {
+  "id": "L3-31",
+  "area": "MH-L3-u04",
+  "at": [
+   16.9,
+   18.7,
+   8.5
+  ],
+  "from": [
+   16.8,
+   17.6,
+   10.1
+  ],
+  "to": [
+   16.8,
+   18.8,
+   8.6
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "WC: the floor stops short of the north wall and you look down the gap on to the stair below",
+  "should": "herringbone parquet to all four walls",
+  "evidence": "img/plan2_L3_east.png",
+  "real": "Small cubicle with herringbone parquet over the whole floor.",
+  "picture": "snags/mh3_L3-31.jpg"
+ },
+ {
+  "id": "L3-32",
+  "area": "MH-ST03",
+  "at": [
+   13.6,
+   11.5,
+   8.5
+  ],
+  "from": [
+   12.9,
+   11.5,
+   10.1
+  ],
+  "to": [
+   13.9,
+   11.5,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "threshold at gallery door E2: ragged patches of dark flagstone between the gallery boards and the passage boards",
+  "should": "boards through the doorway",
+  "evidence": "img/plan2_L3_east.png",
+  "real": "The scan plan shows boards running through the doorway.",
+  "picture": "snags/mh3_L3-32.jpg"
+ },
+ {
+  "id": "L3-33",
+  "area": "MH-L3013",
+  "at": [
+   7.6,
+   7.8,
+   8.5
+  ],
+  "from": [
+   7.6,
+   6.4,
+   10.1
+  ],
+  "to": [
+   7.2,
+   8.0,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "ragged patches of dark flagstone and gallery boards at the threshold",
+  "should": "one floor to the wall line",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-33.jpg"
+ },
+ {
+  "id": "L3-34",
+  "area": "MH-L3011",
+  "at": [
+   10.3,
+   7.9,
+   8.5
+  ],
+  "from": [
+   10.2,
+   6.6,
+   10.1
+  ],
+  "to": [
+   10.4,
+   8.0,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "strip of dark flagstone along the north wall of a boarded floor",
+  "should": "boards to the wall",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-34.jpg"
+ },
+ {
+  "id": "L3-35",
+  "area": "MH-L3-u02",
+  "at": [
+   5.8,
+   13.9,
+   8.5
+  ],
+  "from": [
+   4.8,
+   13.0,
+   10.3
+  ],
+  "to": [
+   5.6,
+   14.3,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "floor of balcony arch W3 is part concrete, part dark flagstone",
+  "should": "boards as in the corridor",
+  "evidence": "img/plan2_L3_west.png",
+  "real": "The scan plan shows the corridor boards running into the arch.",
+  "picture": "snags/mh3_L3-35.jpg"
+ },
+ {
+  "id": "L3-36",
+  "area": "MH-ST03",
+  "at": [
+   11.9,
+   14,
+   8.5
+  ],
+  "from": [
+   12.6,
+   13.0,
+   10.2
+  ],
+  "to": [
+   12.0,
+   14.6,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "head of the main stair: a plain concrete-coloured slab meets the gallery boards in a straight cut, open black strip at the east skirting",
+  "should": "see \"real\"",
+  "evidence": "img/plan_tour_floor4.jpg",
+  "real": "On the scan plan the gallery boards run right up to the top step.",
+  "picture": "snags/mh3_L3-36.jpg"
+ },
+ {
+  "id": "L3-37",
+  "area": "MH-L3018",
+  "at": [
+   10.9,
+   17.3,
+   8.5
+  ],
+  "from": [
+   10.8,
+   21,
+   10.1
+  ],
+  "to": [
+   8,
+   18,
+   9.8
+  ],
+  "kind": "floor",
+  "severity": 2,
+  "what": "the corridor's red carpet runs under the wall into the room, wider than the door",
+  "should": "boards up to the door",
+  "evidence": "img/plan2_L3_east.png",
+  "real": "Red carpet stays in the corridor; the rooms are boarded.",
+  "picture": "snags/mh3_L3-37.jpg"
+ },
+ {
+  "id": "L3-38",
+  "area": "MH-L3003",
+  "at": [
+   17.0,
+   12.5,
+   8.5
+  ],
+  "from": [
+   15.0,
+   14.5,
+   10.1
+  ],
+  "to": [
+   17.2,
+   12.6,
+   8.5
+  ],
+  "kind": "floor",
+  "severity": 3,
+  "what": "strips of the closet and passage floors stick out from under the skirting",
+  "should": "unknown"
+ },
+ {
+  "id": "L3-39",
+  "area": "MH-L3001",
+  "at": [
+   18.0,
+   16.9,
+   8.5
+  ],
+  "from": [
+   22,
+   17.5,
+   10.1
+  ],
+  "to": [
+   18,
+   16.5,
+   9.6
+  ],
+  "kind": "floor",
+  "severity": 3,
+  "what": "red carpet sticks out under the skirting either side of door-12",
+  "should": "unknown"
+ },
+ {
+  "id": "L3-40",
+  "area": "MH-L3009",
+  "at": [
+   16.6,
+   5.7,
+   8.5
+  ],
+  "from": [
+   15.0,
+   2.5,
+   10.1
+  ],
+  "to": [
+   17.4,
+   5.7,
+   9.0
+  ],
+  "kind": "floor",
+  "severity": 3,
+  "what": "brown passage carpet sticks out under the skirting either side of door-21",
+  "should": "unknown"
+ },
+ {
+  "id": "L3-41",
+  "area": "MH-L3-u04",
+  "at": [
+   16,
+   20.5,
+   12.4
+  ],
+  "from": [
+   17.0,
+   19.5,
+   8.0
+  ],
+  "to": [
+   15.6,
+   21.5,
+   12.6
+  ],
+  "kind": "ceiling",
+  "severity": 1,
+  "what": "back stair has no ceiling: you look straight up at the underside of the roof slates",
+  "should": "plastered ceiling",
+  "same_as": "S6",
+  "evidence": "img/web_int_service_stair_2026.jpg",
+  "real": "The stair has a plain white plastered ceiling with a hanging globe lamp.",
+  "picture": "snags/mh3_L3-41.jpg"
+ },
+ {
+  "id": "L3-42",
+  "area": "MH-L3-u04",
+  "at": [
+   14.6,
+   20,
+   10
+  ],
+  "from": [
+   16.6,
+   21.9,
+   7.8
+  ],
+  "to": [
+   15.0,
+   18.5,
+   10.4
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "rough grey outside stone on the upper walls of the back stair, west and east sides, with a ledge line along the flight",
+  "should": "painted plaster, pale with old green and pink patches",
+  "evidence": "img/BS_flight_to_L3_S.jpg, img/BS_L2_L3_flight_down_S.jpg",
+  "real": "Smooth painted plaster, flaking, white with green and pink patches; ochre lower down.",
+  "picture": "snags/mh3_L3-42.jpg"
+ },
+ {
+  "id": "L3-43",
+  "area": "MH-L3-u04",
+  "at": [
+   15.6,
+   20,
+   9.2
+  ],
+  "from": [
+   15.2,
+   17.9,
+   5.1
+  ],
+  "to": [
+   16.8,
+   21,
+   6.6
+  ],
+  "kind": "stair",
+  "severity": 1,
+  "what": "back stair rail is thin black metal in straight pieces that do not join at the corners",
+  "should": "continuous rounded mahogany handrail, swept round every corner, on close white painted square balusters",
+  "evidence": "img/BS_L2_well_down.jpg, img/BS_flight_to_L3_S.jpg",
+  "real": "One continuous rounded wooden handrail curves round each landing on closely set white painted balusters.",
+  "picture": "snags/mh3_L3-43.jpg"
+ },
+ {
+  "id": "L3-44",
+  "area": "MH-L3-u04",
+  "at": [
+   16.5,
+   23.6,
+   10.3
+  ],
+  "from": [
+   15.05,
+   18.6,
+   10.1
+  ],
+  "to": [
+   16.6,
+   22.6,
+   8.9
+  ],
+  "kind": "window",
+  "severity": 2,
+  "what": "window-23: a full-height sash hangs above the stair behind a deep shelf with red-brown boards; its lower panes are black because the East Wing roof cuts across them",
+  "should": "a short high window of two rows of panes",
+  "evidence": "img/fly1_151_north_roofs_zoom.jpg",
+  "real": "From the air the east window of the three is short, sitting just above the valley between the two roofs.",
+  "picture": "snags/mh3_L3-44.jpg"
+ },
+ {
+  "id": "L3-45",
+  "area": "MH-L3-u04",
+  "at": [
+   15.05,
+   18.0,
+   9.5
+  ],
+  "from": [
+   15.1,
+   17.8,
+   10.1
+  ],
+  "to": [
+   15.6,
+   21,
+   8.5
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "the head of the back stair is almost black by day",
+  "should": "daylight from the window",
+  "evidence": "img/BS_flight_to_L3_S.jpg",
+  "real": "Evenly lit by the north window.",
+  "picture": "snags/mh3_L3-45.jpg"
+ },
+ {
+  "id": "L3-46",
+  "area": "MH-L3019",
+  "at": [
+   13.2,
+   23.6,
+   9.7
+  ],
+  "from": [
+   13.1,
+   20.8,
+   10.1
+  ],
+  "to": [
+   13.1,
+   23.6,
+   9.8
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "window-80: a full-length sash with the East Wing roof cutting across it; the lower panes look into a black space",
+  "should": "a short high window above the wing roof",
+  "evidence": "img/fly1_151_north_roofs_zoom.jpg, rooms_L3.json MH-L3019",
+  "real": "From the air the middle window of the three is short, two rows of panes, well above the ridge; the survey also calls it a high window.",
+  "picture": "snags/mh3_L3-46.jpg"
+ },
+ {
+  "id": "L3-47",
+  "area": "MainHouse-north",
+  "at": [
+   13.2,
+   23.6,
+   9.7
+  ],
+  "from": [
+   16.5,
+   27,
+   13.5
+  ],
+  "to": [
+   16.5,
+   23.6,
+   10.4
+  ],
+  "kind": "window",
+  "severity": 2,
+  "what": "from outside: the lower parts of windows 23 and 80 are buried in the East Wing roof",
+  "should": "two short windows above the roof",
+  "evidence": "img/fly1_151_north_roofs_zoom.jpg",
+  "real": "Two short windows clear of the slates, one longer window to the west.",
+  "picture": "snags/mh3_L3-47.jpg"
+ },
+ {
+  "id": "L3-48",
+  "area": "MainHouse-north",
+  "at": [
+   10.1,
+   23.62,
+   11.6
+  ],
+  "from": [
+   10,
+   30,
+   11.5
+  ],
+  "to": [
+   11.5,
+   23.6,
+   10
+  ],
+  "kind": "window",
+  "severity": 3,
+  "what": "the three north windows have no lintels or sills outside; the film shows pale stone heads",
+  "should": "unknown"
+ },
+ {
+  "id": "L3-49",
+  "area": "MH-L3005",
+  "at": [
+   15.06,
+   10.69,
+   10.4
+  ],
+  "from": [
+   16.8,
+   11.9,
+   10.1
+  ],
+  "to": [
+   15,
+   10.6,
+   10.4
+  ],
+  "kind": "truth",
+  "severity": 1,
+  "what": "south wall has a full sash window, with sill and architrave, between the passage and L3006; it reflects sky and clouds",
+  "should": "a half-round fanlight only, high up near the gallery door",
+  "evidence": "img/L3-u03_passage_E.jpg",
+  "real": "Plain wall with one half-round fanlight high up.",
+  "picture": "snags/mh3_L3-49.jpg"
+ },
+ {
+  "id": "L3-50",
+  "area": "MH-L3004",
+  "at": [
+   25.2,
+   14.4,
+   10.4
+  ],
+  "from": [
+   28.5,
+   17.0,
+   10.4
+  ],
+  "to": [
+   25.2,
+   14.5,
+   10.6
+  ],
+  "kind": "window",
+  "severity": 2,
+  "what": "window-72 outside: the curved wall covers the left end of the lintel and sill, and the sash is sunk at an angle",
+  "should": "window following the curve of the bow, full lintel and sill",
+  "same_as": "S1",
+  "evidence": "img/ext_east_bow_low.jpg",
+  "real": "Each bow window follows the curve and has a complete stone lintel and sill.",
+  "picture": "snags/mh3_L3-50.jpg"
+ },
+ {
+  "id": "L3-51",
+  "area": "MainHouse-bow",
+  "at": [
+   -1.3,
+   14.5,
+   11.7
+  ],
+  "from": [
+   -5,
+   18,
+   10.4
+  ],
+  "to": [
+   -1.3,
+   14.5,
+   10.4
+  ],
+  "kind": "window",
+  "severity": 3,
+  "what": "window-47 outside: the middle of the stone lintel sinks into the curved wall, leaving a notch",
+  "should": "lintel curved with the wall",
+  "same_as": "S1"
+ },
+ {
+  "id": "L3-52",
+  "area": "MainHouse-bow",
+  "at": [
+   25.3,
+   8.6,
+   11.7
+  ],
+  "from": [
+   29.0,
+   4.9,
+   10.4
+  ],
+  "to": [
+   25.3,
+   8.7,
+   10.2
+  ],
+  "kind": "window",
+  "severity": 3,
+  "what": "window-40 outside: the middle of the stone lintel sinks into the curved wall, leaving a notch",
+  "should": "lintel curved with the wall",
+  "same_as": "S1"
+ },
+ {
+  "id": "L3-53",
+  "area": "MainHouse-bow",
+  "at": [
+   26.5,
+   11.7,
+   11.7
+  ],
+  "from": [
+   31.7,
+   11.9,
+   10.4
+  ],
+  "to": [
+   26.5,
+   11.7,
+   10.2
+  ],
+  "kind": "window",
+  "severity": 3,
+  "what": "window-41 outside: the middle of the stone lintel sinks into the curved wall, leaving a notch",
+  "should": "lintel curved with the wall",
+  "same_as": "S1"
+ },
+ {
+  "id": "L3-54",
+  "area": "MainHouse-bow",
+  "at": [
+   -1.3,
+   8.6,
+   11.7
+  ],
+  "from": [
+   -4.8,
+   4.7,
+   10.4
+  ],
+  "to": [
+   -1.2,
+   8.8,
+   10.2
+  ],
+  "kind": "window",
+  "severity": 3,
+  "what": "window-81 outside: the middle of the stone lintel sinks into the curved wall, leaving a notch",
+  "should": "lintel curved with the wall",
+  "same_as": "S1"
+ },
+ {
+  "id": "L3-55",
+  "area": "EW-L1003",
+  "at": [
+   3.0,
+   24.6,
+   9.2
+  ],
+  "from": [
+   0.5,
+   24.6,
+   8.9
+  ],
+  "to": [
+   6,
+   24.6,
+   7.0
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "link to the West Wing: over the top steps there is a large hole through which sky and roofs show",
+  "should": "plaster ceiling and a timber lintel over the steps",
+  "evidence": "img/WWL3_corridor_to_stair_E.jpg, img/Link_L2L3_flight2_W.jpg",
+  "real": "Walls run up to a ceiling (some boards missing), with a plastered wall and dark timber lintel over the foot of the steps.",
+  "picture": "snags/mh3_L3-55.jpg"
+ },
+ {
+  "id": "L3-56",
+  "area": "EW-L1003",
+  "at": [
+   2.9,
+   24.0,
+   8.0
+  ],
+  "from": [
+   4.4,
+   24.6,
+   7.55
+  ],
+  "to": [
+   1.5,
+   24.55,
+   8.3
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "link steps, south side: no wall; a band of rough stone and an open drop into another space, with a black metal rail",
+  "should": "the steps rise between two plastered walls, no rail",
+  "evidence": "img/Link_L2L3_flight2_W_near.jpg, img/Link_steps_to_corridor.jpg",
+  "real": "Seven stone steps between two plastered walls with skirting; no handrail.",
+  "picture": "snags/mh3_L3-56.jpg"
+ },
+ {
+  "id": "L3-57",
+  "area": "EW-L1003",
+  "at": [
+   6,
+   25,
+   6.5
+  ],
+  "from": [
+   9.6,
+   24.9,
+   7.55
+  ],
+  "to": [
+   4,
+   25.4,
+   7.3
+  ],
+  "kind": "light",
+  "severity": 1,
+  "what": "the whole upper landing and walkway of the link are almost black by day",
+  "should": "bright: white walls, windows on the north side",
+  "evidence": "img/Link_walkway_W.jpg",
+  "real": "Bright white-walled well lit by a low window beside the walkway.",
+  "picture": "snags/mh3_L3-57.jpg"
+ },
+ {
+  "id": "L3-58",
+  "area": "EW-L1003",
+  "at": [
+   6,
+   24.9,
+   6.3
+  ],
+  "from": [
+   4.6,
+   25.4,
+   5.1
+  ],
+  "to": [
+   8,
+   24.4,
+   5.6
+  ],
+  "kind": "stair",
+  "severity": 2,
+  "what": "link stair has a thin black metal rail; there is no rail along the walkway, so its edge is open",
+  "should": "mahogany handrail on plain square white balusters, on the stair, the walkway edge and the west landing",
+  "evidence": "img/Link_L2L3_flight1_E.jpg, img/Link_walkway_W.jpg",
+  "real": "Red-brown mahogany rail on square white balusters runs up the stair and back along the walkway.",
+  "picture": "snags/mh3_L3-58.jpg"
+ },
+ {
+  "id": "L3-59",
+  "area": "EW-L1003",
+  "at": [
+   4.3,
+   25.3,
+   5.0
+  ],
+  "from": [
+   7.4,
+   25.5,
+   5.1
+  ],
+  "to": [
+   4,
+   25.5,
+   5.6
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "a white bar floats across the way at knee height, and a pier stands in the middle under the landing",
+  "should": "clear way west under the landing",
+  "evidence": "img/Link_L2_floor_view_W.jpg",
+  "real": "Clear level passage to a door, no bar and no pier.",
+  "picture": "snags/mh3_L3-59.jpg"
+ },
+ {
+  "id": "L3-60",
+  "area": "MH-ST03",
+  "at": [
+   6.28,
+   11.5,
+   8.2
+  ],
+  "from": [
+   9.5,
+   11.6,
+   9.4
+  ],
+  "to": [
+   6.3,
+   11.6,
+   8.4
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "west wall below the arches: a hard horizontal line at the floor level with dark blotches above it, repeated on the north wall",
+  "should": "one smooth yellow wall",
+  "evidence": "img/L3_gallery_N_wall.jpg",
+  "real": "One smooth yellow wall from hall to cornice, only the scroll brackets below the arches.",
+  "picture": "snags/mh3_L3-60.jpg"
+ },
+ {
+  "id": "L3-61",
+  "area": "MH-ST03",
+  "at": [
+   9,
+   14.75,
+   12.6
+  ],
+  "from": [
+   9.5,
+   12.2,
+   11.6
+  ],
+  "to": [
+   9.0,
+   14.8,
+   12.9
+  ],
+  "kind": "ceiling",
+  "severity": 2,
+  "what": "cornice: brackets are missing or run together in places, with black holes between them, and a black line runs between wall and frieze",
+  "should": "evenly spaced brackets over a frieze of fluted blocks and roundels, tight to the wall",
+  "evidence": "img/L3_gallery_NW_corner.jpg",
+  "real": "Even row of brackets, complete frieze, no gap to the wall.",
+  "picture": "snags/mh3_L3-61.jpg"
+ },
+ {
+  "id": "L3-62",
+  "area": "MH-ST03",
+  "at": [
+   9,
+   10,
+   13
+  ],
+  "from": [
+   12.7,
+   14.2,
+   10.1
+  ],
+  "to": [
+   9,
+   10.5,
+   13.6
+  ],
+  "kind": "ceiling",
+  "severity": 2,
+  "what": "cove is covered with streaky brown and orange smears that look like a stretched picture",
+  "should": "plain grey-stained plaster",
+  "evidence": "img/L3_gallery_dome_from_below.jpg",
+  "real": "Plain plaster, softly stained grey-brown, darker towards the rooflight.",
+  "picture": "snags/mh3_L3-62.jpg"
+ },
+ {
+  "id": "L3-63",
+  "area": "MH-ST03",
+  "at": [
+   9.8,
+   14.75,
+   11.8
+  ],
+  "from": [
+   12.5,
+   14,
+   10.1
+  ],
+  "to": [
+   6.3,
+   8.3,
+   12.9
+  ],
+  "kind": "wall",
+  "severity": 3,
+  "what": "creases of light and shade fan out over the heads of the arches, all four walls",
+  "should": "unknown"
+ },
+ {
+  "id": "L3-64",
+  "area": "MH-ST03",
+  "at": [
+   5.6,
+   13.9,
+   9.4
+  ],
+  "from": [
+   4.8,
+   13.6,
+   10.1
+  ],
+  "to": [
+   7,
+   14,
+   9.6
+  ],
+  "kind": "stair",
+  "severity": 3,
+  "what": "handrail of balcony W3 sticks out past the reveal at both ends; W2 is the same",
+  "should": "unknown"
+ },
+ {
+  "id": "L3-65",
+  "area": "MH-L3-u01",
+  "at": [
+   6.9,
+   18,
+   9.8
+  ],
+  "from": [
+   6.2,
+   16.1,
+   10.1
+  ],
+  "to": [
+   6.6,
+   18.4,
+   9.8
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "lobby is a plain rectangle",
+  "should": "L-shaped: the east part is narrower, north wall at y 17.58, with a fitted cupboard behind; fretwork lights over the doors",
+  "evidence": "img/plan2_L3_west.png, rooms_L3.json MH-L3-u01",
+  "real": "The scan plan shows the east half about 0.85 m narrower; the survey records a fitted cupboard and Chinese-fret overlights.",
+  "picture": "snags/mh3_L3-65.jpg"
+ },
+ {
+  "id": "L3-66",
+  "area": "MH-L3002",
+  "at": [
+   10.5,
+   15.8,
+   9.3
+  ],
+  "from": [
+   10.5,
+   16.8,
+   10.1
+  ],
+  "to": [
+   10.5,
+   15.8,
+   9.4
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "green corridor has no dado rail",
+  "should": "white dado rails both sides (rooms_L3.json)",
+  "evidence": "rooms_L3.json MH-L3002, img/L3001_W.jpg",
+  "real": "Survey A records green paint with white dado rails, red carpet with dark board borders.",
+  "picture": "snags/mh3_L3-66.jpg"
+ },
+ {
+  "id": "L3-67",
+  "area": "MH-L3-u02",
+  "at": [
+   4.0,
+   13.3,
+   10
+  ],
+  "from": [
+   4.8,
+   11.6,
+   10.1
+  ],
+  "to": [
+   4.2,
+   14.5,
+   10
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "corridor walls are flat bright orange with no dado",
+  "should": "dark mottled old wallpaper with a dado rail",
+  "evidence": "img/web_int_family_corridor.jpg",
+  "real": "Mottled dark ochre-brown paper above a dado rail.",
+  "picture": "snags/mh3_L3-67.jpg"
+ },
+ {
+  "id": "L3-68",
+  "area": "MH-L3015",
+  "at": [
+   1.6,
+   14.87,
+   10.6
+  ],
+  "from": [
+   1.0,
+   11.6,
+   10.1
+  ],
+  "to": [
+   1.0,
+   14.8,
+   10.0
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "no patch of old striped paper over the fireplace, and the dado is dark purple-grey",
+  "should": "square patch of striped buff paper over the chimneypiece; dado white",
+  "evidence": "img/L3015_N_fireplace.jpg, img/L3015_E.jpg",
+  "real": "A ragged square of striped buff paper over the shelf; the dado is off-white.",
+  "picture": "snags/mh3_L3-68.jpg"
+ },
+ {
+  "id": "L3-69",
+  "area": "MH-L3015",
+  "at": [
+   -1.5,
+   13.3,
+   12.2
+  ],
+  "from": [
+   1.5,
+   11.5,
+   10.1
+  ],
+  "to": [
+   -1.5,
+   13.5,
+   12.4
+  ],
+  "kind": "joinery",
+  "severity": 2,
+  "what": "cornice, dado rail and skirting in the bow are short straight pieces that overlap and do not meet",
+  "should": "one smooth curve",
+  "evidence": "img/L3015_S.jpg",
+  "real": "Cornice, dado and skirting follow the bow in one smooth curve.",
+  "picture": "snags/mh3_L3-69.jpg"
+ },
+ {
+  "id": "L3-70",
+  "area": "MH-L3004",
+  "at": [
+   25,
+   13.5,
+   12.2
+  ],
+  "from": [
+   22.5,
+   11.5,
+   10.1
+  ],
+  "to": [
+   25.3,
+   13.5,
+   12.3
+  ],
+  "kind": "joinery",
+  "severity": 2,
+  "what": "cornice in the bow is in short pieces that overlap and do not meet",
+  "should": "one smooth curve",
+  "evidence": "img/plan2_L3_east.png",
+  "real": "The bow is a smooth curve on the scan plan.",
+  "picture": "snags/mh3_L3-70.jpg"
+ },
+ {
+  "id": "L3-71",
+  "area": "MH-L3009",
+  "at": [
+   17.4,
+   4,
+   9.4
+  ],
+  "from": [
+   15.0,
+   2.5,
+   10.1
+  ],
+  "to": [
+   17.4,
+   5.7,
+   9.0
+  ],
+  "kind": "light",
+  "severity": 1,
+  "what": "black bands above and below the dado rail all round, like soot",
+  "should": "even beige-pink wall and dado",
+  "evidence": "img/L3009_N.jpg, img/L3009_W.jpg",
+  "real": "Even beige-pink walls; the only dark patch is mould at the ceiling by the north wall.",
+  "picture": "snags/mh3_L3-71.jpg"
+ },
+ {
+  "id": "L3-72",
+  "area": "MH-L3010",
+  "at": [
+   9.4,
+   5.7,
+   9.4
+  ],
+  "from": [
+   9.4,
+   2.2,
+   10.1
+  ],
+  "to": [
+   9.4,
+   5.7,
+   9.6
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "black smudges above and below the dado rail and over the door and fireplace",
+  "should": "even turquoise wall",
+  "evidence": "img/L3010_N.jpg",
+  "real": "Even turquoise wall with small peeling patches.",
+  "picture": "snags/mh3_L3-72.jpg"
+ },
+ {
+  "id": "L3-73",
+  "area": "MH-L3018",
+  "at": [
+   10.3,
+   17.3,
+   10.2
+  ],
+  "from": [
+   10.8,
+   21,
+   10.1
+  ],
+  "to": [
+   8,
+   18,
+   9.8
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "dark square-edged smudge over the doorcases and down one side, like damp or soot",
+  "should": "even wall",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-73.jpg"
+ },
+ {
+  "id": "L3-74",
+  "area": "MH-L3-u01",
+  "at": [
+   4.7,
+   18.4,
+   10.8
+  ],
+  "from": [
+   7.4,
+   16.3,
+   10.1
+  ],
+  "to": [
+   4.2,
+   18.2,
+   9.8
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "dark square-edged smudge over the doorcases and down one side, like damp or soot",
+  "should": "even wall",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-74.jpg"
+ },
+ {
+  "id": "L3-75",
+  "area": "MH-L3001",
+  "at": [
+   22.2,
+   15.8,
+   10.8
+  ],
+  "from": [
+   20.4,
+   19.1,
+   10.1
+  ],
+  "to": [
+   20.4,
+   16,
+   10.0
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "dark square-edged smudge over the doorcases and down one side, like damp or soot",
+  "should": "even wall",
+  "evidence": "img/L3001_S.jpg",
+  "real": "Evenly lit wall; the marks are old paper, not shadow.",
+  "picture": "snags/mh3_L3-75.jpg"
+ },
+ {
+  "id": "L3-76",
+  "area": "MH-L3015",
+  "at": [
+   3.8,
+   11.5,
+   10.9
+  ],
+  "from": [
+   1.0,
+   11.6,
+   10.1
+  ],
+  "to": [
+   3.8,
+   11.6,
+   10.0
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "dark square-edged smudge over the doorcases and down one side, like damp or soot",
+  "should": "even wall",
+  "evidence": "img/L3015_E.jpg",
+  "real": "Evenly lit wall with no dark patch over the door.",
+  "picture": "snags/mh3_L3-76.jpg"
+ },
+ {
+  "id": "L3-77",
+  "area": "MH-L3006",
+  "at": [
+   17.7,
+   10.6,
+   10.8
+  ],
+  "from": [
+   18.4,
+   8.6,
+   10.1
+  ],
+  "to": [
+   14.2,
+   10.4,
+   9.8
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "dark square-edged smudge over the doorcases and down one side, like damp or soot",
+  "should": "even wall",
+  "evidence": "open",
+  "real": "open",
+  "picture": "snags/mh3_L3-77.jpg"
+ },
+ {
+  "id": "L3-78",
+  "area": "MH-L3007",
+  "at": [
+   22.9,
+   7.3,
+   12.2
+  ],
+  "from": [
+   20.3,
+   3.5,
+   10.1
+  ],
+  "to": [
+   22.9,
+   7.3,
+   12.2
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "no cornice: wall meets ceiling bare",
+  "should": "small plain cornice; ceiling 4.04 m (model 3.80)",
+  "evidence": "img/L3007_N.jpg",
+  "real": "A small plain cornice runs round the room.",
+  "picture": "snags/mh3_L3-78.jpg"
+ },
+ {
+  "id": "L3-79",
+  "area": "MH-L3009",
+  "at": [
+   17.4,
+   5.7,
+   12.2
+  ],
+  "from": [
+   15.6,
+   2.5,
+   10.1
+  ],
+  "to": [
+   16.5,
+   5.7,
+   12.0
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "ceiling is 3.80 m high with no cornice, like every other room",
+  "should": "lower ceiling, 3.43 m, with a small cornice",
+  "evidence": "img/L3009_N.jpg, rooms_L3.json MH-L3009",
+  "real": "Lower ceiling than the other rooms, measured 3.43 m, small white cornice.",
+  "picture": "snags/mh3_L3-79.jpg"
+ },
+ {
+  "id": "L3-80",
+  "area": "MH-L3001",
+  "at": [
+   20.4,
+   22.4,
+   12.2
+  ],
+  "from": [
+   20.4,
+   18.5,
+   10.1
+  ],
+  "to": [
+   20.4,
+   22.4,
+   12.0
+  ],
+  "kind": "truth",
+  "severity": 3,
+  "what": "no cornice",
+  "should": "small cornice, SURVEY/img/L3001_N_fireplace.jpg; ceiling 3.98 m (model 3.80)"
+ },
+ {
+  "id": "L3-81",
+  "area": "MainHouse-west",
+  "at": [
+   0,
+   4,
+   8.0
+  ],
+  "from": [
+   -5,
+   3.5,
+   9
+  ],
+  "to": [
+   0,
+   4.2,
+   7.7
+  ],
+  "kind": "wall",
+  "severity": 3,
+  "what": "thin line runs round the walls below the top-floor windows; pinkish from some places",
+  "should": "unknown"
+ }
+]

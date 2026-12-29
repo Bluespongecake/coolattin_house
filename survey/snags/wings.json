@@ -1,0 +1,2357 @@
+[
+ {
+  "id": "W01",
+  "area": "EW-L1003",
+  "at": [
+   4.0,
+   24.3,
+   0.4
+  ],
+  "from": [
+   8.8,
+   24.3,
+   0.9
+  ],
+  "to": [
+   4.5,
+   24.3,
+   0.6
+  ],
+  "kind": "walking",
+  "severity": 1,
+  "what": "The way from the East Wing lower passage to the West Wing passage is blocked. The stair half landing (z 1.12) crosses the front of the West Wing door, whose floor is at z 0, so the door shows from the waist up over a white block, and a walker is stopped on both sides (at x 7.1 and x 3.9).",
+  "should": "The door to the long low West Wing passage opens from the half landing, at landing level; the floors must agree there.",
+  "picture": "snags/wings_W01.jpg",
+  "evidence": "stairs_L1_L3.md 5.2; img/EWL1_link_stair_W.jpg; img/Link_L1L2_flight2_E.jpg",
+  "real": "The half landing leads west through a door into the long low passage, and the lower passage runs on beside and under the stair."
+ },
+ {
+  "id": "W02",
+  "area": "EW-L1003",
+  "at": [
+   15.6,
+   23.4,
+   -0.35
+  ],
+  "from": [
+   15.6,
+   28,
+   0.9
+  ],
+  "to": [
+   15.6,
+   23.4,
+   0
+  ],
+  "kind": "floor",
+  "severity": 1,
+  "what": "A white block 0.7 m high, the edge of the Main House floor, lies across the south end of the East Wing lower corridor, with skirting hanging on the wall above it.",
+  "should": "Corridor floor at East Wing level right up to the south wall, skirting on the floor.",
+  "picture": "snags/wings_W02.jpg",
+  "evidence": "img/EWL1_strongroom_E.jpg; img/plan2_EWL1.png",
+  "real": "Bare stone floor runs level to the wall; no ledge."
+ },
+ {
+  "id": "W03",
+  "area": "EW-L1003",
+  "at": [
+   8,
+   23.5,
+   -0.3
+  ],
+  "from": [
+   12.2,
+   24.6,
+   0.9
+  ],
+  "to": [
+   5,
+   24.6,
+   1
+  ],
+  "kind": "floor",
+  "severity": 1,
+  "what": "The same white ledge runs along the whole south side of the lower link passage (x 4 to 12), with a dark gap above it and doorways standing on top of it.",
+  "should": "Level floor to a plain wall.",
+  "picture": "snags/wings_W03.jpg",
+  "evidence": "img/EWL1_link_stair_W.jpg",
+  "real": "Flat stone floor meets a plain peeling plastered wall on the south side; no ledge."
+ },
+ {
+  "id": "W04",
+  "area": "EW-L1006",
+  "at": [
+   20,
+   23.4,
+   -0.3
+  ],
+  "from": [
+   20,
+   24.3,
+   0.9
+  ],
+  "to": [
+   22.5,
+   23.9,
+   -0.2
+  ],
+  "kind": "floor",
+  "severity": 1,
+  "what": "The same ledge fills the south side of the strongroom, with skirting floating above it and a dark line along the wall.",
+  "should": "Level floor to the wall.",
+  "picture": "snags/wings_W04.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W05",
+  "area": "EW-L1003",
+  "at": [
+   13.1,
+   23.0,
+   -0.1
+  ],
+  "from": [
+   13.1,
+   24.9,
+   0.9
+  ],
+  "to": [
+   13.1,
+   21.5,
+   0.6
+  ],
+  "kind": "stair",
+  "severity": 2,
+  "what": "Steps up from the East Wing corridor to the Main House lower floor: white raw floor edge shows either side of and above the single narrow step seen, and the skirting board lies across the opening.",
+  "should": "5 risers of about 0.15, full corridor width (x 12.15 to 14.0), y 22.55 to 23.8, plain stone.",
+  "picture": "snags/wings_W05.jpg",
+  "evidence": "stairs_L1_L3.md 5.2; img/MHL1_steps_to_EWL1.jpg",
+  "real": "Five full-width stone steps between plain walls."
+ },
+ {
+  "id": "W06",
+  "area": "West Wing link",
+  "at": [
+   4,
+   24.5,
+   3.6
+  ],
+  "from": [
+   5.6,
+   25.4,
+   5.1
+  ],
+  "to": [
+   3.8,
+   24.5,
+   4.6
+  ],
+  "kind": "walking",
+  "severity": 1,
+  "what": "At principal level the way west from the link to the Nursery corridor is barred: a pale stone beam lies across the opening at about knee height or higher, and a wall end stands in the opening. A walker stops at x 4.2 from the east and x 3.8 from the west.",
+  "should": "At L2 the way west to the Nursery corridor passes level under the west landing.",
+  "picture": "snags/wings_W06.jpg",
+  "evidence": "stairs_L1_L3.md 5.1; img/Link_L2_floor_view_W.jpg",
+  "real": "A level floor runs west through a lined doorway into the Nursery corridor, nothing in the way."
+ },
+ {
+  "id": "W07",
+  "area": "West Wing link",
+  "at": [
+   7,
+   25,
+   6
+  ],
+  "from": [
+   10.6,
+   25.3,
+   7.5
+  ],
+  "to": [
+   4,
+   25,
+   6.9
+  ],
+  "kind": "light",
+  "severity": 1,
+  "what": "The upper part of the link stairwell is almost black. Real daylight comes from the barred window in the north wall and from the wing.",
+  "should": "Bright white and stained plaster, daylight from the north window.",
+  "picture": "snags/wings_W07.jpg",
+  "evidence": "img/Link_walkway_W.jpg; img/Link_L2L3_flight2_W.jpg",
+  "real": "A light, white-plastered stairwell, daylit."
+ },
+ {
+  "id": "W08",
+  "area": "West Wing link",
+  "at": [
+   4.2,
+   24.5,
+   9.6
+  ],
+  "from": [
+   0.5,
+   24.5,
+   8.9
+  ],
+  "to": [
+   6,
+   24.5,
+   7.2
+  ],
+  "kind": "roof",
+  "severity": 1,
+  "what": "From the West Wing top corridor looking down the stair you see open sky, the link roof and its edge: there is no wall or ceiling over the foot of the flight.",
+  "should": "The stair is enclosed: walls both sides, an opening with a timber lintel 2.25 above the landing at x 3.75, wall and ceiling above it.",
+  "picture": "snags/wings_W08.jpg",
+  "evidence": "img/WWL3_corridor_to_stair_E.jpg; img/Link_steps_to_corridor.jpg",
+  "real": "Walls both sides and a ceiling all the way; lintel over the foot of the flight."
+ },
+ {
+  "id": "W09",
+  "area": "West Wing link",
+  "at": [
+   2.8,
+   23.9,
+   7.6
+  ],
+  "from": [
+   4.5,
+   24.6,
+   7.5
+  ],
+  "to": [
+   1.5,
+   24.6,
+   7.6
+  ],
+  "kind": "stair",
+  "severity": 1,
+  "what": "The top flight stands open on its south side behind an iron rail: bare outside stone, a strip of red floor and a dark gap show where the side wall should be.",
+  "should": "Solid plastered walls on both sides for the whole flight, no balusters.",
+  "picture": "snags/wings_W09.jpg",
+  "evidence": "stairs_L1_L3.md 5.1; img/Link_L2L3_flight2_W_near.jpg",
+  "real": "Seven stone risers between two plastered walls."
+ },
+ {
+  "id": "W10",
+  "area": "West Wing link",
+  "at": [
+   8.4,
+   24.9,
+   3.6
+  ],
+  "from": [
+   9.6,
+   24.8,
+   5.1
+  ],
+  "to": [
+   4,
+   24.9,
+   4.8
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "A thin post of wall stands in the middle of the link floor beside the door to the lower stair, and the walkway wall beyond hangs in mid air.",
+  "should": "A partition closes the north side of the lower flight; plain floor passage beside it.",
+  "picture": "snags/wings_W10.jpg",
+  "evidence": "stairs_L1_L3.md 5.2; img/Link_L2_floor_view_W.jpg",
+  "real": "A clean partition with a half-glazed door."
+ },
+ {
+  "id": "W11",
+  "area": "West Wing link",
+  "at": [
+   6.5,
+   24.9,
+   4.4
+  ],
+  "from": [
+   4.2,
+   25.3,
+   5.1
+  ],
+  "to": [
+   9,
+   24.6,
+   5
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "A piece of partition with a jagged lower edge hangs between the link passage and the stair; the hole beside it opens to the floor below, and the floor has patches of a second material.",
+  "should": "Solid partition to the floor on the north side of the lower flight; balustrade on the open side of the upper one.",
+  "picture": "snags/wings_W11.jpg",
+  "evidence": "img/Link_L2L3_flight1_E.jpg",
+  "real": "A mahogany handrail on square white balusters guards the flight; the wall is whole."
+ },
+ {
+  "id": "W12",
+  "area": "West Wing link",
+  "at": [
+   6,
+   24.9,
+   4.4
+  ],
+  "from": [
+   2.6,
+   24.5,
+   5.1
+  ],
+  "to": [
+   5,
+   24.6,
+   4.9
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The link stair balustrades are thin black iron with a black rail.",
+  "should": "Mahogany rail on plain square white balusters.",
+  "picture": "snags/wings_W12.jpg",
+  "evidence": "img/Link_L2L3_flight1_E.jpg; img/Link_walkway_W.jpg",
+  "real": "Red-brown mahogany handrail on square white-painted balusters."
+ },
+ {
+  "id": "W13",
+  "area": "WestWing L1",
+  "at": [
+   -9,
+   24.5,
+   1.6
+  ],
+  "from": [
+   -13,
+   22,
+   2.6
+  ],
+  "to": [
+   -9.2,
+   25,
+   1.6
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "The south-west corner of the West Wing has no outside walls at ground level: the upper floors stand on air and you look into the lower rooms from the lawn.",
+  "should": "Closed ashlar wall down to the ground.",
+  "picture": "snags/wings_W13.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W14",
+  "area": "WW-L1-u01",
+  "at": [
+   -9.2,
+   24.2,
+   1.2
+  ],
+  "from": [
+   -6,
+   24.2,
+   1.6
+  ],
+  "to": [
+   -9.6,
+   24.6,
+   1.2
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "The west end of the lower passage is open to the garden: no end wall, no door, full-height hole on to rubble walls and grass, with the red downpipe hanging in it.",
+  "should": "unknown: end wall or outside door",
+  "picture": "snags/wings_W14.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W15",
+  "area": "WW-L1030",
+  "at": [
+   -8.9,
+   25.6,
+   1.3
+  ],
+  "from": [
+   -4.8,
+   26.4,
+   1.6
+  ],
+  "to": [
+   -9.4,
+   25.6,
+   1.4
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "Hole beside the window in the south-west corner: rubble and daylight show between the door frame and the window; the window frame is much taller than its sash, with a blank plaster panel over it.",
+  "should": "Whole wall, window frame the height of the sash.",
+  "picture": "snags/wings_W15.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W16",
+  "area": "EW-L1001",
+  "at": [
+   22.5,
+   32.9,
+   0.4
+  ],
+  "from": [
+   21,
+   34.6,
+   0.9
+  ],
+  "to": [
+   23.5,
+   32.8,
+   0.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "A panelled door stands in front of the narrow east window: a window rail and shutters show through and beside it, and the door cannot be passed. From outside the window is a black sheet.",
+  "should": "A narrow two-pane-wide sash window, no door.",
+  "same_as": "J1",
+  "picture": "snags/wings_W16.jpg",
+  "evidence": "img/EWL1001_E.jpg; exterior.md section 6; img/ext_east_eastwing.jpg",
+  "real": "A narrow window beside the fireplace pier on the east side of the hall; no door."
+ },
+ {
+  "id": "W17",
+  "area": "EW-L1-u02",
+  "at": [
+   18.6,
+   41.1,
+   0.5
+  ],
+  "from": [
+   20.6,
+   41.1,
+   0.9
+  ],
+  "to": [
+   18.6,
+   41.1,
+   0.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "Porch, west side: a door that opens on to a blank wall.",
+  "should": "unknown",
+  "same_as": "J1",
+  "picture": "snags/wings_W17.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W18",
+  "area": "EW-L1-u02",
+  "at": [
+   21.8,
+   41.1,
+   0.5
+  ],
+  "from": [
+   19.8,
+   41.1,
+   0.9
+  ],
+  "to": [
+   21.8,
+   41.1,
+   0.6
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "Porch, east side: a door that opens on to a blank wall; from outside a black door-shaped sheet shows in the ashlar.",
+  "should": "unknown",
+  "same_as": "J1",
+  "picture": "snags/wings_W18.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W19",
+  "area": "EW-L1-u02",
+  "at": [
+   20.05,
+   42.3,
+   0.5
+  ],
+  "from": [
+   20.1,
+   40.6,
+   0.9
+  ],
+  "to": [
+   20.05,
+   42.4,
+   0.7
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "Two sets of double doors one behind the other at the north entrance, and the inside of the front door is one blank unpanelled sheet.",
+  "should": "One white panelled double front door with rectangular overlight; between hall and porch a pair of half-glazed doors.",
+  "same_as": "J1",
+  "picture": "snags/wings_W19.jpg",
+  "evidence": "img/ext_north_portico_zoom.jpg; img/EWL1001_E.jpg",
+  "real": "The front door is panelled on both faces; the inner pair is half glazed with glass above."
+ },
+ {
+  "id": "W20",
+  "area": "EW-L1001",
+  "at": [
+   20.2,
+   40.1,
+   0.6
+  ],
+  "from": [
+   20.2,
+   36.8,
+   0.9
+  ],
+  "to": [
+   20.2,
+   40.1,
+   0.9
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The inner entrance doors are solid six-panel doors under a plain wall.",
+  "should": "A pair of white half-glazed doors with glazing over.",
+  "picture": "snags/wings_W20.jpg",
+  "evidence": "img/EWL1001_E.jpg",
+  "real": "White half-glazed double doors with a glazed overlight."
+ },
+ {
+  "id": "W21",
+  "area": "EW-L1001",
+  "at": [
+   20.2,
+   36,
+   3.1
+  ],
+  "from": [
+   20.2,
+   33,
+   0.9
+  ],
+  "to": [
+   20.2,
+   39,
+   2.6
+  ],
+  "kind": "truth",
+  "severity": 1,
+  "what": "The Main Hall has a flat plain ceiling and plain walls.",
+  "should": "Shallow groin-vaulted ceiling springing from piers with moulded caps, arches on each wall, pale lilac walls, stone chimneypiece on the south side.",
+  "picture": "snags/wings_W21.jpg",
+  "evidence": "img/EWL1001_E.jpg; img/EWL1001_W.jpg; img/web_int_eastwing_vaulted_hall_steps.jpg",
+  "real": "A vaulted hall with groins, segmental wall arches, moulded pier caps and a carved stone fireplace."
+ },
+ {
+  "id": "W22",
+  "area": "EW-L1001",
+  "at": [
+   17.4,
+   37.8,
+   2
+  ],
+  "from": [
+   20.2,
+   36.8,
+   0.9
+  ],
+  "to": [
+   17.4,
+   37.8,
+   1.4
+  ],
+  "kind": "truth",
+  "severity": 1,
+  "what": "The opening from the hall to the north stair is a plain square hole.",
+  "should": "A segmental arch with moulded surround between piers, seen from the hall.",
+  "picture": "snags/wings_W22.jpg",
+  "evidence": "img/web_int_eastwing_vaulted_hall_steps.jpg; rooms_EW.json",
+  "real": "A wide segmental stone arch with a keystone frames the foot of the stair."
+ },
+ {
+  "id": "W23",
+  "area": "EW-L1001",
+  "at": [
+   17.2,
+   38.9,
+   -0.3
+  ],
+  "from": [
+   18.6,
+   38,
+   0.9
+  ],
+  "to": [
+   17,
+   38.9,
+   -0.3
+  ],
+  "kind": "stair",
+  "severity": 2,
+  "what": "Dark slot at the right-hand foot of the north stair, between the lower steps and the wall.",
+  "should": "Steps run wall to wall.",
+  "picture": "snags/wings_W23.jpg",
+  "evidence": "img/web_int_eastwing_vaulted_hall_steps.jpg",
+  "real": "The bottom steps fill the opening from side to side."
+ },
+ {
+  "id": "W24",
+  "area": "EW-L1002",
+  "at": [
+   25.9,
+   28.6,
+   0.6
+  ],
+  "from": [
+   21.2,
+   28.5,
+   0.9
+  ],
+  "to": [
+   25.9,
+   28.6,
+   0.7
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "Morning Room bay: the garden door is a solid panelled pair, so the middle of the bay is blind.",
+  "should": "White glazed French doors, both leaves glazed nearly to the foot.",
+  "picture": "snags/wings_W24.jpg",
+  "evidence": "img/web_int_eastwing_bay_frenchdoor_and_walledgarden_gate_2026.jpg; img/ext_east_eastwing_bay_door.jpg",
+  "real": "White French doors, glazed, with a glazed light over."
+ },
+ {
+  "id": "W25",
+  "area": "EW-L1002",
+  "at": [
+   19.8,
+   25.4,
+   0.4
+  ],
+  "from": [
+   20,
+   29,
+   0.9
+  ],
+  "to": [
+   19.6,
+   25,
+   0.9
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The chimney breast on the south wall holds a blank white panelled sheet in a doorway-shaped recess, no handle, no architrave.",
+  "should": "A fireplace belongs in the chimney breast: check the scan.",
+  "same_as": "J1",
+  "picture": "snags/wings_W25.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W26",
+  "area": "EW-L1005",
+  "at": [
+   11.6,
+   31.5,
+   0.6
+  ],
+  "from": [
+   13.1,
+   30.9,
+   0.9
+  ],
+  "to": [
+   11.5,
+   31.1,
+   0.9
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "One shutter of the west window is a dead black sheet from floor to ceiling.",
+  "should": "Painted shutter or plain reveal.",
+  "picture": "snags/wings_W26.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W27",
+  "area": "MH-L1004",
+  "at": [
+   13,
+   35,
+   1.2
+  ],
+  "from": [
+   12.8,
+   34.2,
+   0.9
+  ],
+  "to": [
+   12.8,
+   36,
+   1.3
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "The wall under the stair stops short: you look over its raw stone top into the space beyond, and a yellow strip runs round the sloping soffit.",
+  "should": "Wall up to the underside of the stair.",
+  "picture": "snags/wings_W27.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W28",
+  "area": "EW-L1005",
+  "at": [
+   12.6,
+   32.6,
+   2
+  ],
+  "from": [
+   13.2,
+   29.4,
+   0.9
+  ],
+  "to": [
+   12.4,
+   33,
+   1.4
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "The partition to the next room under the stair stops short of the soffit and leaves gaps at the top.",
+  "should": "Wall up to the underside of the stair.",
+  "picture": "snags/wings_W28.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W29",
+  "area": "EW-L1003",
+  "at": [
+   14.6,
+   26.2,
+   0.4
+  ],
+  "from": [
+   15.6,
+   28,
+   0.9
+  ],
+  "to": [
+   14.4,
+   26.3,
+   0.6
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "A very large blank white panelled sheet stands in an opening on the west side of the corridor.",
+  "should": "Open lobby or a real door: check the scan.",
+  "same_as": "J1",
+  "picture": "snags/wings_W29.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W30",
+  "area": "EW-L1003",
+  "at": [
+   16.6,
+   26.5,
+   0.4
+  ],
+  "from": [
+   15.6,
+   29.1,
+   0.9
+  ],
+  "to": [
+   16.5,
+   25.5,
+   0.6
+  ],
+  "kind": "light",
+  "severity": 3,
+  "what": "Orange glow on the corridor wall with no source.",
+  "should": "unknown"
+ },
+ {
+  "id": "W31",
+  "area": "EW-L2001",
+  "at": [
+   18.5,
+   41.5,
+   3.5
+  ],
+  "from": [
+   20.2,
+   40.8,
+   5.1
+  ],
+  "to": [
+   18.4,
+   41.4,
+   3.5
+  ],
+  "kind": "floor",
+  "severity": 1,
+  "what": "Floor boards missing at both sides of the north bay: a dark slot under the skirting beside the window (x 18.4 and x 21.8).",
+  "should": "Boards run right into the bay.",
+  "picture": "snags/wings_W31.jpg",
+  "evidence": "img/plan2_L2_eastwing.png",
+  "real": "The boarded floor fills the bay to the walls."
+ },
+ {
+  "id": "W32",
+  "area": "MH-L2006",
+  "at": [
+   23,
+   24,
+   4.4
+  ],
+  "from": [
+   20.5,
+   24.3,
+   5.1
+  ],
+  "to": [
+   23.5,
+   24,
+   4.6
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "The east window is a dark grey sheet with a shutter board floating in front, and the wall under the sill is missing.",
+  "should": "Narrow sash window, wall below the sill.",
+  "same_as": "J6",
+  "picture": "snags/wings_W32.jpg",
+  "evidence": "img/ext_east_eastwing.jpg",
+  "real": "A narrow sash window shows here on the east front, beside the Main House."
+ },
+ {
+  "id": "W33",
+  "area": "EW-L2-u02",
+  "at": [
+   16.5,
+   37.9,
+   5.6
+  ],
+  "from": [
+   13,
+   37.8,
+   5.1
+  ],
+  "to": [
+   16.5,
+   38,
+   5.6
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "Hard vertical change of colour on the wall over the head of the first flight: half is pale grey, half ochre.",
+  "should": "One ochre plaster finish.",
+  "picture": "snags/wings_W33.jpg",
+  "evidence": "img/EWstair_top_N.jpg; img/web_int_eastwing_stairhall_2026.jpg",
+  "real": "The stair walls are one pale ochre throughout."
+ },
+ {
+  "id": "W34",
+  "area": "EW-L2-u02",
+  "at": [
+   15.5,
+   35.7,
+   6.3
+  ],
+  "from": [
+   15.5,
+   33,
+   5.1
+  ],
+  "to": [
+   15.5,
+   37,
+   5.3
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "The arch at the north end of the gallery corridor is cut in saw-tooth steps and has no moulding on this side.",
+  "should": "Smooth round arch with moulded archivolt and keystone, as the others.",
+  "picture": "snags/wings_W34.jpg",
+  "evidence": "img/EWL2_gallery_corridor_S.jpg; img/EWstair_top_N.jpg",
+  "real": "All the arches of the arcade are smooth and moulded."
+ },
+ {
+  "id": "W35",
+  "area": "EW-L2002",
+  "at": [
+   20,
+   33.2,
+   3.5
+  ],
+  "from": [
+   21.5,
+   33.6,
+   5.1
+  ],
+  "to": [
+   20,
+   33.2,
+   4.4
+  ],
+  "kind": "floor",
+  "severity": 3,
+  "what": "A strip of bright red-brown boards crosses the greyer floor.",
+  "should": "unknown"
+ },
+ {
+  "id": "W36",
+  "area": "EW-L2-u02",
+  "at": [
+   15.5,
+   31,
+   5
+  ],
+  "from": [
+   15.5,
+   34,
+   5.1
+  ],
+  "to": [
+   15.5,
+   24,
+   4.4
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The gallery corridor floor is modelled as grey timber boards.",
+  "should": "Pale stone or grey paving, as the stair head.",
+  "picture": "snags/wings_W36.jpg",
+  "evidence": "img/EWL2_gallery_corridor_S.jpg; img/EWstair_top_N.jpg",
+  "real": "A pale grey floor, laid like the stone stair landings; not brown boards."
+ },
+ {
+  "id": "W37",
+  "area": "WW-L1029",
+  "at": [
+   -8.9,
+   29.7,
+   1.8
+  ],
+  "from": [
+   -6.4,
+   30.5,
+   1.6
+  ],
+  "to": [
+   -9,
+   29.7,
+   1.7
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "The west window is walled up: closed shutters stand right behind the glass and no daylight comes in.",
+  "should": "unknown",
+  "same_as": "J6",
+  "picture": "snags/wings_W37.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W38",
+  "area": "WW-L1027",
+  "at": [
+   -2,
+   43.9,
+   1.2
+  ],
+  "from": [
+   0.8,
+   43.5,
+   1.6
+  ],
+  "to": [
+   -2,
+   43.9,
+   1.2
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "The west window looks on to a shut panelled board behind the glass.",
+  "should": "unknown",
+  "same_as": "J6",
+  "picture": "snags/wings_W38.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W39",
+  "area": "WW-L1026",
+  "at": [
+   -8.9,
+   37.4,
+   1
+  ],
+  "from": [
+   -6,
+   36.6,
+   1.6
+  ],
+  "to": [
+   -9,
+   37.6,
+   1
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "A doorway-shaped recess on the west wall is filled with a blank panelled sheet, no handle, no architrave on one side.",
+  "should": "unknown",
+  "same_as": "J1",
+  "picture": "snags/wings_W39.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W40",
+  "area": "WW-L1023",
+  "at": [
+   -3.1,
+   30.5,
+   1.3
+  ],
+  "from": [
+   0,
+   31,
+   1.6
+  ],
+  "to": [
+   -3,
+   30.5,
+   1.3
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The kitchen range is a flat dark box standing on the floor like a cupboard, with a small white square in it.",
+  "should": "Iron range in a deep arched recess with white tile back, dark chimney beam with copper pans, black lower walls.",
+  "picture": "snags/wings_W40.jpg",
+  "evidence": "img/web_int_kitchen_range_2026.jpg",
+  "real": "A black iron range in a recessed hearth, white tiles behind, a dark panelled surround and black-painted walls."
+ },
+ {
+  "id": "W41",
+  "area": "WW-L1023",
+  "at": [
+   3.7,
+   31,
+   1.8
+  ],
+  "from": [
+   0,
+   28.6,
+   1.6
+  ],
+  "to": [
+   3.7,
+   29,
+   1.7
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "Kitchen windows are low, with white-lined splayed shutters and pale walls to the skirting.",
+  "should": "Tall windows with high heads and dark painted lower walls.",
+  "picture": "snags/wings_W41.jpg",
+  "evidence": "img/web_int_kitchen_windows_and_tunnel_2026.jpg",
+  "real": "Tall sashes set high in thick walls; the lower wall is painted dark."
+ },
+ {
+  "id": "W42",
+  "area": "WW-L1023",
+  "at": [
+   -2.7,
+   35.3,
+   1.2
+  ],
+  "from": [
+   -2.7,
+   33.6,
+   1.6
+  ],
+  "to": [
+   -2.7,
+   35.3,
+   1.2
+  ],
+  "kind": "joinery",
+  "severity": 3,
+  "what": "Kitchen doors mix brown leaves with bright white linings (also at (1.9,24.9) and (-4.1,34.2)).",
+  "should": "unknown"
+ },
+ {
+  "id": "W43",
+  "area": "MY-L2010",
+  "at": [
+   -11.2,
+   34.5,
+   5.2
+  ],
+  "from": [
+   -6,
+   34.4,
+   5.1
+  ],
+  "to": [
+   -11.5,
+   34.6,
+   5
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "The passage from the West Wing to the Middle Yard ends in a hole: open sky, a slate roof and roof timbers show above a low stone beam, with a red floor beyond.",
+  "should": "Closed link passage with walls and ceiling into the yard range.",
+  "picture": "snags/wings_W43.jpg",
+  "evidence": "img/plan2_WWL2.png",
+  "real": "not seen in the captures beyond the wing wall"
+ },
+ {
+  "id": "W44",
+  "area": "MH-ST004",
+  "at": [
+   -1.8,
+   32.7,
+   4.6
+  ],
+  "from": [
+   -2.8,
+   34,
+   5.1
+  ],
+  "to": [
+   -1.6,
+   32.8,
+   4.6
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the door to WW-L2020: a blank panelled sheet with no architrave, floor strip of another colour.",
+  "should": "Panelled door with architrave as the rooms side.",
+  "same_as": "J1",
+  "picture": "snags/wings_W44.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W45",
+  "area": "WW-L2020",
+  "at": [
+   1.4,
+   35.5,
+   4.6
+  ],
+  "from": [
+   0.7,
+   34,
+   5.1
+  ],
+  "to": [
+   1.4,
+   35.5,
+   4.6
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "A framed opening in the north wall is filled with a blank panelled sheet.",
+  "should": "unknown",
+  "same_as": "J1",
+  "picture": "snags/wings_W45.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W46",
+  "area": "WW-L2018",
+  "at": [
+   1.9,
+   25.2,
+   4.6
+  ],
+  "from": [
+   1,
+   27.1,
+   5.1
+  ],
+  "to": [
+   2,
+   25.1,
+   4.6
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Door on the south wall opens on to a second blank panelled sheet a step behind it.",
+  "should": "Single door through the wall.",
+  "same_as": "J1",
+  "picture": "snags/wings_W46.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W47",
+  "area": "WW-L2-u02",
+  "at": [
+   -9.4,
+   32,
+   7
+  ],
+  "from": [
+   -9.1,
+   32.4,
+   5.1
+  ],
+  "to": [
+   -8.8,
+   32.7,
+   6.1
+  ],
+  "kind": "ceiling",
+  "severity": 2,
+  "what": "A sealed slot 0.7 m wide behind the west wall of the Nursery, no door, with a strip of outside stone in its ceiling.",
+  "should": "unknown: part of the wall thickness or a cupboard",
+  "picture": "snags/wings_W47.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W48",
+  "area": "WW-L2024",
+  "at": [
+   -8.8,
+   31,
+   5.2
+  ],
+  "from": [
+   -6.5,
+   31.2,
+   5.1
+  ],
+  "to": [
+   -8.9,
+   30.2,
+   5
+  ],
+  "kind": "window",
+  "severity": 2,
+  "what": "The west window is cut into by a wall: its right-hand architrave and shutters are missing.",
+  "should": "Whole window with architrave both sides.",
+  "picture": "snags/wings_W48.jpg",
+  "evidence": "img/plan2_WWL2.png",
+  "real": "The room has a clear window recess on the west side."
+ },
+ {
+  "id": "W49",
+  "area": "WW-L2018",
+  "at": [
+   1.8,
+   30,
+   5.9
+  ],
+  "from": [
+   0.9,
+   27.1,
+   5.1
+  ],
+  "to": [
+   1.2,
+   30,
+   5.2
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W49.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W50",
+  "area": "WW-L2019",
+  "at": [
+   3,
+   32,
+   5
+  ],
+  "from": [
+   1.3,
+   31.2,
+   5.1
+  ],
+  "to": [
+   3.2,
+   31.6,
+   5
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W50.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W51",
+  "area": "WW-L2020",
+  "at": [
+   -1.7,
+   32.9,
+   6
+  ],
+  "from": [
+   0.7,
+   34,
+   5.1
+  ],
+  "to": [
+   -1.7,
+   33,
+   5.2
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W51.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W52",
+  "area": "WW-L2021",
+  "at": [
+   1,
+   36.3,
+   4.6
+  ],
+  "from": [
+   0.9,
+   39.1,
+   5.1
+  ],
+  "to": [
+   1.2,
+   36.3,
+   4.8
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W52.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W53",
+  "area": "WW-L2023",
+  "at": [
+   -6.5,
+   40.7,
+   5.5
+  ],
+  "from": [
+   -6.5,
+   38,
+   5.1
+  ],
+  "to": [
+   -6.5,
+   40.7,
+   5.2
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W53.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W54",
+  "area": "WW-L2025",
+  "at": [
+   -7.7,
+   28.5,
+   5.9
+  ],
+  "from": [
+   -6.3,
+   25.1,
+   5.1
+  ],
+  "to": [
+   -7,
+   28.5,
+   5.2
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W54.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W55",
+  "area": "WW-L1029",
+  "at": [
+   -6.8,
+   33,
+   1.6
+  ],
+  "from": [
+   -6.8,
+   30.6,
+   1.6
+  ],
+  "to": [
+   -6.8,
+   33,
+   1.4
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W55.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W56",
+  "area": "WW-L1030",
+  "at": [
+   -5.6,
+   25.2,
+   1
+  ],
+  "from": [
+   -6.3,
+   27.2,
+   1.6
+  ],
+  "to": [
+   -6.9,
+   25.2,
+   1.2
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
+  "should": "Even, soft shading.",
+  "picture": "snags/wings_W56.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W57",
+  "area": "WW-L3021",
+  "at": [
+   2.7,
+   35.9,
+   8.2
+  ],
+  "from": [
+   1.5,
+   34,
+   8.9
+  ],
+  "to": [
+   2.7,
+   35.9,
+   8.3
+  ],
+  "kind": "door",
+  "severity": 1,
+  "what": "A double door in the north wall of the bedroom leads nowhere: a rail crosses it at waist height and a window stands in the same opening on the other side.",
+  "should": "unknown",
+  "same_as": "J3",
+  "picture": "snags/wings_W57.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W58",
+  "area": "WW-L3028",
+  "at": [
+   -4.4,
+   33.7,
+   8.3
+  ],
+  "from": [
+   -6.9,
+   35.2,
+   8.9
+  ],
+  "to": [
+   -4.4,
+   33.7,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "The bedroom door shows as a flat grey sheet, dead in light.",
+  "should": "Panelled painted door.",
+  "picture": "snags/wings_W58.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg",
+  "real": "Panelled doors painted cream or white."
+ },
+ {
+  "id": "W59",
+  "area": "WW-L3030",
+  "at": [
+   -3.9,
+   26.5,
+   8.2
+  ],
+  "from": [
+   -7.5,
+   26,
+   8.9
+  ],
+  "to": [
+   -3.9,
+   26.3,
+   8.3
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The east wall of this bedroom is blank.",
+  "should": "White chimneypiece with red-tiled grate and overmantel mirror, and a tall two-door cupboard between it and the door.",
+  "picture": "snags/wings_W59.jpg",
+  "evidence": "img/WWL3_room_E_wall.jpg",
+  "real": "A white fireplace with a red-tiled iron grate, a framed mirror above, then a tall panelled cupboard, then the door."
+ },
+ {
+  "id": "W60",
+  "area": "WW-L3 corridor",
+  "at": [
+   -2.8,
+   31,
+   8.5
+  ],
+  "from": [
+   -2.8,
+   24.5,
+   8.9
+  ],
+  "to": [
+   -2.8,
+   38,
+   8.8
+  ],
+  "kind": "light",
+  "severity": 1,
+  "what": "The whole West Wing top corridor is black, end to end; only the door panels glow.",
+  "should": "Light corridor: windows at its south and north ends and daylight from the stair arm.",
+  "picture": "snags/wings_W60.jpg",
+  "evidence": "img/WWL3_corridor_E.jpg; img/plan2_WWL3.png",
+  "real": "A pale plastered corridor with a big sash window in its south end, full of daylight."
+ },
+ {
+  "id": "W61",
+  "area": "WW-L3027",
+  "at": [
+   -3.66,
+   37.83,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   36.129999999999995,
+   8.9
+  ],
+  "to": [
+   -3.66,
+   37.83,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W61.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W62",
+  "area": "WW-L3022",
+  "at": [
+   -1.7,
+   37.83,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   36.129999999999995,
+   8.9
+  ],
+  "to": [
+   -1.7,
+   37.83,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W62.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W63",
+  "area": "WW-L3-u01",
+  "at": [
+   -2.26,
+   38.38,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   36.68,
+   8.9
+  ],
+  "to": [
+   -2.26,
+   38.38,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W63.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W64",
+  "area": "WW-L3021",
+  "at": [
+   -1.99,
+   33.03,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   31.330000000000002,
+   8.9
+  ],
+  "to": [
+   -1.99,
+   33.03,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W64.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W65",
+  "area": "WW-L3020",
+  "at": [
+   -2.15,
+   29.54,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   27.84,
+   8.9
+  ],
+  "to": [
+   -2.15,
+   29.54,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W65.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W66",
+  "area": "WW-L3019",
+  "at": [
+   -2.15,
+   28.18,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   26.48,
+   8.9
+  ],
+  "to": [
+   -2.15,
+   28.18,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W66.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W67",
+  "area": "WW-L3029",
+  "at": [
+   -4.0,
+   29.24,
+   8.4
+  ],
+  "from": [
+   -2.8,
+   27.54,
+   8.9
+  ],
+  "to": [
+   -4.0,
+   29.24,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W67.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W68",
+  "area": "WW-L3030",
+  "at": [
+   -3.86,
+   24.27,
+   8.4
+  ],
+  "from": [
+   -2,
+   24.4,
+   8.9
+  ],
+  "to": [
+   -3.86,
+   24.27,
+   8.4
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W68.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W69",
+  "area": "WW-L2023",
+  "at": [
+   -3.54,
+   36.83,
+   4.6
+  ],
+  "from": [
+   -2.6,
+   38.43,
+   5.1
+  ],
+  "to": [
+   -3.54,
+   36.83,
+   4.5
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W69.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W70",
+  "area": "WW-L2025",
+  "at": [
+   -3.54,
+   24.5,
+   4.6
+  ],
+  "from": [
+   -2.6,
+   26.1,
+   5.1
+  ],
+  "to": [
+   -3.54,
+   24.5,
+   4.5
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W70.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W71",
+  "area": "WW-L2024",
+  "at": [
+   -3.5,
+   29.5,
+   4.6
+  ],
+  "from": [
+   -2.6,
+   31.1,
+   5.1
+  ],
+  "to": [
+   -3.5,
+   29.5,
+   4.5
+  ],
+  "kind": "door",
+  "severity": 2,
+  "what": "Corridor side of the bedroom door is a flat two-panel sheet set flush in the plaster: no architrave, no handle, no lining, unlike the room side.",
+  "should": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too.",
+  "same_as": "J1",
+  "picture": "snags/wings_W71.jpg",
+  "evidence": "img/WWL3_room_door_view.jpg; img/WWL2_corridor_S.jpg",
+  "real": "A real panelled leaf in a deep lining with a wide moulded architrave on the corridor side too."
+ },
+ {
+  "id": "W72",
+  "area": "WestWing L1",
+  "at": [
+   -6.6,
+   22,
+   3
+  ],
+  "from": [
+   -9.3,
+   20,
+   4.6
+  ],
+  "to": [
+   -6,
+   22.8,
+   2.6
+  ],
+  "kind": "stair",
+  "severity": 1,
+  "what": "The garden steps on the south side float: loose treads hang in the air with nothing under them, over the open hole in the wall, and lead up to a window sill with no door.",
+  "should": "Closed stone steps standing on the ground, if they exist at all.",
+  "picture": "snags/wings_W72.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W73",
+  "area": "WestWing L1",
+  "at": [
+   -9.6,
+   28,
+   2
+  ],
+  "from": [
+   -15,
+   27,
+   6
+  ],
+  "to": [
+   -9,
+   27,
+   2
+  ],
+  "kind": "wall",
+  "severity": 1,
+  "what": "The west front also has no wall at ground level near its south end: a black hole down into the lower rooms between the wing and the yard gable, and the red downpipe ends in the grass clear of the wall.",
+  "should": "Closed ashlar wall, two principal windows with shutters above.",
+  "picture": "snags/wings_W73.jpg",
+  "evidence": "img/ext_west_yard_terrace_westwing.jpg; img/ext_west_westwing_bellcote.jpg",
+  "real": "Ashlar runs down to the hedge and lawn unbroken."
+ },
+ {
+  "id": "W74",
+  "area": "EastWing east front",
+  "at": [
+   23.75,
+   33,
+   0.8
+  ],
+  "from": [
+   26,
+   33.6,
+   1.2
+  ],
+  "to": [
+   23.7,
+   33,
+   1
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "The narrow ground-floor window is a black sheet outside, with only its top panes showing.",
+  "should": "Narrow sash, two panes wide, glazed top to bottom.",
+  "same_as": "J6",
+  "picture": "snags/wings_W74.jpg",
+  "evidence": "exterior.md 6; img/ext_east_eastwing_bay_door.jpg",
+  "real": "A slim white sash window beside the bay."
+ },
+ {
+  "id": "W75",
+  "area": "EastWing east front",
+  "at": [
+   23.8,
+   24.1,
+   4.8
+  ],
+  "from": [
+   26.5,
+   23.2,
+   5.5
+  ],
+  "to": [
+   23.8,
+   24.1,
+   5.3
+  ],
+  "kind": "window",
+  "severity": 1,
+  "what": "The narrow principal window next to the Main House is black in its lower half from outside.",
+  "should": "Narrow sash window, glazed top to bottom.",
+  "same_as": "J6",
+  "picture": "snags/wings_W75.jpg",
+  "evidence": "img/ext_east_eastwing.jpg",
+  "real": "A slim white sash in the angle by the red creeper."
+ },
+ {
+  "id": "W76",
+  "area": "EastWing east front",
+  "at": [
+   23.7,
+   23.4,
+   1.5
+  ],
+  "from": [
+   24.8,
+   23,
+   2.8
+  ],
+  "to": [
+   23.4,
+   23.5,
+   1.4
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "At the join of Main House and East Wing a bare grey strip of unfinished wall shows between the brown render and the ashlar.",
+  "should": "Render meets ashlar directly, with a red downpipe in the angle.",
+  "picture": "snags/wings_W76.jpg",
+  "evidence": "img/ext_east_eastwing.jpg",
+  "real": "The render butts against the ashlar; a red downpipe stands in the corner."
+ },
+ {
+  "id": "W77",
+  "area": "EastWing north door",
+  "at": [
+   18.6,
+   41.9,
+   1.2
+  ],
+  "from": [
+   17,
+   45,
+   1.2
+  ],
+  "to": [
+   18.5,
+   41.5,
+   1.6
+  ],
+  "kind": "wall",
+  "severity": 2,
+  "what": "Black slots stand open between the pilasters and the wall on both sides of the front door.",
+  "should": "Pilasters built against the wall.",
+  "picture": "snags/wings_W77.jpg",
+  "evidence": "img/ext_north_portico_zoom.jpg",
+  "real": "Solid ashlar and pilasters each side of the door, no gaps."
+ },
+ {
+  "id": "W78",
+  "area": "EastWing court",
+  "at": [
+   11.25,
+   29,
+   0.8
+  ],
+  "from": [
+   7.5,
+   33,
+   0.9
+  ],
+  "to": [
+   11.2,
+   29,
+   0.8
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The lower west wall of the East Wing in the inner court is dark brown rubble with coarse mortar, with sharp edges against the ashlar beside it.",
+  "should": "Ashlar like the rest: check the 4K still.",
+  "picture": "snags/wings_W78.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W79",
+  "area": "Link court wall",
+  "at": [
+   7.7,
+   26.3,
+   2.4
+  ],
+  "from": [
+   8,
+   30.5,
+   1.4
+  ],
+  "to": [
+   7.5,
+   26.2,
+   2.6
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The four windows of the link wall have no bars.",
+  "should": "Square-headed sashes behind iron bars.",
+  "picture": "snags/wings_W79.jpg",
+  "evidence": "exterior.md 7; img/ext_court_between_wings_link_north_wall_4k.jpg",
+  "real": "Square-headed windows with bars, two on each floor."
+ },
+ {
+  "id": "W80",
+  "area": "WestWing north front",
+  "at": [
+   -4.8,
+   41.5,
+   1
+  ],
+  "from": [
+   -4,
+   44,
+   3
+  ],
+  "to": [
+   -7,
+   41.4,
+   1.6
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "Ground windows on the north side are plain sashes down to the ground, and the door is a flat white board with thick black and white stripes.",
+  "should": "Three barred windows with sills well above the ground, and a part-glazed white door.",
+  "picture": "snags/wings_W80.jpg",
+  "evidence": "exterior.md 8; img/ext_westwing_court_window.jpg; img/ext_westwing_court_wall.jpg",
+  "real": "Small square windows behind upright iron bars, high above the court."
+ },
+ {
+  "id": "W81",
+  "area": "WW-L2018",
+  "at": [
+   0.2,
+   25,
+   4
+  ],
+  "from": [
+   0.3,
+   26.6,
+   5.1
+  ],
+  "to": [
+   0.2,
+   25.2,
+   4.3
+  ],
+  "kind": "joinery",
+  "severity": 2,
+  "what": "The fireplace has no back: a pale sheet shows behind the grate where the brick should be.",
+  "should": "Closed brick or iron back.",
+  "picture": "snags/wings_W81.jpg",
+  "evidence": "OPEN: still to be compared",
+  "real": "OPEN: still to be compared"
+ },
+ {
+  "id": "W82",
+  "area": "EastWing walls",
+  "at": [
+   24,
+   36,
+   2
+  ],
+  "from": [
+   34,
+   29,
+   1.2
+  ],
+  "to": [
+   25.5,
+   28.6,
+   2
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The East Wing ashlar is strongly green all over.",
+  "should": "Pale grey-buff granite ashlar with grey lichen.",
+  "picture": "snags/wings_W82.jpg",
+  "evidence": "img/ext_east_eastwing.jpg; images/East Field View.jpeg",
+  "real": "Pale grey stone with a warm tint."
+ },
+ {
+  "id": "W83",
+  "area": "EW-L2003",
+  "at": [
+   17.45,
+   32.9,
+   4.6
+  ],
+  "from": [
+   15.4,
+   33.1,
+   5.1
+  ],
+  "to": [
+   17.45,
+   32.9,
+   4.8
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The doorway is modelled 1.5 to 1.7 m wide with a pair of leaves.",
+  "should": "One panelled leaf, opening 0.98 m.",
+  "picture": "snags/wings_W83.jpg",
+  "evidence": "rooms_EW.json EW-L2003 (0.98 wide); img/plan2_L2_eastwing.png",
+  "real": "A single door about 1 m wide."
+ },
+ {
+  "id": "W84",
+  "area": "MH-L2006",
+  "at": [
+   16.65,
+   24.75,
+   4.6
+  ],
+  "from": [
+   15,
+   25.6,
+   5.1
+  ],
+  "to": [
+   16.65,
+   24.75,
+   4.8
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The doorway is modelled 1.5 to 1.7 m wide with a pair of leaves.",
+  "should": "One leaf, opening 1.11 m.",
+  "picture": "snags/wings_W84.jpg",
+  "evidence": "rooms_EW.json MH-L2006 (1.11 wide); img/EWL2_gallery_corridor_S.jpg",
+  "real": "A single door about 1.1 m wide."
+ },
+ {
+  "id": "W85",
+  "area": "EW-L2005",
+  "at": [
+   17.9,
+   25.6,
+   4.6
+  ],
+  "from": [
+   18.4,
+   28,
+   5.1
+  ],
+  "to": [
+   17.9,
+   25.6,
+   4.8
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The doorway is modelled 1.5 to 1.7 m wide with a pair of leaves.",
+  "should": "One leaf, opening 1.02 m.",
+  "picture": "snags/wings_W85.jpg",
+  "evidence": "rooms_EW.json EW-L2005 (1.02 wide); img/plan2_L2_eastwing.png",
+  "real": "A single door about 1 m wide."
+ },
+ {
+  "id": "W86",
+  "area": "EW-L2005",
+  "at": [
+   17.6,
+   25.8,
+   3.5
+  ],
+  "from": [
+   21,
+   27,
+   5.1
+  ],
+  "to": [
+   17.3,
+   26.2,
+   3.6
+  ],
+  "kind": "floor",
+  "severity": 3,
+  "what": "A strip of bright yellow boards from the closet runs into the brown Living Room floor at the door.",
+  "should": "unknown"
+ },
+ {
+  "id": "W87",
+  "area": "EW-L2005",
+  "at": [
+   19.9,
+   25.9,
+   4.6
+  ],
+  "from": [
+   20.4,
+   29.5,
+   5.1
+  ],
+  "to": [
+   19.9,
+   25.9,
+   4.7
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "The Living Room has no chimneypiece and blank grey walls.",
+  "should": "Marble chimneypiece with a tall overmantel mirror on the south wall.",
+  "picture": "snags/wings_W87.jpg",
+  "evidence": "img/web_int_eastwing_bay_rooms_2026.jpg; img/plan2_L2_eastwing.png",
+  "real": "A stone chimneypiece with a carved mirror above, bookshelves either side."
+ },
+ {
+  "id": "W88",
+  "area": "EW-L2001",
+  "at": [
+   20,
+   34,
+   4.5
+  ],
+  "from": [
+   20,
+   38,
+   5.1
+  ],
+  "to": [
+   20,
+   34,
+   4.6
+  ],
+  "kind": "truth",
+  "severity": 2,
+  "what": "Lady Fitzwilliam's Room has a bare chimney-breast recess and no chimneypiece.",
+  "should": "A chimneypiece on the south wall: hearth is on the scan plan.",
+  "picture": "snags/wings_W88.jpg",
+  "evidence": "img/plan2_L2_eastwing.png",
+  "real": "The scan plan shows a dark hearth projecting from the middle of the south wall."
+ },
+ {
+  "id": "W89",
+  "area": "EW-L2-u02",
+  "at": [
+   13.1,
+   26.1,
+   3.5
+  ],
+  "from": [
+   14.2,
+   24.6,
+   5.1
+  ],
+  "to": [
+   10,
+   24.6,
+   5
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "The lobby at the head of the north stair is dim and brown although the stair beside it is flooded with light.",
+  "should": "Light lobby.",
+  "picture": "snags/wings_W89.jpg",
+  "evidence": "img/web_int_eastwing_landing_ceiling.jpg",
+  "real": "A pale lobby full of light from the stair."
+ },
+ {
+  "id": "W90",
+  "area": "EW-L1-u02",
+  "at": [
+   15.6,
+   35.9,
+   0.8
+  ],
+  "from": [
+   14.6,
+   37.9,
+   2.9
+  ],
+  "to": [
+   17.5,
+   37.4,
+   1
+  ],
+  "kind": "light",
+  "severity": 2,
+  "what": "Looking back down the lowest flight of the north stair the hall below is black.",
+  "should": "Light from hall and stair windows.",
+  "picture": "snags/wings_W90.jpg",
+  "evidence": "img/EWL1001_W.jpg; images/Interiors/Northern Stairs.jpeg",
+  "real": "Stair foot and hall are evenly lit."
+ }
+]

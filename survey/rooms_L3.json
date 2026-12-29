@@ -1,0 +1,1799 @@
+[
+ {
+  "code": "MH-L3001",
+  "tour_name": "",
+  "ceiling_h": 3.98,
+  "size_measured": [
+   4.97,
+   6.64
+  ],
+  "faces_model_frame": {
+   "W": 17.97,
+   "E": 22.93,
+   "S": 15.78,
+   "N": 22.42
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 0.96,
+    "pos_from_left": 0.19,
+    "centre_model": {
+     "y": 16.45
+    },
+    "h": 2.2,
+    "leaf": "panelled painted",
+    "note": "S end, to green corridor L3002"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.78,
+    "pos_from_left": 2.37,
+    "centre_model": {
+     "y": 19.16
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "w": 1.36,
+   "pos_from_left": 1.77,
+   "centre_model": {
+    "x": 20.41
+   },
+   "h": null,
+   "material": "dark slate",
+   "style": "plain Victorian surround",
+   "overmantel": "",
+   "tex": "L3_chimneypiece_L3001.jpg",
+   "tex_size_m": [
+    1.79,
+    1.34
+   ]
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "worn pink distemper over gold-green",
+   "colour": "#c9a79a",
+   "tex": "L3_wall_L3001_pink_gold.jpg",
+   "tex_size_m": [
+    2.63,
+    1.14
+   ]
+  },
+  "floor": {
+   "finish": "pale painted boards",
+   "colour": "#b9b0a4",
+   "board_dir": "EW",
+   "tex": "L3_floor_L3001_boards.jpg",
+   "tex_size_m": [
+    1.5,
+    2.2
+   ]
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L3001_N_fireplace.jpg",
+   "L3001_S.jpg",
+   "L3001_W.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1",
+   "ceiling_h: on-page ruler"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3004",
+  "tour_name": "Master Bedroom",
+  "ceiling_h": null,
+  "size_measured": [
+   6.51,
+   6.64
+  ],
+  "faces_model_frame": {
+   "W": 19.08,
+   "E": 25.59,
+   "S": 8.25,
+   "N": 14.89
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.02,
+    "pos_from_left": 2.78,
+    "centre_model": {
+     "y": 11.54
+    },
+    "h": 2.3,
+    "leaf": "double leaf",
+    "note": "to passage L3005"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.43,
+    "pos_from_left": 2.47,
+    "centre_model": {
+     "y": 11.71
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "centre of bow; w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "E",
+    "w": 1.11,
+    "pos_from_left": 0.37,
+    "centre_model": {
+     "y": 13.96
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "NE of bow, on the curve"
+   },
+   {
+    "wall": "E",
+    "w": 1.06,
+    "pos_from_left": 5.16,
+    "centre_model": {
+     "y": 9.2
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "SE of bow, on the curve"
+   }
+  ],
+  "fireplace": {
+   "wall": "S",
+   "w": 1.43,
+   "pos_from_left": 2.66,
+   "centre_model": {
+    "x": 22.21
+   },
+   "h": null,
+   "material": "",
+   "style": "",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": {
+   "drop": null,
+   "projection": null,
+   "style": "dentil",
+   "colour": "#e5e0d5"
+  },
+  "walls": {
+   "finish": "buff and brown patterned old wallpaper, white dado",
+   "colour": "#b9a27c",
+   "tex": null
+  },
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#a08a72",
+   "board_dir": "EW"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3007",
+  "tour_name": "",
+  "ceiling_h": 4.04,
+  "size_measured": [
+   5.3,
+   6.6
+  ],
+  "faces_model_frame": {
+   "W": 17.63,
+   "E": 22.93,
+   "S": 0.77,
+   "N": 7.38
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.11,
+    "pos_from_left": 5.3,
+    "centre_model": {
+     "y": 6.64
+    },
+    "h": 2.2,
+    "leaf": "6-panel painted white",
+    "note": "N end"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.45,
+    "pos_from_left": 2.69,
+    "centre_model": {
+     "y": 3.97
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "S",
+    "w": 1.58,
+    "pos_from_left": 1.56,
+    "centre_model": {
+     "x": 20.58
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "w": 1.34,
+   "pos_from_left": 2.72,
+   "centre_model": {
+    "x": 21.02
+   },
+   "h": 1.59,
+   "material": "carved white and grey, pink marble slips, black cast insert",
+   "style": "classical",
+   "overmantel": "",
+   "tex": "L3_chimneypiece_L3007.jpg",
+   "tex_size_m": [
+    2.0,
+    1.7
+   ]
+  },
+  "skirting": null,
+  "dado": {
+   "h": 0.85
+  },
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "cream paint",
+   "colour": "#d9cbb0",
+   "tex": "L3_wall_L3007_cream.jpg",
+   "tex_size_m": [
+    1.43,
+    2.14
+   ]
+  },
+  "floor": {
+   "finish": "brown-beige carpet",
+   "colour": "#9a7b66",
+   "board_dir": null,
+   "tex": "L3_floor_L3007_carpet.jpg",
+   "tex_size_m": [
+    1.3,
+    1.3
+   ]
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L3007_N.jpg",
+   "L3007_W.jpg",
+   "L3007_S_window.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1",
+   "ceiling_h: on-page ruler"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3009",
+  "tour_name": "",
+  "ceiling_h": 3.43,
+  "size_measured": [
+   3.59,
+   4.95
+  ],
+  "faces_model_frame": {
+   "W": 13.84,
+   "E": 17.43,
+   "S": 0.77,
+   "N": 5.73
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 1.06,
+    "pos_from_left": 1.39,
+    "centre_model": {
+     "x": 15.76
+    },
+    "h": 2.3,
+    "leaf": "6-panel painted white",
+    "note": "to L3008"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "S",
+    "w": 1.67,
+    "pos_from_left": 0.45,
+    "centre_model": {
+     "x": 16.14
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "W",
+   "w": 1.24,
+   "pos_from_left": 2.15,
+   "centre_model": {
+    "y": 3.55
+   },
+   "h": null,
+   "material": "white painted, cream tiles, cast grate",
+   "style": "bracketed Victorian",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": {
+   "h": 0.85
+  },
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "beige-pink paint",
+   "colour": "#c9b39c",
+   "tex": "L3_wall_L3009_beige.jpg",
+   "tex_size_m": [
+    1.1,
+    1.59
+   ]
+  },
+  "floor": {
+   "finish": "white-painted boards",
+   "colour": "#b7b0a6",
+   "board_dir": "NS",
+   "tex": "L3_floor_L3009_white_boards.jpg",
+   "tex_size_m": [
+    1.1,
+    1.0
+   ]
+  },
+  "ceiling": {
+   "colour": "#ddd3c0",
+   "features": "lower than the other rooms on this floor"
+  },
+  "fixed": [],
+  "condition": "mould on the ceiling by the N wall",
+  "img": [
+   "L3009_N.jpg",
+   "L3009_W.jpg",
+   "L3009_S_window.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1",
+   "ceiling_h: on-page ruler"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3010",
+  "tour_name": "",
+  "ceiling_h": 4.07,
+  "size_measured": [
+   6.75,
+   4.92
+  ],
+  "faces_model_frame": {
+   "W": 6.28,
+   "E": 13.03,
+   "S": 0.79,
+   "N": 5.71
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 0.93,
+    "pos_from_left": 5.45,
+    "centre_model": {
+     "x": 12.2
+    },
+    "h": 2.2,
+    "leaf": "6-panel teal",
+    "note": "E end of the N wall"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "S",
+    "w": 1.39,
+    "pos_from_left": 0.46,
+    "centre_model": {
+     "x": 11.87
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "S",
+    "w": 1.62,
+    "pos_from_left": 4.71,
+    "centre_model": {
+     "x": 7.52
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "W",
+   "w": 1.3,
+   "pos_from_left": 1.95,
+   "centre_model": {
+    "y": 3.39
+   },
+   "h": null,
+   "material": "painted timber, badly chipped",
+   "style": "",
+   "overmantel": ""
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#7fc0b0"
+  },
+  "dado": {
+   "h": 0.76
+  },
+  "picture_rail": null,
+  "cornice": {
+   "drop": null,
+   "projection": null,
+   "style": "small plain run",
+   "colour": "#6fb7a6"
+  },
+  "walls": {
+   "finish": "turquoise distemper, peeling to pink",
+   "colour": "#6fb7a6",
+   "tex": "L3_wall_L3010_teal.jpg",
+   "tex_size_m": [
+    5.27,
+    2.88
+   ]
+  },
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#b08a72",
+   "board_dir": "EW",
+   "tex": "L3_floor_L3010_boards.jpg",
+   "tex_size_m": [
+    2.4,
+    1.7
+   ]
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "wash basin",
+    "wall": "N",
+    "from_left": 0.05,
+    "w": 0.5,
+    "h": 0.8,
+    "d": 0.4,
+    "note": "NW corner, by eye"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L3010_N.jpg",
+   "L3010_W.jpg",
+   "L3010_E.jpg",
+   "L3010_S_window.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "W wall about 0.56 further E than modelled once the L3 shift is applied"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1",
+   "ceiling_h: on-page ruler"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L3014",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.8,
+   6.51
+  ],
+  "faces_model_frame": {
+   "W": 0.7,
+   "E": 5.5,
+   "S": 0.76,
+   "N": 7.27
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 0.93,
+    "pos_from_left": 3.5,
+    "centre_model": {
+     "x": 4.66
+    },
+    "h": 2.4,
+    "leaf": "double leaf, brass finger plates",
+    "note": "E end, to corridor L3-u02"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.58,
+    "pos_from_left": 4.12,
+    "centre_model": {
+     "y": 5.66
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "W",
+    "w": 1.48,
+    "pos_from_left": 0.87,
+    "centre_model": {
+     "y": 2.37
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "E",
+   "w": 1.75,
+   "pos_from_left": 2.11,
+   "centre_model": {
+    "y": 4.46
+   },
+   "h": 1.5,
+   "material": "black slate or cast iron, red tiled cheeks, hob grate, stone hearth",
+   "style": "Victorian",
+   "overmantel": "",
+   "tex": "L3_chimneypiece_L3014_slate.jpg",
+   "tex_size_m": [
+    1.88,
+    1.61
+   ]
+  },
+  "skirting": null,
+  "dado": {
+   "h": 0.85
+  },
+  "picture_rail": null,
+  "cornice": {
+   "drop": null,
+   "projection": null,
+   "style": "dentil; underside height not settled (4.05 to 4.5, camera height uncertain)",
+   "colour": "#dcdcd0"
+  },
+  "walls": {
+   "finish": "pale grey-green paint",
+   "colour": "#b9c4b5",
+   "tex": "L3_wall_L3014_greygreen.jpg",
+   "tex_size_m": [
+    2.55,
+    2.41
+   ]
+  },
+  "floor": {
+   "finish": "boards, dark-stained border",
+   "colour": "#6d4a42",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L3014_N.jpg",
+   "L3014_E.jpg",
+   "L3014_S.jpg",
+   "L3014_W.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "E wall about 0.54 further W than modelled once the L3 shift is applied"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L3015",
+  "tour_name": "Lady Juliets Bedroom",
+  "ceiling_h": 4.11,
+  "size_measured": [
+   5.78,
+   6.66
+  ],
+  "faces_model_frame": {
+   "W": -1.98,
+   "E": 3.81,
+   "S": 8.19,
+   "N": 14.85
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 1.02,
+    "pos_from_left": 2.8,
+    "centre_model": {
+     "y": 11.54
+    },
+    "h": 2.3,
+    "leaf": "double, panelled",
+    "note": "centre, to corridor L3-u02"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.45,
+    "pos_from_left": 2.65,
+    "centre_model": {
+     "y": 11.57
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4 curved sash",
+    "shutters": true,
+    "arch": false,
+    "note": "centre of bow"
+   },
+   {
+    "wall": "W",
+    "w": 1.3,
+    "pos_from_left": 5.3,
+    "centre_model": {
+     "y": 14.15
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4 curved sash",
+    "shutters": true,
+    "arch": false,
+    "note": "NW of bow, on the curve"
+   },
+   {
+    "wall": "W",
+    "w": 1.3,
+    "pos_from_left": 0.11,
+    "centre_model": {
+     "y": 8.95
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4 curved sash",
+    "shutters": true,
+    "arch": false,
+    "note": "SW of bow, on the curve"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "w": 1.49,
+   "pos_from_left": 2.83,
+   "centre_model": {
+    "x": 1.59
+   },
+   "h": null,
+   "material": "white painted, cream tiles, cast grate",
+   "style": "bracketed Victorian",
+   "overmantel": "patch of old striped wallpaper"
+  },
+  "skirting": null,
+  "dado": {
+   "h": 0.85
+  },
+  "picture_rail": null,
+  "cornice": {
+   "drop": null,
+   "projection": null,
+   "style": "rope moulding",
+   "colour": "#d8d8c4"
+  },
+  "walls": {
+   "finish": "pale green paint",
+   "colour": "#b9cdb8",
+   "tex": "L3_wall_L3015_green.jpg",
+   "tex_size_m": [
+    2.43,
+    2.28
+   ]
+  },
+  "floor": {
+   "finish": "bare boards",
+   "colour": "#9c8478",
+   "board_dir": "EW",
+   "tex": "L3_floor_L3015_boards.jpg",
+   "tex_size_m": [
+    2.2,
+    1.2
+   ]
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "brick exposed low on the S wall",
+  "img": [
+   "L3015_N_fireplace.jpg",
+   "L3015_E.jpg",
+   "L3015_S.jpg",
+   "L3015_W_window.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1",
+   "ceiling_h: on-page ruler"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3017",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   7.14,
+   3.86
+  ],
+  "faces_model_frame": {
+   "W": 0.66,
+   "E": 7.81,
+   "S": 18.54,
+   "N": 22.4
+  },
+  "doors": [
+   {
+    "wall": "S",
+    "w": 0.93,
+    "pos_from_left": 2.59,
+    "centre_model": {
+     "x": 4.76
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to lobby L3-u01"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.67,
+    "pos_from_left": 1.45,
+    "centre_model": {
+     "y": 20.82
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "w": 1.12,
+   "pos_from_left": 1.21,
+   "centre_model": {
+    "x": 2.43
+   },
+   "h": null,
+   "material": "white",
+   "style": "",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "orange-yellow paint, panels of rose-trellis wallpaper, white dado zone",
+   "colour": "#c98d3c",
+   "tex": null
+  },
+  "floor": {
+   "finish": "boards",
+   "colour": "#8d7c6e",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "loose doors stacked against the N wall",
+  "img": [
+   "L3017_N.jpg"
+  ],
+  "unsure": [
+   {
+    "what": "chimneypiece and lower N wall",
+    "where": "N wall",
+    "why": "hidden behind stacked doors"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3-u01",
+  "tour_name": "lobby",
+  "ceiling_h": null,
+  "size_measured": [
+   2.47,
+   1.84
+  ],
+  "faces_model_frame": {
+   "W": 5.31,
+   "E": 7.79,
+   "S": 15.74,
+   "N": 17.58
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "white paint",
+   "colour": "#d9d6cc",
+   "tex": null
+  },
+  "floor": {
+   "finish": "boards",
+   "colour": "#7b6a60",
+   "board_dir": "EW"
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "Chinese-fret overlights over the doors",
+    "wall": "N",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "seen, not measured"
+   },
+   {
+    "what": "fitted cupboard",
+    "wall": null,
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "seen, not measured"
+   }
+  ],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3016",
+  "tour_name": "bathroom",
+  "ceiling_h": null,
+  "size_measured": [
+   3.25,
+   2.65
+  ],
+  "faces_model_frame": {
+   "W": 0.66,
+   "E": 3.92,
+   "S": 15.76,
+   "N": 18.41
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "W",
+    "w": 1.56,
+    "pos_from_left": 0.76,
+    "centre_model": {
+     "y": 17.3
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "green bath and basin",
+    "wall": "N",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "walls, ceiling, joinery",
+    "where": "whole room",
+    "why": "seen only from above"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "plan_only",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3-u02",
+  "tour_name": "corridor",
+  "ceiling_h": null,
+  "size_measured": [
+   1.49,
+   6.58
+  ],
+  "faces_model_frame": {
+   "W": 4.01,
+   "E": 5.5,
+   "S": 8.25,
+   "N": 14.83
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 1.3,
+    "pos_from_left": 0.19,
+    "centre_model": {
+     "y": 14.0
+    },
+    "h": null,
+    "leaf": "arch",
+    "note": "gallery arch W3, open balcony: stairs file"
+   },
+   {
+    "wall": "E",
+    "w": 1.26,
+    "pos_from_left": 2.67,
+    "centre_model": {
+     "y": 11.53
+    },
+    "h": null,
+    "leaf": "arch",
+    "note": "gallery arch W2, open balcony"
+   },
+   {
+    "wall": "E",
+    "w": 1.24,
+    "pos_from_left": 5.1,
+    "centre_model": {
+     "y": 9.11
+    },
+    "h": null,
+    "leaf": "arch",
+    "note": "gallery arch W1, walk through"
+   },
+   {
+    "wall": "W",
+    "w": 1.02,
+    "pos_from_left": 2.78,
+    "centre_model": {
+     "y": 11.54
+    },
+    "h": 2.3,
+    "leaf": "double",
+    "note": "to Lady Juliets Bedroom"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "ochre mottled old wallpaper, dado",
+   "colour": "#b98a4a",
+   "tex": null
+  },
+  "floor": {
+   "finish": "boards",
+   "colour": "#8a5f45",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3005",
+  "tour_name": "passage",
+  "ceiling_h": null,
+  "size_measured": [
+   4.61,
+   1.47
+  ],
+  "faces_model_frame": {
+   "W": 13.59,
+   "E": 18.21,
+   "S": 10.79,
+   "N": 12.26
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 1.02,
+    "pos_from_left": 0.2,
+    "centre_model": {
+     "y": 11.54
+    },
+    "h": 2.3,
+    "leaf": "double leaf",
+    "note": "to L3004"
+   },
+   {
+    "wall": "W",
+    "w": 1.08,
+    "pos_from_left": 0.15,
+    "centre_model": {
+     "y": 11.48
+    },
+    "h": null,
+    "leaf": "door in gallery arch E2",
+    "note": ""
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": {
+   "drop": null,
+   "projection": null,
+   "style": "small dentil",
+   "colour": "#d8d2c4"
+  },
+  "walls": {
+   "finish": "grey-cream paint, peeling",
+   "colour": "#b8b2a4",
+   "tex": null
+  },
+  "floor": {
+   "finish": "boards, dark borders",
+   "colour": "#8b8f98",
+   "board_dir": "EW"
+  },
+  "ceiling": {
+   "colour": "#d0c4a6",
+   "features": "small rose"
+  },
+  "fixed": [
+   {
+    "what": "semicircular fanlight high up, borrowed light",
+    "wall": "S",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "the model's intwindow-63 is this: a fanlight only, not a full window"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L3-u03_passage_E.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3006",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   4.18,
+   2.32
+  ],
+  "faces_model_frame": {
+   "W": 14.1,
+   "E": 18.28,
+   "S": 8.27,
+   "N": 10.59
+  },
+  "doors": [
+   {
+    "wall": "S",
+    "w": 0.78,
+    "pos_from_left": 0.97,
+    "centre_model": {
+     "x": 16.92
+    },
+    "h": null,
+    "leaf": "",
+    "note": "towards L3007"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "full of stored goods",
+  "img": [],
+  "unsure": [
+   {
+    "what": "lower walls and floor",
+    "where": "whole room",
+    "why": "stored goods"
+   }
+  ],
+  "diff_from_model": [
+   "E end 0.53 further W than modelled after the L3 shift"
+  ],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L3008",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   3.72,
+   1.41
+  ],
+  "faces_model_frame": {
+   "W": 13.69,
+   "E": 17.41,
+   "S": 5.93,
+   "N": 7.34
+  },
+  "doors": [
+   {
+    "wall": "S",
+    "w": 1.06,
+    "pos_from_left": 1.12,
+    "centre_model": {
+     "x": 15.76
+    },
+    "h": 2.3,
+    "leaf": "6-panel painted white",
+    "note": "to L3009"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "brown carpet or lino",
+   "colour": "#7a4a2e",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "meter cupboard",
+    "wall": null,
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": ""
+   }
+  ],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3003",
+  "tour_name": "bathroom",
+  "ceiling_h": null,
+  "size_measured": [
+   1.86,
+   2.45
+  ],
+  "faces_model_frame": {
+   "W": 14.21,
+   "E": 16.07,
+   "S": 12.48,
+   "N": 14.93
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "small-rose wallpaper",
+   "colour": "#c9b3a8",
+   "tex": null
+  },
+  "floor": {
+   "finish": "orange lino",
+   "colour": "#b9771c",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "bath, along the N wall",
+    "wall": "N",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [
+   "ends at x 16.1 on the scan"
+  ],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L3001B",
+  "tour_name": "closet",
+  "ceiling_h": null,
+  "size_measured": [
+   2.55,
+   2.5
+  ],
+  "faces_model_frame": {
+   "W": 16.29,
+   "E": 18.84,
+   "S": 12.48,
+   "N": 14.98
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "pink",
+   "colour": "#a9848a",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [],
+  "unsure": [
+   {
+    "what": "walls, joinery, ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3-u04",
+  "tour_name": "WC and lobby",
+  "ceiling_h": null,
+  "size_measured": [
+   2.81,
+   1.61
+  ],
+  "faces_model_frame": {
+   "W": 14.67,
+   "E": 17.48,
+   "S": 17.28,
+   "N": 18.9
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "herringbone parquet, two small cubicles",
+   "colour": "#a58a6a",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "everything above the floor",
+    "where": "whole space",
+    "why": "seen only from above"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "plan_only",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3013",
+  "tour_name": "bathroom",
+  "ceiling_h": null,
+  "size_measured": [
+   2.64,
+   1.48
+  ],
+  "faces_model_frame": {
+   "W": 6.24,
+   "E": 8.88,
+   "S": 5.89,
+   "N": 7.38
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "bath",
+    "wall": "S",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "walls, joinery, ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3002",
+  "tour_name": "green corridor",
+  "ceiling_h": null,
+  "size_measured": [
+   9.17,
+   1.34
+  ],
+  "faces_model_frame": {
+   "W": 8.33,
+   "E": 17.5,
+   "S": 15.78,
+   "N": 17.12
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "green paint, white dado rails",
+   "colour": "#a9c2ad",
+   "tex": null
+  },
+  "floor": {
+   "finish": "red carpet, dark board borders",
+   "colour": "#6e2f22",
+   "board_dir": "EW"
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "door to the back stair, parquet lobby beyond",
+    "wall": "N",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": ""
+   }
+  ],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-L3018",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   2.73,
+   5.19
+  ],
+  "faces_model_frame": {
+   "W": 8.75,
+   "E": 11.49,
+   "S": 17.26,
+   "N": 22.46
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "N",
+    "w": 1.9,
+    "pos_from_left": 0.28,
+    "centre_model": {
+     "x": 9.98
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#a08878",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [
+   "W wall 0.72 further E than modelled after the shift"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L3019",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   2.42,
+   5.16
+  ],
+  "faces_model_frame": {
+   "W": 11.83,
+   "E": 14.25,
+   "S": 17.3,
+   "N": 22.46
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "N",
+    "w": 2.05,
+    "pos_from_left": 0.19,
+    "centre_model": {
+     "x": 13.04
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "high window; w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#8d8070",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stored goods",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "MH-ST03",
+  "tour_name": "stair gallery",
+  "ceiling_h": 5.13,
+  "size_measured": [
+   7.1,
+   6.51
+  ],
+  "faces_model_frame": {
+   "W": 6.29,
+   "E": 13.39,
+   "S": 8.29,
+   "N": 14.8
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "yellow paint",
+   "colour": "#d6b765",
+   "tex": null
+  },
+  "floor": {
+   "finish": "wide painted boards, grey-brown",
+   "colour": "#9d8c7f",
+   "board_dir": "along each strip"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L3_gallery_N_wall.jpg",
+   "L3_gallery_E_wall.jpg",
+   "L3_gallery_S_wall.jpg",
+   "L3_gallery_W_wall.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1",
+   "ceiling_h: computed to the flat ring; see stairs_L1_L3.md sections 1-3"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ }
+]

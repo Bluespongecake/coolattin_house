@@ -1,0 +1,366 @@
+[
+ {
+  "floor": 2,
+  "c": [
+   9.808,
+   11.537
+  ],
+  "action": "move",
+  "to": {
+   "hall_box": [
+    6.276,
+    8.285,
+    13.341,
+    14.79
+   ],
+   "note": "one box for L2 and L3, fitted to the MH-ST03 wall faces in plan3.json"
+  },
+  "source": "plan3.json as moved by CORE update 3; rooms_L2.json gives 6.24, 8.25, 13.45, 14.86"
+ },
+ {
+  "floor": 2,
+  "c": [
+   6.276,
+   11.55
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.0,
+   "h": 2.0,
+   "wall": "W",
+   "type": "doorcase with fret frieze"
+  },
+  "source": "rooms_L2.json; head lowered to clear flight 2, estimated"
+ },
+ {
+  "floor": 2,
+  "c": [
+   13.341,
+   11.55
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.1,
+   "h": 2.3,
+   "wall": "E",
+   "type": "doorcase with fret frieze"
+  },
+  "source": "rooms_L2.json"
+ },
+ {
+  "floor": 2,
+  "c": [
+   12.15,
+   8.285
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.1,
+   "h": 2.3,
+   "wall": "S",
+   "type": "doorcase with fret frieze"
+  },
+  "source": "rooms_L2.json"
+ },
+ {
+  "floor": 2,
+  "c": [
+   7.1,
+   14.79
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.95,
+   "h": 2.15,
+   "wall": "N",
+   "type": "doorcase with fret frieze"
+  },
+  "source": "rooms_L2.json"
+ },
+ {
+  "floor": 2,
+  "c": [
+   12.75,
+   14.79
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.05,
+   "h": 2.36,
+   "wall": "N",
+   "type": "six-panel door in a round-headed recess, blind white tympanum"
+  },
+  "source": "rooms_L2.json"
+ },
+ {
+  "floor": 2,
+  "c": [
+   9.9,
+   14.79
+  ],
+  "action": "retype",
+  "to": {
+   "kind": "fire",
+   "w": 1.04,
+   "h": 1.02,
+   "note": "faces the hall, not MH-L2015"
+  },
+  "source": "img/L2_hall_N_wall.jpg; rooms_L2.json"
+ },
+ {
+  "floor": 3,
+  "c": [
+   6.276,
+   9.113
+  ],
+  "action": "retype",
+  "to": {
+   "id": "W1",
+   "type": "open doorway",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "img/web_int_* gallery views; stairs_L1_L3.md"
+ },
+ {
+  "floor": 3,
+  "c": [
+   6.276,
+   11.522
+  ],
+  "action": "retype",
+  "to": {
+   "id": "W2",
+   "type": "open balcony arch",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "solid"
+  },
+  "source": "owner's family_level_stairwell_detail.jpeg"
+ },
+ {
+  "floor": 3,
+  "c": [
+   6.276,
+   13.976
+  ],
+  "action": "retype",
+  "to": {
+   "id": "W3",
+   "type": "open balcony arch",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "img/web_int_family_gallery*"
+ },
+ {
+  "floor": 3,
+  "c": [
+   7.266,
+   8.285
+  ],
+  "action": "retype",
+  "to": {
+   "id": "S1",
+   "type": "real door",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "owner's gallery photos"
+ },
+ {
+  "floor": 3,
+  "c": [
+   9.813,
+   8.285
+  ],
+  "action": "close",
+  "to": {
+   "id": "S2",
+   "type": "blind panel, fanlight above",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "solid"
+  },
+  "source": "owner's own example of a fan window over a blind panel"
+ },
+ {
+  "floor": 3,
+  "c": [
+   12.472,
+   8.285
+  ],
+  "action": "retype",
+  "to": {
+   "id": "S3",
+   "type": "open doorway",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "solid"
+  },
+  "source": "owner's gallery photos"
+ },
+ {
+  "floor": 3,
+  "c": [
+   13.341,
+   9.271
+  ],
+  "action": "close",
+  "to": {
+   "id": "E1",
+   "type": "blind panel, fanlight above",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "owner's gallery photos"
+ },
+ {
+  "floor": 3,
+  "c": [
+   13.341,
+   11.506
+  ],
+  "action": "retype",
+  "to": {
+   "id": "E2",
+   "type": "open doorway",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "owner's gallery photos"
+ },
+ {
+  "floor": 3,
+  "c": [
+   13.341,
+   13.882
+  ],
+  "action": "close",
+  "to": {
+   "id": "E3",
+   "type": "blind panel, fanlight above",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "owner's gallery photos"
+ },
+ {
+  "floor": 3,
+  "c": [
+   7.25,
+   14.79
+  ],
+  "action": "close",
+  "to": {
+   "id": "N1",
+   "type": "blind panel, fanlight above",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "ring"
+  },
+  "source": "img/L3_gallery_N_wall.jpg; web_int_fireplace_swag_and_L3_gallery_2026.jpg"
+ },
+ {
+  "floor": 3,
+  "c": [
+   9.813,
+   14.79
+  ],
+  "action": "close",
+  "to": {
+   "id": "N2",
+   "type": "blind panel, fanlight above",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "solid"
+  },
+  "source": "img/L3_gallery_N_wall.jpg"
+ },
+ {
+  "floor": 3,
+  "c": [
+   12.454,
+   14.79
+  ],
+  "action": "retype",
+  "to": {
+   "id": "N3",
+   "type": "open doorway",
+   "w": 1.274,
+   "springing": 2.255,
+   "hub": "solid"
+  },
+  "source": "owner's gallery photos"
+ },
+ {
+  "floor": 2,
+  "c": [
+   13.9,
+   27.735
+  ],
+  "action": "retype",
+  "to": {
+   "type": "open arch with stone vase balustrade",
+   "w": 2.11
+  },
+  "source": "stairs_L1_L3.md 5.4; web_int_eastwing_stair*"
+ },
+ {
+  "floor": 2,
+  "c": [
+   13.9,
+   31.045
+  ],
+  "action": "retype",
+  "to": {
+   "type": "open arch with stone vase balustrade",
+   "w": 2.11
+  },
+  "source": "stairs_L1_L3.md 5.4; web_int_eastwing_stair*"
+ },
+ {
+  "floor": 2,
+  "c": [
+   13.9,
+   34.425
+  ],
+  "action": "retype",
+  "to": {
+   "type": "open arch with stone vase balustrade",
+   "w": 2.11
+  },
+  "source": "stairs_L1_L3.md 5.4; web_int_eastwing_stair*"
+ },
+ {
+  "floor": 2,
+  "c": [
+   15.59,
+   36.31
+  ],
+  "action": "retype",
+  "to": {
+   "type": "open arch with balustrade over flight 1",
+   "w": 1.91
+  },
+  "source": "plan only: assumed, see unsure_stairhall.json"
+ },
+ {
+  "floor": 2,
+  "c": [
+   13.0,
+   31.0
+  ],
+  "action": "close",
+  "to": {
+   "note": "the cross lintels the old model put over the straight run are removed: flights 2 and 3 run in one line"
+  },
+  "source": "stairs_L1_L3.md 5.4"
+ }
+]

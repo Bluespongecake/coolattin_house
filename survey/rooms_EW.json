@@ -1,0 +1,997 @@
+[
+ {
+  "code": "EW-L2001",
+  "tour_name": "Lady Fitzwilliams Room",
+  "ceiling_h": null,
+  "size_measured": [
+   5.5,
+   7.16
+  ],
+  "faces_model_frame": {
+   "W": 17.57,
+   "E": 23.08,
+   "S": 35.02,
+   "N": 42.18
+  },
+  "doors": [
+   {
+    "wall": "S",
+    "w": 1.12,
+    "pos_from_left": 4.28,
+    "centre_model": {
+     "x": 18.24
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to lobby L2003"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.8,
+    "pos_from_left": 3.45,
+    "centre_model": {
+     "y": 37.83
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "N",
+    "w": 1.75,
+    "pos_from_left": 1.84,
+    "centre_model": {
+     "x": 20.29
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "centre of canted bay"
+   }
+  ],
+  "fireplace": {
+   "wall": "S",
+   "w": 1.49,
+   "pos_from_left": 2.18,
+   "centre_model": {
+    "x": 20.16
+   },
+   "h": null,
+   "material": "",
+   "style": "",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "pine boards",
+   "colour": "#b07f63",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [
+   "S wall at y 35.0, model box 33.9",
+   "two more windows, on the NE and NW cants"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "EW-L2005",
+  "tour_name": "Living Room",
+  "ceiling_h": null,
+  "size_measured": [
+   8.09,
+   6.08
+  ],
+  "faces_model_frame": {
+   "W": 17.28,
+   "E": 25.37,
+   "S": 25.77,
+   "N": 31.85
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 1.06,
+    "pos_from_left": 0.32,
+    "centre_model": {
+     "x": 18.12
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to lobby L2003"
+   },
+   {
+    "wall": "S",
+    "w": 1.02,
+    "pos_from_left": 6.75,
+    "centre_model": {
+     "x": 18.1
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to L2006"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.45,
+    "pos_from_left": 2.37,
+    "centre_model": {
+     "y": 28.75
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "centre of canted bay"
+   }
+  ],
+  "fireplace": {
+   "wall": "S",
+   "w": 1.66,
+   "pos_from_left": 4.11,
+   "centre_model": {
+    "x": 20.43
+   },
+   "h": null,
+   "material": "",
+   "style": "",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "white paint, enriched dado rail",
+   "colour": "#dcdad4",
+   "tex": null
+  },
+  "floor": {
+   "finish": "boards",
+   "colour": "#a07e6c",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [
+   "a second N door near the E end, to L2002",
+   "windows on both cants of the bay"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "EW-L2002",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   3.4,
+   2.17
+  ],
+  "faces_model_frame": {
+   "W": 19.73,
+   "E": 23.14,
+   "S": 32.52,
+   "N": 34.69
+  },
+  "doors": [],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.3,
+    "pos_from_left": 0.63,
+    "centre_model": {
+     "y": 33.41
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "bare plaster and brick",
+   "colour": "#c9bcb0",
+   "tex": null
+  },
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "stripped to brick, floor up; blue floral wallpaper left at the top",
+  "img": [],
+  "unsure": [],
+  "diff_from_model": [],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "EW-L2003",
+  "tour_name": "lobby",
+  "ceiling_h": null,
+  "size_measured": [
+   2.32,
+   1.82
+  ],
+  "faces_model_frame": {
+   "W": 17.28,
+   "E": 19.6,
+   "S": 32.48,
+   "N": 34.3
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 0.98,
+    "pos_from_left": 0.46,
+    "centre_model": {
+     "y": 33.44
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to gallery corridor"
+   },
+   {
+    "wall": "N",
+    "w": 1.12,
+    "pos_from_left": 0.41,
+    "centre_model": {
+     "x": 18.24
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to Lady Fitzwilliams Room"
+   },
+   {
+    "wall": "S",
+    "w": 1.06,
+    "pos_from_left": 0.95,
+    "centre_model": {
+     "x": 18.12
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to Living Room"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "EW-L2-u02",
+  "tour_name": "gallery corridor",
+  "ceiling_h": null,
+  "size_measured": [
+   2.05,
+   12.7
+  ],
+  "faces_model_frame": {
+   "W": 14.65,
+   "E": 16.7,
+   "S": 23.36,
+   "N": 36.06
+  },
+  "doors": [
+   {
+    "wall": "E",
+    "w": 1.11,
+    "pos_from_left": 10.63,
+    "centre_model": {
+     "y": 24.88
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to L2006"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "cream plaster, worn",
+   "colour": "#d3c7ac",
+   "tex": null
+  },
+  "floor": {
+   "finish": "painted boards, grey",
+   "colour": "#8d8f90",
+   "board_dir": "NS"
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "three keystoned arches with white stone balustrades to the stair",
+    "wall": "W",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "y 26.9-29.15, 30.25-32.4, 33.55-35.7"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "EWL2_gallery_corridor_S.jpg",
+   "EWstair_top_N.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "length 12.70 (y 23.36-36.06); model 11.43"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L2006",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   5.93,
+   2.08
+  ],
+  "faces_model_frame": {
+   "W": 16.77,
+   "E": 22.71,
+   "S": 23.37,
+   "N": 25.45
+  },
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.11,
+    "pos_from_left": 0.95,
+    "centre_model": {
+     "y": 24.88
+    },
+    "h": null,
+    "leaf": "",
+    "note": ""
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.02,
+    "pos_from_left": 0.76,
+    "centre_model": {
+     "y": 24.18
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "yellow-varnished boards",
+   "colour": "#c28a2b",
+   "board_dir": "EW"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "EW-L1001",
+  "tour_name": "Main Hall",
+  "ceiling_h": null,
+  "size_measured": [
+   5.54,
+   8.16
+  ],
+  "faces_model_frame": {
+   "W": 17.63,
+   "E": 23.17,
+   "S": 32.53,
+   "N": 40.69
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 1.67,
+    "pos_from_left": 1.92,
+    "centre_model": {
+     "x": 20.38
+    },
+    "h": null,
+    "leaf": "double",
+    "note": "to porch and front door"
+   },
+   {
+    "wall": "W",
+    "w": 2.23,
+    "pos_from_left": 4.23,
+    "centre_model": {
+     "y": 37.87
+    },
+    "h": null,
+    "leaf": "open segmental arch",
+    "note": "foot of the north stair"
+   },
+   {
+    "wall": "W",
+    "w": 1.15,
+    "pos_from_left": 0.3,
+    "centre_model": {
+     "y": 33.4
+    },
+    "h": null,
+    "leaf": "panelled white",
+    "note": "to corridor"
+   },
+   {
+    "wall": "S",
+    "w": 0.93,
+    "pos_from_left": 4.15,
+    "centre_model": {
+     "x": 18.56
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to Morning Room"
+   },
+   {
+    "wall": "S",
+    "w": 0.84,
+    "pos_from_left": 0.46,
+    "centre_model": {
+     "x": 22.29
+    },
+    "h": null,
+    "leaf": "",
+    "note": "cupboard"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.48,
+    "pos_from_left": 2.08,
+    "centre_model": {
+     "y": 37.87
+    },
+    "sill": null,
+    "head": null,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "panelled apron; w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   },
+   {
+    "wall": "E",
+    "w": 0.78,
+    "pos_from_left": 6.9,
+    "centre_model": {
+     "y": 33.4
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": true,
+    "arch": false,
+    "note": "w is the inside splay of the reveal; the sash is narrower. Sill and head not measured"
+   }
+  ],
+  "fireplace": {
+   "wall": "S",
+   "w": 2.32,
+   "pos_from_left": 1.58,
+   "centre_model": {
+    "x": 20.43
+   },
+   "h": null,
+   "material": "stone or painted",
+   "style": "deep classical: gadrooned frieze, dentils, carved brackets",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "pale lilac-white paint",
+   "colour": "#cfc6c2",
+   "tex": null
+  },
+  "floor": {
+   "finish": "stone flags",
+   "colour": "#8f857b",
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#cfc9bd",
+   "features": "groin vaults on pilasters, transverse arch, moulded cornice"
+  },
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "EWL1001_E.jpg",
+   "EWL1001_W.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "about 0.6 further N than modelled"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "EW-L1002",
+  "tour_name": "Morning Room",
+  "ceiling_h": null,
+  "size_measured": [
+   8.02,
+   5.99
+  ],
+  "faces_model_frame": {
+   "W": 17.35,
+   "E": 25.37,
+   "S": 25.74,
+   "N": 31.73
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 0.93,
+    "pos_from_left": 0.74,
+    "centre_model": {
+     "x": 18.56
+    },
+    "h": null,
+    "leaf": "",
+    "note": "to Main Hall"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "w": 1.48,
+    "pos_from_left": 2.26,
+    "centre_model": {
+     "y": 28.73
+    },
+    "sill": null,
+    "head": null,
+    "panes": null,
+    "shutters": null,
+    "arch": false,
+    "note": "centre of canted bay"
+   }
+  ],
+  "fireplace": {
+   "wall": "S",
+   "w": 2.05,
+   "pos_from_left": 3.96,
+   "centre_model": {
+    "x": 20.38
+   },
+   "h": null,
+   "material": "",
+   "style": "",
+   "overmantel": ""
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "boards",
+   "colour": "#a08c80",
+   "board_dir": "EW"
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "EW-L1003",
+  "tour_name": "corridor",
+  "ceiling_h": null,
+  "size_measured": [
+   2.05,
+   11.24
+  ],
+  "faces_model_frame": {
+   "W": 14.69,
+   "E": 16.74,
+   "S": 23.31,
+   "N": 34.55
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "cream over grey-blue, peeling",
+   "colour": "#cdbf9d",
+   "tex": "EWL1_wall_corridor_cream.jpg",
+   "tex_size_m": [
+    2.09,
+    2.85
+   ]
+  },
+  "floor": {
+   "finish": "stone flags",
+   "colour": "#8f857b",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "grey steel strongroom door in a blocked round arch",
+    "wall": "E",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "facing W, near the steps to Main House L1"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "EWL1_link_stair_W.jpg",
+   "EWL1_strongroom_E.jpg",
+   "EWL1_lobby_N.jpg"
+  ],
+  "unsure": [],
+  "diff_from_model": [
+   "link stair missing: stairs file 5.2"
+  ],
+  "evidence": "seen",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "EW-L1-porch",
+  "tour_name": "north porch",
+  "ceiling_h": null,
+  "size_measured": [
+   3.57,
+   1.52
+  ],
+  "faces_model_frame": {
+   "W": 18.6,
+   "E": 22.17,
+   "S": 40.91,
+   "N": 42.43
+  },
+  "doors": [
+   {
+    "wall": "N",
+    "w": 1.58,
+    "pos_from_left": 1.0,
+    "centre_model": {
+     "x": 20.39
+    },
+    "h": null,
+    "leaf": "",
+    "note": "front door side"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "pale stone flags",
+   "colour": "#a9a7a8",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_EWL1.png"
+  ],
+  "unsure": [
+   {
+    "what": "wall finishes, joinery and ceiling",
+    "where": "whole room",
+    "why": "seen only from above on the scan plan in this survey; the tour does have it at eye level"
+   }
+  ],
+  "diff_from_model": [
+   "y 40.9 to 42.4; small lobbies on its E and W ends"
+  ],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "EW-L1-red-closet",
+  "tour_name": "closet at the N end of the corridor",
+  "ceiling_h": null,
+  "size_measured": [
+   2.08,
+   1.24
+  ],
+  "faces_model_frame": {
+   "W": 14.67,
+   "E": 16.76,
+   "S": 34.85,
+   "N": 36.09
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": {
+   "finish": "red floor or lining",
+   "colour": "#8a4a48",
+   "board_dir": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_EWL1.png"
+  ],
+  "unsure": [
+   {
+    "what": "everything above the floor",
+    "where": "",
+    "why": "seen only from above"
+   }
+  ],
+  "diff_from_model": [
+   "not in the model: x 14.7-16.7, y 34.9-36.1"
+  ],
+  "evidence": "plan_only",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ],
+  "diff_note": "differences are against the model as it stood before the L3 shift and the 5.00 m floor height were applied"
+ },
+ {
+  "code": "MH-L1004",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   2.1,
+   2.04
+  ],
+  "faces_model_frame": {
+   "W": 12.05,
+   "E": 14.15,
+   "S": 33.33,
+   "N": 35.37
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "plan2_EWL1.png"
+  ],
+  "unsure": [
+   {
+    "what": "most surfaces",
+    "where": "",
+    "why": "broken scan, dark"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ },
+ {
+  "code": "EW-L1005",
+  "tour_name": "",
+  "ceiling_h": null,
+  "size_measured": [
+   2.53,
+   3.02
+  ],
+  "faces_model_frame": {
+   "W": 11.59,
+   "E": 14.12,
+   "S": 30.03,
+   "N": 33.05
+  },
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "full of stored timber",
+  "img": [
+   "plan2_EWL1.png"
+  ],
+  "unsure": [
+   {
+    "what": "floor and lower walls",
+    "where": "",
+    "why": "stored goods"
+   }
+  ],
+  "diff_from_model": [],
+  "evidence": "partial",
+  "measured": [
+   "size, faces and opening positions: orthographic tour floor-plan capture, +/-0.05 to 0.1"
+  ],
+  "estimated": [
+   "door heights, dado and chimneypiece sizes: view scaling or eye, +/-0.1",
+   "colours: by eye from screenshots"
+  ]
+ }
+]

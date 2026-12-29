@@ -1,0 +1,208 @@
+[
+ {
+  "code": "MH-ST02",
+  "floor": 2,
+  "what": "Study door: head height of 2.00 m",
+  "where": [
+   6.276,
+   11.55,
+   5.4
+  ],
+  "status": "partial",
+  "why": "flight 2 passes over the doorcase. Survey A gives 2.3 m, which would cut into the stair as modelled; lowered to clear it",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-ST02",
+  "floor": 2,
+  "what": "Dining Room door: pair or single leaf",
+  "where": [
+   13.341,
+   11.55,
+   4.7
+  ],
+  "status": "partial",
+  "why": "Survey A records a pair; the plan draws one swing and the stills do not settle it. Built as a pair",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*",
+   "plan 2"
+  ]
+ },
+ {
+  "code": "MH-L1004",
+  "floor": 1,
+  "what": "Space under the straight run of the north stair",
+  "where": [
+   12.83,
+   34.2,
+   0.5
+  ],
+  "status": "plan_only",
+  "why": "a room on the plan, but it lies under flights 2 and 3 and bakes black. No picture shows how it is entered or lit",
+  "sources_checked": [
+   "plan 1",
+   "SURVEY/img tour stills"
+  ]
+ },
+ {
+  "code": "MH-ST03",
+  "floor": 3,
+  "what": "N3 passage: position of the leaf and side walls behind the arch",
+  "where": [
+   12.4542,
+   15.389999999999999,
+   9.7
+  ],
+  "status": "partial",
+  "why": "the plan opening is wider than the arch and sits 0.3 m further east",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*",
+   "plan 3"
+  ]
+ },
+ {
+  "code": "MH-ST03",
+  "floor": 3,
+  "what": "What lies behind the fanlights of the blind arches on the E and N walls",
+  "where": [
+   13.341,
+   9.2715,
+   11.0
+  ],
+  "status": "partial",
+  "why": "dark glass in every picture; closed box modelled",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*"
+  ]
+ },
+ {
+  "code": "MH-ST03",
+  "floor": 3,
+  "what": "Dome: number of bars, glass pitch and hub height",
+  "where": [
+   9.8582,
+   11.6088,
+   14.5
+  ],
+  "status": "partial",
+  "why": "20 bars counted from one picture, Survey B says 24; pitch and height estimated",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*",
+   "aerial pictures"
+  ]
+ },
+ {
+  "code": "MH-ST03",
+  "floor": 3,
+  "what": "Lantern hanging from the dome, gallery wall lamps and hall wall lights",
+  "where": [
+   9.8582,
+   11.6088,
+   13.5
+  ],
+  "status": "partial",
+  "why": "seen in photos but not modelled",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*"
+  ]
+ },
+ {
+  "code": "EW-ST001",
+  "floor": 2,
+  "what": "Arch and balustrade over flight 1, on the corridor side",
+  "where": [
+   15.59,
+   36.31,
+   4.5
+  ],
+  "status": "plan_only",
+  "why": "opening is on the plan; no picture shows it. Copied from the three side arches",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*",
+   "plan 2"
+  ]
+ },
+ {
+  "code": "EW-ST001",
+  "floor": 2,
+  "what": "Arch at the south head of the stair",
+  "where": [
+   13.0,
+   26.2,
+   5.5
+  ],
+  "status": "partial",
+  "why": "seen only from afar in the dark; size taken from the plan",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*"
+  ]
+ },
+ {
+  "code": "EW-ST001",
+  "floor": 1,
+  "what": "Risers and width of the north stair",
+  "where": [
+   13.0,
+   31.0,
+   1.5
+  ],
+  "status": "partial",
+  "why": "31 risers are from the plan (first 5 of flight 2 counted). Survey B gives 1.95 m clear width, the plan sheet 1.70 m, which is what is built. The hall floor may lie 0.25 m lower than the model has it",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*",
+   "stairs_L1_L3.md"
+  ]
+ },
+ {
+  "code": "EW-ST001",
+  "floor": 2,
+  "what": "Ledge, sill and frieze heights",
+  "where": [
+   12.1,
+   31.2,
+   4.2
+  ],
+  "status": "partial",
+  "why": "scaled from one head-on picture using the bay spacing",
+  "sources_checked": [
+   "PROJ/images/Interiors",
+   "SURVEY/img tour stills",
+   "SURVEY/img/web_int_*"
+  ]
+ },
+ {
+  "code": "EW-ST001",
+  "floor": 1,
+  "what": "Arch from the L1 hall into the stair",
+  "where": [
+   17.45,
+   37.4,
+   1.4
+  ],
+  "status": "partial",
+  "why": "a picture shows a segmental arch with a keystone; the model still has a flat head, which belongs to the L1 hall, not this module",
+  "sources_checked": [
+   "img/web_int_eastwing_vaulted_hall_steps.jpg"
+  ]
+ }
+]

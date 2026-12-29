@@ -1,0 +1,1577 @@
+[
+ {
+  "code": "MH-L2010",
+  "tour_name": "Library",
+  "extent_model_frame": {
+   "W": 13.8,
+   "E": 22.96,
+   "S": 0.77,
+   "N": 7.32
+  },
+  "ceiling_h": 4.48,
+  "size_measured": [
+   9.16,
+   6.55
+  ],
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.15,
+    "h": 2.5,
+    "pos_from_left": 2.65,
+    "centre_model_frame": 4.0,
+    "leaf": "pair, each 3 panels high",
+    "note": "to Drawing Room; scroll-frieze entablature on consoles, top 3.17, surround 2.1 wide"
+   },
+   {
+    "wall": "N",
+    "w": 1.0,
+    "h": 2.35,
+    "pos_from_left": 1.1,
+    "centre_model_frame": 15.4,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Dining Room, through the bookcase; two book shelves over it"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "S",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 6.13,
+    "centre_model_frame": 16.1,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "window seat with two radiator grilles; carved pelmet"
+   },
+   {
+    "wall": "S",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 1.74,
+    "centre_model_frame": 20.5,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "inner shutters closed; carved pelmet"
+   },
+   {
+    "wall": "E",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 2.55,
+    "centre_model_frame": 4.05,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "on the wall centre"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "pos_from_left": 3.5,
+   "centre_model_frame": 18.3,
+   "w": 2.0,
+   "h": 1.28,
+   "material": "yellow-veined marble (Siena type)",
+   "style": "rococo: serpentine opening, shell, carved corbels, iron doors",
+   "overmantel": "tall mirror in mahogany frame, broken pediment, top about 3.3"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#e8e4da"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#6c9fb0"
+  },
+  "picture_rail": null,
+  "cornice": {
+   "drop": 0.38,
+   "projection": 0.25,
+   "style": "modelled frieze of urns and heads, leaf band, bead; projection by eye",
+   "colour": "#d8d0bf"
+  },
+  "walls": {
+   "finish": "hand-painted scenic wallpaper, birds and blossom on gold, above a blue dado",
+   "colour": "#a98f4a",
+   "tex": "L2_library_wallpaper_strip_repeat.jpg",
+   "tex_size_m": [
+    3.33,
+    1.28
+   ],
+   "per_wall": {
+    "W": {
+     "tex": "L2_library_W_elevation.jpg",
+     "size": [
+      6.64,
+      4.1
+     ]
+    },
+    "S": {
+     "tex": "L2_library_S_elevation.jpg",
+     "size": [
+      9.15,
+      4.1
+     ]
+    },
+    "E": {
+     "tex": "L2_library_E_elevation.jpg",
+     "size": [
+      6.6,
+      3.95
+     ]
+    },
+    "N": {
+     "tex": "L2_library_N_elevation_bookcases.jpg",
+     "size": [
+      8.55,
+      3.7
+     ]
+    }
+   }
+  },
+  "floor": {
+   "finish": "wide pine boards, natural",
+   "colour": "#a9713c",
+   "board_dir": "EW",
+   "tex": "L2_floor_library_pine_boards_tile.jpg",
+   "tex_size_m": [
+    0.68,
+    0.55
+   ]
+  },
+  "ceiling": {
+   "colour": "#cbbfa8",
+   "features": "embossed patterned paper, peeling; plaster rose, fan pattern"
+  },
+  "fixed": [
+   {
+    "what": "mahogany bookcase, breaks forward below a waist shelf",
+    "wall": "N",
+    "from_left": 0,
+    "w": 8.6,
+    "h": 3.0,
+    "d": 0.35,
+    "note": "from the W corner: bay, door with shelves over, bay, narrow damask panel strip, chimneypiece and mirror, panel strip, three bays. h and d by eye"
+   }
+  ],
+  "condition": "good; ceiling paper peeling",
+  "img": [
+   "L2_library_W_wall",
+   "L2_library_S_wall_a",
+   "L2_library_S_wall_b",
+   "L2_library_E_wall",
+   "L2_library_N_bookcases_W_half",
+   "L2_library_N_bookcases_E_half",
+   "L2_library_ceiling"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05",
+   "ceiling_h, NS depth: ruler",
+   "door, dado, skirting, cornice: scaled head-on"
+  ],
+  "evidence": "seen",
+  "unsure": [
+   {
+    "what": "wallpaper behind the wardrobe and cabinets",
+    "where": "E",
+    "why": "furniture"
+   }
+  ],
+  "model_errors": [
+   "no door element Library-Dining, though the gap is in the wall",
+   "windows 1.21 wide, should be about 1.45"
+  ]
+ },
+ {
+  "code": "MH-L2011",
+  "tour_name": "Drawing Room",
+  "extent_model_frame": {
+   "W": 0.66,
+   "E": 13.01,
+   "S": 0.77,
+   "N": 7.32
+  },
+  "ceiling_h": 4.49,
+  "size_measured": [
+   12.35,
+   6.55
+  ],
+  "doors": [
+   {
+    "wall": "E",
+    "w": 1.15,
+    "h": 2.5,
+    "pos_from_left": 2.75,
+    "centre_model_frame": 4.0,
+    "leaf": "pair",
+    "note": "to Library; entablature on console brackets"
+   },
+   {
+    "wall": "N",
+    "w": 1.1,
+    "h": 2.35,
+    "pos_from_left": 10.94,
+    "centre_model_frame": 12.15,
+    "leaf": "6-panel, painted off-white",
+    "note": "to stair hall; fret and rosette frieze"
+   },
+   {
+    "wall": "S",
+    "w": 1.5,
+    "h": 2.42,
+    "pos_from_left": 0.46,
+    "centre_model_frame": 11.8,
+    "leaf": "glazed pair, 2x3 panes over a panel",
+    "note": "front door; half-round fanlight above, in a panelled reveal"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "S",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 9.24,
+    "centre_model_frame": 3.05,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "seat, grilles"
+   },
+   {
+    "wall": "S",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 4.88,
+    "centre_model_frame": 7.4,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "seat, grilles"
+   },
+   {
+    "wall": "W",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 0.8,
+    "centre_model_frame": 2.3,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "panelled to the floor, no seat"
+   },
+   {
+    "wall": "W",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 4.26,
+    "centre_model_frame": 5.75,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "seat with two grilles"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "pos_from_left": 7.98,
+   "centre_model_frame": 9.64,
+   "w": 2.0,
+   "h": 1.5,
+   "material": "white marble",
+   "style": "carved scroll frieze with figure tablet; raised kerb hearth",
+   "overmantel": "none"
+  },
+  "skirting": {
+   "h": 0.22,
+   "colour": "#d5e8e4"
+  },
+  "dado": null,
+  "picture_rail": null,
+  "cornice": {
+   "drop": 0.38,
+   "projection": 0.25,
+   "style": "W bay: roundels between fluted blocks, dentils. E bay: plain moulding under a deep cove, underside about 3.8 (scaled)",
+   "colour": "#d6ceb6"
+  },
+  "walls": {
+   "finish": "red paint, no dado",
+   "colour": "#b02c1b",
+   "tex": "L2_wall_drawing_red_tile.jpg",
+   "tex_size_m": [
+    1.17,
+    1.04
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "narrow boards, dark stain, worn",
+   "colour": "#5a3a28",
+   "board_dir": "EW",
+   "tex": "L2_floor_drawing_dark_boards_tile.jpg",
+   "tex_size_m": [
+    2.3,
+    0.5
+   ]
+  },
+  "ceiling": {
+   "colour": "#d4cdb8",
+   "features": "E bay: flat panel over a cove. W bay: flat, embossed pattern, 0.32 lower"
+  },
+  "fixed": [
+   {
+    "what": "column screen: 2 free fluted columns, 2 responds, carved entablature with paired consoles and paterae",
+    "wall": "across the room, x 5.9",
+    "from_left": null,
+    "w": 6.55,
+    "h": null,
+    "d": null,
+    "note": "free columns near y 1.6 and 6.7; square plinths"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L2_drawing_N_wall_W_bay",
+   "L2_drawing_N_wall_E_bay",
+   "L2_drawing_W_wall",
+   "L2_drawing_S_wall_W_bay",
+   "L2_drawing_S_wall_front_door",
+   "L2_drawing_E_wall_door_to_library",
+   "L2_drawing_looking_W_column_screen"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05",
+   "both ceiling heights, NS depth: ruler"
+  ],
+  "evidence": "seen",
+  "unsure": [],
+  "model_errors": [
+   "two fireplaces cut as 2.55 m doorways",
+   "W bay ceiling should be lower",
+   "columns 0.15 too far east"
+  ],
+  "ceiling_h_west_bay": 4.17,
+  "fireplace_2": {
+   "wall": "N",
+   "pos_from_left": 1.37,
+   "centre_model_frame": 3.03,
+   "w": 2.0,
+   "h": 1.5,
+   "material": "white marble",
+   "style": "near twin of the other",
+   "overmantel": "none"
+  }
+ },
+ {
+  "code": "MH-ST02",
+  "tour_name": "stair hall",
+  "extent_model_frame": {
+   "W": 6.24,
+   "E": 13.45,
+   "S": 8.25,
+   "N": 14.86
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   7.21,
+   6.61
+  ],
+  "doors": [
+   {
+    "wall": "S",
+    "w": 1.1,
+    "h": 2.3,
+    "pos_from_left": 0.75,
+    "centre_model_frame": 12.15,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Drawing Room; fret and rosette frieze"
+   },
+   {
+    "wall": "E",
+    "w": 1.1,
+    "h": 2.3,
+    "pos_from_left": 2.76,
+    "centre_model_frame": 11.55,
+    "leaf": "pair in panelled linings",
+    "note": "to Dining Room; doorcase 1.77 wide, top 2.87"
+   },
+   {
+    "wall": "N",
+    "w": 0.95,
+    "h": 2.15,
+    "pos_from_left": 0.38,
+    "centre_model_frame": 7.1,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Billiards by a boarded passage; fret frieze"
+   },
+   {
+    "wall": "N",
+    "w": 1.05,
+    "h": 2.36,
+    "pos_from_left": 5.98,
+    "centre_model_frame": 12.75,
+    "leaf": "6-panel, painted off-white",
+    "note": "to corridor; under a round-headed recess 1.23 wide, transom 2.48, crown 3.1, BLIND white tympanum"
+   },
+   {
+    "wall": "W",
+    "w": 1.0,
+    "h": 2.3,
+    "pos_from_left": 2.8,
+    "centre_model_frame": 11.55,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Study lobby, under flight 2"
+   }
+  ],
+  "windows": [],
+  "fireplace": {
+   "wall": "N",
+   "pos_from_left": 2.66,
+   "centre_model_frame": 9.9,
+   "w": 2.0,
+   "h": 1.65,
+   "material": "white, yellow marble slips",
+   "style": "Adam type, swag frieze; black stove",
+   "overmantel": "none"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#ecebe6"
+  },
+  "dado": null,
+  "picture_rail": null,
+  "cornice": {
+   "drop": 0.15,
+   "projection": 0.12,
+   "style": "dentil band under the gallery soffit",
+   "colour": "#e4e0d6"
+  },
+  "walls": {
+   "finish": "yellow paint",
+   "colour": "#c9a14e",
+   "tex": "L2_wall_hall_yellow_tile.jpg",
+   "tex_size_m": [
+    2.07,
+    1.28
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "hexagonal stone, elongated: 0.555 across flats NS, 0.784 point to point EW, rows 0.592",
+   "colour": "#acaaa3",
+   "board_dir": "points EW",
+   "tex": "L2_hall_hex_paving_tile.jpg",
+   "tex_size_m": [
+    1.11,
+    1.184
+   ]
+  },
+  "ceiling": {
+   "colour": "#d9cfae",
+   "features": "compartmented gallery soffit"
+  },
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L2_hall_N_wall_near",
+   "L2_hall_E_wall_from_stair_foot",
+   "L2_hall_S_wall_flight1_level",
+   "L2_hall_W_wall_flight2_level",
+   "L2_hall_looking_up_soffits_dome"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05",
+   "floor to floor, stair: see heights.md and stair_dome.md",
+   "hexagon: plan autocorrelation"
+  ],
+  "evidence": "seen",
+  "unsure": [],
+  "model_errors": [
+   "fireplace missing",
+   "floor is boards, should be hexagonal stone",
+   "corridor door 2.27 wide and square, should be 1.05 in a round-headed recess"
+  ],
+  "height_note": "open to the rooflight; 4.55-4.58 under the gallery"
+ },
+ {
+  "code": "MH-L2009",
+  "tour_name": "Dining Room",
+  "extent_model_frame": {
+   "W": 14.4,
+   "E": 25.6,
+   "S": 8.25,
+   "N": 14.9
+  },
+  "ceiling_h": 4.49,
+  "size_measured": [
+   11.2,
+   6.65
+  ],
+  "doors": [
+   {
+    "wall": "W",
+    "w": 1.1,
+    "h": 2.21,
+    "pos_from_left": 2.75,
+    "centre_model_frame": 11.55,
+    "leaf": "6-panel, painted off-white",
+    "note": "to hall; fret frieze"
+   },
+   {
+    "wall": "S",
+    "w": 1.0,
+    "h": 2.25,
+    "pos_from_left": 9.7,
+    "centre_model_frame": 15.4,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Library; swag frieze"
+   },
+   {
+    "wall": "N",
+    "w": 1.0,
+    "h": 2.25,
+    "pos_from_left": 0.5,
+    "centre_model_frame": 15.4,
+    "leaf": "6-panel, painted off-white",
+    "note": "to back-stair lobby; swag frieze"
+   },
+   {
+    "wall": "N",
+    "w": 1.05,
+    "h": 2.2,
+    "pos_from_left": 7.18,
+    "centre_model_frame": 22.1,
+    "leaf": "3-panel leaf",
+    "note": "to Dressing Room; plain architrave"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 2.6,
+    "centre_model_frame": 11.57,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "centre of the apse, panelled to the floor"
+   },
+   {
+    "wall": "E",
+    "position": "apse, north-east",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "pelmet dark; seat casing stripped to studs"
+   },
+   {
+    "wall": "E",
+    "position": "apse, south-east",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "seat with grilles"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "pos_from_left": 4.5,
+   "centre_model_frame": 19.9,
+   "w": 2.0,
+   "h": 1.29,
+   "material": "black marble",
+   "style": "reeded columns, bullseye corners, cast-iron rococo grate",
+   "overmantel": "none"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#e6eef0"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#d9bb9a"
+  },
+  "picture_rail": {
+   "h": 4.05
+  },
+  "cornice": {
+   "drop": 0.4,
+   "projection": 0.3,
+   "style": "leaf band, bead; moulding set in on the ceiling; follows the apse",
+   "colour": "#e0ddd4"
+  },
+  "walls": {
+   "finish": "yellow paint above a buff dado, white rail",
+   "colour": "#cfb365",
+   "tex": null,
+   "tex_size_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "boards, red stain",
+   "colour": "#8a4a3c",
+   "board_dir": "EW",
+   "tex": "L2_floor_dining_red_boards_tile.jpg",
+   "tex_size_m": [
+    0.55,
+    1.15
+   ]
+  },
+  "ceiling": {
+   "colour": "#d8d2c6",
+   "features": "embossed paper at the E end; oval-looking plaster rose about 0.9 across (eye)"
+  },
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L2_dining_W_wall",
+   "L2_dining_N_wall",
+   "L2_dining_S_wall",
+   "L2_dining_E_apse",
+   "L2_dining_E_apse_near",
+   "L2_dining_ceiling_rose"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05",
+   "ceiling_h, NS depth: ruler",
+   "length +/-0.15"
+  ],
+  "evidence": "seen",
+  "unsure": [],
+  "model_errors": [
+   "0.5 m too narrow"
+  ]
+ },
+ {
+  "code": "MH-L2-u01",
+  "tour_name": "Lady Juliet's Study",
+  "extent_model_frame": {
+   "W": -2.06,
+   "E": 4.58,
+   "S": 8.18,
+   "N": 14.82
+  },
+  "ceiling_h": 4.47,
+  "size_measured": [
+   6.64,
+   6.64
+  ],
+  "doors": [
+   {
+    "wall": "N",
+    "w": 1.0,
+    "h": 2.25,
+    "centre_model_frame": 1.3,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Billiards"
+   },
+   {
+    "wall": "E",
+    "w": 1.0,
+    "h": 2.25,
+    "centre_model_frame": 11.5,
+    "leaf": "6-panel, painted off-white",
+    "note": "to lobby and hall"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "position": "south-west",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": ""
+   },
+   {
+    "wall": "W",
+    "position": "west",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "radiator in the recess"
+   },
+   {
+    "wall": "W",
+    "position": "north-west",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": ""
+   }
+  ],
+  "fireplace": {
+   "wall": "S",
+   "pos_from_left": null,
+   "centre_model_frame": 1.0,
+   "w": 1.92,
+   "h": 1.36,
+   "material": "white marble",
+   "style": "scroll consoles; opening lined with brick",
+   "overmantel": "none"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#ecebe6"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#a02531"
+  },
+  "picture_rail": null,
+  "cornice": {
+   "drop": 0.35,
+   "projection": 0.3,
+   "style": "circular, scrolls and rosettes",
+   "colour": "#cfc8b8"
+  },
+  "walls": {
+   "finish": "peach-ochre above red dado",
+   "colour": "#d9ae78",
+   "tex": "L2_wall_study_peach_tile.jpg",
+   "tex_size_m": [
+    0.42,
+    1.11
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "boards, worn stain",
+   "colour": "#8d6c4f",
+   "board_dir": "EW",
+   "tex": "L2_floor_study_worn_boards_tile.jpg",
+   "tex_size_m": [
+    0.45,
+    0.75
+   ]
+  },
+  "ceiling": {
+   "colour": "#c9b797",
+   "features": "flat, plain"
+  },
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L2_study_N",
+   "L2_study_E",
+   "L2_study_S_chimneypiece",
+   "L2_study_W_from_door",
+   "L2_study_ceiling"
+  ],
+  "measured": [
+   "ceiling_h: ruler",
+   "diameter: plan capture"
+  ],
+  "evidence": "seen",
+  "unsure": [],
+  "model_errors": [
+   "fireplace cut as a doorway",
+   "0.3 m too small"
+  ],
+  "shape": "circle, centre 1.26, 11.50, diameter 6.64"
+ },
+ {
+  "code": "MH-L2017",
+  "tour_name": "Billiards Room",
+  "extent_model_frame": {
+   "W": 0.58,
+   "E": 7.83,
+   "S": 15.79,
+   "N": 22.45
+  },
+  "ceiling_h": 4.52,
+  "size_measured": [
+   7.25,
+   6.66
+  ],
+  "doors": [
+   {
+    "wall": "N",
+    "w": 0.95,
+    "h": 2.25,
+    "pos_from_left": 0.59,
+    "centre_model_frame": 1.65,
+    "leaf": "6-panel, painted off-white",
+    "note": "to West Wing; doorcase"
+   },
+   {
+    "wall": "S",
+    "w": 1.0,
+    "h": 2.25,
+    "pos_from_left": 6.03,
+    "centre_model_frame": 1.3,
+    "leaf": "6-panel, painted off-white",
+    "note": "to Study"
+   },
+   {
+    "wall": "S",
+    "w": 0.7,
+    "h": 2.1,
+    "pos_from_left": 3.58,
+    "centre_model_frame": 3.9,
+    "leaf": "plain",
+    "note": "to closet L2014; half-round fanlight in the wall above, offset to the W"
+   },
+   {
+    "wall": "S",
+    "w": 0.95,
+    "h": 2.15,
+    "pos_from_left": 0.26,
+    "centre_model_frame": 7.1,
+    "leaf": "6-panel, painted off-white",
+    "note": "to hall"
+   },
+   {
+    "wall": "E",
+    "w": 1.0,
+    "h": 2.25,
+    "pos_from_left": 5.35,
+    "centre_model_frame": 16.6,
+    "leaf": "panelled pair, closed",
+    "note": "doorcase; probably a cupboard: nothing beyond it in the scan"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "W",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 0.88,
+    "centre_model_frame": 17.4,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "dark timber pelmet"
+   },
+   {
+    "wall": "W",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 4.34,
+    "centre_model_frame": 20.85,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": "dark timber pelmet"
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "pos_from_left": null,
+   "centre_model_frame": 4.2,
+   "w": null,
+   "h": null,
+   "material": "blocked up",
+   "style": "only a hearth slab and vent remain; no chimneypiece",
+   "overmantel": "none"
+  },
+  "skirting": {
+   "h": 0.21,
+   "colour": "#ebe6da"
+  },
+  "dado": {
+   "h": 0.85,
+   "colour": "#8d97b4"
+  },
+  "picture_rail": {
+   "h": 3.72
+  },
+  "cornice": {
+   "drop": 0.15,
+   "projection": 0.12,
+   "style": "small moulding, then cove to a flat panel",
+   "colour": "#e6e2d8"
+  },
+  "walls": {
+   "finish": "pale green paint, blue-grey dado",
+   "colour": "#aecbc0",
+   "tex": "L2_wall_billiards_green_tile.jpg",
+   "tex_size_m": [
+    2.25,
+    1.47
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "boards, orange stain",
+   "colour": "#b8721f",
+   "board_dir": "EW",
+   "tex": "L2_floor_billiards_orange_boards_tile.jpg",
+   "tex_size_m": [
+    1.05,
+    0.95
+   ]
+  },
+  "ceiling": {
+   "colour": "#d9d6d0",
+   "features": "coved, flat centre"
+  },
+  "fixed": [
+   {
+    "what": "boarded sink cupboard, blue",
+    "wall": "N",
+    "from_left": 5.6,
+    "w": 1.65,
+    "h": 0.9,
+    "d": 0.6,
+    "note": "by eye"
+   }
+  ],
+  "condition": "damp stain on N wall",
+  "img": [
+   "L2_billiards_N_wall",
+   "L2_billiards_E_wall",
+   "L2_billiards_E_wall_door",
+   "L2_billiards_S_wall",
+   "L2_billiards_W_wall"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05",
+   "ceiling_h, cornice underside 3.78, EW width: ruler"
+  ],
+  "evidence": "seen",
+  "unsure": [],
+  "model_errors": [
+   "0.7 m too narrow EW",
+   "S fanlight missing"
+  ]
+ },
+ {
+  "code": "MH-L2007",
+  "tour_name": "Dressing Room",
+  "extent_model_frame": {
+   "W": 17.94,
+   "E": 22.97,
+   "S": 15.84,
+   "N": 22.51
+  },
+  "ceiling_h": 4.0,
+  "size_measured": [
+   5.03,
+   6.67
+  ],
+  "doors": [
+   {
+    "wall": "S",
+    "w": 1.05,
+    "h": 2.2,
+    "pos_from_left": 0.34,
+    "centre_model_frame": 22.1,
+    "leaf": "3-panel pair",
+    "note": "to Dining Room; grey modern frame"
+   },
+   {
+    "wall": "N",
+    "w": 1.0,
+    "h": 2.2,
+    "pos_from_left": 3.66,
+    "centre_model_frame": 22.1,
+    "leaf": "6-panel, painted off-white",
+    "note": "to East Wing"
+   }
+  ],
+  "windows": [
+   {
+    "wall": "E",
+    "sill": 0.75,
+    "head": 3.35,
+    "w": 1.45,
+    "pos_from_left": 2.79,
+    "centre_model_frame": 19.0,
+    "panes": "3x4",
+    "shutters": true,
+    "arch": false,
+    "note": ""
+   }
+  ],
+  "fireplace": {
+   "wall": "N",
+   "pos_from_left": 1.66,
+   "centre_model_frame": 20.4,
+   "w": 1.6,
+   "h": 1.2,
+   "material": "black",
+   "style": "small, size by eye",
+   "overmantel": "none"
+  },
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": {
+   "drop": 0.25,
+   "projection": 0.2,
+   "style": "roundels and dentils",
+   "colour": "#c9c6c0"
+  },
+  "walls": {
+   "finish": "white embossed striped paper, floral border under the cornice; bare plaster at the S end",
+   "colour": "#c4c8c6",
+   "tex": null,
+   "tex_size_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "bare boards, grey",
+   "colour": "#75685c",
+   "board_dir": "unknown",
+   "tex": null,
+   "tex_size_m": null
+  },
+  "ceiling": {
+   "colour": "#b5b7b8",
+   "features": "plain"
+  },
+  "fixed": [
+   {
+    "what": "panelled timber bar counter and back shelf",
+    "wall": "centre",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "modern fitting"
+   }
+  ],
+  "condition": "used as a store",
+  "img": [
+   "L2_dressing_from_dining",
+   "L2_dressing_N",
+   "L2_dressing_E"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05"
+  ],
+  "evidence": "partial",
+  "unsure": [
+   {
+    "what": "W wall below 1.2 m, NW corner, most of the floor",
+    "where": "W",
+    "why": "stored goods; scan patchy"
+   },
+   {
+    "what": "ceiling height",
+    "where": [
+     20.4,
+     19.2,
+     7.5
+    ],
+    "why": "ruler failed twice; 3.6-4.0"
+   }
+  ],
+  "model_errors": []
+ },
+ {
+  "code": "MH-L2-u02",
+  "tour_name": "corridor (with u03 and u04: ONE room)",
+  "extent_model_frame": {
+   "W": 11.84,
+   "E": 14.26,
+   "S": 15.79,
+   "N": 22.5
+  },
+  "ceiling_h": 4.52,
+  "size_measured": [
+   2.42,
+   6.71
+  ],
+  "doors": [
+   {
+    "wall": "S",
+    "w": 1.05,
+    "h": 2.36,
+    "pos_from_left": 0.98,
+    "centre_model_frame": 12.75,
+    "leaf": "6-panel, painted off-white",
+    "note": "from hall; grand doorcase with swag frieze"
+   },
+   {
+    "wall": "W",
+    "w": 1.0,
+    "h": 2.1,
+    "pos_from_left": 0.51,
+    "centre_model_frame": 16.8,
+    "leaf": "open",
+    "note": "to WC lobby"
+   },
+   {
+    "wall": "E",
+    "w": 0.95,
+    "h": 2.12,
+    "pos_from_left": 5.42,
+    "centre_model_frame": 16.6,
+    "leaf": "6-panel, painted off-white",
+    "note": "closed; to back-stair lobby"
+   },
+   {
+    "wall": "E",
+    "w": 0.95,
+    "h": 2.1,
+    "pos_from_left": 0.33,
+    "centre_model_frame": 21.7,
+    "leaf": "6-panel, painted off-white",
+    "note": "to back stair"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": {
+   "h": 0.3,
+   "colour": "#8c8074"
+  },
+  "dado": null,
+  "picture_rail": null,
+  "cornice": {
+   "drop": 0.4,
+   "projection": 0.3,
+   "style": "entablature with consoles",
+   "colour": "#b9a597"
+  },
+  "walls": {
+   "finish": "bare stained plaster",
+   "colour": "#a19285",
+   "tex": "L2_wall_corridor_bare_plaster_tile.jpg",
+   "tex_size_m": [
+    0.45,
+    1.23
+   ],
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "large rectangular flags",
+   "colour": "#6b5f5c",
+   "board_dir": "n/a",
+   "tex": "L2_floor_corridor_flags_tile.jpg",
+   "tex_size_m": [
+    1.0,
+    1.2
+   ]
+  },
+  "ceiling": {
+   "colour": "#c4a999",
+   "features": "coffered plaster in panels"
+  },
+  "fixed": [
+   {
+    "what": "pilasters, one pair mid-length and one pair at the N end",
+    "wall": "E and W",
+    "from_left": null,
+    "w": 0.4,
+    "h": null,
+    "d": 0.12,
+    "note": "width by eye"
+   },
+   {
+    "what": "round arch to the East Wing",
+    "wall": "N",
+    "from_left": 0.5,
+    "w": 1.5,
+    "h": null,
+    "d": null,
+    "note": "by eye"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L2_corridor_looking_N",
+   "L2_corridor_looking_S",
+   "L2_corridor_W_wall",
+   "L2_corridor_closed_door_near",
+   "L2_corridor_ceiling"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05",
+   "ceiling_h: ruler"
+  ],
+  "evidence": "seen",
+  "unsure": [],
+  "model_errors": [
+   "split in three by false lintels at y 17.78 and 20.60",
+   "false double door near y 17"
+  ]
+ },
+ {
+  "code": "MH-L2-u06",
+  "tour_name": "back stair ST03 (with lobby u07)",
+  "extent_model_frame": {
+   "W": 14.59,
+   "E": 17.46,
+   "S": 15.84,
+   "N": 22.48
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   2.87,
+   6.64
+  ],
+  "doors": [
+   {
+    "wall": "S",
+    "w": 1.0,
+    "h": 2.25,
+    "pos_from_left": 1.56,
+    "centre_model_frame": 15.4,
+    "leaf": "pair",
+    "note": "to Dining Room"
+   },
+   {
+    "wall": "W",
+    "w": 0.95,
+    "h": 2.1,
+    "pos_from_left": 5.38,
+    "centre_model_frame": 21.7,
+    "leaf": "6-panel, painted off-white",
+    "note": "to corridor"
+   },
+   {
+    "wall": "W",
+    "w": 0.95,
+    "h": 2.12,
+    "pos_from_left": 0.29,
+    "centre_model_frame": 16.6,
+    "leaf": "6-panel, painted off-white",
+    "note": "to corridor, closed"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": {
+   "h": 0.2,
+   "colour": "#1d1d1f"
+  },
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "yellow and pale blue paint, peeling",
+   "colour": "#c2a24a",
+   "tex": null,
+   "tex_size_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "stone flags",
+   "colour": "#8f8a7d",
+   "board_dir": "n/a",
+   "tex": null,
+   "tex_size_m": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "open-well stone stair, shaped tread ends, turned balusters, dark handrail",
+    "wall": "E, N and W",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": "rises round a rectangular well about x 15.5-16.35, y 18.5-21.4; not a plain dog-leg. Risers not counted"
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L2_backstair_lobby_N",
+   "L2_backstair_lobby_S_dining_door",
+   "L2_corridor_E_door_backstair"
+  ],
+  "measured": [
+   "size from plan capture +/-0.05"
+  ],
+  "evidence": "partial",
+  "unsure": [
+   {
+    "what": "riser count and flight down to L1",
+    "where": [
+     16,
+     20,
+     3.5
+    ],
+    "why": "not walked in this survey"
+   }
+  ],
+  "model_errors": []
+ },
+ {
+  "code": "MH-L2014",
+  "tour_name": "closet NW of hall",
+  "extent_model_frame": {
+   "W": 3.6,
+   "E": 5.3,
+   "S": 12.7,
+   "N": 14.8
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   1.7,
+   2.1
+  ],
+  "doors": [
+   {
+    "wall": "N",
+    "w": 0.7,
+    "h": 2.1,
+    "centre_model_frame": 3.9,
+    "leaf": "6-panel",
+    "note": "to Billiards; deep round-headed recess above with glazed half-round fanlight"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "panelled cupboards, two tiers",
+    "wall": "E",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": ""
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L2_closet_L2014_N_fanlight"
+  ],
+  "measured": [],
+  "evidence": "partial",
+  "unsure": [
+   {
+    "what": "floor and lower walls",
+    "where": [
+     4.4,
+     13.7,
+     3.5
+    ],
+    "why": "full of stored goods"
+   }
+  ],
+  "model_errors": [],
+  "extent_note": "MODEL extents, not measured"
+ },
+ {
+  "code": "MH-L2013",
+  "tour_name": "closet SW of hall",
+  "extent_model_frame": {
+   "W": 3.1,
+   "E": 5.3,
+   "S": 8.3,
+   "N": 10.5
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   2.2,
+   2.2
+  ],
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "measured": [],
+  "evidence": "partial",
+  "unsure": [
+   {
+    "what": "most surfaces",
+    "where": [
+     4.2,
+     9.4,
+     3.5
+    ],
+    "why": "only a patchy scan from the lobby"
+   }
+  ],
+  "model_errors": [],
+  "extent_note": "MODEL extents, not measured"
+ },
+ {
+  "code": "MH-L2015",
+  "tour_name": "WC lobby and wash room",
+  "extent_model_frame": {
+   "W": 8.5,
+   "E": 11.4,
+   "S": 15.7,
+   "N": 18.3
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   2.9,
+   2.6
+  ],
+  "doors": [
+   {
+    "wall": "E",
+    "w": 1.0,
+    "h": 2.1,
+    "centre_model_frame": 16.8,
+    "leaf": "open",
+    "note": "to corridor"
+   }
+  ],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "beige paint",
+   "colour": "#a59c8d",
+   "tex": null,
+   "tex_size_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "vinyl, grey-brown wood pattern",
+   "colour": "#5f5a57",
+   "board_dir": "diagonal",
+   "tex": null,
+   "tex_size_m": null
+  },
+  "ceiling": null,
+  "fixed": [
+   {
+    "what": "two basins",
+    "wall": "W",
+    "from_left": null,
+    "w": null,
+    "h": null,
+    "d": null,
+    "note": ""
+   }
+  ],
+  "condition": "",
+  "img": [
+   "L2_corridor_looking_N"
+  ],
+  "measured": [],
+  "evidence": "partial",
+  "unsure": [],
+  "model_errors": [],
+  "extent_note": "MODEL extents, not measured"
+ },
+ {
+  "code": "MH-L2016",
+  "tour_name": "WCs",
+  "extent_model_frame": {
+   "W": 8.9,
+   "E": 10.9,
+   "S": 20.9,
+   "N": 23.1
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   2.0,
+   2.2
+  ],
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": {
+   "finish": "boarded, beige paint",
+   "colour": "#cfcabc",
+   "tex": null,
+   "tex_size_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "finish": "vinyl, grey stone pattern",
+   "colour": "#77787a",
+   "board_dir": "n/a",
+   "tex": null,
+   "tex_size_m": null
+  },
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [
+   "L2_wc_cubicle",
+   "L2_wc_from_store"
+  ],
+  "measured": [],
+  "evidence": "partial",
+  "unsure": [],
+  "model_errors": [
+   "window intwindow-85 in the cubicle is false: the back wall is boarded"
+  ],
+  "extent_note": "MODEL extents, not measured"
+ },
+ {
+  "code": "MH-L2-u05",
+  "tour_name": "cubicle",
+  "extent_model_frame": {
+   "W": 8.8,
+   "E": 10.0,
+   "S": 18.4,
+   "N": 19.7
+  },
+  "ceiling_h": null,
+  "size_measured": [
+   1.2,
+   1.3
+  ],
+  "doors": [],
+  "windows": [],
+  "fireplace": null,
+  "skirting": null,
+  "dado": null,
+  "picture_rail": null,
+  "cornice": null,
+  "walls": null,
+  "floor": null,
+  "ceiling": null,
+  "fixed": [],
+  "condition": "",
+  "img": [],
+  "measured": [],
+  "evidence": "plan_only",
+  "unsure": [],
+  "model_errors": [],
+  "extent_note": "MODEL extents, not measured"
+ }
+]

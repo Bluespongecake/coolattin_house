@@ -1,0 +1,2878 @@
+[
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   -1.45,
+   14.79
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.16,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.16,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   -1.3,
+   8.5
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.2,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.2,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   25.15,
+   8.47
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.33,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.33,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   26.6,
+   11.49
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.31,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.31,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   25.17,
+   14.76
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.32,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.32,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   -0.01,
+   5.92
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.49,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.49,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   -0.01,
+   2.35
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.49,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.49,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   0.01,
+   17.34
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.57,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.57,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   23.75,
+   19.07
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.57,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.57,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   0.01,
+   20.91
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.61,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.61,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   23.8,
+   4.3
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.89,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.89,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   -2.84,
+   11.79
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.16,
+   "z0": 0.85,
+   "z1": 2.48,
+   "arch": false,
+   "was": [
+    1.16,
+    1.25,
+    2.35
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -0.04,
+   46.31
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.03,
+   "z0": 0.02,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.03,
+    1.0,
+    2.8
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 1,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   4.1,
+   43.22
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.17,
+   "z0": 0.02,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.17,
+    1.0,
+    2.8
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 1,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -2.99,
+   41.49
+  ],
+  "action": "add",
+  "to": {
+   "w": 1.03,
+   "z0": 0.05,
+   "z1": 1.92
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 1,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -6.58,
+   41.49
+  ],
+  "action": "add",
+  "to": {
+   "w": 1.25,
+   "z0": 0.05,
+   "z1": 1.92
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   23.75,
+   32.99
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.8,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    0.8,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   24.97,
+   26.01
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.23,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.23,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   24.8,
+   31.21
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.29,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.29,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   23.75,
+   37.3
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.36,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.36,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   9.27,
+   26.25
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.37,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.37,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   5.92,
+   26.25
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.46,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.46,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   11.25,
+   34.2
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.37,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.37,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   11.31,
+   30.85
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.43,
+   "z0": -0.13,
+   "z1": 2.65,
+   "arch": false,
+   "was": [
+    1.43,
+    0.3,
+    2.2
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   13.11,
+   39.78
+  ],
+  "action": "add",
+  "to": {
+   "w": 0.94,
+   "z0": -0.59,
+   "z1": 0.88
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   15.61,
+   39.78
+  ],
+  "action": "add",
+  "to": {
+   "w": 0.9,
+   "z0": -0.59,
+   "z1": 0.88
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -37.77,
+   30.97
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.31,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.31,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -18.05,
+   30.97
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.34,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.34,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -32.88,
+   30.97
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.34,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.34,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -22.92,
+   30.97
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.35,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.35,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -14.71,
+   30.81
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.4,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.4,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -17.07,
+   58.34
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.55,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.55,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -17.07,
+   39.45
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.58,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.58,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.93,
+   58.39
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.59,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.59,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.93,
+   43.3
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.62,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.62,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -17.07,
+   51.03
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.63,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.63,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.93,
+   51.03
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.63,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.63,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -18.25,
+   38.22
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.77,
+   "z0": 0.25,
+   "z1": 2.3,
+   "arch": false,
+   "was": [
+    1.77,
+    0.95,
+    2.4
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.5,
+   25.96
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.03,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.03,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.5,
+   29.85
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.03,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.03,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -6.05,
+   23.03
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.04,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.04,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -2.27,
+   23.02
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.25,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.25,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   27.53
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.06,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   0.81,
+   41.47
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.06,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -6.47,
+   41.47
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.06,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -2.7,
+   41.47
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.06,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   38.43
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.06,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   34.55
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.07,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.07,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   31.14
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.07,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.07,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.53,
+   43.58
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.34,
+   "z0": 4.15,
+   "z1": 6.53,
+   "arch": false,
+   "was": [
+    1.34,
+    4.4,
+    6.6
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   23.78,
+   24.06
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.76,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    0.76,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   21.99,
+   41.94
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.83,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    0.83,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   18.2,
+   41.94
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.83,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    0.83,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   15.5,
+   39.76
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.94,
+   "z0": 3.83,
+   "z1": 6.59,
+   "arch": true,
+   "was": [
+    0.94,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   13.06,
+   39.76
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.95,
+   "z0": 3.83,
+   "z1": 6.59,
+   "arch": true,
+   "was": [
+    0.95,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   23.75,
+   33.16
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.85,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    0.85,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   11.28,
+   34.33
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 3.83,
+   "z1": 6.59,
+   "arch": true,
+   "was": [
+    1.06,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   11.28,
+   27.91
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.05,
+   "z0": 3.83,
+   "z1": 6.59,
+   "arch": true,
+   "was": [
+    1.05,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   11.28,
+   37.57
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.06,
+   "z0": 3.83,
+   "z1": 6.59,
+   "arch": true,
+   "was": [
+    1.06,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   11.28,
+   31.2
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.05,
+   "z0": 3.83,
+   "z1": 6.59,
+   "arch": true,
+   "was": [
+    1.05,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   25.02,
+   26.02
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.09,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.09,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   24.93,
+   31.34
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.21,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.21,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   9.29,
+   26.33
+  ],
+  "action": "retype",
+  "to": {
+   "w": 1.16,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.16,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   5.98,
+   26.33
+  ],
+  "action": "retype",
+  "to": {
+   "w": 1.16,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.16,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   25.95,
+   28.71
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.1,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.1,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   23.82,
+   37.26
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.21,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.21,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "EastWing",
+  "kind": "windows",
+  "c": [
+   20.11,
+   42.44
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.23,
+   "z0": 4.28,
+   "z1": 7.04,
+   "arch": false,
+   "was": [
+    1.23,
+    4.2,
+    6.8
+   ]
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -44.18,
+   30.71
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.08,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.08,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -37.75,
+   31.0
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.09,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.09,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -32.84,
+   31.0
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.09,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.09,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -22.84,
+   31.0
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.09,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.09,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -14.68,
+   30.74
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.17,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.17,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -11.28,
+   30.74
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.18,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.18,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -44.36,
+   64.15
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.3,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.3,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -40.99,
+   64.15
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.31,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.31,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -17.96,
+   30.99
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.09,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.09,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -40.87,
+   30.78
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.12,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.12,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.87,
+   47.28
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.36,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.36,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -46.36,
+   47.44
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.36,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.36,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.87,
+   51.22
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.37,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.37,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.87,
+   39.75
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.36,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.36,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.87,
+   43.44
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.36,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.36,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.87,
+   61.97
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.37,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.37,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -18.21,
+   38.43
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.4,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.4,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -27.96,
+   38.43
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.4,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.4,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -37.61,
+   38.43
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.4,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.4,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -9.67,
+   55.23
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.41,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.41,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -38.87,
+   55.05
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.4,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.4,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -16.96,
+   55.08
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.51,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.51,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -16.96,
+   43.54
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.51,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.51,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -16.96,
+   39.85
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.51,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.51,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -16.96,
+   51.25
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.51,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.51,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -16.96,
+   47.39
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.51,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.51,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -14.86,
+   64.16
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.46,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.46,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -11.43,
+   64.16
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.46,
+   "z0": 3.9,
+   "z1": 5.3,
+   "arch": false,
+   "was": [
+    1.46,
+    4.05,
+    5.5
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -46.36,
+   59.59
+  ],
+  "action": "add",
+  "to": {
+   "w": 1.36,
+   "z0": 3.9,
+   "z1": 5.3
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -28.0,
+   31.0
+  ],
+  "action": "add",
+  "to": {
+   "w": 1.09,
+   "z0": 3.9,
+   "z1": 5.3
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   30.81
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.83,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    0.83,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   38.59
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.12,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.12,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -6.72,
+   41.48
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.18,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.18,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   34.76
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.28,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.28,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   0.81,
+   41.48
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.3,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.3,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.68,
+   38.62
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.13,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.13,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   3.98,
+   27.44
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.39,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.39,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.5,
+   26.0
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.28,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.28,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.68,
+   29.96
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.19,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.19,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -6.73,
+   23.0
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.3,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.3,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -9.68,
+   34.95
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.41,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.41,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -2.63,
+   23.0
+  ],
+  "action": "add",
+  "to": {
+   "w": 1.35,
+   "z0": 7.97,
+   "z1": 9.9
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 3,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -3.01,
+   41.48
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.37,
+   "z0": 7.97,
+   "z1": 9.9,
+   "arch": false,
+   "was": [
+    1.37,
+    7.95,
+    9.85
+   ]
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 1,
+  "wing": "WestWing",
+  "kind": "windows",
+  "c": [
+   -8.17,
+   46.31
+  ],
+  "action": "close",
+  "to": {
+   "note": "closed in the wall; detail_stone draws the blind panel, doorway or garden door where one shows"
+  },
+  "source": "P SW View, 4K still 001, aerial North View"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -23.07,
+   38.43
+  ],
+  "action": "close",
+  "to": {
+   "note": "closed in the wall; detail_stone draws the blind panel, doorway or garden door where one shows"
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "windows",
+  "c": [
+   -32.83,
+   38.43
+  ],
+  "action": "close",
+  "to": {
+   "note": "closed in the wall; detail_stone draws the blind panel, doorway or garden door where one shows"
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 3,
+  "wing": "MainHouse",
+  "kind": "windows",
+  "c": [
+   -2.61,
+   22.76
+  ],
+  "action": "close",
+  "to": {
+   "note": "closed in the wall; detail_stone draws the blind panel, doorway or garden door where one shows"
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -27.92,
+   38.22
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.13,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.13,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -46.5,
+   47.32
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.12,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.12,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -38.93,
+   61.83
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.16,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.16,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -38.93,
+   47.11
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.17,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.17,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -17.07,
+   61.84
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.17,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.17,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -17.07,
+   54.89
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.23,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.23,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -38.93,
+   39.5
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.23,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.23,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -38.93,
+   54.87
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.26,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.26,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -17.07,
+   43.28
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.51,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.51,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -17.03,
+   47.17
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.17,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    1.17,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -20.74,
+   38.23
+  ],
+  "action": "resize",
+  "to": {
+   "w": 2.19,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    2.19,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -23.18,
+   38.23
+  ],
+  "action": "resize",
+  "to": {
+   "w": 2.16,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    2.16,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -25.55,
+   38.23
+  ],
+  "action": "resize",
+  "to": {
+   "w": 2.18,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    2.18,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -30.27,
+   38.23
+  ],
+  "action": "resize",
+  "to": {
+   "w": 2.15,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    2.15,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -32.68,
+   38.22
+  ],
+  "action": "resize",
+  "to": {
+   "w": 2.28,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    2.28,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -35.18,
+   38.23
+  ],
+  "action": "resize",
+  "to": {
+   "w": 2.2,
+   "z0": -1.1,
+   "z1": 2.37,
+   "arch": false,
+   "was": [
+    2.2,
+    0,
+    2.7
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -37.54,
+   38.23
+  ],
+  "action": "add",
+  "to": {
+   "w": 2.2,
+   "z0": -1.1,
+   "z1": 2.37
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 2,
+  "wing": "MainHouse",
+  "kind": "doors",
+  "c": [
+   11.84,
+   0.01
+  ],
+  "action": "resize",
+  "to": {
+   "w": 1.55,
+   "z0": 3.5,
+   "z1": 6.77,
+   "arch": false,
+   "was": [
+    1.55,
+    3.5,
+    7.05
+   ]
+  },
+  "source": "P SOUTH2025 and SW View, solved cameras"
+ },
+ {
+  "floor": 2,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -10.66,
+   58.78
+  ],
+  "action": "resize",
+  "to": {
+   "w": 0.9,
+   "z0": 3.3,
+   "z1": 6.77,
+   "arch": false,
+   "was": [
+    0.9,
+    3.3,
+    6.0
+   ]
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ },
+ {
+  "floor": 1,
+  "wing": "EastWing",
+  "kind": "doors",
+  "c": [
+   20.05,
+   42.65
+  ],
+  "action": "add",
+  "to": {
+   "w": 1.62,
+   "z0": -0.93,
+   "z1": 1.7
+  },
+  "source": "P North Entrance, East Field View"
+ },
+ {
+  "floor": 1,
+  "wing": "MiddleYard",
+  "kind": "doors",
+  "c": [
+   -28.4,
+   30.7
+  ],
+  "action": "close",
+  "to": {
+   "note": "closed in the wall; detail_stone draws the blind panel, doorway or garden door where one shows"
+  },
+  "source": "P SW View, tour and aerial stills, SURVEY/middle_yard.md"
+ }
+]

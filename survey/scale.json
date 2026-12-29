@@ -1,0 +1,421 @@
+{
+ "status": "complete for L2 plan scale",
+ "measured": [
+  {
+   "what": "Drawing Room clear NS (S wall to N wall)",
+   "tour_m": 6.46,
+   "model_m": 6.37,
+   "ratio": 1.0141,
+   "note": "tool"
+  },
+  {
+   "what": "Dining Room clear NS",
+   "tour_m": 6.49,
+   "model_m": 6.13,
+   "ratio": 1.0587,
+   "note": "tool; points 1-2 cm short of each wall"
+  },
+  {
+   "what": "Library clear EW (W wall to E wall)",
+   "tour_m": 9.02,
+   "model_m": 8.86,
+   "ratio": 1.0181,
+   "note": "tool; ends about 3-7 cm short, plan pixels give 9.15"
+  },
+  {
+   "what": "Hall clear NS",
+   "tour_m": 6.49,
+   "model_m": 6.51,
+   "ratio": 0.9969,
+   "note": "tool; plan pixels give 6.61"
+  },
+  {
+   "what": "Hall clear EW",
+   "tour_m": 7.04,
+   "model_m": 7.4,
+   "ratio": 0.9514,
+   "note": "tool; plan pixels give 7.21"
+  },
+  {
+   "what": "Overall NS: Drawing Room S wall face to Billiards N wall face",
+   "tour_m": 21.55,
+   "model_m": 21.68,
+   "ratio": 0.994,
+   "note": "tool; plan pixels 21.68"
+  },
+  {
+   "what": "Dressing Room clear NS",
+   "tour_m": 6.57,
+   "model_m": 6.79,
+   "ratio": 0.9676,
+   "note": "tool; plan pixels 6.65"
+  },
+  {
+   "what": "Corridor W wall to back stair E wall, EW",
+   "tour_m": 5.41,
+   "model_m": 5.41,
+   "ratio": 1.0,
+   "note": "tool"
+  },
+  {
+   "what": "Overall EW: Drawing Room W wall face to Library E wall face",
+   "tour_m": 22.29,
+   "model_m": 21.94,
+   "ratio": 1.016,
+   "note": "read off the orthographic floor-plan captures at 0.0133 m per image px, scale set by the tool measurements; +/-0.04 m"
+  },
+  {
+   "what": "Billiards clear NS",
+   "tour_m": 6.66,
+   "model_m": 6.87,
+   "ratio": 0.9694,
+   "note": "read off the orthographic floor-plan captures at 0.0133 m per image px, scale set by the tool measurements; +/-0.04 m"
+  },
+  {
+   "what": "Billiards clear EW",
+   "tour_m": 7.25,
+   "model_m": 6.49,
+   "ratio": 1.1171,
+   "note": "read off the orthographic floor-plan captures at 0.0133 m per image px, scale set by the tool measurements; +/-0.04 m"
+  },
+  {
+   "what": "Drawing Room clear EW",
+   "tour_m": 12.34,
+   "model_m": 12.13,
+   "ratio": 1.0173,
+   "note": "read off the orthographic floor-plan captures at 0.0133 m per image px, scale set by the tool measurements; +/-0.04 m"
+  },
+  {
+   "what": "Corridor clear EW (width)",
+   "tour_m": 2.42,
+   "model_m": 2.23,
+   "ratio": 1.0852,
+   "note": "read off the orthographic floor-plan captures at 0.0133 m per image px, scale set by the tool measurements; +/-0.04 m"
+  },
+  {
+   "what": "Dressing Room clear EW",
+   "tour_m": 5.03,
+   "model_m": 5.06,
+   "ratio": 0.9941,
+   "note": "read off the orthographic floor-plan captures at 0.0133 m per image px, scale set by the tool measurements; +/-0.04 m"
+  }
+ ],
+ "verdict": {
+  "NS_factor": 1.007,
+  "NS_uncertainty": 0.01,
+  "EW_factor": 1.015,
+  "EW_uncertainty": 0.01,
+  "meaning": "multiply model plan distances by this to reach tour distances (least-squares over 12 NS and 15 EW wall faces)",
+  "recommendation": "Do NOT rescale the model: the overall error is within the tour's own ~1% accuracy. The real errors are local: individual walls are out by 0.1-0.4 m (rms 0.13 NS, 0.17 EW). Move the wall faces listed instead."
+ },
+ "wall_faces_model_frame_m": {
+  "note": "[tour, model]. Tour faces are placed in the model frame by the mean offset only (no scaling). Use the tour figure for faces that differ by more than 0.1.",
+  "NS_y": {
+   "Drawing/Library S": [
+    0.77,
+    0.92
+   ],
+   "Drawing/Library N": [
+    7.32,
+    7.29
+   ],
+   "Hall S": [
+    8.25,
+    8.29
+   ],
+   "Hall N": [
+    14.86,
+    14.8
+   ],
+   "Dining S": [
+    8.25,
+    8.56
+   ],
+   "Dining N": [
+    14.9,
+    14.69
+   ],
+   "Billiards S": [
+    15.79,
+    15.73
+   ],
+   "Billiards N": [
+    22.45,
+    22.6
+   ],
+   "Back stair S": [
+    15.84,
+    15.73
+   ],
+   "Back stair N": [
+    22.48,
+    22.41
+   ],
+   "Dressing S": [
+    15.84,
+    15.73
+   ],
+   "Dressing N": [
+    22.51,
+    22.52
+   ]
+  },
+  "EW_x": {
+   "Billiards W": [
+    0.58,
+    0.96
+   ],
+   "Billiards E": [
+    7.83,
+    7.45
+   ],
+   "Drawing W": [
+    0.66,
+    0.93
+   ],
+   "Drawing E": [
+    13.01,
+    13.06
+   ],
+   "Library W": [
+    13.8,
+    14.02
+   ],
+   "Library E": [
+    22.96,
+    22.87
+   ],
+   "Hall W": [
+    6.24,
+    6.13
+   ],
+   "Hall E": [
+    13.45,
+    13.53
+   ],
+   "Dining W": [
+    14.4,
+    14.55
+   ],
+   "Corridor W": [
+    11.84,
+    11.93
+   ],
+   "Corridor E": [
+    14.26,
+    14.16
+   ],
+   "Back stair W": [
+    14.59,
+    14.56
+   ],
+   "Back stair E": [
+    17.46,
+    17.34
+   ],
+   "Dressing W": [
+    17.94,
+    17.72
+   ],
+   "Dressing E": [
+    22.97,
+    22.78
+   ]
+  },
+  "round Study (circle)": {
+   "centre_xy": [
+    1.26,
+    11.5
+   ],
+   "diameter": 6.64,
+   "extent_x": [
+    -2.06,
+    4.58
+   ],
+   "extent_y": [
+    8.18,
+    14.82
+   ],
+   "model_extent_x": [
+    -1.92,
+    4.36
+   ],
+   "model_extent_y": [
+    8.49,
+    14.82
+   ]
+  },
+  "Dining Room apse": {
+   "W_wall_x": 14.4,
+   "S_face_y": 8.25,
+   "N_face_y": 14.9,
+   "apse_tip_x": 25.6,
+   "apse_tip_uncertainty": 0.15,
+   "straight_walls_end_x": 22.4,
+   "note": "curve begins near x 22.4 (plan capture), so depth 3.2 on a half-width of 3.32: practically a semicircle. Three windows with narrow piers. Model tip 25.64"
+  },
+  "rule": "Move any face whose two figures differ by more than 0.1. All partitions over 0.1 out are in this table or in partition_thickness_m."
+ },
+ "scan_model_drawing": [
+  {
+   "what": "Dining Room depth NS",
+   "scan_m": 6.64,
+   "readings": [
+    "6.63 tool at sweep 219",
+    "6.63 tool at sweep 221",
+    "6.65 plan pixels",
+    "6.49 tool on plan, points clicked short of the walls"
+   ],
+   "model_m": 6.12,
+   "drawing_m": 6.71,
+   "model_vs_scan_pct": -7.8,
+   "note": "",
+   "scan_vs_drawing_pct": -1.0
+  },
+  {
+   "what": "Library depth NS",
+   "scan_m": 6.64,
+   "readings": [
+    "6.57 tool W wall = 6.63 corner to corner",
+    "6.61 tool E wall = 6.65 corner to corner",
+    "6.54 plan pixels"
+   ],
+   "model_m": 6.37,
+   "drawing_m": 6.71,
+   "model_vs_scan_pct": -4.1,
+   "note": "",
+   "scan_vs_drawing_pct": -1.0
+  },
+  {
+   "what": "Study diameter",
+   "scan_m": 6.64,
+   "readings": [
+    "6.63 NS plan pixels",
+    "6.65 EW plan pixels"
+   ],
+   "model_m": 6.32,
+   "drawing_m": 6.71,
+   "model_vs_scan_pct": -4.8,
+   "note": "both readings are from the plan capture; no walk-mode ruler reading succeeded. Model is 6.28 EW x 6.33 NS",
+   "scan_vs_drawing_pct": -1.0
+  },
+  {
+   "what": "Billiards EW",
+   "scan_m": 7.2,
+   "readings": [
+    "7.09 tool N wall = 7.18 corner to corner",
+    "7.25 plan pixels"
+   ],
+   "model_m": 6.49,
+   "drawing_m": 7.24,
+   "model_vs_scan_pct": -9.9,
+   "note": "",
+   "scan_vs_drawing_pct": -0.6
+  },
+  {
+   "what": "Dining Room length EW to apse centre",
+   "scan_m": 11.2,
+   "readings": [
+    "11.14 from sweep 219",
+    "11.30 from sweep 221"
+   ],
+   "model_m": 11.09,
+   "drawing_m": 11.28,
+   "model_vs_scan_pct": -1.0,
+   "note": "+/-0.15. Each reading adds two camera-to-wall distances. Replaces 10.98 in the first issue, which had no traceable measurement",
+   "scan_vs_drawing_pct": -0.7
+  },
+  {
+   "what": "Drawing Room depth NS",
+   "scan_m": 6.5,
+   "readings": [
+    "6.46 tool on plan, short of the walls",
+    "6.54 plan pixels"
+   ],
+   "model_m": 6.37,
+   "drawing_m": 6.71,
+   "model_vs_scan_pct": -2.0,
+   "note": "drawing gives 22 ft for the then Hall",
+   "scan_vs_drawing_pct": -3.1
+  }
+ ],
+ "reading_note": "Tool points were placed 1-6 px inside each corner so that they hit the wall; 'corner to corner' adds those pixels back at that view's scale. Readings are on plain wall above the dado, where nothing hides the corner, not at skirting level.",
+ "error_type": "INDIVIDUAL WALLS. Not a uniform scale and not one axis: overall spans agree to 0-1.6 %, while single rooms are 1-10 % small (Billiards EW -10 %, Dining depth -8 %, Study -5 %, Library -4 %, Drawing -2 %). The scan matches the drawing within about 1 % where it gives 22 ft or 23 ft 9: as built follows as designed.",
+ "partition_thickness_m": {
+  "note": "[tour, model], from the wall faces below; tour +/-0.05",
+  "Drawing Room / Library": [
+   0.79,
+   0.96
+  ],
+  "Drawing Room / Hall": [
+   0.93,
+   1.0
+  ],
+  "Library / Dining Room": [
+   0.93,
+   1.27
+  ],
+  "Hall / Dining Room": [
+   0.95,
+   1.02
+  ],
+  "Hall / Billiards": [
+   0.93,
+   0.93
+  ],
+  "Dining Room / Dressing Room": [
+   0.94,
+   1.04
+  ],
+  "Study / Billiards": [
+   0.97,
+   0.91
+  ],
+  "Corridor / back stair": [
+   0.33,
+   0.4
+  ],
+  "Back stair / Dressing Room": [
+   0.48,
+   0.38
+  ],
+  "Billiards / WCs": [
+   0.5,
+   1.08
+  ]
+ },
+ "outside_wall_thickness": {
+  "method": "Best available, not a direct ruler reading. The scan has no surface outside the glass, so the outer stone arris seen through each sash was placed by perspective, taking the masonry opening as 1.48 wide (Survey C: 1.5).",
+  "readings": {
+   "west, Drawing Room N window": 1.06,
+   "west, Drawing Room S window": 0.89,
+   "south, Drawing Room E-bay window": 1.06,
+   "east, Library window": 0.81,
+   "east, Dressing Room window": 0.82
+  },
+  "missing": "second south window: Library E one is shuttered and the W one shows no outer arris, so south rests on ONE window",
+  "adopted": {
+   "west": 0.98,
+   "south": 1.0,
+   "east": 0.81
+  },
+  "uncertainty": 0.1,
+  "south_front_width": {
+   "scan_m": 24.1,
+   "uncertainty": 0.15,
+   "sum": "22.29 inside + 0.98 west + 0.81 east = 24.08",
+   "model_m": 23.82,
+   "survey_C_m": 24.4
+  },
+  "outer_faces_in_model_frame": {
+   "west_x": -0.32,
+   "east_x": 23.77,
+   "note": "nearly all the missing width is on the WEST side"
+  }
+ },
+ "ceilings_vs_drawing": {
+  "drawing_m": 4.72,
+  "see": "heights.md",
+  "verdict": "No main room reaches 4.72 clear; six are 4.47-4.52. The 15 ft 6 fits neither clear height nor the 5.0 floor to floor."
+ }
+}
