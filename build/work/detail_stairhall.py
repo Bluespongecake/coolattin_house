@@ -81,7 +81,7 @@ def patch_model(G):
     w,c,h,head,d=FIRE;op[2].append((w,c,h,d,[('flat',h,head,0,9)]))
     for w,c,d,k,hub,thru in ARCHES:
         op[3].append((w,c,A['ro'],d,[('flat',hw,A['T'],0,9 if k!='blind' else BLIND+.02),('arch',hw,A['T'],0,9 if thru else .25)]))
-    ZM={2:.06,3:.03};FL={f:unary_union([Hb]+[box(*q) for q in thresholds(f)]) for f in(2,3)}      # margin of the rebuilt wall beside an opening; hall floor with its door sills
+    ZM={2:.28,3:.03};FL={f:unary_union([Hb]+[box(*q) for q in thresholds(f)]) for f in(2,3)}      # J2 fix: widen L2 rebuilt piers to close old wider plan opening slots
     out=[]
     for e in EL:                                              # everything the generic model put inside the hall goes
         if e['wing']!='MainHouse': out.append(e);continue
@@ -123,7 +123,7 @@ def patch_model(G):
     def door(f,w,c,h,z0,z1,D,dbl):
         n=WALLN[w];x,y=face_xy(w,c);u=(-n[1],n[0]);P=lambda s,d:[x+u[0]*s-n[0]*d,y+u[1]*s-n[1]*d]
         DOORS.append(dict(wing='MainHouse',floor=f,name=f'MainHouse-L{f}-door-SH-{w}{c:.1f}',a=P(-h,D),b=P(h,D),ai=P(-h,0),bi=P(h,0),out=[-n[0],-n[1]],z0=z0,z1=z1,ext=False,dbl=dbl,arcs=2 if dbl else 1,wide=False,fan=False,hall=True))
-    for w,c,h,head,far,leaf,k in DOORS2: door(2,w,c,h,F2,F2+head,depth2(w,leaf),w=='E')     # the Dining Room door is a pair [rooms_L2.json]
+    for w,c,h,head,far,leaf,k in DOORS2: door(2,w,c,h,F2,F2+head,depth2(w,leaf),w=='E' or (w=='N' and c>10))     # J2 fix: Dining Room & north hall corridor doors are pairs
     for w,c,d,k,_,_ in ARCHES:
         if k=='door': door(3,w,c,A['hw'],F3,F3+A['T']-.08,d,False)
     r=(F3-F2)/(N1+N2+N3);ST[:]=[s for s in ST if not s['name'].startswith('MH-ST02')];x0,y0,x1,y1=HALL
