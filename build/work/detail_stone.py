@@ -400,7 +400,7 @@ def north_portico(g):
 def south_porch(g):
     q=SP;b=g['bld']('MainHouse','Portico','Portico');cb=g['B']();m='stoneg';pb=-BRK[2]
     for i,(x0,x1,y,z) in enumerate(q['steps']): bx(b,x0+.02,x1-.02,y+.02,pb,0.0,z-.04,m);bx(b,x0,x1,y,pb,z-.04,z,m)  # S2 fix: solid masonry plinth down to z=0.0 so steps never float
-    bx(b,5.38,18.50,-0.45,0.05,0.0,q['ground']+.02,'granite')  # S2 fix: seal basement gap along breakfront wall beside south steps
+    for ax0,ax1,ay0,ay1 in ((0.0,5.42,-0.52,0.04),(5.38,18.52,pb-0.52,pb+0.04),(18.48,24.0,-0.52,0.04)): bx(b,ax0,ax1,ay0,ay1,q['ground']-.08,q['ground']+.03,'granite')  # S2 fix: slim 0.52m paved granite apron strip on graded driveway
     bx(b,11.1,12.7,pb,.3,3.3,3.545,m)       # threshold across the breakfront's depth
     for x in q['cx']: doric(cb,x,q['cy'],q['r'],q['rt'],q['z0'],q['soff'],'stonew');bx(b,x-.20,x+.20,pb-.10,pb,q['z0'],q['soff'],m);bx(b,x-.25,x+.25,pb-.14,pb,q['soff']-.14,q['soff'],m);bx(b,x-.24,x+.24,pb-.13,pb,q['z0'],q['z0']+.16,m)
     x0,x1,y=q['ent'];z=q['soff'];sweep(b,[(x0,pb),(x0,y),(x1,y),(x1,pb)],[(0,z),(0,z+.06),(.02,z+.07),(.02,z+.10),(0,z+.11),(0,q['frz']-.03),(.05,q['frz']),(.07,q['frz']+.04),(.20,q['frz']+.05),(.21,q['frz']+.12),(.25,q['cor']),(0,q['cor'])],m)
