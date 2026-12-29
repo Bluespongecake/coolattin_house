@@ -284,7 +284,7 @@ def leaf(wd,ht,m):
         b.box((wd-.09,.02*sgn,1.0),(.05,0,0),(0,.05*sgn,0),(0,0,.05),'iron')
     ob=b.obj('leafmesh',None);me=ob.data;bpy.data.objects.remove(ob);leafmesh[k]=me;return me
 for i,d in enumerate(D):
-    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
+    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*(dep-.04 if d['name']=='MainHouse-L2-cased-3' else min(dep*.5,.25));h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
     sk=skip('door',d);fb=B() if sk else bld(d['wing'],d['floor'],'Joinery');f=.05;m='doorext' if d['ext'] else 'door';hf=h   # skipped: the frame goes to a scrap builder, the leaves below still hang
     if d['fan']:
         hf=2.55;fb.box(p-o*.05+Vector((0,0,d['z0']+hf)),u*W,o*.1,(0,0,.09),'white');gb=B() if sk else bld(d['wing'],d['floor'],'Glass');gb.face([p+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z1'])),p+Vector((0,0,d['z1']))],'glass')
