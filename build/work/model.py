@@ -152,8 +152,9 @@ def ends(o):
     A=Q[np.argsort(t)[:2]];B=Q[np.argsort(t)[-2:]]
     f=lambda J:sorted(J,key=lambda p:-((p-c)@out))
     A=f(A);B=f(B);return dict(A0=A[0],A1=A[1],B0=B[0],B1=B[1],outv=out)
-from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs
+from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs, apply_stair_xforms, apply_similarity
 _XFORMS = align_wing_floors(FOOT, WALL, PL, reg, LV)
+apply_stair_xforms(ST, HOLES, EL, _XFORMS, ring, hol)
 _REF_OPS = {}
 for w in LV:
     for i in FLOOR_ORDER[w]:
@@ -283,7 +284,7 @@ def under(EL):
             for p in polys(it):
                 if zc-e['z0']>.02: out.append(dict(e,ext=ring(p),holes=hol(p),z1=round(zc,4)))
     return out
-_w=box(8.3,23.95,11.12,25.74).union(box(4.2,24.6,8.4,25.2))                       # link stair's upper landing: nothing stands on it, the door heads below stop at its slab
+_w=apply_similarity(box(8.3,23.95,11.12,25.74).union(box(4.2,24.6,8.4,25.2)), _XFORMS[('EastWing', 2)])                       # link stair's upper landing: nothing stands on it, the door heads below stop at its slab
 EL[:]=[dict(e,ext=ring(p),holes=hol(p),**k_) for e in EL for p,k_ in ([(None,{})] if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z1']>5.78 and Polygon(e['ext'],e['holes']).buffer(0).intersection(_w).area>1e-3) else
     [(p,{}) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).difference(_w))]+([(p,dict(z1=5.77)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).intersection(_w))] if e['z0']<5.7 else [])) if p is not None] + [e for e in EL if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z1']>5.78 and Polygon(e['ext'],e['holes']).buffer(0).intersection(_w).area>1e-3)]
 _b=len(EL);EL[:]=under(EL);print('walls trimmed under stairs',len(EL)-_b)

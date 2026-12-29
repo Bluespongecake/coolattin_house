@@ -110,12 +110,54 @@ def _fit_similarity(src_pts, src_n, ref_segs, iters=20):
     return s_tot, R_tot, t_tot, (float(np.median(d_final)) if len(d_final) else 1e9)
 
 
+def _identity_xform(s, R, t):
+    return s == 1.0 and np.allclose(R, np.eye(2)) and np.allclose(t, 0.0)
+
+
+def apply_similarity(g, xform):
+    s, R, t = xform
+    if g is None or g.is_empty or _identity_xform(s, R, t):
+        return g
+    return _apply_geom(g, s, R, t)
+
+
 def _apply_geom(g, s, R, t):
     if g.is_empty:
         return g
     def fn(coords):
         return s * (coords @ R.T) + t
     return shp_transform(g, fn).buffer(0)
+
+
+def apply_stair_xforms(ST, HOLES, EL, XFORMS, ring, hol):
+    """Move stair flights, well holes, and landing slabs with the same per-floor similarity as FOOT/WALL."""
+    def pt(p, s, R, t):
+        q = s * (R @ np.array(p, float)) + t
+        return [float(q[0]), float(q[1])]
+    for st in ST:
+        xf = XFORMS.get((st['wing'], st['floor']))
+        if not xf or _identity_xform(*xf):
+            continue
+        s, R, t = xf
+        st['a'] = pt(st['a'], s, R, t)
+        st['b'] = pt(st['b'], s, R, t)
+        st['width'] = float(st['width']) * s
+    for key, g in list(HOLES.items()):
+        xf = XFORMS.get(key)
+        if not xf or _identity_xform(*xf):
+            continue
+        HOLES[key] = apply_similarity(g, xf)
+    for e in EL:
+        if e.get('kind') != 'Stairs' or not isinstance(e.get('floor'), int):
+            continue
+        xf = XFORMS.get((e['wing'], e['floor']))
+        if not xf or _identity_xform(*xf):
+            continue
+        g = apply_similarity(Polygon(e['ext'], e['holes']).buffer(0), xf)
+        ps = _polys(g)
+        if len(ps) == 1:
+            e['ext'] = ring(ps[0])
+            e['holes'] = hol(ps[0])
 
 
 def _apply_op(o, s, R, t):
