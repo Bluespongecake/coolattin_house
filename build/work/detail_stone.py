@@ -264,6 +264,10 @@ def surrounds(g):
         a,c=V((*k['a'],0)),V((*k['b'],0));u=c-a;W=u.length;u/=W;o=V((*k['out'],0));o=(o-u*o.dot(u)).normalized();f=k['floor'];mh=k['wing']=='MainHouse';b=bld(k['wing'],f,'Trim');mid=(a+c)/2;south=mh and abs(k['a'][1])<.1 and abs(k['out'][1])>.8
         if south: off=BRK[2] if BRK[0]<k['a'][0]<BRK[1] else .036;a=a+o*off;c=c+o*off  # S1 fix: all south flank lintels sit proud of y=-0.036 render skin
         z0,z1=V((0,0,k['z0'])),k['z1'];s='stonew' if south else 'stoneg';dep=(V((*k['ai'],0))-V((*k['a'],0))).length;ins=min(.13,dep*.4)       # only the south lintels are painted white
+        if f==1 and (mh and mid[0]<.5 or k['wing']=='WestWing' and (abs(mid[1]-23.1)<.3 or abs(mid[1]-41.5)<.3)):      # white bars: fly1_001 (west side, West Wing south), tour ext_westwing_court_wall (north court)
+            n=round(W/.14);h=k['z1']-k['z0']
+            for i in range(1,n): b.box(a+u*(W*i/n-.011)+o*.015+z0,u*.022,o*.022,V((0,0,h)),'paint')
+            for t in (.25,.75): b.box(a+o*.012+z0+V((0,0,h*t)),u*W,o*.028,V((0,0,.035)),'paint')
         if mh and k['a'][1]>23.3: continue        # yard side: plain openings in the cement, no surround
         if not(mh and f==1): b.box(a-u*.09-o*ins+z0-V((0,0,.16)),u*(W+.18),o*(ins+.10),V((0,0,.16)),'stoneg' if not k['arch'] else 'stoned')     # sill, BA: 16 cm deep
         if mh:      # splayed lintel, BA: 38 cm deep, 13 cm splay each side
