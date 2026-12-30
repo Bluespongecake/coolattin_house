@@ -631,6 +631,8 @@ def tunnel(g):
     X0,X1,XE,Y0,Y1,YN=q['x0']-.3,q['x1']+.0,q['xe'],q['y0']-.3,ye+.05,q['yn'];top=zs+ri+.08;C=[(XE,Y0),(XE,Y1),(X1+.03,Y1),(X1+.03,YN),(X0,YN),(X0,Y0)]
     for p,r in list(zip(C,C[1:]+C[:1]))[1:3]+[(C[4],C[5]),(C[5],C[0])]: b.face([(*p,z0-.3),(*r,z0-.3),(*r,top),(*p,top)],'rubbleg')
     b.face([(X0,Y0,top),(XE,Y0,top),(XE,Y1,top),(X0,Y1,top)],'rubbleg');b.face([(X0,Y1,top),(X1+.03,Y1,top),(X1+.03,YN,top),(X0,YN,top)],'rubbleg')
+    for r,t in zip(R,R[1:]):      # wall over the arch at the yard corridor's end
+        if min(r[1],t[1])>zs-.01: (_,ya,za),(_,yb,zb)=P(0,r),P(0,t);b.face([(XE,yb,zb),(XE,ya,za),(XE,ya,top),(XE,yb,top)],'limewash')
     bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.035,zs-.10,zs+.04,'doorbd');bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.07,zs+.04,zs+.09,'iron');smooth(vt,'SiteWalls_L1_Vault',g['node']('SiteWalls',1))
 TUNW=6
 def terrace(g):
