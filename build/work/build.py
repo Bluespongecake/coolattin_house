@@ -318,9 +318,11 @@ print('faces',cnt,'objects',len(bpy.data.objects))
 # ---------- grounds (inner patch in the .blend; the viewer builds its own from the same data)
 Lnd=json.load(open(OUT+'land.json'));gm=bpy.data.materials.new('Ground');gm.use_nodes=True;gi=gm.node_tree.nodes.new('ShaderNodeTexImage');gi.image=bpy.data.images.load(OUT+'ground.jpg');gm.node_tree.links.new(gi.outputs[0],gm.node_tree.nodes['Principled BSDF'].inputs['Base Color']);gm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1
 gr=empty('Grounds');c0=Lnd['cover']
-for nm in('inner','outer'):
-    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm=='inner' and infoot(1,g['x0']+i*st,g['y0']+j*st) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
-    F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1) if nm=='inner' or not(ix0<=g['x0']+i*st<ix1 and iy0<=g['y0']+j*st<iy1)]
+for nm in(('inner','detail','outer') if Lnd.get('detail') else ('inner','outer')):
+    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm in('inner','detail') and infoot(1,g['x0']+i*st,g['y0']+j*st) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
+    F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1) if (nm=='detail'
+         or nm=='inner' and not(Lnd.get('detail') and Lnd['detail']['x0']<=g['x0']+i*st<Lnd['detail']['x0']+(Lnd['detail']['n'][0]-1)*Lnd['detail']['step'] and Lnd['detail']['y0']<=g['y0']+j*st<Lnd['detail']['y0']+(Lnd['detail']['n'][1]-1)*Lnd['detail']['step'])
+         or nm=='outer' and not(ix0<=g['x0']+i*st<ix1 and iy0<=g['y0']+j*st<iy1))]
     fo_=[]
     me=bpy.data.meshes.new('Terrain_'+nm);me.from_pydata(V,[],F);uv=me.uv_layers.new();uv.data.foreach_set('uv',[c for l in me.loops for c in((V[l.vertex_index][0]-c0[0])/(c0[2]-c0[0]),(V[l.vertex_index][1]-c0[1])/(c0[3]-c0[1]))]);me.materials.append(gm);me.shade_smooth();o=bpy.data.objects.new('Terrain_'+nm,me);sc.collection.objects.link(o);o.parent=gr
 bpy.ops.wm.save_as_mainfile(filepath=OUT+'house.blend',compress=True)

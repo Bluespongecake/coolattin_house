@@ -18,6 +18,121 @@ def dem(f,ox,oy,z,x,y,blur=0):
 X0,Y0,X1,Y1=-820,-960,680,540;N=4096;R=(X1-X0)/N       # cover map
 def P(pts): return np.int32([[(x-X0)/R*16,(Y1-y)/R*16] for x,y in pts])
 def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,lineType=cv2.LINE_AA,shift=4)
+# --- final terrain rule: ground under every building stays below its lowest floor
+COURT_LEVEL=-.10
+NORTH_COURT_LEVEL=-1.72
+
+def finalise_terrain(M,z,gx,gy):
+    import shapely
+    from shapely.geometry import box
+    from detail_stone import SW_
+
+    def poly(ext,holes=()):
+        return shapely.make_valid(Polygon(ext,holes))
+
+    buildings=[]
+    for w,levels in M['levels'].items():
+        ps=[poly(f['ext'],f.get('holes',[])) for k,fs in M['foot'].items() if k[:-1]==w for f in fs]
+        rs=[r for r in M['rooms'] if r['wing']==w]
+        slabs=[e for e in M['elements'] if e['wing']==w and e['kind']=='FloorSlab']
+        ps += [poly(r['poly'],r.get('holes',[])) for r in rs]
+        ps += [poly(e['ext'],e.get('holes',[])) for e in slabs if e['floor']==1]
+        if not ps: continue
+        low=min([v[0] for v in levels.values()]+[r['z0'] for r in rs]+[e['z1'] for e in slabs])
+        # Every floor slab and room on the lowest storey defines the protected interior.
+        protected=[poly(r['poly'],r.get('holes',[])) for r in rs if r['z0']<=low+.001]
+        protected += [poly(e['ext'],e.get('holes',[])) for e in slabs if e['z1']<=low+.001]
+        buildings.append((w,unary_union(ps),low-.05,unary_union(protected)))
+    allb=unary_union([b[1] for b in buildings])
+
+    O=[tuple(p) for p in SW_['outer']]
+    yards={
+        'inner':box(3.9,25.9,11.9,40.9),   # stops under the screen wall, which stands on y 40.78-41.40
+        'middle':box(-39.2,37.9,-16.8,63.8),
+        'outer':box(-91.4,40.3,-46.2,59.4),
+    }
+    common=unary_union(list(yards.values()))
+    north=poly([(-10.2,41.4)]+O[2:]+[(-10.2,O[-1][1])])
+    courts=[(common,COURT_LEVEL),(north,NORTH_COURT_LEVEL)]
+
+    # The inner court is held up behind the screen wall: its level must not run out into the forecourt.
+    forecourt=box(3.9,40.95,14.5,44)
+
+    def smooth(t):
+        t=np.clip(t,0,1);return t*t*(3-2*t)
+
+    def apply(x,y,src,step):
+        shape=x.shape;xx=x.ravel();yy=y.ravel();pts=shapely.points(xx,yy)
+        src=src.astype(float).ravel();out=src.copy()
+        def mask(g): return shapely.covers(g,pts)
+        def distance(g): return shapely.distance(pts,g)
+        inside=mask(allb)
+
+        # Flatten each enclosed court, blending outside its perimeter.
+        for court,level in courts:
+            d=distance(court);m=(d<1.5)&(~inside)
+            if level==COURT_LEVEL: m&=~mask(forecourt)
+            t=smooth(d[m]/1.5)
+            out[m]=level*(1-t)+out[m]*t
+
+        for w,b,cap,protected in buildings:
+            x0,y0,x1,y1=b.bounds
+            ids=np.flatnonzero((xx>=x0-2)&(xx<=x1+2)&(yy>=y0-2)&(yy<=y1+2))
+            d=np.full(len(out),np.inf);d[ids]=shapely.distance(pts[ids],b)
+            m=d<1.9
+            t=smooth((d[m]-.4)/1.5)
+            out[m]=np.minimum(out[m],cap+(np.maximum(out[m],cap)-cap)*t)
+
+            # The owner confirmed that the south driveway meets the front wall flush.
+            # Keep that retained ground outside and within the outer half of the south wall.
+            if w=='MainHouse':
+                south=(yy<.7)&(xx>-4.5)&(xx<27.1)&(d<1.9)
+                out[south]=src[south]
+
+        # Carry each flat court across its enclosing wall, up to the cells protecting the rooms.
+        cellx=x[:-1,:-1];celly=y[:-1,:-1]
+        cells=shapely.box(cellx.ravel(),celly.ravel(),cellx.ravel()+step,celly.ravel()+step)
+        constraints={}
+        forbidden=np.zeros(len(out),bool)
+        for w,b,cap,protected in buildings:
+            rooms=unary_union([poly(r['poly'],r.get('holes',[])) for r in M['rooms'] if r['wing']==w and r['z0']-.05<=cap+.001])
+            if rooms.is_empty: continue
+            hit=np.zeros(len(cells),bool)
+            idx=shapely.STRtree(cells).query(rooms,predicate='intersects')
+            hit[idx]=True
+            h=hit.reshape(cellx.shape);v=np.zeros(shape,bool)
+            v[:-1,:-1]|=h;v[1:,:-1]|=h;v[:-1,1:]|=h;v[1:,1:]|=h
+            constraints[w]=(v.ravel(),cap)
+
+        for court,level in courts:
+            d=distance(court)
+            out[(d<1e-6)&(~inside)]=level
+            out[inside&(d<.65)]=level
+
+        # Final guarantee: every grid cell touching a room is below that room's floor.
+        for w,b,cap,protected in buildings:
+            interior=mask(b)&(distance(b.boundary)>.6)
+            out[interior]=np.minimum(out[interior],cap)
+        for w,(v,cap) in constraints.items():
+            out[v]=np.minimum(out[v],cap)
+        return np.floor(out.reshape(shape)*100+.000001)/100
+
+    allbounds=allb.bounds
+    fx0=max(gx[0],math.floor(allbounds[0]-4));fx1=min(gx[-1],math.ceil(allbounds[2]+4))
+    fy0=max(gy[0],math.floor(allbounds[1]-4));fy1=min(gy[-1],math.ceil(allbounds[3]+4))
+    step=.25
+    fx=np.arange(fx0,fx1+step/2,step);fy=np.arange(fy0,fy1+step/2,step)
+    FX,FY=np.meshgrid(fx,fy)
+    FZ=MC(z,[FY-gy[0],FX-gx[0]],order=1,mode='nearest')
+    fine=apply(FX,FY,FZ,step)
+    coarse=z.copy()
+    i0=int(round(fx0-gx[0]));i1=int(round(fx1-gx[0]))
+    j0=int(round(fy0-gy[0]));j1=int(round(fy1-gy[0]))
+    coarse[j0:j1+1,i0:i1+1]=fine[::4,::4]
+    detail=dict(x0=float(fx0),y0=float(fy0),n=[len(fx),len(fy)],step=step,z=np.round(fine,2).ravel().tolist())
+    return coarse,detail
+
+
 if __name__=='__main__':
     M=json.load(open(C+'work/model.json'));osm=json.load(open(C+'geo/osm.json'))['elements']
     H=lambda g:list(zip(*ll2h([q['lon'] for q in g],[q['lat'] for q in g])))
@@ -86,6 +201,8 @@ if __name__=='__main__':
     # far ring for the hills
     fx=np.arange(-6500,6501,100.);FX,FY=np.meshgrid(fx,fx);FZ=dem('geo/dem12.png',*[int(v) for v in (xy(52.82,-6.61,12)[0],xy(52.82,-6.61,12)[1])],12,FX,FY,1.0)-b0+2.65
     # bunkers/greens micro relief handled in viewer normal map
+    print('finalising terrain under buildings and in courts')
+    z,DETAIL=finalise_terrain(M,z,gx,gy)
     # --- trees from imagery: dark, textured canopy
     im=np.asarray(Image.open(C+'geo/sat17.png').convert('RGB')).astype(float);S2=1400;tx=np.linspace(X0,X1,S2);ty=np.linspace(Y1,Y0,S2);TX,TY=np.meshgrid(tx,ty);px,py=tilepx(*h2ll(TX,TY),17);co=[py-42841*256,px-63165*256]
     I=np.dstack([MC(im[...,k],co,order=1,mode='nearest') for k in range(3)]);V=I.mean(2);sd=np.sqrt(np.maximum(G(V*V,3)-G(V,3)**2,0));gr=I[...,1]-I[...,0]
@@ -145,4 +262,4 @@ if __name__=='__main__':
     col*=(1+.035*n3[...,None]);Image.fromarray(np.uint8(np.clip(col,0,1)*255)).save(C+'out/ground.jpg',quality=88)
     mk=np.dstack([np.maximum(L['gravel'],np.uint8(L['path']*.8)),np.maximum(np.uint8(np.clip(treeM[...,0],0,1)*200),0),L['cobble']]);Image.fromarray(cv2.resize(mk,(2048,2048),interpolation=cv2.INTER_AREA)).save(C+'out/mask.png')
     mk2=np.dstack([np.maximum(L['fairway'],np.maximum(L['green'],np.maximum(L['tee'],L['lawn']))),L['bunker'],L['water']]);Image.fromarray(cv2.resize(mk2,(2048,2048),interpolation=cv2.INTER_AREA)).save(C+'out/mask2.png')
-    json.dump(dict(cover=[X0,Y0,X1,Y1],inner=dict(x0=gx[0],y0=gy[0],n=[len(gx),len(gy)],step=1,z=np.round(z,2).ravel().tolist()),outer=dict(x0=X0,y0=Y0,n=[len(ox),len(oy)],step=5,z=np.round(OZ,2).ravel().tolist()),far=dict(x0=-6500,y0=-6500,n=[len(fx),len(fx)],step=100,z=np.round(FZ,1).ravel().tolist()),trees=out,pins=pins,walls=walls,buildings=blds,north=[round(float(s),4),round(float(c),4)],latlon=[52.75515,-6.4994]),open(C+'out/land.json','w'),separators=(',',':'))
+    json.dump(dict(cover=[X0,Y0,X1,Y1],detail=DETAIL,inner=dict(x0=gx[0],y0=gy[0],n=[len(gx),len(gy)],step=1,z=np.round(z,2).ravel().tolist()),outer=dict(x0=X0,y0=Y0,n=[len(ox),len(oy)],step=5,z=np.round(OZ,2).ravel().tolist()),far=dict(x0=-6500,y0=-6500,n=[len(fx),len(fx)],step=100,z=np.round(FZ,1).ravel().tolist()),trees=out,pins=pins,walls=walls,buildings=blds,north=[round(float(s),4),round(float(c),4)],latlon=[52.75515,-6.4994]),open(C+'out/land.json','w'),separators=(',',':'))
