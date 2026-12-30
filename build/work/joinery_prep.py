@@ -118,7 +118,7 @@ def spec(r):
             if k in v:
                 x=v[k]
                 if x is None:
-                    if k!='skirting' and k in (v.get('measured') or [])+[q for q in v if v.get('evidence')=='seen']: s[k]=None
+                    if k!='skirting' and k not in t and k in (v.get('measured') or [])+[q for q in v if v.get('evidence')=='seen']: s[k]=None
                 elif isinstance(x,dict): s[k]={**(s.get(k) or {}),**{a:b for a,b in x.items() if b is not None}}
         if v.get('fireplace'): s['fire']={**(s.get('fire') or {}),**{a:b for a,b in v['fireplace'].items() if b is not None}}
         for k in('fixed','unsure','ceiling_h','img','windows','doors'):
