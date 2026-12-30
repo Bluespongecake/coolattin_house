@@ -481,7 +481,7 @@ def vault(r,b):
         q(b,[(xa,ya,za),(xb,ya,zb),(xb,yb,zb),(xa,yb,za)],-Z,m)
         for y,nn in((ya,V((0,-1,0))),(yb,V((0,1,0)))): q(b,[(xa,y,za),(xb,y,zb),(xb,y,top+.01),(xa,y,top+.01)],nn,m)
     d=V((0,-1,0));n_=V((1,0,0));f=F(V((min(p[0] for p in r['ring'] if p[1]>35),37.36,r['z0'])),d,n_);hw=1.115;arc=[f(hw*t,3.15+.40*math.sqrt(max(0,1-t*t))) for t in(-math.cos(math.pi*i/14) for i in range(15))]      # surround and keystone of the arch to the stair
-    wm_=wallm(r['spec'].get('wall') or '#cfcbc0')
+    wm_=wallm(r['spec'].get('wall') or '#cfcbc0',r)
     top_=[V((c.x,c.y,hz((c.y-(yb+y1)/2)/((y1-yb)/2))+.02)) for c in arc[::-1]];q(b,[c+n_*.004 for c in arc+top_],n_,wm_)      # one facing over the stepped head, up to the vault
     sweep(b,[f(-hw,.38),*arc,f(hw,.38)],lambda t:t.cross(n_),n_,P_ARCH(.2),wood(r),-1);bx(b,f,-.09,3.50,.09,3.78,-.02,.09,wood(r))
     lathe(b,V(((x0+x1)/2,(yb+y1)/2,top)),-Z,[(.52,-.01),(.52,.02),(.47,.05),(.40,.05),(.36,.02),(.36,-.01)],m,24)
