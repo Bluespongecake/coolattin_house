@@ -150,6 +150,11 @@ for e in M['elements']:
 for c in M['cylinders']:
   if not skip('cylinder',c): bld(c['wing'],2 if c['mat']=='white' else 'Portico','Columns').cyl(c['x'],c['y'],c['r'],c['r1'],c['z0'],c['z1'],c['mat'])
 # ---------- stairs
+MT.setdefault('sh_mahog',SH_.MTS['sh_mahog']);WOOD=lambda nm:nm.startswith(('MH-ST03','MH-ST004'))      # white wooden balusters under a mahogany rail; the rest iron
+def baluster(b,nm,p,z,h):
+    if nm.startswith('MH-ST03'):                          # turned: square foot and head, a vase between
+        for z0,z1,r0,r1 in ((0,.16,.021,.021),(.16,.30,.013,.024),(.30,h-.14,.024,.012),(h-.14,h,.021,.021)): b.cyl(p.x,p.y,r0,r1,z+z0,z+z1,'white',4 if r0==r1 else 8,False)
+    else: e=.014 if WOOD(nm) else .009;b.box((p.x-e,p.y-e,z),(2*e,0,0),(0,2*e,0),(0,0,h),'white' if WOOD(nm) else 'iron')
 for s in M['stairs']:
     if SH_.skip('stair',s): continue
     b=bld(s['wing'],s['floor'],'Stairs');a,c=Vector((*s['a'],0)),Vector((*s['b'],0));d=c-a;n=s['n'];g=d/n;l=Vector((-d.y,d.x,0)).normalized()*s['width'];r=(s['z1']-s['z0'])/n
@@ -159,8 +164,14 @@ for s in M['stairs']:
     if s['wing']!='SiteWalls' and n>5 and 'top flight' not in s['name']:   # iron balustrade + mahogany rail, open side only where a well exists
         for sd in ((1,-1) if 'ST02' in s['name'] else (1,)):
             for i in range(n):
-                for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);b.box((p.x-.009,p.y-.009,z),(.018,0,0),(0,.018,0),(0,0,.88+r*(t-.5)),'iron')
-            p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'iron')
+                for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);baluster(b,s['name'],p,z,.88+r*(t-.5))
+            p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'sh_mahog' if WOOD(s['name']) else 'iron')
+# guards round the open wells of the two service stairs (web_int_service_stair_2026.jpg, Link_L2L3_flight1_E.jpg; plan lines: survey/stairs_L1_L3.md 5.1, 5.3)
+for nm,w,f,z,x0,y0,x1,y1 in (('MH-ST03','MainHouse',2,3.5,15.53,18.38,15.53,21.52),('MH-ST03','MainHouse',2,3.5,15.53,21.52,16.46,21.52),('MH-ST03','MainHouse',2,3.5,15.53,18.38,16.16,18.38),('MH-ST03','MainHouse',3,8.5,15.52,18.58,17.44,18.58),
+                             ('MH-ST004','EastWing',2,5.95,4.92,25.02,8.38,25.02),('MH-ST004','EastWing',2,5.95,4.88,23.97,4.88,25.02)):
+    b=bld(w,f,'Balustrade');p,q=Vector((x0,y0,z)),Vector((x1,y1,z));d=q-p;k=max(2,round(d.length/.15));u=Vector((-d.y,d.x,0)).normalized()*.06
+    for i in range(k+1): baluster(b,nm,p+d*i/k,z,.90)
+    b.box(p-u/2+Vector((0,0,.90)),d,u,(0,0,.05),'sh_mahog')
 # ---------- gallery balustrade round the main stair well
 # ---------- roofs
 DC=M['dome']['c'];DR=M['dome']['r']
