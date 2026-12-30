@@ -1,31 +1,5 @@
 [
  {
-  "id": "W04",
-  "area": "EW-L1006",
-  "at": [
-   20,
-   23.4,
-   -0.3
-  ],
-  "from": [
-   20,
-   24.3,
-   0.9
-  ],
-  "to": [
-   22.5,
-   23.9,
-   -0.2
-  ],
-  "kind": "floor",
-  "severity": 1,
-  "what": "The same ledge fills the south side of the strongroom, with skirting floating above it and a dark line along the wall.",
-  "should": "Level floor to the wall.",
-  "picture": "snags/wings_W04.jpg",
-  "evidence": "OPEN: still to be compared",
-  "real": "OPEN: still to be compared"
- },
- {
   "id": "W05",
   "area": "EW-L1003",
   "at": [
@@ -50,32 +24,6 @@
   "picture": "snags/wings_W05.jpg",
   "evidence": "stairs_L1_L3.md 5.2; img/MHL1_steps_to_EWL1.jpg",
   "real": "Five full-width stone steps between plain walls."
- },
- {
-  "id": "W07",
-  "area": "West Wing link",
-  "at": [
-   7,
-   25,
-   6
-  ],
-  "from": [
-   10.6,
-   25.3,
-   7.5
-  ],
-  "to": [
-   4,
-   25,
-   6.9
-  ],
-  "kind": "light",
-  "severity": 1,
-  "what": "The upper part of the link stairwell is almost black. Real daylight comes from the barred window in the north wall and from the wing.",
-  "should": "Bright white and stained plaster, daylight from the north window.",
-  "picture": "snags/wings_W07.jpg",
-  "evidence": "img/Link_walkway_W.jpg; img/Link_L2L3_flight2_W.jpg",
-  "real": "A light, white-plastered stairwell, daylit."
  },
  {
   "id": "W10",
@@ -154,33 +102,6 @@
   "picture": "snags/wings_W13.jpg",
   "evidence": "OPEN: still to be compared",
   "real": "OPEN: still to be compared"
- },
- {
-  "id": "W16",
-  "area": "EW-L1001",
-  "at": [
-   22.5,
-   32.9,
-   0.4
-  ],
-  "from": [
-   21,
-   34.6,
-   0.9
-  ],
-  "to": [
-   23.5,
-   32.8,
-   0.6
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "A panelled door stands in front of the narrow east window: a window rail and shutters show through and beside it, and the door cannot be passed. From outside the window is a black sheet.",
-  "should": "A narrow two-pane-wide sash window, no door.",
-  "same_as": "J1",
-  "picture": "snags/wings_W16.jpg",
-  "evidence": "img/EWL1001_E.jpg; exterior.md section 6; img/ext_east_eastwing.jpg",
-  "real": "A narrow window beside the fireplace pier on the east side of the hall; no door."
  },
  {
   "id": "W25",
@@ -338,33 +259,6 @@
   "real": "The boarded floor fills the bay to the walls."
  },
  {
-  "id": "W32",
-  "area": "MH-L2006",
-  "at": [
-   23,
-   24,
-   4.4
-  ],
-  "from": [
-   20.5,
-   24.3,
-   5.1
-  ],
-  "to": [
-   23.5,
-   24,
-   4.6
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "The east window is a dark grey sheet with a shutter board floating in front, and the wall under the sill is missing.",
-  "should": "Narrow sash window, wall below the sill.",
-  "same_as": "J6",
-  "picture": "snags/wings_W32.jpg",
-  "evidence": "img/ext_east_eastwing.jpg",
-  "real": "A narrow sash window shows here on the east front, beside the Main House."
- },
- {
   "id": "W33",
   "area": "EW-L2-u02",
   "at": [
@@ -412,60 +306,6 @@
   "severity": 3,
   "what": "A strip of bright red-brown boards crosses the greyer floor.",
   "should": "unknown"
- },
- {
-  "id": "W37",
-  "area": "WW-L1029",
-  "at": [
-   -8.9,
-   29.7,
-   1.8
-  ],
-  "from": [
-   -6.4,
-   30.5,
-   1.6
-  ],
-  "to": [
-   -9,
-   29.7,
-   1.7
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "The west window is walled up: closed shutters stand right behind the glass and no daylight comes in.",
-  "should": "unknown",
-  "same_as": "J6",
-  "picture": "snags/wings_W37.jpg",
-  "evidence": "OPEN: still to be compared",
-  "real": "OPEN: still to be compared"
- },
- {
-  "id": "W38",
-  "area": "WW-L1027",
-  "at": [
-   -2,
-   43.9,
-   1.2
-  ],
-  "from": [
-   0.8,
-   43.5,
-   1.6
-  ],
-  "to": [
-   -2,
-   43.9,
-   1.2
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "The west window looks on to a shut panelled board behind the glass.",
-  "should": "unknown",
-  "same_as": "J6",
-  "picture": "snags/wings_W38.jpg",
-  "evidence": "OPEN: still to be compared",
-  "real": "OPEN: still to be compared"
  },
  {
   "id": "W39",
@@ -777,33 +617,6 @@
   "what": "Sooty black patches round the door and window frames, in the corners and along skirting and ceiling: they look like burn or damp stains.",
   "should": "Even, soft shading.",
   "picture": "snags/wings_W54.jpg",
-  "evidence": "OPEN: still to be compared",
-  "real": "OPEN: still to be compared"
- },
- {
-  "id": "W57",
-  "area": "WW-L3021",
-  "at": [
-   2.7,
-   35.9,
-   8.2
-  ],
-  "from": [
-   1.5,
-   34,
-   8.9
-  ],
-  "to": [
-   2.7,
-   35.9,
-   8.3
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "A double door in the north wall of the bedroom leads nowhere: a rail crosses it at waist height and a window stands in the same opening on the other side.",
-  "should": "unknown",
-  "same_as": "J3",
-  "picture": "snags/wings_W57.jpg",
   "evidence": "OPEN: still to be compared",
   "real": "OPEN: still to be compared"
  },

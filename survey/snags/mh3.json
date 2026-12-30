@@ -26,33 +26,6 @@
   "picture": "snags/mh3_L3-01.jpg"
  },
  {
-  "id": "L3-03",
-  "area": "MH-L3001B",
-  "at": [
-   16.45,
-   14.25,
-   9.6
-  ],
-  "from": [
-   18.4,
-   14.2,
-   10.1
-  ],
-  "to": [
-   16.4,
-   14.2,
-   9.6
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "door-88: a 1.4 m door and frame in the closet's west side open on to the blank wall of the bathroom; walking into it stops dead",
-  "should": "see \"real\"",
-  "same_as": "J1",
-  "evidence": "open",
-  "real": "open",
-  "picture": "snags/mh3_L3-03.jpg"
- },
- {
   "id": "L3-09",
   "area": "MH-L3-u03",
   "at": [
@@ -306,9 +279,9 @@
    9.4
   ],
   "kind": "truth",
-  "severity": 1,
-  "what": "north wall is bare: no fireplace, no white dado, no flowered paper",
-  "should": "white carved chimneypiece at x 2.43, white dado, flowered trellis paper in shaped panels",
+  "severity": 2,
+  "what": "north wall: the patch of flowered paper by the window is missing (fireplace and white dado are built)",
+  "should": "flowered trellis paper in shaped panels beside the window",
   "evidence": "img/L3017_N.jpg",
   "real": "White carved chimneypiece, yellow wall above a white dado, and panels of flowered trellis paper with a curved edge.",
   "picture": "snags/mh3_L3-26.jpg"
@@ -539,32 +512,6 @@
   "picture": "snags/mh3_L3-44.jpg"
  },
  {
-  "id": "L3-46",
-  "area": "MH-L3019",
-  "at": [
-   13.2,
-   23.6,
-   9.7
-  ],
-  "from": [
-   13.1,
-   20.8,
-   10.1
-  ],
-  "to": [
-   13.1,
-   23.6,
-   9.8
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "window-80: a full-length sash with the East Wing roof cutting across it; the lower panes look into a black space",
-  "should": "a short high window above the wing roof",
-  "evidence": "img/fly1_151_north_roofs_zoom.jpg, rooms_L3.json MH-L3019",
-  "real": "From the air the middle window of the three is short, two rows of panes, well above the ridge; the survey also calls it a high window.",
-  "picture": "snags/mh3_L3-46.jpg"
- },
- {
   "id": "L3-47",
   "area": "MainHouse-north",
   "at": [
@@ -612,32 +559,6 @@
   "severity": 3,
   "what": "the three north windows have no lintels or sills outside; the film shows pale stone heads",
   "should": "unknown"
- },
- {
-  "id": "L3-49",
-  "area": "MH-L3005",
-  "at": [
-   15.06,
-   10.69,
-   10.4
-  ],
-  "from": [
-   16.8,
-   11.9,
-   10.1
-  ],
-  "to": [
-   15,
-   10.6,
-   10.4
-  ],
-  "kind": "truth",
-  "severity": 1,
-  "what": "south wall has a full sash window, with sill and architrave, between the passage and L3006; it reflects sky and clouds",
-  "should": "a half-round fanlight only, high up near the gallery door",
-  "evidence": "img/L3-u03_passage_E.jpg",
-  "real": "Plain wall with one half-round fanlight high up.",
-  "picture": "snags/mh3_L3-49.jpg"
  },
  {
   "id": "L3-50",
@@ -761,32 +682,6 @@
   "what": "window-81 outside: the middle of the stone lintel sinks into the curved wall, leaving a notch",
   "should": "lintel curved with the wall",
   "same_as": "S1"
- },
- {
-  "id": "L3-57",
-  "area": "EW-L1003",
-  "at": [
-   6,
-   25,
-   6.5
-  ],
-  "from": [
-   9.6,
-   24.9,
-   7.55
-  ],
-  "to": [
-   4,
-   25.4,
-   7.3
-  ],
-  "kind": "light",
-  "severity": 1,
-  "what": "the whole upper landing and walkway of the link are almost black by day",
-  "should": "bright: white walls, windows on the north side",
-  "evidence": "img/Link_walkway_W.jpg",
-  "real": "Bright white-walled well lit by a low window beside the walkway.",
-  "picture": "snags/mh3_L3-57.jpg"
  },
  {
   "id": "L3-59",

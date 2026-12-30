@@ -20,15 +20,15 @@ for o in T:                                       # joinery: door leaves take th
 for o in OB:
     if 'Glass' in o.name or '_col' in o.name or o.name.startswith('Door|'): o.hide_render=True
 # one shrunken bake proxy so no sample point sits exactly on a wall junction
-CO=[];NR=[];co=[];ls=[];lt=[];mi=[];mats=[];off=0;nl=0
+CO=[];NR=[];co=[];cm=[];ls=[];lt=[];mi=[];mats=[];off=0;nl=0
 for o in T:
     m=o.data;n=len(m.vertices);c=np.empty(n*3,np.float32);m.vertices.foreach_get('co',c);mw=np.array(o.matrix_world,np.float32);c=c.reshape(-1,3)@mw[:3,:3].T+mw[:3,3]
     L=len(m.loops);vi=np.empty(L,np.int32);m.loops.foreach_get('vertex_index',vi);p=len(m.polygons);a=np.empty(p,np.int32);b=np.empty(p,np.int32);k=np.empty(p,np.int32);m.polygons.foreach_get('loop_start',a);m.polygons.foreach_get('loop_total',b);m.polygons.foreach_get('material_index',k)
     q=c[vi];CO.append(q.copy());fid=np.repeat(np.arange(p),b);cen=np.zeros((p,3));np.add.at(cen,fid,q);cen/=b[:,None];d=cen[fid]-q;ln=np.linalg.norm(d,axis=1,keepdims=True)+1e-9;# plaster (pl_) is read well clear of the rails and frames against it: their tight corners spread over the wall like soot
     pl_=np.array([x.name.startswith(('jw_','je_','jc_')) for x in m.materials]+[False])[np.minimum(k,len(m.materials))][fid][:,None];nr=np.empty(p*3,np.float32);m.polygons.foreach_get('normal',nr);nr=(nr.reshape(-1,3)@mw[:3,:3].T)[fid];lh=np.hypot(d[:,0],d[:,1])[:,None]+1e-9;q=q+d*np.where(pl_,np.where(np.abs(nr[:,2:])<.02,np.minimum(.45,.18/np.hstack([lh,lh,np.abs(d[:,2:])+1e-9])),np.minimum(.25,.18/ln)),np.minimum(.12,.05/ln))      # upright faces, across and up apart: on the low strip over a window the diagonal hardly left the frame, and the strip came out black
     kn=np.empty(L*3,np.float32);m.corner_normals.foreach_get('vector',kn);NR.append(kn.reshape(-1,3)@mw[:3,:3].T);q+=nr*.004
-    base=len(mats);mats+=[x for x in m.materials];co.append(q);ls.append(a+nl);lt.append(b);mi.append(k+base);nl+=L
-CO=np.concatenate(CO);NR=np.concatenate(NR);co=np.concatenate(co).astype(np.float32);ls=np.concatenate(ls);lt=np.concatenate(lt);mi=np.concatenate(mi)
+    cm.append(cen[fid]+(c[vi]-cen[fid])*.25+nr*.004);base=len(mats);mats+=[x for x in m.materials];co.append(q);ls.append(a+nl);lt.append(b);mi.append(k+base);nl+=L
+CO=np.concatenate(CO);NR=np.concatenate(NR);co=np.concatenate(co).astype(np.float32);cm=np.concatenate(cm).astype(np.float32);ls=np.concatenate(ls);lt=np.concatenate(lt);mi=np.concatenate(mi)
 um=list(dict.fromkeys(mats));mp=np.array([um.index(x) for x in mats]);mi=mp[mi]
 me=bpy.data.meshes.new('proxy');me.vertices.add(len(co));me.vertices.foreach_set('co',co.ravel());me.loops.add(len(co));me.loops.foreach_set('vertex_index',np.arange(len(co),dtype=np.int32));me.polygons.add(len(ls));me.polygons.foreach_set('loop_start',ls.astype(np.int32));me.polygons.foreach_set('loop_total',lt.astype(np.int32));
 for x in um: me.materials.append(x)
@@ -38,6 +38,12 @@ bpy.ops.object.select_all(action='DESELECT');px.select_set(True);bpy.context.vie
 sc.render.bake.target='VERTEX_COLORS';sc.render.bake.use_pass_direct=True;sc.render.bake.use_pass_indirect=True;sc.render.bake.use_pass_color=False
 print('loops',len(co),'setup',round(time.time()-t0));bpy.ops.object.bake(type='DIFFUSE');print('baked',round(time.time()-t0))
 v=np.empty(len(co)*4,np.float32);ca.data.foreach_get('color',v);v=v.reshape(-1,4);v[:,3]=1
+# a corner tucked behind a cornice, a capital or a side panel gets no light at all, and the whole face went black: read those again near the middle of the face,
+# and what is still dark near its foot (the steps inside an arch, open only along their lower edge)
+lp=np.repeat(np.arange(len(ls)),lt);zl=np.minimum.reduceat(CO[:,2],ls)[lp];cl=cm.copy();cl[:,2]=np.minimum(cm[:,2],zl+.006)
+for c_ in(cm,cl):
+    bl=np.flatnonzero(v[:,:3].max(1)<1e-3);sel=np.zeros(len(ls),bool);sel[lp[bl]]=True;w_=sel[lp];c2=co.copy();c2[w_]=c_[w_];me.vertices.foreach_set('co',c2.ravel());me.update()
+    bpy.ops.object.bake(type='DIFFUSE');v2=np.empty(len(co)*4,np.float32);ca.data.foreach_get('color',v2);v[bl,:3]=v2.reshape(-1,4)[bl,:3];print('dark corners read again',len(bl),'still dark',int((v[bl,:3].max(1)<1e-3).sum()),round(time.time()-t0))
 # weld: average coincident, coplanar corners so light is smooth across the tiling
 key=np.concatenate([np.round(CO*50),np.round(NR*8)],1).astype(np.int64);u,inv=np.unique(key,axis=0,return_inverse=True);inv=inv.ravel();n=np.bincount(inv);v[:,:3]=np.stack([np.bincount(inv,v[:,c])/n for c in range(3)],1)[inv];print('weld',len(u));print('mean',v.mean(0),'pct',np.percentile(v[:,1],[1,10,50,90,99]))
 np.save(S+'work/bake.npy',v.astype(np.float16));bpy.data.objects.remove(px)
@@ -46,7 +52,8 @@ import sys;sys.path.insert(0,S+'work');import detail_stone;detail_stone.lift(v,T
 # flat-coloured surfaces (joinery_rooms.FLAT and the stair hall's cove): one even, neutral light for each room, so that no baked shading shows on them
 import sys;sys.path.insert(0,S+'work');from joinery_rooms import FLAT
 nm=np.array([x.name for x in um]);ql=np.repeat(mi,lt);RC=np.array([(*r['c'],r['z0'],r['z1']) for r in M['rooms'] if r['code'] in FLAT])
-def even(w_,t): v[w_,:3]=np.sort(v[w_,:3].mean(1))[len(w_)*3//4:].mean();print('flat',t,len(w_),'corners, light',round(float(v[w_[0],0]),3))      # mean of the brightest quarter, so that the paint keeps its stated colour
+LT={}
+def even(w_,t): v[w_,:3]=LT[t]=np.sort(v[w_,:3].mean(1))[len(w_)*3//4:].mean();print('flat',t,len(w_),'corners, light',round(float(v[w_[0],0]),3))      # mean of the brightest quarter, so that the paint keeps its stated colour
 CZ=np.repeat(np.add.reduceat(CO[:,2],ls)/lt,lt)      # height of each face's middle: its corners can lie on a floor line, between two rooms
 s_=np.flatnonzero(np.char.startswith(nm,'jq_')[ql]);g_=(np.hypot(CO[s_,None,0]-RC[None,:,0],CO[s_,None,1]-RC[None,:,1])+50*((CZ[s_,None]<RC[None,:,2])|(CZ[s_,None]>RC[None,:,3]+.2))).argmin(1)
 for g in np.unique(g_): even(s_[g_==g],[r['code'] for r in M['rooms'] if r['code'] in FLAT][g])
@@ -63,7 +70,7 @@ for r in json.load(open(S+'work/joinery.json'))['rooms']:
     if r['code'] not in FLAT: continue
     w_=np.flatnonzero(mo&(CZ>r['z0']-.05)&(CZ<r['z1']+.05));w_=w_[within(r['ring'],CX[w_])]
     if not len(w_): continue
-    _,g=np.unique(np.stack([np.round(CO[w_,2]*100),np.round(NR[w_,2]*4)],1),axis=0,return_inverse=True);g=g.ravel();c_=np.bincount(g);v[w_,:3]=np.stack([np.bincount(g,v[w_,k])/c_ for k in range(3)],1)[g];print('mouldings',r['code'],len(w_))
+    _,g=np.unique(np.stack([np.round(CO[w_,2]*100),np.round(NR[w_,2]*4)],1),axis=0,return_inverse=True);g=g.ravel();c_=np.bincount(g);l_=np.bincount(g,v[w_,:3].mean(1))/c_;l_/=np.sort(l_[g])[len(w_)*3//4:].mean();v[w_,:3]=np.clip(l_,.72,1)[g][:,None]*LT[r['code']];print('mouldings',r['code'],len(w_))      # neutral, as bright as the walls and never under .72 of them: the profile still reads, the soot along the ceiling does not
 for t,w_ in(('hall cove',s_[CO[s_,1]<25]),('north stair panels',s_[CO[s_,1]>=25])):
     if len(w_): even(w_,t)
 for o in T:
