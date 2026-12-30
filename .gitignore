@@ -16,3 +16,8 @@ __pycache__/
 .DS_Store
 tex/
 app.min.js
+
+# the owner's photographs stay on this machine (see build/viewer/photos/README.md)
+build/viewer/photos/*
+!build/viewer/photos/README.md
+!build/viewer/photos/cams.json
