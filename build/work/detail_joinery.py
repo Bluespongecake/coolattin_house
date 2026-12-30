@@ -183,8 +183,8 @@ def ring_edges(z):
     R=[V((*p,0)) for p in z['ring']];return [(R[i],R[(i+1)%len(R)]) for i in range(len(R))]
 def near(p,a,b,t=.05):
     d=b-a;l=d.length;s=max(0,min(1,(p-a).dot(d)/l/l));return (p-(a+d*s)).length<t
-def embrasure(z,it,kind,bw,bf):
-    """linings of the hole through the wall, architraves on every room face"""
+def embrasure(z,it,kind,bw,bf,lined=True):
+    """linings of the hole through the wall (unless another module draws them), architraves on every room face"""
     top,z0=z['z1'],z['z0'];con=z['con'];C=[(V((*c['a'],0)),V((*c['b'],0)),V((*c['n'],0)),ROOM.get((c['wing'],z['floor'],c['room'])) or next((r for r in J['rooms'] if r['code']==c['room']),None)) for c in con]
     C=[c for c in C if c[3]];hallz=[c for c in C if c[3]['hall']];r0=next((c[3] for c in C if not c[3]['hall']),C[0][3] if C else None)
     if not r0: return
@@ -192,14 +192,15 @@ def embrasure(z,it,kind,bw,bf):
     base=zf if (toF or kind!='window') else z0;cen=sum((V((*p,0)) for p in z['ring']),V((0,0,0)))/len(z['ring'])
     a=b_=None
     if it: a,b_=V((*it['a'],0)),V((*it['b'],0));o=V((*it['out'],0)).normalized();dep=(V((*it['ai'],0))-a).length
-    for p,r in ring_edges(z):
+    for (p,r),open_ in zip(ring_edges(z),z.get('open') or [False]*99):
         L=(r-p).length
-        if L<.02 or any(near(p,c[0],c[1],.08) and near(r,c[0],c[1],.08) for c in C): continue
+        if not lined or open_ and (kind!='window' or abs((r-p).dot(o))<L*.5) or L<.02 or any(near(p,c[0],c[1],.08) and near(r,c[0],c[1],.08) for c in C): continue
         if kind=='window' and abs((r-p).dot(o))<L*.5 and max(-(p-a).dot(o),-(r-a).dot(o))<.3: continue      # the outer edge, square or skewed as in the bows
         if kind=='window' and (p-a).dot(o)>-dep*.9 and (r-a).dot(o)>-dep*.9 and dep<.5: continue            # box zone, hidden behind the sash frame
         if kind=='window' and any(abs((r-p).dot(c[2]))<L*.5 and min((p-c[0]).dot(c[2]),(r-c[0]).dot(c[2]))>-.03 for c in C): continue      # the open side toward the room, where the splay runs past the room's face
         if kind!='window' and it and abs((r-p).dot(o))<L*.5: continue      # J1 fix: portal edges across a doorway are walk-through openings, never panelled jamb linings
         d=(r-p)/L;n=V((-d.y,d.x,0))
+        if kind=='cased' and L>.5 and any(abs(d.dot(c[1]-c[0]))>.9*(c[1]-c[0]).length for c in C): continue      # the back of a recess is plain wall, not a panelled sheet that reads as a dead door
         if n.dot(cen-(p+r)/2)<0: n=-n
         f=F(p+Z*base,d,n)
         hgt=top-base
@@ -218,7 +219,7 @@ def embrasure(z,it,kind,bw,bf):
             else: rect(bw,f,0,0,L,hgt,.008,m)
     # soffit
     R=[V((*p,0)) for p in z['ring']]
-    if not z.get('arch') and not(z['floor']==3 and hallz):
+    if lined and not z.get('arch') and not(z['floor']==3 and hallz):
         q(bw,[p+Z*(top-.006) for p in R],-Z,m) if len(R)<5 else [q(bw,[R[i]+Z*(top-.006) for i in t],-Z,m) for t in tess(R)]
         if C and not plain:
             c=C[0];w=(c[1]-c[0]).length;d=(c[1]-c[0]).normalized();n=-c[2];deep=max(((p-c[0]).dot(n) for p in R))
@@ -694,6 +695,8 @@ def finish():
         return t
     def near_room(x,y,z,d=1.4):
         best=None
+        for zz in J['zones']:                             # inside an opening: the room it opens on, not the nearest wall of a neighbour
+            if zz['con'] and zz['z0']-.1<=z<=zz['z1']+.1 and inside(zz['ring'],x,y): k=min(zz['con'],key=lambda k:math.dist((x,y),((k['a'][0]+k['b'][0])/2,(k['a'][1]+k['b'][1])/2)));return ROOM.get((k['wing'],zz['floor'],k['room']))
         for zz,_ in zones:
             if abs(zz['c'][0]-x)<1.6 and abs(zz['c'][1]-y)<1.6 and zz['z0']-1.5<=z<=zz['z1']+1:
                 for c in zz['con']:
@@ -715,7 +718,7 @@ def finish():
                     if r: XC.setdefault((r['code'],old),[]).append((c.x,c.y,c.z,n.x,n.y))
                     continue                          # an outside face: stone's
                 if not r:
-                    if old in('plaster',): rr=near_room(c.x,c.y,c.z);swap(b,i,wallm(rr['spec'].get('wall') or '#cfcbc0',rr)) if rr else None
+                    if old in('plaster',): rr=near_room(t.x,t.y,t.z);swap(b,i,wallm(rr['spec'].get('wall') or '#cfcbc0',rr)) if rr else None
                     continue
                 if fl>1 and w=='MainHouse':            # what is left of the wall inside a window recess, below the sill, is joinery
                     wz=next((zz for zz in WZ if zz['floor']==fl and c.z<zz['z0']+.02 and inside(zz['ring'],c.x+n.x*.01,c.y+n.y*.01)),None)
@@ -745,11 +748,11 @@ def finish():
                 if uv: b.uv[offs[i]:offs[i]+len(P)]=uv
                 elif old!=m: k=MT[m][1];u=Z.cross(n);b.uv[offs[i]:offs[i]+len(P)]=[(p.dot(u)/k,p.z/k) for p in P]
             elif n.z>.5 and kind=='FloorSlab':
-                r=room_at(c.x,c.y,c.z+.02,.05) or near_room(c.x,c.y,c.z)
+                r=room_at(c.x,c.y,c.z+.06,.05) or near_room(c.x,c.y,c.z)
                 if not r: continue
                 s=r['spec'];ff=str(s.get('floor_finish') or '').lower();h=s.get('floor') or '#8d7b66';D=s.get('board_dir') or 'EW'
                 if r['floor']==1 and r['wing']!='WestWing' and not s.get('floor_finish') : continue        # flags stay
-                if ff=='hex': continue                                                                 # hall floor: stairhall
+                if ff=='hex' or r['hall']: continue                                                                 # hall floor: stairhall
                 if any(k in ff for k in('flag','stone','tile')) and not s.get('floor_tex'): swap(b,i,'flags');continue
                 if s.get('floor_tex'): m='jb_'+s['floor_tex'];MT.setdefault(m,(s['floor_tex'],2.4,(1,1,1),.45))      # photographed boards, colour included
                 elif any(k in ff for k in('carpet','lino','vinyl','concrete')): m=tinted('j_paint',h,2.0,.95,.89,'jcp')
@@ -777,6 +780,7 @@ def build(g):
                 for k in range(4): j=(k+1)%4;q(tb,[L[k],L[j],Fr[j],Fr[k]],(L[k]+L[j])/2-ce,'white')
     for z in J['zones']:
         it=M[z['kind']+'s'][z['i']] if z['i']>=0 else None
+        if it and it.get('hall') and z['kind']=='door': embrasure(z,it,'door',bld(z['wing'],z['floor'],'JoineryLinings_nocollide'),None,False);continue      # module stairhall draws leaf, lining and the hall side; the room side is trimmed here
         if it and (it.get('hall') or it.get('ew') or z['kind']=='window' and it.get('arch')) or z['kind']=='cased' and any(c['room'] in('MH-ST02','MH-ST03','EW-ST001') for c in z['con']) or z['kind']=='cased' and z['wing']!='WestWing' and z['floor']==2 and 12<z['c'][0]<16.7 and 25.8<z['c'][1]<39.1: continue      # hall, ew: module stairhall draws these
         w,f=z['wing'],z['floor'];b=bld(w,f,'JoineryLinings_nocollide');embrasure(z,it,z['kind'],b,bld(w,f,'Fittings'))
         if z['kind']=='door': frame(z,it,b,bld(w,f,'Glass'))

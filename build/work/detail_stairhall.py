@@ -103,7 +103,7 @@ def patch_model(G):
         band=Hb.buffer(.12,join_style=2).difference(Hb)
         add('MainHouse',f,'Walls',band.difference(unary_union([box(*zrect(w,c-h-ZM[f],c+h+ZM[f],0,d)) for w,c,h,d,_ in op[f]])),z0,zt[f])
         for w,c,h,d,cuts in op[f]:
-            br=sorted({0,d}|{min(x,d) for _,_,_,a,b in cuts for x in(a,b)});n=16
+            br=sorted({0,d}|{min(x,d) for _,_,_,a,b in cuts for x in(a,b)});n=40
             xs=sorted({c-h-ZM[f],c+h+ZM[f]}|{c+s*u for _,u,_,_,_ in cuts for s in(1,-1)}|({c+u*math.cos(math.pi*i/n) for t,u,_,_,_ in cuts if t=='arch' for i in range(1,n)}))
             for d0,d1 in zip(br,br[1:]):
                 for a,b in zip(xs,xs[1:]):
@@ -112,6 +112,9 @@ def patch_model(G):
                     top=max([z0]+[q[1] for q in cut]);R=box(*zrect(w,a,b,d0,d1))
                     if cut and all(q[0]=='arch' for q in cut): put(EL,'MainHouse',f,'Walls',R,z0,z0+cut[0][2])     # blind panel below an open lunette
                     put(EL,'MainHouse',f,'Walls',R,top,zt[f])
+    for w,c,d,k,*_ in ARCHES:
+        if w=='E' and k=='blind':                         # drawn borrowed light, now a shallow niche in the bedroom behind: close its back, and give it a level head instead of the arch's stepped one
+            add('MainHouse',3,'Walls',box(*zrect(w,c-.75,c+.75,d-.01,d+.04)),F3,zt[3]);add('MainHouse',3,'Walls',box(*zrect(w,c-.38,c+.38,d+.03,14.107-HALL[2])),F3+2.55,zt[3])
     zc=F3+CO+.02;add('MainHouse',3,'Walls',Hb.buffer(.3,join_style=2).difference(Hb),LV['MainHouse'][3][1],zc,name='MH-ST02 upstand')
     # records
     def kill(d):
@@ -357,8 +360,8 @@ def arches(g,K,nb):
         else:
             big=dep>.3;ob.pan(lambda a,b,c:L(-a,Tz-c,-b),-hw,.0,hw,dep,[(-hw+.10,hw-.10)] if big else [],[(.09,dep-.09)] if big else [],WH)
             if kind!='door':                                    # plain band round the far side hides the stepped wall edge
-                ob.loft([[rad(r,t,-dep-.015) for r in(.628,.74)] for t in arc],WH)
-                for e in(-1,1): ob.box(L(e*.628,0,-dep-.015),S*(e*.112),n*.02,Z*T,WH)
+                ob.loft([[rad(r,t,-dep-.015) for r in(.628,.80)] for t in arc],WH)
+                for e in(-1,1): ob.box(L(e*.628,0,-dep-.015),S*(e*.172),n*.02,Z*T,WH)
         if kind=='balcony':                                     # rail between the pilasters, 4 panels [B]
             d=-.10;zr=RAIL+.02;handrail(ba,[tuple(L(s,zr,d)) for s in(-hw,0,hw)],V,Z);bc.box(L(-hw,0,d-.01),S*(2*hw),n*.02,Z,WH)
             for i in range(4): panel(ba,L(-hw+2*hw*(i+.5)/4,.02,d),zr-.068,S)

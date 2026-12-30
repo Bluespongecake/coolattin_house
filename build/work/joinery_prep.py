@@ -69,7 +69,7 @@ def zone(kind,i,it):
         u=((B[0]-A[0])/math.dist(A,B),(B[1]-A[1])/math.dist(A,B));m=((A[0]+B[0])/2,(A[1]+B[1])/2);n=(-u[1],u[0])
         if not r['P'].contains(Point(m[0]+n[0]*.12,m[1]+n[1]*.12)): A,B=B,A;u=(-u[0],-u[1]);n=(-n[0],-n[1])
         con.append(dict(room=r['code'],wing=r['wing'],a=rnd([A])[0],b=rnd([B])[0],n=[round(v,5) for v in n]))   # left to right seen from... b->a ; n points into the room
-    ZN.append(dict(kind=kind,i=i,wing=it['wing'],floor=it['floor'],z0=it['z0'],z1=it['z1'],c=[round(c.x,3),round(c.y,3)],P=g,con=con,arch=it.get('arch',False),ext=it.get('ext',False)))
+    ZN.append(dict(kind=kind,i=i,wing=it['wing'],floor=it['floor'],z0=it['z0'],z1=it['z1'],c=[round(c.x,3),round(c.y,3)],P=g,zm=zm,con=con,arch=it.get('arch',False),ext=it.get('ext',False)))
 for k,n in (('windows','window'),('doors','door')):
     for i,it in enumerate(M[k]):
         if it['wing'] in WINGS and not it.get('dummy'): zone(n,i,it)
@@ -195,7 +195,9 @@ def runs(r,z,block,arch=.0):
     for l in ls:
         if l.length<.06: continue
         c=rnd(l.simplify(.003).coords)
-        k=L.project(Point(c[0]));k2=L.project(l.interpolate(min(.02,l.length/2)))         # orient along the ring
+        while len(c)>2 and math.dist(c[0],c[1])<.05: c=c[1:]              # 3 cm stubs that turn the corner into an open passage
+        while len(c)>2 and math.dist(c[-1],c[-2])<.05: c=c[:-1]
+        k=L.project(Point(c[0]));g=LineString(c);k2=L.project(g.interpolate(min(.02,g.length/2)))         # orient along the ring
         if ((k2-k)%L.length)>L.length/2: c=c[::-1]
         out.append(c if L.is_ccw else c[::-1])
     return out
@@ -213,7 +215,15 @@ for r in RM:
         if d: o['prail']=runs(r,z0+(d.get('h') or 2.6),aw)
     out.append(o)
     fin[r['code']]=dict(wall=dict(colour=s.get('wall'),tex=s.get('wall_tex'),tile_m=s.get('wall_tex_m'),per_wall=s.get('per_wall',{})),floor=dict(colour=s.get('floor'),finish=s.get('floor_finish'),board_dir=s.get('board_dir')),ceiling=dict(colour=s.get('ceiling')),dado=s.get('dado'),skirting=s.get('skirting'),woodwork=s.get('wood'),cornice=s.get('cornice'),evidence=s['evidence'],source=s.get('src') or s.get('sv_img'))
-for z in ZN: z['ring']=rnd(z['P'].exterior.coords[:-1] if z['P'].exterior.is_ccw else z['P'].exterior.coords[:-1][::-1]);del z['P']
+def openside(a,b,S):                                                 # is there open floor, not wall, behind this edge of an opening?
+    l=math.dist(a,b)
+    if l<.12: return False
+    d=((b[0]-a[0])/l,(b[1]-a[1])/l);o=(d[1]*.07,-d[0]*.07);k=.02      # outward of an anticlockwise ring
+    return LineString([(a[0]+o[0]+d[0]*k,a[1]+o[1]+d[1]*k),(b[0]+o[0]-d[0]*k,b[1]+o[1]-d[1]*k)]).intersection(S).length<.5*(l-2*k)
+assert openside((0,0),(1,0),box(0,0,1,1)) and not openside((0,0),(1,0),box(0,-1,1,0))
+for z in ZN:
+    z['ring']=rnd(z['P'].exterior.coords[:-1] if z['P'].exterior.is_ccw else z['P'].exterior.coords[:-1][::-1]);S=solid(z.pop('zm'));del z['P']
+    z['open']=[openside(a,b,S) for a,b in zip(z['ring'],z['ring'][1:]+z['ring'][:1])]      # a lining here would stand across the way through
 json.dump(dict(rooms=out,zones=ZN,fires=FP,lib=LIB),open(H+'/joinery.json','w'));json.dump(fin,open(H+'/finishes.json','w'),indent=1)
 if os.path.isdir(SURVEY):
     json.dump(fin,open(SURVEY+'/finishes.json','w'),indent=1)
