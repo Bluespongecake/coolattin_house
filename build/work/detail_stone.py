@@ -10,6 +10,7 @@ V=None
 MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.50,.52,.53),.6),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
  'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.36,.13,.09),.6),
+ 'limewash':('st_render',4.6,(1,1,1),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
 BRK=(5.38,18.50,.20)                     # south breakfront: x0,x1 BA; projection EST (C .3 by eye, architect's plan .28)
@@ -250,7 +251,7 @@ def _build(g):
     ed=(V((*ew['ai'],0))-ea).length;ewid=(ec-ea).length
     tb=bld('EastWing',1,'Trim')
     tb.box(ea-eo*.22+V((0,0,ew['z0']-.35)),eu*ewid,eo*.46,V((0,0,.358)),'stoneg')   # outer stone sill, just under the bottom of the leaves, covering the floorboards
-    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g);laundry(g)
+    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g);laundry(g);tunnel(g)
     ex=[p[0] for p in aE];ey=[p[1] for p in aE]
     for x,y,z0,z1,m in PIPES+YPIPES:
         if x>MHX and ey[0]<y<ey[-1]: x=float(np.interp(y,ey[:len(ey)//2+1],ex[:len(ex)//2+1]) if y<ey[len(ey)//2] else np.interp(y,ey[len(ey)//2:],ex[len(ex)//2:]))+.09      # pipes at the bow junctions follow the curve
@@ -599,6 +600,30 @@ def laundry(g):
         for (ya,za),(yb,zb) in zip(P,P[1:]+P[:1]): b.face([(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)][::-1],'rubbleg')
         for ya in (y0,y1):      # coping slabs on both slopes
             s=1 if ya<ym else -1;b.box((x0-.06,ya-s*.12,zs+T-.1-.12*k),(x1-x0+.12,0,0),(0,ym-ya+s*.12,(ym-ya+s*.12)*s*k),(0,0,.12),'mossy')
+def tunnel(g):
+    """Vaulted, limewashed passage under the lawn from the yard corridor to the laundry house. Outline and the seven slits: plan (TUN in model.py). Heights, slits high in the
+    north wall, channel along it, rail with a pipe along the south wall: photograph web_int_kitchen_windows_and_tunnel_2026. Inside faces only: earth lies round it."""
+    M=g['M'];q=M['tunnel'];b=g['bld']('SiteWalls',1,'Walls');z0,zs,ri=q['z'],q['spring'],q['rise'];s0,s1=zs-.25,zs+.40;W=.217;ye=26.1
+    # stations: each a line across the passage, from the outer side (south, then west) to the inner side (north, then east)
+    X=sorted([q['xe'],q['x1']]+[x+d for x in q['slits'] for d in(-W,W)],reverse=True);S=[((x,q['y0']),(x,q['y1'])) for x in X]+[((q['x0'],q['y0']),(q['x1'],q['y1'])),((q['x0'],q['yn']),(q['x1'],q['yn']))]
+    arc=lambda z:.5+.5*math.sqrt(max(0,1-((z-zs)/ri)**2))
+    R=[(1,z0-.09),(1,s0),(1,zs),(arc(zs+.2),zs+.2),(arc(s1),s1)]+[(.5+.5*math.cos(t),zs+ri*math.sin(t)) for t in [math.asin(.40/ri)+(math.pi-math.asin(.40/ri))*i/12 for i in range(1,12)]]+[(0,zs),(0,z0)]
+    P=lambda k,r:(S[k][0][0]+(S[k][1][0]-S[k][0][0])*r[0],S[k][0][1]+(S[k][1][1]-S[k][0][1])*r[0],r[1])
+    for k in range(len(S)-1):
+        slit=any(abs((S[k][0][0]+S[k+1][0][0])/2-x)<.01 for x in q['slits'])
+        for i,(r,t) in enumerate(zip(R,R[1:])):
+            if slit and s0<=r[1]<s1 and i<4:
+                for j,f in ((k,1),(k+1,-1)): F=[P(j,r),P(j,t),(S[j][0][0],ye,t[1]),(S[j][0][0],ye,r[1])];b.face(F[::f],'limewash')
+                continue
+            b.face([P(k,r),P(k+1,r),P(k+1,t),P(k,t)],'limewash')
+        if slit:
+            a,c=S[k][0][0],S[k+1][0][0];n=(a+c)/2
+            b.face([(a,q['y1'],s0),(a,ye,s0),(c,ye,s0),(c,q['y1'],s0)],'limewash');ya=P(k,R[4])[1];b.face([(a,ya,s1),(c,ya,s1),(c,ye,s1),(a,ye,s1)],'limewash');b.face([(a,ye,s0),(a,ye,s1),(c,ye,s1),(c,ye,s0)],'paint')
+            if 'bpy' in g:      # daylight: how it reaches the slits under the lawn is not known, so each gets a lamp in its mouth (bake.py removes everything called Lamp)
+                l=g['bpy'].data.lights.new('slit','AREA');l.shape='RECTANGLE';l.size=.38;l.size_y=.55;l.energy=TUNW;o=g['bpy'].data.objects.new('Lamp slit',l);o.location=(n,ye-.25,(s0+s1)/2);o.rotation_euler=(math.pi/2,0,math.pi);g['sc'].collection.objects.link(o)
+        for r,t,m in (((0,z0),(.88,z0),'concrete'),((.88,z0),(.88,z0-.09),'stoned'),((.88,z0-.09),(1,z0-.09),'stoned')): b.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],m)
+    bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.035,zs-.10,zs+.04,'doorbd');bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.07,zs+.04,zs+.09,'iron')
+TUNW=9
 def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')
