@@ -31,6 +31,7 @@ ROOMS={
  'WW-L1-u03':dict(evidence='seen',wall='#d6cdb4',floor='#7d736a',floor_finish='flags',ceiling='#d8d6ca',cornice=None,skirting=dict(h=.1),src='tour, floor 2: passage from the half landing'),
  'WW-L1023':dict(evidence='seen',wall='#cfccb8',dado=dict(h=1.45,colour='#57524b',norail=True),skirting=dict(h=.12,colour='#4b4641'),wood='#766b5f',floor='#8b8983',floor_finish='flags',ceiling='#d8d6ca',cornice=None,src='web_int_kitchen_range_2026.jpg, web_int_kitchen_windows_and_tunnel_2026.jpg',unsure=['exact place of the kitchen range along the west wall, read off the tour floor plan (+/-.5 m); long dresser under the windows left out']),
  'EW-L1002':dict(evidence='partial',wall='#7f8c90',skirting=dict(h=.29,colour='#dcdad2'),wood='#dcdad2',floor='#7a6a58',board_dir='NS',ceiling='#dcd9cf',cornice=dict(style='plain'),src='web_int_eastwing_bay_frenchdoor_and_walledgarden_gate_2026.jpg',unsure=['Morning Room: only the bay is in a picture; its other walls and chimneypiece are not placed']),
+ 'MH-L1010':dict(evidence='seen',wall='#bdb5a3',wall_tex='j_limerubble.jpg',wall_tex_m=[2.4,2.4],skirting=False,cornice=None,floor='#5c5148',floor_finish='flags',ceiling='#c9c2b2',vault='barrel',src='L1010_beer_cellar_E.jpg, L1010_steps_down_to_subcellar_S.jpg',unsure=['the open stair down to the lower cellar in the NW corner and the iron hoist are not built']),
  'EW-L1001':dict(evidence='partial',wall='#cfcfca',skirting=dict(h=.38,colour='#dcdbd4'),wood='#e0dfd8',floor='#a8a59c',floor_finish='flags',ceiling='#d6d5cf',cornice=None,picture_rail=dict(h=3.07,impost=True),vault=True,src='EWL1001_E.jpg, EWL1001_W.jpg, web_int_eastwing_vaulted_hall_steps.jpg, '+'web_int_basement_room_fireplace_northhall_2026.jpg',unsure=['Main Hall of the East Wing: height of the chimneypiece (about 1.65, scaled from one oblique view) and its carving, built plain']),
  'EW-L2-u02':dict(evidence='seen',wall='#d6c9a6',skirting=dict(h=.25,colour='#dcd6c6'),wood='#e2ddd0',floor='#8f8a80',board_dir='NS',ceiling='#d8d1bf',cornice=dict(style='plain'),src='web_int_eastwing_corridor_and_library_cornice_2026.jpg'),
  'EW-L2005':dict(evidence='partial',wall='#cbc6ba',skirting=dict(h=.29,colour=W0),wood='#dcd8cc',floor='#7b6d5d',board_dir='EW',ceiling='#dad6ca',cornice=dict(style='plain'),src='web_int_eastwing_bay_rooms_2026.jpg'),
@@ -44,6 +45,7 @@ FIRES={
  'EW-L1001':dict(style_key='plain',w=2.20,h=1.65,colour='#dedcd4',detail='brackets consoles',material='painted stone, gadrooned frieze on carved brackets'),   # width: tour floor plan; height scaled from EWL1001_E.jpg
  'EW-L2005':dict(style_key='plain',w=1.66,h=1.35,colour='#8f9193',detail='flutes roundels',material='grey marble, fluted'),   # web_int_eastwing_bay_rooms_2026.jpg, right; width: tour floor plan
  'EW-L2001':dict(style_key='plain',w=1.60,h=1.35,colour='#dcdad2',material='not in any picture'),   # width: tour floor plan
+ 'WW-L3030':dict(style_key='adam',w=1.59,h=1.36,colour='#ddd6c0',material='painted, swagged frieze, red tiled slips'),   # width: survey; height scaled from WWL3_room_E_wall.jpg
  'MH-L3004':dict(style_key='plain',w=1.43,h=1.40,colour='#dfe1df',material='not in any picture'),   # place and width: tour floor plan
  'MH-L3017':dict(style_key='plain',w=1.12,h=1.30,colour='#e6e4dd',detail='flutes tablet',material='white, carved'),   # L3017_N.jpg, height by eye
  # opt keys: colour, slip (flat stone or tile border), frame (iron inner frame), cheek (splayed tiled sides), hearth, back, detail words: flutes roundels brackets consoles shaped
@@ -58,7 +60,7 @@ FIRES={
  # hearths the plan parser misses: recess positions read from model.json room outlines (plan), snags_interior.md item 18
  '_extra':[dict(floor=2,c=(19.97,34.45),w=1.42,dep=.56,code='EW-L2001',cut=True,src='plan recess, tour floor plan'),dict(floor=1,c=(20.15,32.19),w=1.80,dep=.28,code='EW-L1001',cut=True,src='plan recess, EWL1001_E.jpg'),dict(floor=2,c=(20.43,25.9),w=1.0,dep=.12,code='EW-L2005',cut=False,src='tour floor plan'),
            dict(floor=2,c=(1.445,8.42),w=1.05,dep=.55,code='MH-L2-u01',cut=True,src='plan recess, L2_study_S_chimneypiece.jpg'),
-           dict(floor=3,c=(22.313,8.25),w=.90,dep=.12,code='MH-L3004',cut=False,src='tour floor plan'),dict(floor=3,c=(2.535,22.4),w=.80,dep=.12,code='MH-L3017',cut=False,src='L3017_N.jpg, tour floor plan'),
+           dict(floor=3,c=(-4.40,27.1),w=1.0,dep=.12,code='WW-L3030',cut=False,src='WWL3_room_E_wall.jpg'),dict(floor=3,c=(22.313,8.25),w=.90,dep=.12,code='MH-L3004',cut=False,src='tour floor plan'),dict(floor=3,c=(2.535,22.4),w=.80,dep=.12,code='MH-L3017',cut=False,src='L3017_N.jpg, tour floor plan'),
            dict(floor=3,c=(5.93,4.84),w=1.34,dep=.51,code='MH-L3014',cut=True,src='plan recess, L3'),
            dict(floor=3,c=(6.15,3.34),w=1.20,dep=.54,code='MH-L3010',cut=True,src='plan recess, L3'),
            dict(floor=3,c=(8.53,19.48),w=1.53,dep=.74,code='MH-L3018',cut=True,src='plan recess, L3')],
