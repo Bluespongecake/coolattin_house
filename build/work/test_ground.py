@@ -15,6 +15,11 @@ if abs(d[10]-courts['middle'])>.03: bad.append(('gate',d[10],courts['middle']))
 if abs(np.diff(d)).max()>.06: bad.append(('step in the drive at the gate',abs(np.diff(d)).max()))
 g=np.r_[[at(x,33) for x in np.arange(-60,-48)]]
 if g.min()<lawn-.6: bad.append(('garden lawn sinks by the laundry house',g.min()))
+for w in M['windows']:      # the sunken strip south of the Middle Yard keeps its lower windows clear
+    x,y=[(w['a'][i]+w['b'][i])/2+w['out'][i]*.6 for i in(0,1)]
+    if -46<x<-12.6 and 26<y<31 and w['z0']<1.6 and at(x,y)>w['z0']: bad.append((w['name'],'window buried',at(x,y),w['z0']))
+if max(at(x,y) for x in np.arange(12,16,.25) for y in (39.75,*np.arange(40,48,.5)))>-1.5: bad.append('soil heaped on the north forecourt by the screen wall (issue 13)')
+if min(at(x,24) for x in np.arange(-45,-14))<1.6: bad.append('the lawn falls away before the retaining wall')
 for r in rings:
     v=z[shapely.contains_xy(Polygon(r).buffer(-.3),X,Y)]
     if len(v) and v.min()<lawn-.65: bad.append(('buried room not covered',v.min()))
