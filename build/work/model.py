@@ -371,7 +371,7 @@ for r in ROOMS:
 for r in ROOMS: r['void']=r['void'] or r['code']=='WW-L2-u01'      # not rooms: stairwells seen through the floor above, and a shaft the plan draws with no door
 # ---- foundations down to the graded ground, SE retaining wall
 for w_ in LV:
-    f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon())).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
+    f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon()).buffer(.4,join_style=2)).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
 add('SiteWalls',1,'Walls',box(23.95,.0,31.5,.45),-.8,4.0,'rubble');add('SiteWalls',1,'Coping',box(23.95,-.06,31.6,.51),4.0,4.12,'limestone')
 # ---- mouldings ---------------------------------------------------------------
 fo=lambda w,i:FOOT[i].intersection(reg(i)[w]).buffer(.05,join_style=2).buffer(-.05,join_style=2)
@@ -560,6 +560,11 @@ for v in WINS:
     if not t or not .05<min(t)<1.2: continue
     k_=min(t)+.01;L_=LineString([c_-o_*.02,c_-o_*(k_-.02)])
     if any(e['kind']=='Walls' and e['z0']<zm<e['z1'] and L_.intersection(Polygon(e['ext'],e['holes']).buffer(0)).length>1e-3 for e in EL): cutw(Polygon([A_+(I_-A_)*.05,B_+(J_-B_)*.05,J_-o_*max(0,k_-(c_-(I_+J_)/2)@o_),I_-o_*max(0,k_-(c_-(I_+J_)/2)@o_)]).buffer(0),lambda e:e['z0']<zm<e['z1']);print('cleared behind',v['name'],round(min(t),2))
+# the walls beside the yard steps go down to the corridor's floor, not only to the yard's
+_h=HOLES[('MiddleYard',1)].intersection(box(-12.7,36.5,-9.4,38.7));_low=unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['z0']<-.5])
+for p in polys(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['wing']=='MiddleYard' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]).intersection(_h.buffer(.4,join_style=2)).difference(_low.buffer(.001))): add('MiddleYard',1,'Walls',p,LG,0)
+# rounding can fold a corner onto its neighbour: split such outlines at the fold
+EL[:]=[x for e in EL for x in ([e] if Polygon(e['ext'],e['holes']).is_valid else [dict(e,ext=ring(p),holes=hol(p)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0))])]
 json.dump(dict(core=[q for p in polys(_core) for q in [ring(p)]+hol(p)],elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
 import collections;print(len(EL),'solids',len(WINS),'windows',len(DOORS),'doors',len(ROOMS),'rooms');print({k:round(sum(r['area'] for r in ROOMS if r['wing']==k)) for k in LV});print('EW x',ex0,exm,ex1,'N',eyn,eyN,'MY',yb,xW1,xE0,yr,'OY',s,w_,n1,n2)
 
