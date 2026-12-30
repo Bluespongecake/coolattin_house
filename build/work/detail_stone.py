@@ -594,7 +594,7 @@ def yard(g):
 def laundry(g):
     """outer yard, south range: coped gables standing above the lower roof at each step (OYS in model.py). fly2_047, fly2_067, tour "Stable yard"""
     M=g['M'];R={r['name'][-1]:r['v'] for r in M['roofs'] if r['name'].startswith('South range roof')};b=g['bld']('OuterYard','Roof','Gables');T=.30
-    for x0,x1 in ((-73.76,-73.12),(-56.83,-56.17)):
+    for x0,x1 in ((-73.98,-73.12),(-56.83,-55.96)):       # past the .2 overhang of the high roof, so its edge stays inside the gable
         v=R['C'];y0,y1,ze=v[0][1]+.17,v[2][1]-.17,v[0][2];ym,zr=v[4][1],v[4][2];k=(zr-ze)/(ym-v[0][1]);zs=ze+.17*k;P=[(y0,4.0 if x0>-60 else 3.2),(y1,4.0 if x0>-60 else 3.2),(y1,zs+T-.1),(ym,zr+T-.1),(y0,zs+T-.1)]
         P[0]=(y0,P[0][1]-.6);P[1]=(y1,P[1][1]-.6)
         b.face([(x1,y,z) for y,z in P],'rubbleg');b.face([(x0,y,z) for y,z in P[::-1]],'rubbleg')
