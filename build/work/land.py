@@ -20,7 +20,7 @@ def P(pts): return np.int32([[(x-X0)/R*16,(Y1-y)/R*16] for x,y in pts])
 def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,lineType=cv2.LINE_AA,shift=4)
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
-STRIP=2.35      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard: lawn level. PR 51 lowers that wall and needs 1.0 here
+STRIP=1.0      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard; model.py has the same STRIP
 def ground_of(M):
     """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; without the key: courts -.10 as before, and the photographed lawn at 2.2 (a new default, not the old terrain)."""
     g=M.get('ground') or {};return {k:float(g.get('courts',{}).get(k,-.10)) for k in('inner','middle','outer')},float(g.get('lawn',2.2)),[Polygon(r) for r in g.get('buried',[])]

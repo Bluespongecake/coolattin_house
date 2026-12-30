@@ -9,7 +9,7 @@ V=None
 # ---------------------------------------------------------------- dimensions
 MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.15,.155,.165),.7),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
- 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.24,.085,.06),.7),
+ 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'kerb':('st_granite',2.4,(.60,.58,.53),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.24,.085,.06),.7),
  'limewash':('st_cement',3.1,(1,.99,.94),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
@@ -57,12 +57,13 @@ def skip(kind,it):
     if kind=='element': return w in WING and (it['kind'] in('Portico','Cornice') or (it['kind']=='Trim' and w=='MainHouse'))
     return False
 _LF={}
-lite=lambda d:d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and math.dist(d['a'],d['b'])<1.9
+lite=lambda d:d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and math.dist(d['a'],d['b'])<1.9 and d['a'][1]>32
+TRZ=1.28      # underside of the light over the yard doors, same pictures as MYZ in model.py
 def leaf(g,i,k,wd,ht):
     """Middle Yard outside doors: vertical boards; the narrower ones stop at a transom under a glazed light"""
     d=g['M']['doors'][i]
-    if d['wing']!='MiddleYard' or not d['ext']: return None
-    ht=2.34 if lite(d) else ht;q=(round(wd,2),round(ht,2))
+    if d['wing']!='MiddleYard' or not d['ext'] or d['a'][1]<32: return None
+    ht=TRZ-d['z0'] if lite(d) else ht;q=(round(wd,2),round(ht,2))
     if q not in _LF:
         b=g['B']();n=max(2,round(wd/.14));b.box((0,-.02,.012),(wd,0,0),(0,.04,0),(0,0,ht-.02),'paint');b.box((wd-.07,-.045,1.0),(.03,0,0),(0,.09,0),(0,0,.10),'iron')
         for j in range(1,n): b.box((wd*j/n-.004,-.0205,.02),(.008,0,0),(0,.041,0),(0,0,ht-.05),'stoned')
@@ -524,7 +525,7 @@ YPIPES=[(x,30.56 if -38.9<x<-17.1 else 30.26,1.5,6.0,'pipered') for x in(-38.75,
 YSTK=[(x,y,lx,ly,z,n) for x,p in((-13.30,(2,3,0,2)),(-42.68,(2,2,0,3))) for (y,lx,ly,z),n in zip(((63.5,1.25,.75,9.55),(53.6,1.25,.75,9.55),(47.4,2.0,.85,9.0),(41.3,1.3,.85,11.25)),p)]+[(-39.0,34.55,.85,1.3,11.25,2),(-17.0,34.55,.85,1.3,11.25,4)]       # x,y,size,cap z,pots; sizes EST from SW View
 YGATE=dict(x0=-31.80,x1=-27.40,pw=1.06,y=(63.17,63.80),wall=1.30,pier=1.45)       # C +-.3; wall line from the plan
 def yard(g):
-    M,bld=g['M'],g['bld'];OPS=M['windows']+M['doors'];wl=bld('MiddleYard',1,'Cladding');wu=bld('MiddleYard',2,'Cladding');tr=bld('MiddleYard',2,'Trim');t1=bld('MiddleYard',1,'Trim');rf=bld('MiddleYard','Roof','Roof');co=bld('MiddleYard','Roof','Cornice')
+    M,bld=g['M'],g['bld'];YL['set']=M['ground']['courts']['middle']+.03;OPS=M['windows']+M['doors'];wl=bld('MiddleYard',1,'Cladding');wu=bld('MiddleYard',2,'Cladding');tr=bld('MiddleYard',2,'Trim');t1=bld('MiddleYard',1,'Trim');rf=bld('MiddleYard','Roof','Roof');co=bld('MiddleYard','Roof','Cornice')
     def F(b,P,o,m):
         n=(V(P[1])-V(P[0])).cross(V(P[-1])-V(P[0]));b.face(P if n.dot(V(o))>0 else P[::-1],m)
     for name,(ax,s,pl,u0,u1,m) in YF.items():
@@ -549,10 +550,10 @@ def yard(g):
             if bl: F(b,[pt(a,d,e),pt(c,d,e),pt(c,d,f),pt(a,d,f)],out,'yashlar')
             if e>-1.0: T=tr if e>3.2 else t1;T.box(V(pt(a-.09,min(pl,pl+s*.08),e-.15)),V(ue)*(c-a+.18),V(pt(0,.08+.0,0)),V((0,0,.15)),'stoneg')
     # cart bays: one granite lintel band, square granite piers between the openings (centres from the openings themselves)
-    y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.035,z0,z1,'stoneg')
+    y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.06,z0,z1,'stoneg')
     D=sorted((min(o['a'][0],o['b'][0]),max(o['a'][0],o['b'][0])) for o in M['doors'] if o['wing']=='MiddleYard' and o['ext'] and o['floor']==1 and o['out'][1]>.8 and 37<o['a'][1]<39)
-    for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.02,-1.75,z0,'stoneg')
-    bx(t1,-38.76,-17.18,y+.02,y+1.1,-1.35,YL['set']+.03,'stoneg')       # flagged strip along the bays
+    for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.04,-1.75,z0,'stoneg')
+    bx(t1,-38.76,-17.18,y+.02,y+1.1,YL['set']-.3,YL['set']+.03,'kerb')       # flagged strip along the bays
     # cornice round everything, gables, roofs
     P=[(-9.50,41.52),(-9.50,64.28),(-17.18,64.28),(-17.18,38.55),(-38.76,38.55),(-38.76,64.28),(-46.60,64.28),(-46.60,30.36),(-38.95,30.36),(-38.95,30.66),(-17.05,30.66),(-17.05,30.36),(-9.60,30.36)]
     h=YL['top']-YL['bed'];sweep(co,P,[(0,0),(.03,.02),(.05,.09),(.05,.17),(.13,.23),(.21,.31),(.22,.40),(.14,h)],'stoneg',base=YL['bed']);sweep(co,P,[(.14,h),(.13,h+.02),(-.2,h+.05)],'leadw',base=YL['bed'])
@@ -576,7 +577,7 @@ def yard(g):
         for i in range(n):
             t=(i+.5)/n;px,py=(x-lx/2+lx*t,y) if lx>ly else (x,y-ly/2+ly*t);lathe(b,px,py,[(.13,zc-.05),(.12,zc+.05),(.10,zc+.36),(.125,zc+.39),(.125,zc+.45),(.08,zc+.45)],'pot',14,True)
     for d in [d for d in M['doors'] if lite(d)]:      # frame, transom and light, two rows of four
-        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=2.36
+        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=TRZ-d['z0']
         for q in (0,W-.05): jb.box(p+u*q-o*.05,u*.05,o*.10,Z*h,'paint')
         for q,w_ in ((t,.08),(h-.05,.05)): jb.box(p-o*.05+Z*q,u*W,o*.10,Z*w_,'paint')
         for q in (.25,.5,.75): jb.box(p+u*(W*q-.011)-o*.02+Z*t,u*.022,o*.04,Z*(h-t),'paint')
@@ -587,17 +588,20 @@ def yard(g):
     ym=(y0+y1)/2;h=q['pw']/2
     for x in (q['x0']-h,q['x1']+h):
         bx(sw,x-h,x+h,ym-h,ym+h,gd-.7,q['pier']-.16,'yashlar');bx(sc_,x-h-.05,x+h+.05,ym-h-.05,ym+h+.05,q['pier']-.16,q['pier'],'stoneg');R=[(x-h,ym-h),(x+h,ym-h),(x+h,ym+h),(x-h,ym+h)]
-        for a,c in zip(R,R[1:]+R[:1]): up(sc_,[(*a,q['pier']),(*c,q['pier']),(x,ym,q['pier']+.22)],'stoneg')
+        for a,c in zip(R,R[1:]+R[:1]): up(sc_,[(*a,q['pier']),(*c,q['pier']),(x,ym,q['pier']+.07)],'stoneg')
     cx=(q['x0']+q['x1'])/2;gates(bld('SiteWalls',1,'Gates'),q['x0'],q['x1'],ym,gd+.07,lambda x:gd+1.35+.55*(abs(x-cx)/2.2)**2);bx(sc_,q['x0'],q['x1'],ym-.6,ym+.6,gd-.25,gd+.02,'stoneg')
     # setts in panels, granite kerb lines to the corners, drain
     pv=bld('SiteWalls',1,'Paving');z=gd;X0,X1,Y0,Y1=-38.76,-17.18,38.55,63.2;mx,my=-28.0,50.8
     for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z+.005),(*c,z+.005),(mx,my,z+.005)],'setts')
-    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.30,'stoneg',r=.004)
+    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.10,'kerb',r=.004)
     bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z+.007,'iron')
-    # garden door: fixed. It stands at lawn level, between the two floors, so nothing behind it can be placed
-    y=30.66;bx(t1,-28.52,-27.48,y-.03,y,1.66,3.22,'stoneg');bx(t1,-28.40,-27.60,y-.05,y-.03,1.70,3.12,'paint');bx(t1,-28.75,-27.25,y-.42,y,3.34,3.46,'stoneg')
-    for x in (-28.62,-27.50): t1.box((x,y,3.06),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
-    bx(sc_,-28.75,-27.25,26.2,30.66,1.45,1.62,'stoneg')
+    # garden door on the stair's half landing: hood on two brackets, bridge over the sunken area up to the lawn (tour picture ext_yard_south_door_bridge, upper-floor plan)
+    y=30.66;d=next(d for d in M['doors'] if d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and d['a'][1]<32);zs,zh=d['z0'],d['z1'];cx=(d['a'][0]+d['b'][0])/2;w=abs(d['a'][0]-d['b'][0])/2
+    bx(t1,cx-w-.22,cx+w+.22,y-.42,y,zh+.14,zh+.26,'stoneg')
+    for x in (cx-w-.12,cx+w): t1.box((x,y,zh-.14),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
+    # tour picture: nearly level, far end about 2.7 m out at z 1.0 +-.15. ponytail: stops at the lawn, which stands 1.3 m too high there until land.py lowers the strip
+    yb=28.65;sc_.box((cx-w-.15,y,zs-.17),(2*w+.3,0,0),(0,yb-y,1.03-zs),(0,0,.16),'stoneg')
+    for x in (cx-w-.33,cx+w+.15): sc_.box((x,y,zs-.17),(.18,0,0),(0,yb-y,1.03-zs),(0,0,.62),'stoneg')
     bx(t1,-9.50,-9.47,46.75,47.75,-1.75,.60,'iron');bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # dark doorway under a lintel beside the court wall, tour ext_westwing_court_yardrange (not opened: the plan draws no room door here)
     # two-leaf sash count is joinery's; low recess frame of the outer west door comes from the opening itself
 def laundry(g):
