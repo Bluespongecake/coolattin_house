@@ -598,7 +598,7 @@ def laundry(g):
         b.face([(x1,y,z) for y,z in P],'rubbleg');b.face([(x0,y,z) for y,z in P[::-1]],'rubbleg')
         for (ya,za),(yb,zb) in zip(P,P[1:]+P[:1]): b.face([(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)][::-1],'rubbleg')
         for ya in (y0,y1):      # coping slabs on both slopes
-            s=1 if ya<ym else -1;b.box((x0-.03,ya-s*.05,zs+T-.1-.05*k),(x1-x0+.06,0,0),(0,ym-ya+s*.05,(ym-ya+s*.05)*s*k),(0,0,.08),'mossy')
+            s=1 if ya<ym else -1;b.box((x0-.06,ya-s*.12,zs+T-.1-.12*k),(x1-x0+.12,0,0),(0,ym-ya+s*.12,(ym-ya+s*.12)*s*k),(0,0,.12),'mossy')
 def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')
