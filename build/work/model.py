@@ -619,7 +619,12 @@ for v in WINS:
     r_=[LineString([c_-o_*.02,c_-o_*1.3]).intersection(Polygon(r['poly'],r['holes']).buffer(0)) for r in ROOMS if r['floor']==v['floor']];t=[Point(c_).distance(g) for g in r_ if not g.is_empty]
     if not t or not .05<min(t)<1.2: continue
     k_=min(t)+.01;L_=LineString([c_-o_*.02,c_-o_*(k_-.02)])
-    if any(e['kind']=='Walls' and e['z0']<zm<e['z1'] and L_.intersection(Polygon(e['ext'],e['holes']).buffer(0)).length>1e-3 for e in EL): cutw(Polygon([A_+(I_-A_)*.05,B_+(J_-B_)*.05,J_-o_*max(0,k_-(c_-(I_+J_)/2)@o_),I_-o_*max(0,k_-(c_-(I_+J_)/2)@o_)]).buffer(0),lambda e:e['z0']<zm<e['z1'],v['z0'],v['z1']);print('cleared behind',v['name'],round(min(t),2))
+    if any(e['kind']=='Walls' and e['z0']<zm<e['z1'] and L_.intersection(Polygon(e['ext'],e['holes']).buffer(0)).length>1e-3 for e in EL):
+        q_=Polygon([A_+(I_-A_)*.05,B_+(J_-B_)*.05,J_-o_*max(0,k_-(c_-(I_+J_)/2)@o_),I_-o_*max(0,k_-(c_-(I_+J_)/2)@o_)]).buffer(0);ok_=lambda e:e['z0']<zm<e['z1'];n_=[e for e in EL if e['kind']=='Walls' and ok_(e) and Polygon(e['ext'],e['holes']).buffer(0).intersection(q_).area>1e-3]
+        full=unary_union([Polygon([A_,B_,J_,I_]).buffer(0)]+[Polygon(e['ext'],e['holes']).buffer(0).intersection(q_) for e in n_]).convex_hull;zb,zt_=min(e['z0'] for e in n_),max(e['z1'] for e in n_);cutw(q_,ok_)
+        for lo,hi in((zb,v['z0']),(v['z1'],zt_)):            # solid wall below the sill and above the head, as deep as the wall beside it
+            for p in polys(full.difference(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['z0']<(lo+hi)/2<e['z1']]).buffer(.0005,join_style=2))): add(v['wing'],v['floor'],'Walls',p.buffer(.0005,join_style=2),lo,hi)
+        print('cleared behind',v['name'],round(min(t),2))
 # the walls beside the yard steps go down to the corridor's floor, not only to the yard's
 _h=HOLES[('MiddleYard',1)].intersection(box(-12.7,36.5,-9.4,38.7));_low=unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['z0']<-.5])
 for p in polys(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['wing']=='MiddleYard' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]).intersection(_h.buffer(.4,join_style=2)).difference(_low.buffer(.001))): add('MiddleYard',1,'Walls',p,LG,0)
