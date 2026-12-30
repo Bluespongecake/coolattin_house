@@ -1,7 +1,7 @@
 // Photo and model: one of the owner's photographs over the live model, drawn by a camera solved to stand where the picture was taken.
 // photos/cams.json holds the cameras: pos (plan metres), yaw/pitch/roll (as cam.rotation), f = lens / picture width, aspect = height / width,
 // err = median miss of the marked corners `pts` [u, v, x, y, z] in pixels at 1280, near = skip a wall the photographer stood in front of.
-const CSS = `#photo{position:absolute;pointer-events:none}#cut2{position:absolute;touch-action:none;cursor:ew-resize}#cut2 i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #000;pointer-events:none}
+const CSS = `#photo,#cut2{-webkit-user-select:none;user-select:none}#photo{position:absolute;pointer-events:none}#cut2{position:absolute;touch-action:none;cursor:ew-resize}#cut2 i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #000;pointer-events:none}
 #pbar{position:absolute;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ln);padding:7px 14px}#pbar .row{margin:0}#pbar input{flex:3 1 240px;width:auto}#pbar b{flex:1 1 180px}
 .comparing :is(#panel,#room,#map,#mapBig,#help,#tip,#x),.shot :is(#pbar,#photo,#cut2){display:none!important}#cmps button{display:block;width:100%;margin:3px 0;text-align:left}`;
 export async function photos({ $, cam, begin, end, resize }) {

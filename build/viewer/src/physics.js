@@ -77,7 +77,8 @@ export function makeWorld({ groundZ, inFoot, indoors, inRoom = () => false, boun
   };
   // ---------- body state
   const vel = V(), safe = V(), t = V(), B = { vel, vy: 0, air: false, walk: false, safe, hasSafe: false, unstuck: 0, from: 0, still: 0, free: 0 };
-  W.body = B; W.reset = (p, walk) => { vel.set(0, 0, 0); B.vy = 0; B.air = false; B.walk = walk; if (W.clear(p, walk)) { safe.copy(p); B.hasSafe = true; } };
+  const roomy = V(); let hasRoomy = false, pent = 0; /* tries in a slightly larger pocket */ // the last place with elbow room, for a body wedged where it can no longer turn
+  W.body = B; W.reset = (p, walk) => { if (roomy.distanceTo(p) > 2) hasRoomy = false; vel.set(0, 0, 0); B.vy = 0; B.air = false; B.walk = walk; if (W.clear(p, walk)) { safe.copy(p); B.hasSafe = true; } };
   function go(p, x, z, h) { // one walking piece: horizontal move, then the feet follow the ground. Changes p only if all is well
     t.set(x, p.y, z); if (!resolve(t, true)) return false; const y = p.y - EYE; if (ground(t.x, t.z, y) > y + rise(p.x, p.z)) return false; const g = W.floor(t.x, t.z, y), drop = y - g;
     if (drop > 100) return false; // nothing underneath at all
@@ -89,8 +90,12 @@ export function makeWorld({ groundZ, inFoot, indoors, inRoom = () => false, boun
     t.y = ny + EYE; if (ny !== y && !W.clear(t, true, RAD, ny > y ? TOL * .6 : TOL)) { if (ny < y && B.air) { t.y = p.y; if (resolve(t, true)) { B.vy = 0; p.copy(t); return true; } } t.y = p.y; if (!W.clear(t, true, RAD, TOL * 1.2)) return false; if (g > ny + STEP - .05 && g >= W.floor(p.x, p.z, y)) return false; B.vy = 0; } // cannot rise here: only backing down is allowed
     p.copy(t); return true;
   }
-  function penned(p) { // no way to go 0.3 m in any direction without stepping off an edge
-    const { air, vy, from } = B, pen = DIRS.every(d => { const q = p.clone(); for (let i = 0; i < 8; i++) if (!go(q, q.x + d.x * .05, q.z + d.z * .05, 1 / 60)) break; B.air = air; B.vy = vy; B.from = from; return Math.hypot(q.x - p.x, q.z - p.z) < .3; }); return pen;
+  function penned(p, far) { // no way to go that far (m) in any direction without stepping off an edge
+    const { air, vy, from } = B, pen = DIRS.every(d => { const q = p.clone(); for (let i = 0; i < far / .015 + 5; i++) if (!go(q, q.x + d.x * .015, q.z + d.z * .015, 1 / 120)) break; /* steps as short as a walker's first ones: longer ones jump a pinch that holds a body */ B.air = air; B.vy = vy; B.from = from; return Math.hypot(q.x - p.x, q.z - p.z) < far; }); return pen;
+  }
+  function wayOut(p) { // wedged even so: back to where there was room, else to the nearest place with room; only ever to one in plain sight
+    const seen = q => !W.cast(p, V().copy(q).sub(p).normalize(), p.distanceTo(q), { doors: true }), y = p.y - EYE; if (hasRoomy && roomy.distanceTo(p) < 2 && seen(roomy)) return roomy;
+    return W.stand(p.x, p.z, p.y - .5, { near: .25, reach: 2, drop: 2, ok: (x, z, g) => { const q = V(x, g + EYE, z); return Math.abs(g - y) < .7 && W.clear(q, true, RAD + .08) && seen(q); } });
   }
   W.walk = (p, want, dt) => { // want: wished velocity, m/s
     B.free -= dt; const x0 = p.x, z0 = p.z;
@@ -101,7 +106,8 @@ export function makeWorld({ groundZ, inFoot, indoors, inRoom = () => false, boun
       if (!go(p, nx, nz, h) && (dx || dz)) { const a = Math.abs(dx) > Math.abs(dz); go(p, a ? nx : x, a ? z : nz, h) || go(p, a ? x : nx, a ? nz : z, h) || go(p, x, z, h); }
       const mx = p.x - x, mz = p.z - z; if (Math.hypot(mx, mz) < Math.hypot(dx, dz) * .12 && Math.abs(p.y - y) < 1e-4) { p.x = x; p.z = z; vel.set(0, 0, 0); } else if (dx || dz) { vel.x = mx / h; vel.z = mz / h; vel.clampLength(0, Math.max(.01, want.length(), Math.hypot(dx, dz) / h)); }
     }
-    if (want.lengthSq() && Math.hypot(p.x - x0, p.z - z0) < want.length() * dt * .1) { if ((B.still += dt) > .4) { B.still = 0; if (penned(p)) B.free = 1.5; } } else B.still = 0; // stranded on a ledge: let the walker step down
+    if (want.lengthSq() && Math.hypot(p.x - x0, p.z - z0) < want.length() * dt * .1) { if ((B.still += dt) > .4) { B.still = 0; if (penned(p, .3) || (penned(p, .6) && ++pent > 7)) { const q = B.free > 0 && wayOut(p); if (q) { p.copy(q); B.free = B.vy = 0; B.air = false; } else B.free = 1.5; } } } else B.still = 0; // stranded on a ledge: let the walker step down; still stuck: back to where there was room
+    if (!B.air && W.clear(p, true, RAD + .08)) { roomy.copy(p); hasRoomy = true; pent = 0; }
     return W.guard(p, true);
   };
   W.fly = (p, want, dt, r = RAD) => {
