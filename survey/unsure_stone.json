@@ -284,5 +284,59 @@
    "SURVEY/middle_yard.md",
    "floor plans"
   ]
+ },
+ {
+  "code": "OY-L1-TUNNEL",
+  "floor": 1,
+  "what": "how daylight reaches the seven slits, and what lies outside them",
+  "where": [
+   -30,
+   26.3,
+   0.6
+  ],
+  "status": "partial",
+  "why": "the lawn over the tunnel is higher than the slits; no picture shows their outer side. Each has a lamp in its mouth",
+  "sources_checked": [
+   "P web_int_kitchen_windows_and_tunnel_2026",
+   "4K stills 090-095",
+   "floor plans",
+   "P SW View"
+  ]
+ },
+ {
+  "code": "OY-L1-TUNNEL-N",
+  "floor": 1,
+  "what": "the north leg of the tunnel, x -48.6 to -46.6",
+  "where": [
+   -47.6,
+   31,
+   0.4
+  ],
+  "status": "partial",
+  "why": "on the plan only; vault taken to be the same as in the long leg",
+  "sources_checked": [
+   "P web_int_kitchen_windows_and_tunnel_2026",
+   "4K stills 090-095",
+   "floor plans",
+   "P SW View"
+  ]
+ },
+ {
+  "code": "OY-L1001-NE",
+  "floor": 1,
+  "what": "small stair the plan draws in the north-east corner of the laundry end room",
+  "where": [
+   -48.3,
+   43,
+   -0.95
+  ],
+  "status": "partial",
+  "why": "the plan does not say where it leads; not built",
+  "sources_checked": [
+   "P web_int_kitchen_windows_and_tunnel_2026",
+   "4K stills 090-095",
+   "floor plans",
+   "P SW View"
+  ]
  }
 ]
