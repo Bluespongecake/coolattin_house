@@ -121,11 +121,27 @@ def apply_similarity(g, xform):
     return _apply_geom(g, s, R, t)
 
 
+def _xform_coords(coords, s, R, t):
+    """Element-by-element similarity transform that preserves exact LinearRing closure across BLAS/platforms."""
+    a = np.asarray(coords, dtype=float)
+    r00, r01 = float(R[0, 0]), float(R[0, 1])
+    r10, r11 = float(R[1, 0]), float(R[1, 1])
+    tx, ty = float(t[0]), float(t[1])
+    sf = float(s)
+    out = np.empty_like(a, dtype=float)
+    out[:, 0] = sf * (r00 * a[:, 0] + r01 * a[:, 1]) + tx
+    out[:, 1] = sf * (r10 * a[:, 0] + r11 * a[:, 1]) + ty
+    if len(a) >= 4 and a[0, 0] == a[-1, 0] and a[0, 1] == a[-1, 1]:
+        out[-1, 0] = out[0, 0]
+        out[-1, 1] = out[0, 1]
+    return out
+
+
 def _apply_geom(g, s, R, t):
     if g.is_empty:
         return g
     def fn(coords):
-        return s * (coords @ R.T) + t
+        return _xform_coords(coords, s, R, t)
     return shp_transform(g, fn).buffer(0)
 
 
@@ -135,6 +151,8 @@ def apply_stair_xforms(ST, HOLES, EL, XFORMS, ring, hol):
         q = s * (R @ np.array(p, float)) + t
         return [float(q[0]), float(q[1])]
     for st in ST:
+        if st['wing'] == 'EastWing' and st['floor'] == 2 and st['name'].startswith('MH-ST004'):
+            continue  # link-well stack shares the L1 EW-L1003 hall stair shaft; keep stacked to preserve >=2.0 m headroom
         xf = XFORMS.get((st['wing'], st['floor']))
         if not xf or _identity_xform(*xf):
             continue
@@ -142,14 +160,19 @@ def apply_stair_xforms(ST, HOLES, EL, XFORMS, ring, hol):
         st['a'] = pt(st['a'], s, R, t)
         st['b'] = pt(st['b'], s, R, t)
         st['width'] = float(st['width']) * s
+    from shapely.geometry import box as _box
     for key, g in list(HOLES.items()):
         xf = XFORMS.get(key)
         if not xf or _identity_xform(*xf):
             continue
         HOLES[key] = apply_similarity(g, xf)
+    if ('EastWing', 2) in HOLES:
+        HOLES[('EastWing', 2)] = HOLES[('EastWing', 2)].union(_box(4.95, 23.9, 8.36, 25.0))
     for e in EL:
         if e.get('kind') != 'Stairs' or not isinstance(e.get('floor'), int):
             continue
+        if e['wing'] == 'EastWing' and e['floor'] == 2 and (e.get('name') or '').startswith('MH-ST004'):
+            continue  # keep link-well stack landings aligned with MH-ST004 flights and L1 EW-L1003 shaft
         xf = XFORMS.get((e['wing'], e['floor']))
         if not xf or _identity_xform(*xf):
             continue
@@ -162,7 +185,7 @@ def apply_stair_xforms(ST, HOLES, EL, XFORMS, ring, hol):
 
 def _apply_op(o, s, R, t):
     q = np.array(o['quad'], float)
-    q2 = s * (q @ R.T) + t
+    q2 = _xform_coords(q, s, R, t)
     c2 = s * (R @ np.array(o['c'], float)) + t
     u2 = R @ np.array(o['u'], float)
     u2 = u2 / max(1e-9, float(np.hypot(*u2)))
@@ -178,7 +201,7 @@ def _apply_op(o, s, R, t):
 def _apply_room(rm, s, R, t):
     def xring(ring):
         a = np.array(ring, float)
-        return (s * (a @ R.T) + t).tolist()
+        return _xform_coords(a, s, R, t).tolist()
     return dict(rm, poly=xring(rm['poly']), holes=[xring(h) for h in rm['holes']])
 
 
@@ -371,16 +394,57 @@ def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, to
     return out_ops
 
 
-def cut_quad(o, ends_fn, pad_out=0.40, pad_in=0.15):
-    """Slightly extended opening quad for clean boolean wall subtraction (zero thin wall slivers)."""
+def cut_quad(o, ends_fn, pad_out=0.40, pad_in=0.15, rooms=None, wl=None):
+    """Extended opening quad for clean boolean wall subtraction (cuts completely through thick exterior walls)."""
     if o['kind'] not in ('window', 'extdoor'):
         return Polygon(o['quad']).buffer(0)
     e = ends_fn(o)
     outv = e['outv']
-    A0 = e['A0'] + outv * pad_out
-    B0 = e['B0'] + outv * pad_out
-    B1 = e['B1'] - outv * pad_in
-    A1 = e['A1'] - outv * pad_in
+    A0_0, B0_0, A1_0, B1_0 = e['A0'], e['B0'], e['A1'], e['B1']
+    c = (A0_0 + B0_0) / 2.0
+    dep = float(np.hypot(*(c - (A1_0 + B1_0) / 2.0)))
+    cut_dep = dep + pad_in
+    # Measure actual wall thickness inward from the outer face until reaching the room behind the wall
+    t_room = None
+    if rooms:
+        ray = LineString([c - outv * 0.02, c - outv * 1.45])
+        for rp in rooms:
+            if not ray.intersects(rp):
+                continue
+            inter = ray.intersection(rp)
+            if inter.is_empty:
+                continue
+            pts = []
+            for g in (inter.geoms if hasattr(inter, 'geoms') else [inter]):
+                if hasattr(g, 'coords'):
+                    pts.extend(g.coords)
+            if pts:
+                t_min = min(float((c - np.array(p[:2])) @ outv) for p in pts)
+                if 0.15 < t_min < (t_room if t_room is not None else 1.45):
+                    t_room = t_min
+    if t_room is not None:
+        cut_dep = max(cut_dep, t_room + 0.06)
+    elif wl is not None and not wl.is_empty:
+        # No room polygon (e.g. stairwell/landing/unlabelled space): cut through the first wall span up to 1.35 m
+        ray = LineString([c - outv * 0.02, c - outv * 1.35])
+        inter = ray.intersection(wl)
+        if not inter.is_empty:
+            segs = [g for g in (inter.geoms if hasattr(inter, 'geoms') else [inter]) if g.geom_type == 'LineString' and g.length > 1e-4]
+            if segs:
+                # Find the outermost wall segment(s) within the exterior wall thickness (gap < 0.25 m)
+                spans = sorted((min(float((c - np.array(p[:2])) @ outv) for p in s.coords),
+                                max(float((c - np.array(p[:2])) @ outv) for p in s.coords)) for s in segs)
+                t_end = spans[0][1]
+                for s0, s1 in spans[1:]:
+                    if s0 - t_end < 0.25 and s1 <= 1.30:
+                        t_end = max(t_end, s1)
+                    else:
+                        break
+                cut_dep = max(cut_dep, min(1.30, t_end + 0.06))
+    A0 = A0_0 + outv * pad_out
+    B0 = B0_0 + outv * pad_out
+    B1 = B0_0 - outv * cut_dep
+    A1 = A0_0 - outv * cut_dep
     return Polygon([A0, B0, B1, A1]).buffer(0)
 
 

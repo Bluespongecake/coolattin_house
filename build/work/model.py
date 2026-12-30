@@ -195,7 +195,9 @@ for w in LV:
         if w == 'EastWing' and i == 1:
             _cur_refs.append(dict(kind='extdoor', c=np.array([20.05, 42.65]), u=np.array([1.0, 0.0]), out=np.array([0.0, 1.0]), w=1.62))
         _REF_OPS[(w, i)] = dedupe_refs(_cur_refs)
-        q_=[cut_quad(o, ends) for o in ops]
+        _wl_pre=wl
+        _rm_polys=[Polygon(rm['poly'],rm['holes']).buffer(0) for rm in _raw_rooms]
+        q_=[cut_quad(o, ends, rooms=_rm_polys, wl=_wl_pre) for o in ops]
         wl=wl.difference(unary_union(q_)) if q_ else wl
         low=(i==1 and w=='WestWing')
         if w=='MainHouse' and i==3:
@@ -219,10 +221,11 @@ for w in LV:
                 if w=='WestWing' and i==1 and o['c'][1]>41.5: s,h=.02,2.3
                 if arch: s,h=.33,3.09
                 if 'z' in o: s,h=o['z'][0]-z0,o['z'][1]-z0
-                add(w,i,'Walls',q if not(w=='MainHouse' and i>1 and k=='window') else q.intersection(fo.difference(fo.buffer(-.34,join_style=2))),z0,z0+s)   # joinery: window embrasures run down to the floor, only the outer .34 m stands below the sill
+                qs=q.union(q_[n].intersection(_wl_pre)).buffer(0) if k=='window' else q
+                add(w,i,'Walls',qs if not(w=='MainHouse' and i>1 and k=='window') else qs.intersection(fo.difference(fo.buffer(-.34,join_style=2))),z0,z0+s)   # joinery: window embrasures run down to the floor, only the outer .34 m stands below the sill
                 if arch:
                     for qq,a,b in slices(e,z0+s,zt,z0+h-wdt/2,wdt/2): add(w,i,'Walls',qq,a,b)
-                else: add(w,i,'Walls',q,z0+h,zt)
+                else: add(w,i,'Walls',qs,z0+h,zt)
                 WINS.append(dict(wing=w,floor=i,name=nm,a=e['A0'].tolist(),b=e['B0'].tolist(),out=e['outv'].tolist(),z0=z0+s,z1=z0+h,arch=arch,ext=k=='window',ai=e['A1'].tolist(),bi=e['B1'].tolist()))
             else:
                 h=DOOR.get((w,i),2.1)
@@ -234,7 +237,7 @@ for w in LV:
                 if gal:
                     hw=wdt/2
                     for qq,a,b in slices(e,z0,zt,z0+2.35,min(hw,.62)): add(w,i,'Walls',qq,a,b)
-                else: add(w,i,'Walls',q,z0+h,zt)
+                else: add(w,i,'Walls',q.union(q_[n].intersection(_wl_pre)).buffer(0) if k=='extdoor' else q,z0+h,zt)
                 if k in('door','extdoor'): DOORS.append(dict(wing=w,floor=i,name=nm,a=e['A0'].tolist(),b=e['B0'].tolist(),ai=e['A1'].tolist(),bi=e['B1'].tolist(),out=e['outv'].tolist(),z0=z0,z1=z0+(2.35 if gal else h),ext=k=='extdoor',dbl=(o['arc']>=2 and wdt>1.0) or wdt>1.7,arcs=o['arc'],wide=wdt>2.0,fan=(w=='MainHouse' and i==2 and k=='extdoor')))
         hl=HOLES.get((w,i),Polygon())
         if i==1: fs_=fo.difference(EWR) if w=='MainHouse' else fo.union(EWR) if w=='EastWing' else fo
@@ -285,6 +288,8 @@ def under(EL):
                 if zc-e['z0']>.02: out.append(dict(e,ext=ring(p),holes=hol(p),z1=round(zc,4)))
     return out
 _w=apply_similarity(box(8.3,23.95,11.12,25.74).union(box(4.2,24.6,8.4,25.2)), _XFORMS[('EastWing', 2)])                       # link stair's upper landing: nothing stands on it, the door heads below stop at its slab
+_ew_f3=box(4.95,23.99,8.35,24.81)                                               # EW-L1003 hall stair flight 3 headroom zone (L1 reference floor)
+EL[:]=[dict(e,ext=ring(p),holes=hol(p)) for e in EL for p in (polys(Polygon(e['ext'],e['holes']).buffer(0).difference(_ew_f3)) if (e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z0']<5.55 and Polygon(e['ext'],e['holes']).buffer(0).intersects(_ew_f3)) else [None]) if p is not None] + [e for e in EL if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z0']<5.55 and Polygon(e['ext'],e['holes']).buffer(0).intersects(_ew_f3))]
 EL[:]=[dict(e,ext=ring(p),holes=hol(p),**k_) for e in EL for p,k_ in ([(None,{})] if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z1']>5.78 and Polygon(e['ext'],e['holes']).buffer(0).intersection(_w).area>1e-3) else
     [(p,{}) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).difference(_w))]+([(p,dict(z1=5.77)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).intersection(_w))] if e['z0']<5.7 else [])) if p is not None] + [e for e in EL if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z1']>5.78 and Polygon(e['ext'],e['holes']).buffer(0).intersection(_w).area>1e-3)]
 _b=len(EL);EL[:]=under(EL);print('walls trimmed under stairs',len(EL)-_b)
@@ -474,7 +479,28 @@ for d in DOORS:
             x=12.25+(j-1)*.28
             add('EastWing',1,'Stairs',box(x,ya,x+.28,yb),old-.10,-.005+j*(old+.005)/4,'stone','Inner courtyard internal step')
 DOORS.append(dict(wing='EastWing',floor=1,name='EastWing-L1-north-door',a=[20.86,42.65],b=[19.24,42.65],ai=[20.86,42.25],bi=[19.24,42.25],out=[0.,1.],z0=-.93,z1=1.70,ext=True,dbl=True,arcs=2,wide=False,fan=False))      # north doorway: leaves and frame by joinery, doorcase and overlight by detail_stone
-json.dump(dict(elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
+def _valid_foot(g):
+    import shapely
+    out=[]
+    for p in polys(g.buffer(0)):
+        e,h=ring(p),hol(p)
+        q=Polygon(e,h)
+        if q.is_valid:
+            out.append(dict(ext=e,holes=h))
+        else:
+            fixed=shapely.make_valid(q)
+            for fp in polys(fixed):
+                fe,fh=ring(fp),hol(fp)
+                fq=Polygon(fe,fh)
+                if not fq.is_valid:
+                    fq=shapely.make_valid(fq.simplify(0.001,preserve_topology=True))
+                    for fp2 in polys(fq):
+                        fe2,fh2=ring(fp2),hol(fp2)
+                        if Polygon(fe2,fh2).is_valid: out.append(dict(ext=fe2,holes=fh2))
+                else:
+                    out.append(dict(ext=fe,holes=fh))
+    return out
+json.dump(dict(elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,intcols=colm,rooms=ROOMS,foot={w+str(i):_valid_foot(FOOT[i].intersection(reg(i)[w])) for i in (1,2,3) for w in reg(i)},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
 import collections;print(len(EL),'solids',len(WINS),'windows',len(DOORS),'doors',len(ROOMS),'rooms');print({k:round(sum(r['area'] for r in ROOMS if r['wing']==k)) for k in LV});print('EW x',ex0,exm,ex1,'N',eyn,eyN,'MY',yb,xW1,xE0,yr,'OY',s,w_,n1,n2)
 
 #STONE
