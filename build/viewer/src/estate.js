@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { garden } from './garden.js';
 const CELL = 24, DEPTH = .6, key = (x, y) => Math.floor(x / CELL) * 100003 + Math.floor(y / CELL), sm = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
 let D = null, segs = new Map(), wideMap = false;
 const near = (x, y) => { // nearest stretch of each river: [distance past the water's edge, water level]
@@ -72,21 +73,23 @@ export const estate = {
     }
     solid('GatePiers', piers, granite); solid('GatePosts', [...posts], white); solid('GateWickets', wh, white); solid('GateFence', fence, old);
     const club = posts.wall || [], caps = []; for (const w of D.club) { for (let i = 0; i + 1 < w.length; i++) { const z = groundZ((w[i][0] + w[i + 1][0]) / 2, (w[i][1] + w[i + 1][1]) / 2); wallBox(w[i], w[i + 1], z - .6, z + .95, .45, club); } const e = w[w === D.club[0] ? w.length - 1 : 0], z = groundZ(...e); caps.push(box(.6, 1.35, .6, ...e, z - .1, 1, 0), box(.74, .12, .74, ...e, z + 1.25, 1, 0)); } solid('ClubWalls', club, stone); solid('ClubPiers', caps, granite);
+    scene.add(await garden({ D, add, W, groundZ }));
   },
   ui({ scene, $, store, L, groundZ, V }) { // title lines, names, and the panel's Estate section
     if (!D) return; const P = (x, y, z) => V(x, z, -y), lines = new THREE.Group(), names = new THREE.Group(); scene.add(lines, names);
     const mk = (ls, color, dash) => { const p = []; for (const l of ls) for (let i = 0; i + 1 < l.length; i++) for (const [x, y] of [l[i], l[i + 1]]) p.push(x, groundZ(x, y) + .55, -y); const g = new LineSegmentsGeometry().setPositions(p); for (const ghost of [0, 1]) { const m = new LineMaterial({ color, linewidth: ghost ? 2.2 : 3.6, dashed: dash, dashSize: 5, gapSize: 3.5, transparent: true, opacity: ghost ? .45 : 1, depthTest: !ghost, depthWrite: false, toneMapped: false, fog: false }), o = new LineSegments2(g, m); o.computeLineDistances(); o.renderOrder = 8; o.frustumCulled = false; lines.add(o); } }; // the faint copy shows through trees and banks
     mk(D.house, 0xffc400, false); mk(D.others, 0x5fe0ff, true);
     const tag = (t, x, y, up) => { const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '600 40px -apple-system,sans-serif'; c.width = g.measureText(t).width + 40; c.height = 64; g.font = '600 40px -apple-system,sans-serif'; g.fillStyle = 'rgba(20,23,20,.8)'; g.beginPath(); g.roundRect(0, 0, c.width, 64, 14); g.fill(); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(t, 20, 34); const m = new THREE.CanvasTexture(c); m.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: m, sizeAttenuation: false, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); s.scale.set(.042 * c.width / 64, .042, 1); s.position.copy(P(x, y, groundZ(x, y) + up)); s.renderOrder = 9; names.add(s); };
-    const mid = (r, t) => r.pts[Math.round((r.pts.length - 1) * t)], C = D.rivers[0], Dy = D.rivers[1]; for (const t of [.25, .62]) tag(C.name, mid(C, t)[0], mid(C, t)[1], 7); tag(Dy.name, ...mid(Dy, .75).slice(0, 2), 7); for (const r of D.roads) if (r.name) tag(r.name, ...mid(r, r.name === 'L3216' ? .72 : r.name === 'R749' ? .12 : .5).slice(0, 2), 6); tag('Front gate', ...D.gate.c, 5); tag('Coollattin House', 12, 12, 26);
+    const mid = (r, t) => r.pts[Math.round((r.pts.length - 1) * t)], C = D.rivers[0], Dy = D.rivers[1]; for (const t of [.25, .62]) tag(C.name, mid(C, t)[0], mid(C, t)[1], 7); tag(Dy.name, ...mid(Dy, .75).slice(0, 2), 7); for (const r of D.roads) if (r.name) tag(r.name, ...mid(r, r.name === 'L3216' ? .72 : r.name === 'R749' ? .12 : .5).slice(0, 2), 6); tag('Front gate', ...D.gate.c, 5); tag('Coollattin House', 12, 12, 26); tag('Walled garden', -495, 4, 9);
     const sw = (id, k, f) => { let on = !!store.get(k, false); const b = $(id), go = () => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); f(on); }; b.onclick = () => { on = !on; store.set(k, on); go(); }; go(); };
     sw('eOwn', 'eOwn', v => { lines.visible = v; estate.own = v; $('eKey').hidden = !v; }); sw('eNames', 'eNames', v => { names.visible = v; }); sw('eMap', 'eMap', v => { wideMap = v; });
   },
-  spots(groundZ) { if (!D) return []; const z = (x, y, h) => [x, y, groundZ(x, y) + h], g = D.gate.c; return [['Front gate', 'walk', [-818.5, -456.5, 0], z(...g, 1.1)], ['Front drive, on the golf course', 'walk', [-262, -99, 0], z(-316, -145, 1.2)], ['Coolboy Stream', 'walk', [-46.2, 396.5, 0], z(-73, 416, -1)], ['Whole estate', 'fly', [-60, -1130, 640], [-60, -120, -10]]]; },
+  spots(groundZ) { if (!D) return []; const z = (x, y, h) => [x, y, groundZ(x, y) + h], g = D.gate.c; return [['Front gate', 'walk', [-818.5, -456.5, 0], z(...g, 1.1)], ['Front drive, on the golf course', 'walk', [-262, -99, 0], z(-316, -145, 1.2)], ['Coolboy Stream', 'walk', [-46.2, 396.5, 0], z(-73, 416, -1)], ['Walled garden', 'walk', [-560.5, 5, 0], z(-548, 5.24, 2.35)], ['Whole estate', 'fly', [-60, -1130, 640], [-60, -120, -10]]]; },
   view: L => wideMap && D ? { s: Math.min(500 / (L.cover[2] - L.cover[0]), 380 / (L.cover[3] - L.cover[1])), x: (L.cover[0] + L.cover[2]) / 2, y: (L.cover[1] + L.cover[3]) / 2 } : null, // small map showing everything
   map(c, s) { // small map, plan metres
     if (!D) return; const path = p => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }; c.lineJoin = 'round';
     for (const r of D.rivers) { c.strokeStyle = '#4d9fd6'; c.lineWidth = Math.max(2 * r.hw, 2.5 / s); path(r.pts); } for (const r of D.roads) { c.strokeStyle = r.kind === 'tar' ? '#c9c9c9' : '#e0c48c'; c.lineWidth = Math.max(r.w, 2 / s); path(r.pts); }
+    c.strokeStyle = '#d9d2c4'; c.lineWidth = Math.max(.8, 1.5 / s); for (const w of D.garden.walls) if (!w.over) path(w.p);
     c.fillStyle = '#fff'; c.beginPath(); c.arc(...D.gate.c, 4.5 / s, 0, 7); c.fill(); if (!estate.own) return; c.lineWidth = 2.5 / s; c.strokeStyle = '#5fe0ff'; c.setLineDash([7 / s, 4 / s]); D.others.forEach(path); c.setLineDash([]); c.strokeStyle = '#ffc400'; c.lineWidth = 3.5 / s; D.house.forEach(path);
   },
 };
