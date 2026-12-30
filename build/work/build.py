@@ -103,7 +103,8 @@ class B:   # mesh builder with world-scale uv
         if smooth: me.shade_smooth()
         ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);ob.parent=par;ob.location=o;return ob
 # ---------- interior/exterior test against footprints
-FT={k:v for k,v in M['foot'].items() if k[:-1] in M['levels']}      # not the ground cut at the tunnel mouth
+FT={k:v for k,v in M['foot'].items() if k[:-1] in M['levels']}      # not the cuts in the ground (tunnel mouth, sunken area)
+CUT=[p['ext'] for k,v in M['foot'].items() if k[:-1] not in M['levels'] for p in v]
 def inside(r,x,y):
     c=False;j=len(r)-1
     for i in range(len(r)):
@@ -319,7 +320,7 @@ print('faces',cnt,'objects',len(bpy.data.objects))
 Lnd=json.load(open(OUT+'land.json'));gm=bpy.data.materials.new('Ground');gm.use_nodes=True;gi=gm.node_tree.nodes.new('ShaderNodeTexImage');gi.image=bpy.data.images.load(OUT+'ground.jpg');gm.node_tree.links.new(gi.outputs[0],gm.node_tree.nodes['Principled BSDF'].inputs['Base Color']);gm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1
 gr=empty('Grounds');c0=Lnd['cover']
 for nm in(('inner','detail','outer') if Lnd.get('detail') else ('inner','outer')):
-    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm in('inner','detail') and infoot(1,g['x0']+i*st,g['y0']+j*st) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
+    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm in('inner','detail') and (infoot(1,g['x0']+i*st,g['y0']+j*st) or any(inside(c,g['x0']+i*st,g['y0']+j*st) for c in CUT)) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
     F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1) if (nm=='detail'
          or nm=='inner' and not(Lnd.get('detail') and Lnd['detail']['x0']<=g['x0']+i*st<Lnd['detail']['x0']+(Lnd['detail']['n'][0]-1)*Lnd['detail']['step'] and Lnd['detail']['y0']<=g['y0']+j*st<Lnd['detail']['y0']+(Lnd['detail']['n'][1]-1)*Lnd['detail']['step'])
          or nm=='outer' and not(ix0<=g['x0']+i*st<ix1 and iy0<=g['y0']+j*st<iy1))]
