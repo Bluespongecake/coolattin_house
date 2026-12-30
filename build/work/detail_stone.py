@@ -87,7 +87,8 @@ def extmat(w,f,c,n):
     if w=='EastWing': return 'ashlark' if f==1 and n[1]>.7 and c[1]>39 and c[0]<16.6 else 'ashlar'
     if w=='MiddleYard': return 'yashlar'
     if w=='WestWing': return 'ashlarw'
-    return 'rubble' if w=='OuterYard' else 'ashlar'
+    if w=='OuterYard': return 'cement' if c[1]>58.5 and c[0]>-79.8 else 'rubbleg'      # yard house is cement rendered, the ranges are pale coursed granite (tour "Stable yard")
+    return 'ashlar'
 _ST=None
 def stain(P,N):
     """per-corner darkening, sampled from the owner's photographs (stain_ext.npz); 1 where no photo shows the wall"""
@@ -249,7 +250,7 @@ def _build(g):
     ed=(V((*ew['ai'],0))-ea).length;ewid=(ec-ea).length
     tb=bld('EastWing',1,'Trim')
     tb.box(ea-eo*.22+V((0,0,ew['z0']-.35)),eu*ewid,eo*.46,V((0,0,.358)),'stoneg')   # outer stone sill, just under the bottom of the leaves, covering the floorboards
-    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g)
+    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g);laundry(g)
     ex=[p[0] for p in aE];ey=[p[1] for p in aE]
     for x,y,z0,z1,m in PIPES+YPIPES:
         if x>MHX and ey[0]<y<ey[-1]: x=float(np.interp(y,ey[:len(ey)//2+1],ex[:len(ex)//2+1]) if y<ey[len(ey)//2] else np.interp(y,ey[len(ey)//2:],ex[len(ex)//2:]))+.09      # pipes at the bow junctions follow the curve
@@ -588,6 +589,16 @@ def yard(g):
     bx(sc_,-28.75,-27.25,26.2,30.66,1.45,1.62,'stoneg')
     bx(t1,-9.50,-9.46,46.75,47.75,-1.75,.75,'paint')        # doorway in the range beside the court wall, tour (door leaf EST)
     # two-leaf sash count is joinery's; low recess frame of the outer west door comes from the opening itself
+def laundry(g):
+    """outer yard, south range: coped gables standing above the lower roof at each step (OYS in model.py). fly2_047, fly2_067, tour "Stable yard"""
+    M=g['M'];R={r['name'][-1]:r['v'] for r in M['roofs'] if r['name'].startswith('South range roof')};b=g['bld']('OuterYard','Roof','Gables');T=.30
+    for x0,x1 in ((-73.98,-73.12),(-56.83,-55.96)):       # past the .2 overhang of the high roof, so its edge stays inside the gable
+        v=R['C'];y0,y1,ze=v[0][1]+.17,v[2][1]-.17,v[0][2];ym,zr=v[4][1],v[4][2];k=(zr-ze)/(ym-v[0][1]);zs=ze+.17*k;P=[(y0,4.0 if x0>-60 else 3.2),(y1,4.0 if x0>-60 else 3.2),(y1,zs+T-.1),(ym,zr+T-.1),(y0,zs+T-.1)]
+        P[0]=(y0,P[0][1]-.6);P[1]=(y1,P[1][1]-.6)
+        b.face([(x1,y,z) for y,z in P],'rubbleg');b.face([(x0,y,z) for y,z in P[::-1]],'rubbleg')
+        for (ya,za),(yb,zb) in zip(P,P[1:]+P[:1]): b.face([(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)][::-1],'rubbleg')
+        for ya in (y0,y1):      # coping slabs on both slopes
+            s=1 if ya<ym else -1;b.box((x0-.06,ya-s*.12,zs+T-.1-.12*k),(x1-x0+.12,0,0),(0,ym-ya+s*.12,(ym-ya+s*.12)*s*k),(0,0,.12),'mossy')
 def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')

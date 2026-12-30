@@ -118,7 +118,7 @@ function grassBlades() { // blades wrap round the camera; height and cover are r
 // ---------- house ----------
 const uFloor = { value: .014 }, uSky = { value: new THREE.Color(2.9, 2.75, 2.5) };
 function litMaterial(m) { // COLOR_0 holds sqrt(baked sky visibility + bounce): scale ambient light with it, never the paint colour
-  const c = m.clone(); c.vertexColors = true; if (c.map) c.map.anisotropy = 4; c.clippingPlanes = clips; c.clipShadows = true; c.side = THREE.DoubleSide; c.shadowSide = THREE.DoubleSide; { const t = { boards: [2.1, 2.1, 2.1], lead: [.8, .8, .8], ashlar: [1.28, 1.29, 1.3], rubble: [1.5, 1.52, 1.55] }[m.name]; if (t) { c.color.r *= t[0]; c.color.g *= t[1]; c.color.b *= t[2]; } } // tuned against the photographs
+  const c = m.clone(); c.vertexColors = true; if (c.map) c.map.anisotropy = 4; c.clippingPlanes = clips; c.clipShadows = true; c.side = THREE.DoubleSide; c.shadowSide = THREE.DoubleSide; { const t = { boards: [2.1, 2.1, 2.1], lead: [.8, .8, .8], ashlar: [1.28, 1.29, 1.3], rubble: [1.5, 1.52, 1.55], rubbleg: [1.5, 1.52, 1.55] }[m.name]; if (t) { c.color.r *= t[0]; c.color.g *= t[1]; c.color.b *= t[2]; } } // tuned against the photographs
   if (/glass/i.test(m.name)) { Object.assign(c, { color: new THREE.Color(0x1b2322), roughness: .03, metalness: 0, transparent: true, opacity: .3, transmission: 0, envMapIntensity: 1.5, depthWrite: false, vertexColors: false }); c.name = m.name; return c; }
   c.onBeforeCompile = s => {
     s.uniforms.uFloor = uFloor; s.uniforms.uSky = uSky; 
