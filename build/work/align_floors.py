@@ -3,7 +3,7 @@ import math
 import numpy as np
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import unary_union
-from shapely import transform as shp_transform
+from shapely import set_precision, transform as shp_transform
 
 REF_FLOOR = {'MainHouse': 2, 'EastWing': 1, 'WestWing': 1, 'MiddleYard': 1, 'OuterYard': 1}
 FLOOR_ORDER = {'MainHouse': (2, 1, 3), 'EastWing': (1, 2), 'WestWing': (1, 2, 3), 'MiddleYard': (1, 2), 'OuterYard': (1, 2)}
@@ -125,7 +125,8 @@ def _apply_geom(g, s, R, t):
     if g.is_empty:
         return g
     def fn(coords):
-        return s * (coords @ R.T) + t
+        x, y = coords[:, 0], coords[:, 1]     # element by element: a matrix product can round the first and last point of a ring differently (Apple Accelerate), and the ring no longer closes
+        return np.column_stack([s * (R[0, 0] * x + R[0, 1] * y) + t[0], s * (R[1, 0] * x + R[1, 1] * y) + t[1]])
     return shp_transform(g, fn).buffer(0)
 
 
@@ -220,7 +221,8 @@ def align_wing_floors(FOOT, WALL, PL, reg, LV, tol_plumb=0.35):
 
             s, R, t, sim_med = _fit_similarity(pts, pnorm, s_r, iters=20)
             # Apply similarity transform only when it genuinely improves registration (>= 1 cm)
-            if (sim_med < raw_med - 0.01) and (0.97 <= s <= 1.03):
+            # The East Wing stays put: both its stairs were placed from the scan, and the fit gains only 2 cm there.
+            if w != 'EastWing' and (sim_med < raw_med - 0.01) and (0.97 <= s <= 1.03):
                 ang = abs(math.degrees(math.atan2(R[1, 0], R[0, 0])))
                 c0 = pts.mean(axis=0)
                 dc = float(np.hypot(*(s * (R @ c0) + t - c0)))
@@ -258,6 +260,10 @@ def align_wing_floors(FOOT, WALL, PL, reg, LV, tol_plumb=0.35):
             FOOT[i] = FOOT[i].difference(rg_u).union(fo_plumb).buffer(0)
             WALL[i] = WALL[i].difference(rg_u).union(wl_plumb).buffer(0)
 
+    for i in (1, 2, 3):              # drop hairline spikes, then keep every ring valid on the 1 mm grid the model is written with
+        for G in (FOOT, WALL):
+            G[i] = set_precision(G[i].buffer(-.004, join_style=2).buffer(.004, join_style=2), .001)
+
     return XFORMS
 
 
@@ -292,6 +298,27 @@ def _snap_outer_face(c_xy, outv, fo_boundary, max_shift=0.45):
     return max(pts, key=lambda p: float((p - c_xy) @ outv))
 
 
+def mark_splays(ops):
+    """The plans draw most windows twice: the frame, and behind it the wider splayed opening through the rest of the wall.
+    Give each splay the index of its frame, so that the pair moves as one and the splay does not widen the outer face."""
+    ext = [j for j, o in enumerate(ops) if o['kind'] in ('window', 'extdoor') and np.any(o['out'])]
+    out = [dict(o) for o in ops]
+    for j in ext:
+        o = ops[j]
+        best = None
+        for k in ext:
+            f = ops[k]
+            if k == j or float(np.dot(o['out'], f['out'])) < .9:
+                continue
+            d = np.array(f['c'], float) - o['c']
+            dn, dt = float(d @ f['out']), abs(float(d @ np.array(f['u'], float)))
+            if .02 < dn < .9 and dt < .55 and (best is None or dn > best[0]):
+                best = (dn, k)
+        if best:
+            out[j]['splay_of'] = best[1]
+    return out
+
+
 def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, tol_across=0.65):
     """Snap exterior openings on (w, i) onto the vertical axes of stacked openings in ref_ops,
     match widths where they are the same window type, and plumb outer jambs to fo_u.boundary."""
@@ -300,6 +327,10 @@ def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, to
 
     for o in ops:
         k = o['kind']
+        if 'splay_of' in o:          # follows its frame below
+            out_ops.append(o)
+            continue
+        framed = any(p.get('splay_of') is not None and ops[p['splay_of']] is o for p in ops)
         if k not in ('window', 'extdoor'):
             out_ops.append(o)
             continue
@@ -313,7 +344,7 @@ def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, to
             continue
         u_uo = v / w_uo
         c_uo = (A0 + B0) / 2.0
-        dep_uo = max(0.35, float(np.hypot(*((A0 + B0) / 2.0 - (A1 + B1) / 2.0))))
+        dep_uo = max(0. if framed else 0.35, float(np.hypot(*((A0 + B0) / 2.0 - (A1 + B1) / 2.0))))
 
         # Find best matching reference opening
         best = None
@@ -354,11 +385,12 @@ def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, to
             p_out = lo['c'] + out_new * float((p_out - lo['c']) @ out_new)
             A0n = p_out - u_new * (w_new / 2.0)
             B0n = p_out + u_new * (w_new / 2.0)
-            A1n = A0n - out_new * dep_uo
-            B1n = B0n - out_new * dep_uo
+            dep = dep_uo if framed else dep_uo + max(0., float((p_out - c_uo) @ out_new))      # the outer face moves out, the inner one stays
+            A1n = A0n - out_new * dep
+            B1n = B0n - out_new * dep
             cn = (A0n + B0n + A1n + B1n) / 4.0
             out_ops.append(dict(o, quad=[A0n.tolist(), B0n.tolist(), B1n.tolist(), A1n.tolist()],
-                                c=cn.tolist(), u=u_new.tolist(), out=out_new.tolist(), w=w_new, dep=dep_uo))
+                                c=cn.tolist(), u=u_new.tolist(), out=out_new.tolist(), w=w_new, dep=dep))
         else:
             # Unmatched exterior opening: still plumb its outer face to fo_u.boundary if wall moved
             p_out = _snap_outer_face(c_uo, outv, fo_b, max_shift=0.35)
@@ -371,6 +403,21 @@ def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, to
                                     c=cn.tolist()))
             else:
                 out_ops.append(o)
+
+    face = lambda o: (lambda e: (e['A0'] + e['B0']) / 2.0)(ends_fn(o))
+    for j, o in enumerate(out_ops):
+        if 'splay_of' not in o:
+            continue
+        f0, f1 = ops[o['splay_of']], out_ops[o['splay_of']]
+        d = face(f1) - face(f0)
+        q = np.array(o['quad'], float) + d
+        u = np.array(f1['u'], float)
+        grow = max(0., (float(f1['w']) - float(o['w'])) / 2.0)          # never narrower than the frame in front of it
+        c = q.mean(axis=0)
+        q = q + np.outer(np.sign((q - c) @ u) * grow, u)
+        n = np.array(f1['out'], float)
+        q = q - np.outer(((q - c) @ n < 0) * max(0., float(d @ n)), n)
+        out_ops[j] = dict(o, quad=q.tolist(), c=c.tolist(), w=float(o['w']) + 2 * grow)
     return out_ops
 
 
@@ -380,6 +427,8 @@ def cut_quad(o, ends_fn, pad_out=0.40, pad_in=0.15):
         return Polygon(o['quad']).buffer(0)
     e = ends_fn(o)
     outv = e['outv']
+    if 'splay_of' in o:
+        pad_out = 0.02               # the wall in front belongs to the frame's narrower opening
     A0 = e['A0'] + outv * pad_out
     B0 = e['B0'] + outv * pad_out
     B1 = e['B1'] - outv * pad_in

@@ -152,7 +152,7 @@ def ends(o):
     A=Q[np.argsort(t)[:2]];B=Q[np.argsort(t)[-2:]]
     f=lambda J:sorted(J,key=lambda p:-((p-c)@out))
     A=f(A);B=f(B);return dict(A0=A[0],A1=A[1],B0=B[0],B1=B[1],outv=out)
-from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs, apply_stair_xforms, apply_similarity
+from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs, mark_splays, apply_stair_xforms, apply_similarity
 _XFORMS = align_wing_floors(FOOT, WALL, PL, reg, LV)
 apply_stair_xforms(ST, HOLES, EL, _XFORMS, ring, hol)
 _REF_OPS = {}
@@ -178,6 +178,7 @@ for w in LV:
             if not rg.contains(Point(o['c'])) or not fo.buffer(.3).contains(Point(o['c'])): continue
             ops.append(dict(o,kind='blind') if w=='MiddleYard' and i==2 and 37<o['c'][1]<39 and min(abs(o['c'][0]+23.1),abs(o['c'][0]+32.8))<.5 else o)
         ops = [dict(o, kind='window') if (o['kind']=='gap' and o['w']<1.9 and i>1) else o for o in ops]
+        ops = mark_splays(ops)
         if i != REF_FLOOR[w]:
             _old_ext = [Polygon(o['quad']).buffer(0.02, join_style=2) for o in ops if o['kind'] in ('window', 'extdoor')]
             if _old_ext:
