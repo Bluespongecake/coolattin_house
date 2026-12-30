@@ -250,7 +250,7 @@ def embrasure(z,it,kind,bw,bf,lined=True):
         if r['hall'] or (kind=='cased' and (cb-ca).length>1.75): continue
         if is_lib_jib and r['code']=='MH-L2010': continue  # J4 fix: hidden bookshelf door has no white architrave on Library side
         if any(c.get('dup') and c['room']==r['code'] and abs(c['a'][0]-ca.x)+abs(c['a'][1]-ca.y)<.02 for c in z['con']): continue
-        d=(cb-ca).normalized();w=(cb-ca).length;hh=top-r['z0'];aw=ARCHI[r['floor']];mm=wood(r,kind=='window');z_=r['z0'];pl=0 if (kind=='window' and not toF) else r['spec'].get('skirting',{}).get('h',.2)*1.02;b0=z0-.035 if pl==0 else z_+pl
+        d=(cb-ca).normalized();w=(cb-ca).length;hh=top-r['z0'];aw=ARCHI[r['floor']];mm=wood(r,kind=='window');z_=r['z0'];pl=0 if (kind=='window' and not toF) else (r['spec'].get('skirting') or {}).get('h',.2)*1.02;b0=z0-.035 if pl==0 else z_+pl
         if top+aw>r['z1']-.05: aw=max(.05,r['z1']-.05-top)
         ff=F(ca+Z*z_,d,n);pr=P_ARCH(aw)
         if r['spec'].get('plain'): pr=[(0,0),(0,.02),(aw,.02),(aw,0)]
@@ -441,7 +441,8 @@ def mouldings(r):
     d=s.get('picture_rail')
     if d:
         for l in r.get('prail',[]): sweep(b,P3(l,z0+(d.get('h') or 2.6)),left,Z,P_IMP if d.get('impost') else P_PIC,wood(r))
-    if s.get('vault'): vault(r,b)
+    if s.get('vault')=='barrel': barrel(r,b)
+    elif s.get('vault'): vault(r,b)
     if r['code'] in('EW-L1003','EW-L1005','MH-L1004'): return       # basement passage under the north stair: its outline runs across the open flights
     c=s.get('cornice')
     if not c or s.get('plain'): return
@@ -460,6 +461,11 @@ def mouldings(r):
         for e in(-1,1): grid(b,F(f.o+V((0,e*w_,0)),V((1,0,0)),V((0,e,0)),-Z),0,0,L,h_,0,m,.1);sweep(b,[f(0,e*w_,0),f(L,e*w_,0)],lambda t,e=e:V((0,e,0)),Z,CORN['small'],m)
     if s.get('rose'):
         from_=r['bb'];cx,cy=((from_[0]+from_[2])/2,(from_[1]+from_[3])/2) if r['code']!='MH-L2009' else (from_[0]+5.4,(from_[1]+from_[3])/2);rose(b,cx,cy,r['z1'],float(s['rose']))
+def barrel(r,b):
+    """MH-L1010: one segmental barrel vault running E-W, limewashed. P L1010_beer_cellar_E.jpg; springing scaled by eye off that picture"""
+    x0,y0,x1,y1=r['bb'];m=ceilm(r['spec']['ceiling']);H=r['z1']-r['z0']-.012;h=.38*H;a=(y1-y0)/2;R=(h*h+a*a)/(2*h);n=20
+    Q=[((y0+y1)/2+a*t,r['z0']+H-R+math.sqrt(R*R-(a*t)**2)) for t in(-1+2*i/n for i in range(n+1))];assert abs(Q[0][1]-(r['z0']+H-h))<1e-6
+    for (ya,za),(yb,zb) in zip(Q,Q[1:]): q(b,[(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)],-Z,m)
 def vault(r,b):
     """EW-L1001: groined vault over the hall and over the bay south of the piers, a cross arch between. P EWL1001_E.jpg, web_int_basement_room_fireplace_northhall_2026.jpg (ring), web_int_eastwing_vaulted_hall_steps.jpg"""
     m=ceilm(r['spec'].get('ceiling') or '#d6d5cf');zs=r['z0']+3.07;top=r['z1']-.012;x0,x1=r['bb'][0],r['bb'][2];ys=sorted({p[1] for p in r['ring']});pier=[p for p in r['ring'] if 33.7<p[1]<34.6]
@@ -523,14 +529,14 @@ def drawing_ceiling(r,b,m):
                     q(b,[f(x_-.045,h0,d0),f(x_+.045,h0,d0),f(x_+.045,h1,d1),f(x_-.045,h1,d1)],n,'j_white')
                     for e_,uu in((-.045,-d),(.045,d)): q(b,[f(x_+e_,h0,-.02),f(x_+e_,h0,d0),f(x_+e_,h1,d1),f(x_+e_,h1,-.02)],uu,'j_white')
             lathe(b,f(c,bz0+.225,-.02),n,[(.075,0),(.07,.02),(.03,.012),(.02,.03),(0,.034)],'j_white',10)
-    grid(b,F(V((B0,y0,bz0)),V((1,0,0)),-Z,V((0,1,0))),0,0,B1-B0,y1-y0,0,'j_white',.18)
+    grid(b,F(V((B0+.1,y0,bz0)),V((1,0,0)),-Z,V((0,1,0))),0,0,B1-B0-.2,y1-y0,0,'j_white',.18)      # between the undersides of the two faces: laid over them it flickered
     for cx,cy in col: column(bf,cx,cy,r['z0'],bz0,.235)
     for cy,e in((y0,1),(y1,-1)):                    # at either wall a second fluted shaft, half sunk in it: with the free one it makes the pair of L2_drawing_looking_W_column_screen.jpg
-        dpt=max([abs(p[1]-cy) for p in r['ring'] if abs(p[0]-xb)<.4 and abs(p[1]-cy)<1]+[0]);column(bf,xb,cy+e*(dpt+.03),r['z0'],bz0,.2)
-def column(b,x,y,z0,z1,r):
-    m='j_white';c=V((x,y,0));f=F(V((x,y,z0)),V((1,0,0)),V((0,-1,0)));bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True)
-    lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35)],m,24)
-    n=20;za,zb=z0+.35,z1-.42;ring=lambda t,k:r*(1-.14*t*t)*(1 if k%4 in(0,1) else .94)          # twenty flutes, arrises kept
+        dpt=max([abs(p[1]-cy) for p in r['ring'] if abs(p[0]-xb)<.4 and abs(p[1]-cy)<1]+[0]);column(bf,xb,cy+e*(dpt+.03),r['z0'],bz0,.2,False);yc=min((c[1] for c in col),key=lambda v:abs(v-cy))-e*.341;bx(bf,F(V((xb,0,r['z0'])),V((1,0,0)),V((0,-1,0))),-.341,0,.341,.17,-cy,-yc,'j_white',True)      # one plinth under the pair
+def column(b,x,y,z0,z1,r,base=True):
+    m='j_white';c=V((x,y,0));f=F(V((x,y,z0)),V((1,0,0)),V((0,-1,0)))
+    if base: bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True);lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35)],m,24)
+    n=20;za,zb=z0+(.35 if base else .17),z1-.42;ring=lambda t,k:r*(1-.14*t*t)*(1 if k%4 in(0,1) else .94)          # twenty flutes, arrises kept
     R=[]
     for t in(0,.33,.66,1): R.append([V((x+ring(t,k)*math.cos(2*math.pi*(k+.0)/(n*4)),y+ring(t,k)*math.sin(2*math.pi*k/(n*4)),za+(zb-za)*t)) for k in range(n*4)])
     for A,B_ in zip(R,R[1:]):

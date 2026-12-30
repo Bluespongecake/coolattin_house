@@ -208,7 +208,7 @@ for r in RM:
     P=r['P'];ring=list(P.exterior.coords)[:-1];ring=ring if P.exterior.is_ccw else ring[::-1]
     o=dict(code=r['code'],wing=r['wing'],floor=r['floor'],z0=z0,z1=r['z1'],ring=rnd(ring),holes=[rnd(h.coords[:-1]) for h in P.interiors],spec=s,hall=hall)
     if not hall:
-        o['sk']=runs(r,z0+.06,aw)
+        o['sk']=[] if s.get('skirting') is False else runs(r,z0+.06,aw)      # False: seen to have none
         d=s.get('dado')
         if d: o['dado']=runs(r,z0+(d.get('h') or .85),aw)
         d=s.get('picture_rail')

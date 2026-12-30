@@ -71,6 +71,7 @@ def add(w,f,k,g,z0,z1,mat=None,name=None):
 mk=lambda i,L:unary_union([Polygon(p['ext'],p['holes']).buffer(0) for p in L])
 WALL={i:mk(i,PL[i]['walls']) for i in PL};WALL[2]=WALL[2].buffer(-.02,join_style=2).buffer(.02,join_style=2)   # joinery: plan.py shifts skewed openings but bends the wall, which leaves 5-25 mm sheets of wall across them; nothing under 4 cm is a real wall
 FOOT={i:mk(i,PL[i]['foot']) for i in PL}
+WALL[3]=WALL[3].union(box(-4.526,26.05,-3.80,27.96))      # WW-L3030, before the wing is set to the scan (+.17,+.10): the chimney breast fills the north half of the east wall (WWL3_room_E_wall.jpg); the plan reading kept only its north end
 # exterior corrections from the photographs (detail_stone): stair-hall and West Wing north walls brought flush with the floors above; portico and north court are open air; stub at the yard junction removed
 _ns=unary_union([box(11.27,39.40,16.35,39.78),box(-9.53,40.6,-2.40,41.49)]);_op=unary_union([box(17,42.66,23.4,46),box(-9.53,41.49,-2.40,46.4),box(8.4,39.79,12.7,41.6),box(-9.50,42.92,-8.6,48.2)])
 for _d in(FOOT,WALL): _d[1]=_d[1].union(_ns).difference(_op);_d[2]=_d[2].difference(box(-9.50,42.92,-8.6,48.2)).difference(box(-29,30.2,-26.7,30.992));_d[3]=_d[3].difference(box(-9.7,22.0,-.03,22.99))
@@ -105,6 +106,8 @@ _drop(1,-9.59,25.21);_at(1,-12.05,24.41)[0]['kind']='blind'                     
 for x_,y_ in ((-10.02,29.62),(-10.02,25.80),(-9.13,29.73),(-9.13,25.90),(-12.41,27.02),(-12.41,29.75)):
     for o_ in _at(1,x_,y_): o_.update(z=(LG+.9,LG+2.5),kind='window' if x_<-12 else 'intwindow')     # shuttered windows, not doors: they have sills in the scan
 _yc=next(r for r in PL[1]['rooms'] if not r['code'] and abs(Polygon(r['poly']).bounds[3]-36.72)<.1 and Polygon(r['poly']).bounds[0]>-12.4);_yc['code']='MY-L1-u10'      # yard corridor: its south end is a low lean-to, hidden behind the hedge in SW View
+_op(1,'cased',17.62,19.61,18.1,20.31,(1.,0))                                              # Butler's Pantry: a room of its own on the scan (plan2_L1_east.png); its middle doorway was an unframed gap, so the stair hall ran on into it
+_bp=box(18.1,15.65,22.84,22.28);_hr=next(r for r in PL[1]['rooms'] if r['code']=='MH-L1007');PL[1]['rooms'].append(dict(_hr,code='MH-L1-NE',poly=[list(c) for c in _bp.exterior.coords]));_hg=Polygon(_hr['poly']).difference(_bp.buffer(.02,join_style=2));_hr['poly']=[list(c) for c in max(getattr(_hg,'geoms',[_hg]),key=lambda g:g.area).exterior.coords]
 YC=box(-12.7,22.7,-9.62,30.4);YT=1.6;_n=Polygon(_yc['poly']).difference(YC);_yg=Polygon(_yc['poly'])
 _kp=next(r for r in PL[1]['rooms'] if not r['code'] and abs(Polygon(r['poly']).bounds[0]+8.94)<.1);_kg=Polygon(_kp['poly']);PL[1]['rooms'].remove(_kp)
 PL[1]['rooms'].append(dict(_yc,code='MY-L1-u11',poly=[list(c) for c in _n.exterior.coords]));_yc.update(poly=[list(c) for c in _yg.intersection(YC).exterior.coords],ceil=YT)

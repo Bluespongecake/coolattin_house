@@ -79,6 +79,8 @@ i=cv2.imread(SV+'tex/L2_wall_corridor_bare_plaster_tile.jpg').astype(np.float32)
 for y in range(0,n,96):
     for x in range(0,n,96): a_,b_=rs.randint(0,700-P),rs.randint(0,256-P);p=np.rot90(i[a_:a_+P,b_:b_+P][:,::rs.choice([1,-1])],rs.randint(4));Y=(np.arange(P)+y)%n;X=(np.arange(P)+x)%n;A_[np.ix_(Y,X)]+=p*f;W_[np.ix_(Y,X)]+=f
 save('j_bareplaster_diff',255*np.clip(A_/W_/255,0,1)**.68)
+# limewashed rubble of the Beer Cellar (L1010_beer_cellar_E.jpg): the rubble's own relief under limewash, worn through at the dark joints
+i=cv2.resize(cv2.imread(T+'st_rubble_diff.jpg'),(1024,1024)).astype(np.float32).mean(2);i=i/(cv2.GaussianBlur(i,(0,0),90)+1);i=np.clip((i-np.percentile(i,3))/(np.percentile(i,45)-np.percentile(i,3)),0,1)[...,None];save('j_limerubble_diff',np.float32([72,84,92])*(1-i)+np.float32([178,196,204])*i)
 # cornice friezes off the scans, light taken out
 for s_,o_,m_ in(('L2_cornice_library','j_libfrieze',208),('L2_cornice_drawing_W_bay','j_drawfrieze',208)): i=cv2.imread(SV+'tex/'+s_+'.jpg');h_=i.shape[0];i=i[int(h_*.05):int(h_*.8)];g=cv2.resize(flat(i,14,m_),(1024,112),interpolation=cv2.INTER_CUBIC);save(o_+'_diff',g3(g*.95,g*.98,g))
 print('ok')
