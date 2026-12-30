@@ -779,7 +779,7 @@ def finish():
                 if uv: b.uv[offs[i]:offs[i]+len(P)]=uv
                 elif old!=m: k=MT[m][1];u=Z.cross(n);b.uv[offs[i]:offs[i]+len(P)]=[(p.dot(u)/k,p.z/k) for p in P]
             elif n.z>.5 and kind=='FloorSlab':
-                r=room_at(c.x,c.y,c.z+.06,.05) or near_room(c.x,c.y,c.z)
+                r=room_at(c.x,c.y,c.z+.06,.05) or near_room(c.x,c.y,c.z) or next((ROOM.get((f['wing'],f['floor'],f['code'])) for f in J['fires'] if abs(f['z0']-c.z)<.1 and math.dist(f['p'],(c.x,c.y))<1.1),None)      # last: the floor of a hearth recess
                 if not r: continue
                 s=r['spec'];ff=str(s.get('floor_finish') or '').lower();h=s.get('floor') or '#8d7b66';D=s.get('board_dir') or 'EW'
                 if r['floor']==1 and r['wing']!='WestWing' and not s.get('floor_finish') : continue        # flags stay

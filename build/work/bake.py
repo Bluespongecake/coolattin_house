@@ -24,7 +24,8 @@ CO=[];NR=[];co=[];ls=[];lt=[];mi=[];mats=[];off=0;nl=0
 for o in T:
     m=o.data;n=len(m.vertices);c=np.empty(n*3,np.float32);m.vertices.foreach_get('co',c);mw=np.array(o.matrix_world,np.float32);c=c.reshape(-1,3)@mw[:3,:3].T+mw[:3,3]
     L=len(m.loops);vi=np.empty(L,np.int32);m.loops.foreach_get('vertex_index',vi);p=len(m.polygons);a=np.empty(p,np.int32);b=np.empty(p,np.int32);k=np.empty(p,np.int32);m.polygons.foreach_get('loop_start',a);m.polygons.foreach_get('loop_total',b);m.polygons.foreach_get('material_index',k)
-    q=c[vi];CO.append(q.copy());fid=np.repeat(np.arange(p),b);cen=np.zeros((p,3));np.add.at(cen,fid,q);cen/=b[:,None];d=cen[fid]-q;ln=np.linalg.norm(d,axis=1,keepdims=True)+1e-9;q=q+d*np.minimum(.12,.05/ln);nr=np.empty(p*3,np.float32);m.polygons.foreach_get('normal',nr);nr=(nr.reshape(-1,3)@mw[:3,:3].T)[fid];kn=np.empty(L*3,np.float32);m.corner_normals.foreach_get('vector',kn);NR.append(kn.reshape(-1,3)@mw[:3,:3].T);q+=nr*.004
+    q=c[vi];CO.append(q.copy());fid=np.repeat(np.arange(p),b);cen=np.zeros((p,3));np.add.at(cen,fid,q);cen/=b[:,None];d=cen[fid]-q;ln=np.linalg.norm(d,axis=1,keepdims=True)+1e-9;# plaster (pl_) is read well clear of the rails and frames against it: their tight corners spread over the wall like soot
+    pl_=np.array([x.name.startswith(('jw_','je_','jc_')) for x in m.materials]+[False])[np.minimum(k,len(m.materials))][fid][:,None];q=q+d*np.where(pl_,np.minimum(.25,.18/ln),np.minimum(.12,.05/ln));nr=np.empty(p*3,np.float32);m.polygons.foreach_get('normal',nr);nr=(nr.reshape(-1,3)@mw[:3,:3].T)[fid];kn=np.empty(L*3,np.float32);m.corner_normals.foreach_get('vector',kn);NR.append(kn.reshape(-1,3)@mw[:3,:3].T);q+=nr*.004
     base=len(mats);mats+=[x for x in m.materials];co.append(q);ls.append(a+nl);lt.append(b);mi.append(k+base);nl+=L
 CO=np.concatenate(CO);NR=np.concatenate(NR);co=np.concatenate(co).astype(np.float32);ls=np.concatenate(ls);lt=np.concatenate(lt);mi=np.concatenate(mi)
 um=list(dict.fromkeys(mats));mp=np.array([um.index(x) for x in mats]);mi=mp[mi]
@@ -49,6 +50,19 @@ CZ=np.repeat(np.add.reduceat(CO[:,2],ls)/lt,lt)      # height of each face's mid
 s_=np.flatnonzero(np.char.startswith(nm,'jq_')[ql]);g_=(np.hypot(CO[s_,None,0]-RC[None,:,0],CO[s_,None,1]-RC[None,:,1])+50*((CZ[s_,None]<RC[None,:,2])|(CZ[s_,None]>RC[None,:,3]+.2))).argmin(1)
 for g in np.unique(g_): even(s_[g_==g],[r['code'] for r in M['rooms'] if r['code'] in FLAT][g])
 s_=np.flatnonzero(np.char.startswith(nm,'sh_cove')[ql])
+# their skirtings, rails and cornices: a bow is many short lengths, each baked for itself, so light and dark lengths alternated. One light along the room for each height and tilt of the moulding
+import json
+def within(R,p):                                         # points of p inside ring R
+    x,y=p.T;c=np.zeros(len(p),bool)
+    for (xa,ya),(xb,yb) in zip(R,R[1:]+R[:1]): c^=((ya>y)!=(yb>y))&(x<(xb-xa)*(y-ya)/((yb-ya) or 1e-9)+xa)
+    return c
+assert list(within([[0,0],[2,0],[2,1],[0,1]],np.array([[1,.5],[3,.5]])))==[True,False]
+mo=np.repeat([o.name.split('.')[0].endswith('Mouldings_nocollide') for o in T],[len(o.data.loops) for o in T]);CX=np.stack([np.repeat(np.add.reduceat(CO[:,k],ls)/lt,lt) for k in(0,1)],1)
+for r in json.load(open(S+'work/joinery.json'))['rooms']:
+    if r['code'] not in FLAT: continue
+    w_=np.flatnonzero(mo&(CZ>r['z0']-.05)&(CZ<r['z1']+.05));w_=w_[within(r['ring'],CX[w_])]
+    if not len(w_): continue
+    _,g=np.unique(np.stack([np.round(CO[w_,2]*100),np.round(NR[w_,2]*4)],1),axis=0,return_inverse=True);g=g.ravel();c_=np.bincount(g);v[w_,:3]=np.stack([np.bincount(g,v[w_,k])/c_ for k in range(3)],1)[g];print('mouldings',r['code'],len(w_))
 for t,w_ in(('hall cove',s_[CO[s_,1]<25]),('north stair panels',s_[CO[s_,1]>=25])):
     if len(w_): even(w_,t)
 for o in T:

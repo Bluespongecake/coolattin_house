@@ -1,7 +1,7 @@
 """Plans + levels -> model.json: named solids for every wing/floor/element. Units m, z=0 at Main House L1 floor."""
 import json,math,os,numpy as np
 from shapely.geometry import Polygon,box,Point,LineString,MultiPolygon
-from shapely.ops import unary_union
+from shapely.ops import unary_union,snap
 from shapely import affinity,make_valid
 H=os.path.dirname(os.path.abspath(__file__))
 PL={i:json.load(open(f'{H}/plan{i}.json')) for i in (1,2,3)}
@@ -28,8 +28,8 @@ MYOPS=lambda i:_sh(1,-35.18,37.89,-2.36,0) if i==1 else _sh(2,-16.66,55.04,0,6.9
 HEADS=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/door_heads_L2.json'))
 DOOR={('MainHouse',2):2.55,('EastWing',2):2.6,('EastWing',1):2.5}
 # joinery: three L3 hearth recesses the parser reads as part of the room (plan 3; snags_interior.md item 18)
-for x0_,y0_,x1_,y1_ in ((5.697,4.12,6.24,5.55),(5.84,2.71,6.387,3.985),(8.12,18.685,8.86,20.285)):
-    w_=y1_-y0_;r_=x0_>5.8                       # r_: room lies to the east of the recess
+for x0_,y0_,x1_,y1_ in ((5.60,3.92,6.18,5.42),(5.72,2.50,6.30,3.84),(7.97,18.26,8.73,19.81)):      # the recesses as they stand in WALL[3], lapped .04 into the wall: set beside them they left slots from room to room
+    w_=y1_-y0_;r_=x0_>5.65                      # r_: room lies to the east of the recess
     PL[3]['ops'].append(dict(kind='fire',quad=[[x0_,y1_],[x0_,y0_],[x1_,y0_],[x1_,y1_]] if r_ else [[x1_,y0_],[x1_,y1_],[x0_,y1_],[x0_,y0_]],w=w_,dep=x1_-x0_,u=[0,1],out=[-1.0 if r_ else 1.0,0],span=[],arc=0,c=[(x0_+x1_)/2,(y0_+y1_)/2]))
 # joinery: the 'cased' recess in the Study's south wall is its fireplace (L2_study_S_chimneypiece.jpg)
 for o_ in PL[2]['ops']:
@@ -74,7 +74,7 @@ FOOT={i:mk(i,PL[i]['foot']) for i in PL}
 # exterior corrections from the photographs (detail_stone): stair-hall and West Wing north walls brought flush with the floors above; portico and north court are open air; stub at the yard junction removed
 _ns=unary_union([box(11.27,39.40,16.35,39.78),box(-9.53,40.6,-2.40,41.49)]);_op=unary_union([box(17,42.66,23.4,46),box(-9.53,41.49,-2.40,46.4),box(8.4,39.79,12.7,41.6),box(-9.50,42.92,-8.6,48.2)])
 for _d in(FOOT,WALL): _d[1]=_d[1].union(_ns).difference(_op);_d[2]=_d[2].difference(box(-9.50,42.92,-8.6,48.2)).difference(box(-29,30.2,-26.7,30.992));_d[3]=_d[3].difference(box(-9.7,22.0,-.03,22.99))
-FOOT[3]=FOOT[3].union(box(14.4,21.8,17.7,23.45))      # window notch of the back stair, open on the plan
+FOOT[3]=FOOT[3].union(box(14.4,17.3,17.7,23.45))      # back stair: the plan draws its well and window notch open, so it had no ceiling and its walls were taken for outside walls
 _n=unary_union([PB(2,912,26,1104,43),PB(2,912,28,927,170)]).difference(unary_union([PB(2,948,20,986,50),PB(2,1037,20,1075,50),PB(2,905,60,930,104)]))
 WALL[2]=WALL[2].union(_n)
 for a_,b_,o_ in (((948,26),(986,43),(0,1)),((1037,26),(1075,43),(0,1)),((912,60),(927,104),(-1,0))):
@@ -97,8 +97,9 @@ _at(1,1.91,25.18)[0]['head']=1.95
 _op(1,'window',.17,20.0,.57,21.8,(-1.,0))                                               # splay missing from the plan reading (its neighbour at y 17.4 has one): the window was walled up inside
 _op(2,'fire',19.20,33.87,20.74,34.47,(0,-1.));_op(1,'fire',19.19,31.88,21.11,32.18,(0,-1.))      # East Wing hearths the plan reading took for part of the room: Lady Fitzwilliam's Room, Main Hall
 for q_ in ([[18.40,40.77],[19.08,41.47],[18.64,42.09],[18.03,41.49]],[[21.20,41.47],[21.83,40.70],[22.19,41.48],[21.55,42.08]]):      # splays of the bay's side windows: they stood open from floor to ceiling
-    n_=np.array(q_[2])+q_[3]-q_[0]-q_[1];n_/=np.hypot(*n_);t_=np.array([-n_[1],n_[0]])*.03;t_=t_ if t_@(np.array(q_[1])-q_[0])>0 else -t_;q_=[(np.array(p)+s*t_).tolist() for p,s in zip(q_,(-1,1,1,-1))];PL[2]['ops'].append(dict(kind='window',quad=q_,w=.95,dep=.8,u=[float(-n_[1]),float(n_[0])],out=n_.tolist(),span=[],arc=0,c=np.mean(q_,0).tolist()))
+    n_=np.array(q_[2])+q_[3]-q_[0]-q_[1];n_/=np.hypot(*n_);t_=np.array([-n_[1],n_[0]])*.03;t_=t_ if t_@(np.array(q_[1])-q_[0])>0 else -t_;q_=[(np.array(p)+s*t_+o*n_).tolist() for p,s,o in zip(q_,(-1,1,1,-1),(0,0,.03,.03))];PL[2]['ops'].append(dict(kind='window',quad=q_,w=.95,dep=.8,u=[float(-n_[1]),float(n_[0])],out=n_.tolist(),span=[],arc=0,c=np.mean(q_,0).tolist()))
 _at(1,20.19,40.23)[0]['head']=3.30;_at(1,17.05,37.36)[0]['seg']=(3.15,.40)                # EWL1001_E.jpg, web_int_eastwing_vaulted_hall_steps.jpg: glazed doors under an overlight; segmental arch to the stair
+for x_,y_,o_ in((13.42,3.57,[-1.,0.]),(20.97,7.76,[0.,1.]),(1.59,15.25,[0.,1.])): _at(3,x_,y_)[0]['out']=o_                # family floor hearths: the side away from the room, which the plan reading left open
 for x_ in(19.0,21.34): _at(1,x_,41.08)[0]['kind']='cased'                                  # East Wing porch: open recesses on the scan (plan2_EWL1.png), not doors on to a blank wall
 _drop(1,-9.59,25.21);_at(1,-12.05,24.41)[0]['kind']='blind'                             # ponytail: the tunnel starts at this door; opened when the tunnel is built
 for x_,y_ in ((-10.02,29.62),(-10.02,25.80),(-9.13,29.73),(-9.13,25.90),(-12.41,27.02),(-12.41,29.75)):
@@ -259,7 +260,7 @@ for w in LV:
             nb=box(2.36,-.3,3.74,.17);add(w,i,'Walls',wl.intersection(nb),z0,z0+.75);add(w,i,'Walls',wl.intersection(nb),z0+3.0,zt);wl=wl.difference(nb)
         add(w,i,'Walls',wl,z0,zt)
         for n,o in enumerate(ops):
-            k=o['kind'];q=Polygon(o['quad']).buffer(0);e=ends(o);g=q
+            k=o['kind'];q=Polygon(o['quad']).buffer(0);q_=snap(q,wl,.015);q=q_ if q_.is_valid and not q_.is_empty else q;e=ends(o);g=q      # corners set to the wall's own: the piece over an opening stood 4 mm back and drew a dark line up the wall
             nm=f'{w}-L{i}-{k}-{n}'
             wdt=float(np.hypot(*(e['B0']-e['A0'])))
             if k=='blind': add(w,i,'Walls',q,z0,zt);continue
@@ -301,7 +302,7 @@ for w in LV:
         hl=HOLES.get((w,i),Polygon())
         if i==1: fs_=fo.difference(EWR) if w=='MainHouse' else fo.union(EWR) if w=='EastWing' else fo
         else: fs_=fo
-        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(box(4.25,23.55,12.1,24) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
+        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(unary_union([box(4.25,23.55,12.1,24)]+[Polygon(r['poly']).buffer(.03).intersection(box(14.1,22,24,25)) for r in PL[1]['rooms'] if r['code'].startswith('EW')]) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
         if i==1 and w=='MainHouse' : pass
         top=max(LV[w]);low_top=None
         if i==top: add(w,i,'CeilingSlab',fo.difference(Point(P(3,540,795)).buffer(2.35,32) if w=='MainHouse' else Polygon()),zt,z1)
@@ -383,6 +384,7 @@ for w_ in LV:
     f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon())).difference(unary_union([Polygon(r['poly']).buffer(.02) for r in ROOMS if r['floor']==1 and r['wing']!=w_])).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
 for e_ in [e for e in EL if e['wing']=='MainHouse' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]:                         # the East Wing's lower floor runs up to this wall .95 below the Main House's: carry the wall down to it
     for p_ in polys(Polygon(e_['ext'],e_['holes']).buffer(0).intersection(box(11.3,22.95,22.95,23.6))): add('EastWing',1,'Walls',p_,LG,0)
+add('EastWing',1,'Walls',box(16.64,23.18,17.27,23.42),LG,0)
 add('WestWing',2,'Walls',box(-9.62,33.99,-9.32,34.90),5.8,7.0)      # INFERRED: over the way into the yard range, where the lower ceiling left a strip of sky
 add('WestWing',3,'Walls',box(3.92,23.62,4.12,25.14),8.2,10.4)      # over the opening at the foot of the link stair's top flight: the top corridor looked out on the sky (WWL3_corridor_to_stair_E.jpg)
 add('SiteWalls',1,'Walls',box(23.95,.0,31.5,.45),-.8,4.0,'rubble');add('SiteWalls',1,'Coping',box(23.95,-.06,31.6,.51),4.0,4.12,'limestone')

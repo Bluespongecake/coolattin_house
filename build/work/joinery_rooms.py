@@ -44,6 +44,8 @@ FIRES={
  'EW-L1001':dict(style_key='plain',w=2.20,h=1.65,colour='#dedcd4',detail='brackets consoles',material='painted stone, gadrooned frieze on carved brackets'),   # width: tour floor plan; height scaled from EWL1001_E.jpg
  'EW-L2005':dict(style_key='plain',w=1.66,h=1.35,colour='#8f9193',detail='flutes roundels',material='grey marble, fluted'),   # web_int_eastwing_bay_rooms_2026.jpg, right; width: tour floor plan
  'EW-L2001':dict(style_key='plain',w=1.60,h=1.35,colour='#dcdad2',material='not in any picture'),   # width: tour floor plan
+ 'MH-L3004':dict(style_key='plain',w=1.43,h=1.40,colour='#dfe1df',material='not in any picture'),   # place and width: tour floor plan
+ 'MH-L3017':dict(style_key='plain',w=1.12,h=1.30,colour='#e6e4dd',detail='flutes tablet',material='white, carved'),   # L3017_N.jpg, height by eye
  # opt keys: colour, slip (flat stone or tile border), frame (iron inner frame), cheek (splayed tiled sides), hearth, back, detail words: flutes roundels brackets consoles shaped
  'MH-L2009':dict(style_key='plain',w=1.90,h=1.42,colour='#262c33',slip='#2b2320',frame='#2a2220',hearth='#4b525a',detail='flutes roundels shaped',material='black slate, cast-iron arched insert'),   # scaled L2_dining_N_wall.jpg by the .92 dado
  'MH-L2007':dict(style_key='plain',w=1.60,h=1.35,colour='#262c33',slip='#2b2320',frame='#2a2220',hearth='#4b525a',detail='roundels',material='black slate'),   # seen from afar in L2_dressing_N.jpg, details estimated
@@ -56,6 +58,7 @@ FIRES={
  # hearths the plan parser misses: recess positions read from model.json room outlines (plan), snags_interior.md item 18
  '_extra':[dict(floor=2,c=(19.97,34.45),w=1.42,dep=.56,code='EW-L2001',cut=True,src='plan recess, tour floor plan'),dict(floor=1,c=(20.15,32.19),w=1.80,dep=.28,code='EW-L1001',cut=True,src='plan recess, EWL1001_E.jpg'),dict(floor=2,c=(20.43,25.9),w=1.0,dep=.12,code='EW-L2005',cut=False,src='tour floor plan'),
            dict(floor=2,c=(1.445,8.42),w=1.05,dep=.55,code='MH-L2-u01',cut=True,src='plan recess, L2_study_S_chimneypiece.jpg'),
+           dict(floor=3,c=(22.313,8.25),w=.90,dep=.12,code='MH-L3004',cut=False,src='tour floor plan'),dict(floor=3,c=(2.535,22.4),w=.80,dep=.12,code='MH-L3017',cut=False,src='L3017_N.jpg, tour floor plan'),
            dict(floor=3,c=(5.93,4.84),w=1.34,dep=.51,code='MH-L3014',cut=True,src='plan recess, L3'),
            dict(floor=3,c=(6.15,3.34),w=1.20,dep=.54,code='MH-L3010',cut=True,src='plan recess, L3'),
            dict(floor=3,c=(8.53,19.48),w=1.53,dep=.74,code='MH-L3018',cut=True,src='plan recess, L3')],
