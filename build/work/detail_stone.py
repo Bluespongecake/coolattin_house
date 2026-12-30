@@ -654,6 +654,7 @@ def gsteps(g):
     b.box((x0,ys-.32,z0+.2),D,(0,.32,0),(0,0,.22),'rubbleg');c.box((x0,ys-.36,z0+.42),D,(0,.40,0),(0,0,.09),'stoneg')
     for q in (ys-.32,yn-.05): b.face([(x0,q+.02,z0-.6),(x1,q+.02,z0-.6),(x1,q+.02,z1+.2),(x0,q+.02,z0+.2)][::1 if q>y else -1],'rubbleg')      # closed below the treads
     bx(b,x1-.5,x1,ys-.32,yn,z0-.6,z1,'stoneg')      # top landing, down to the ground
+    bx(g['bld']('SiteWalls',1,'Paving'),x0-.6,-.1,ys-.1,yn+.05,z0-1.1,z0+.01,'stoneg')      # flags along the wall between these steps and the garden door's: fly1_001
     for a,z in ((x0+.02,z0+.75),(x1-.5,z1+.45)): bx(b,a,a+.5,ys-.55,ys-.05,z0-.6,z,'stoneg');bx(c,a-.05,a+.55,ys-.6,ys,z,z+.1,'stoneg')
 def collision(g):
     """simple stand-ins for walking into: boxes for columns, ramps for steps. Written only with STONE_COL=1, because today's viewer would draw them:
