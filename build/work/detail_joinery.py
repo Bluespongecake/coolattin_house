@@ -71,10 +71,10 @@ class F:                                        # wall frame: origin, right, up,
     def __call__(s,x,y,d=0): return s.o+s.u*x+s.v*y+s.n*d
     def at(s,x,y,d=0): return F(s(x,y,d),s.u,s.n,s.v)
 def rect(b,f,x0,y0,x1,y1,d,m,uv=None): q(b,[f(x0,y0,d),f(x1,y0,d),f(x1,y1,d),f(x0,y1,d)],f.n,m,uv)
-def grid(b,f,x0,y0,x1,y1,d,m,s=.12):              # subdivided plate, so the light bake has points away from the shaded edges
+def grid(b,f,x0,y0,x1,y1,d,m,s=.12,uv=None):              # subdivided plate, so the light bake has points away from the shaded edges
     nx,ny=max(1,round((x1-x0)/s)),max(1,round((y1-y0)/s))
     for i in range(nx):
-        for j in range(ny): rect(b,f,x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny,x0+(x1-x0)*(i+1)/nx,y0+(y1-y0)*(j+1)/ny,d,m)
+        for j in range(ny): u0,u1,v0,v1=i/nx,(i+1)/nx,j/ny,(j+1)/ny;rect(b,f,x0+(x1-x0)*u0,y0+(y1-y0)*v0,x0+(x1-x0)*u1,y0+(y1-y0)*v1,d,m,uv and [(u0,v0),(u1,v0),(u1,v1),(u0,v1)])
 def bx(b,f,x0,y0,x1,y1,d0,d1,m,back=False,ends='lrtb'):
     if x1<x0: x0,x1=x1,x0
     rect(b,f,x0,y0,x1,y1,d1,m)
@@ -224,7 +224,8 @@ def embrasure(z,it,kind,bw,bf,lined=True):
             if dd>.25 and wi>.5: panels(bw,F(c[0]+d*(w-wi)/2+n*.05+Z*(top-.007),d,-Z,n),.02,.02,wi-.02,dd,[(.07,.47),(.53,.93)] if wi>.7 else [(.1,.9)],[(.12,.88)],m,.008,edge=.008)
     # sill board, breast panel and seat
     if kind=='window' and C:
-        ca,cb,n,r=C[0];ai=V((*it['ai'],0));t=(b_-a).normalized();xs=[(p-a).dot(t) for p in R if -(p-a).dot(o)>min(dep,.34)-.03 and -(p-a).dot(o)<min(dep,.34)+.25] or [0,(b_-a).length];x0,x1=min(xs),max(xs);dd=min(dep-.05,.40) if toF else .1
+        ca,cb,n,r=C[0];ai=V((*it['ai'],0));t=(b_-a).normalized();xs=[(p-a).dot(t) for p in R if -(p-a).dot(o)>min(dep,.34)-.03 and -(p-a).dot(o)<min(dep,.34)+.25]
+        xs=xs if xs and max(xs)-min(xs)>.5*(b_-a).length else [0,(b_-a).length];x0,x1=min(xs),max(xs);dd=min(dep-.05,.40) if toF else .1
         if toF:                                       # the outer skin of the wall under the sill: ask the wall mesh where its inner face is
             o=(o-t*o.dot(t)).normalized();hs=[(a-h[0]).dot(o) for k in(-.42,-.2,0,.2,.42) for h in[skin(z).ray_cast((a+b_)/2+(b_-a)*k-o*1.0+Z*(zf+.3),o)] if h[0] is not None];hs=[h for h in hs if .1<h<.95];dd=max(hs)+.015 if hs else dd   # clear of its innermost point: the bow walls run askew to the sash
         f=F(a-o*dd,t,-o);W=(b_-a).length
@@ -252,11 +253,12 @@ def embrasure(z,it,kind,bw,bf,lined=True):
         sweep(bw,path,lambda t:sl if t.z>.5 else sr if t.z<-.5 else Z.copy(),n,pr,mm,-1)
         if pl:
             for s,sv in((0,sl),(1,sr)): nn=sv.cross(Z);bx(bw,F(ff(0 if s==0 else w,0),sv if s else -sv,nn if nn.dot(n)>0 else -nn),-aw-.008 if s==0 else -.004,0,.004 if s==0 else aw+.008,pl,-.02,.052,mm)
-        dc=r['spec'].get('doorcase')
+        dc=r['spec'].get('doorcase');dc=dc.get(wall_of(n),dc.get('')) if isinstance(dc,dict) else dc
         if kind=='door' and dc and r['floor']==2 and not(r['code']=='MH-L2009' and abs(z['c'][0]-22.01)<.4 and z['c'][1]>14) and not(r['code']=='MH-L2017' and w<1.35 and abs(z['c'][0]-3.9)<.3): doorcase(bw,ff,w,hh,aw,mm,dc)
-        if kind=='window' and r['spec'].get('win_cornice'):
-            cd=.44 if r['spec'].get('cornice',{}).get('style')=='library' else .5;y=r['z1']-r['z0']-cd-.02 if r['spec']['win_cornice'] is True else hh+aw+.12;y=max(y,hh+aw+.05)
+        if (kind=='window' or it and it.get('ext')) and r['spec'].get('win_cornice'):
+            cd={'MH-L2011':.75}.get(r['code'],.44 if r['spec'].get('cornice',{}).get('style')=='library' else .5);y=r['z1']-r['z0']-cd-.02 if r['spec']['win_cornice'] is True else hh+aw+.12;y=max(y,hh+aw+.05)
             if y<r['z1']-r['z0']-.1: mc=paint(r['spec']['win_cornice']) if isinstance(r['spec']['win_cornice'],str) else mm;bx(bw,ff,-aw-.1,y-.13,w+aw+.1,y,-.02,.16,mc);bx(bw,ff,-aw-.13,y,w+aw+.13,y+.05,-.02,.2,mc)
+def wall_of(n): return ('E' if n.x<0 else 'W') if abs(n.x)>abs(n.y) else ('N' if n.y<0 else 'S')
 def skin(z,cache={}):
     from mathutils.bvhtree import BVHTree
     k=(z['wing'],z['floor'],'Walls')
@@ -275,7 +277,7 @@ def tess(R):
     return tessellate_polygon([R])
 def doorcase(b,f,w,h,aw,m,kind):
     """frieze and broken cornice over an architrave. P dining_room_entrance_detail.jpeg (hall), L2_library_W_wall.jpg (consoles)"""
-    y=h+aw;x0,x1=-aw,w+aw;fh=.135;W=x1-x0
+    y=h+aw;x0,x1=-aw,w+aw;fh=.135 if kind!='console' else max(.135,3.17-y-.1);W=x1-x0      # Drawing Room and Library door: 3.17 to the top, tour ruler
     if kind=='console':
         x0-=.09;x1+=.09;W=x1-x0
         for s in(x0,x1-.09):
@@ -286,7 +288,7 @@ def doorcase(b,f,w,h,aw,m,kind):
                 q(b,[f(s,h0,d0),f(s+.09,h0,d0),f(s+.09,h1,d1),f(s,h1,d1)],f.n,m);q(b,[f(s,h0,-.02),f(s,h0,d0),f(s,h1,d1),f(s,h1,-.02)],-f.u,m);q(b,[f(s+.09,h0,-.02),f(s+.09,h0,d0),f(s+.09,h1,d1),f(s+.09,h1,-.02)],f.u,m)
             bx(b,f,s,y-.4,s+.09,y-.38,-.02,.045,m)
     bx(b,f,x0,y,x1,y+.012,-.02,.05,m);bx(b,f,x0,y+.012,x1,y+fh,-.02,.028,m)
-    if kind!='plain': t='j_scroll' if kind=='console' else 'j_frieze';rect(b,f,x0+(.09 if kind=='console' else 0),y+.014,x1-(.09 if kind=='console' else 0),y+fh-.002,.03,t,[(0,0),(1,0),(1,1),(0,1)])
+    if kind!='plain': t='j_scroll' if kind=='console' else 'j_frieze';e=.09 if kind=='console' else 0;grid(b,f,x0+e,y+.014,x1-e,y+fh-.002,.03,t,.05,uv=True)
     if kind=='frieze':
         for s in(x0,x1-.1): bx(b,f,s,y+.012,s+.1,y+fh,.028,.04,m);rect(b,f,s+.003,y+.016,s+.097,y+fh-.003,.041,t,[(.002,0),(.085,0),(.085,1),(.002,1)])
     def cor(xa,xb,e):                              # cornice with returned ends
@@ -445,6 +447,10 @@ def mouldings(r):
     ok=[ring] if not r.get('open') else r['open']
     sweep(b,ring,left,Z,CORN[st],m,closed=True,mats=mats)
     if st in DENT: blocks(b,ring,True,*DENT[st][:2],*DENT[st][2:],m)
+    for y in s.get('ribs',[]):                       # ceiling beams, wall to wall, a small moulding on both sides
+        xs=sorted(x0+(y-ya)*(xb-x0)/(yb-ya) for (x0,ya),(xb,yb) in zip(r['ring'],r['ring'][1:]+r['ring'][:1]) if (ya>y)!=(yb>y))
+        f=F(V((xs[0],y,r['z1'])),V((1,0,0)),-Z,V((0,1,0)));L=xs[-1]-xs[0];w_,h_=.17,.2;grid(b,f,0,-w_,L,w_,h_,m,.17)
+        for e in(-1,1): grid(b,F(f.o+V((0,e*w_,0)),V((1,0,0)),V((0,e,0)),-Z),0,0,L,h_,0,m,.1);sweep(b,[f(0,e*w_,0),f(L,e*w_,0)],lambda t,e=e:V((0,e,0)),Z,CORN['small'],m)
     if s.get('rose'):
         from_=r['bb'];cx,cy=((from_[0]+from_[2])/2,(from_[1]+from_[3])/2) if r['code']!='MH-L2009' else (from_[0]+5.4,(from_[1]+from_[3])/2);rose(b,cx,cy,r['z1'],float(s['rose']))
 def blocks(b,ring,closed,w,gap,h0,h1,d0,dp,m):       # dentils: boxes at an even pitch, clear of the corners
@@ -483,13 +489,10 @@ def drawing_ceiling(r,b,m):
                     q(b,[f(x_-.045,h0,d0),f(x_+.045,h0,d0),f(x_+.045,h1,d1),f(x_-.045,h1,d1)],n,'j_white')
                     for e_,uu in((-.045,-d),(.045,d)): q(b,[f(x_+e_,h0,-.02),f(x_+e_,h0,d0),f(x_+e_,h1,d1),f(x_+e_,h1,-.02)],uu,'j_white')
             lathe(b,f(c,bz0+.225,-.02),n,[(.075,0),(.07,.02),(.03,.012),(.02,.03),(0,.034)],'j_white',10)
-    q(b,[(B0,y0,bz0),(B1,y0,bz0),(B1,y1,bz0),(B0,y1,bz0)],-Z,'j_white')
+    grid(b,F(V((B0,y0,bz0)),V((1,0,0)),-Z,V((0,1,0))),0,0,B1-B0,y1-y0,0,'j_white',.18)
     for cx,cy in col: column(bf,cx,cy,r['z0'],bz0,.235)
-    for cy in(y0+.0,y1-.0):                         # respond against the wall
-        n=V((0,1 if cy==y0 else -1,0));f=F(V((xb,cy,r['z0'])),Z.cross(n),n);rr=[p for p in r['ring'] if abs(p[0]-xb)<.4 and abs(p[1]-cy)<1];dpt=max([abs(p[1]-cy) for p in rr]+[.02]);H_=bz0-r['z0']
-        bx(bf,f,-.24,0,.24,.2,-.02,dpt+.03,'j_white');bx(bf,f,-.2,.2,.2,H_-.33,-.02,dpt+.02,'j_white')
-        for k in range(6): bx(bf,f,-.165+k*.06,.34,-.135+k*.06,H_-.42,dpt+.02,dpt+.028,'j_white')
-        bx(bf,f,-.24,H_-.33,.24,H_-.3,-.02,dpt+.05,'j_white');bx(bf,f,-.21,H_-.3,.21,H_-.06,-.02,dpt+.03,'j_white');bx(bf,f,-.27,H_-.06,.27,H_,-.02,dpt+.07,'j_white')
+    for cy,e in((y0,1),(y1,-1)):                    # at either wall a second fluted shaft, half sunk in it: with the free one it makes the pair of L2_drawing_looking_W_column_screen.jpg
+        dpt=max([abs(p[1]-cy) for p in r['ring'] if abs(p[0]-xb)<.4 and abs(p[1]-cy)<1]+[0]);column(bf,xb,cy+e*(dpt+.03),r['z0'],bz0,.2)
 def column(b,x,y,z0,z1,r):
     m='j_white';c=V((x,y,0));f=F(V((x,y,z0)),V((1,0,0)),V((0,-1,0)));bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True)
     lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35)],m,24)
