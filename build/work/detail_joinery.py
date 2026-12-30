@@ -484,6 +484,8 @@ def vault(r,b):
     wm_=wallm(r['spec'].get('wall') or '#cfcbc0',r)
     top_=[V((c.x,c.y,hz((c.y-(yb+y1)/2)/((y1-yb)/2))+.02)) for c in arc[::-1]];q(b,[c+n_*.004 for c in arc+top_],n_,wm_)      # one facing over the stepped head, up to the vault
     sweep(b,[f(-hw,.38),*arc,f(hw,.38)],lambda t:t.cross(n_),n_,P_ARCH(.2),wood(r),-1);bx(b,f,-.09,3.50,.09,3.78,-.02,.09,wood(r))
+    n_=V((0,-1,0));f=F(V((20.195,y1,r['z0'])),V((-1,0,0)),n_);hw=.90;arc=[f(hw*t,3.49+.28*math.sqrt(max(0,1-t*t))) for t in(-math.cos(math.pi*i/14) for i in range(15))]      # the same frame over the north entrance door, standing on the impost: tour view ss=6, heights scaled off it
+    sweep(b,[f(-hw,3.12),*arc,f(hw,3.12)],lambda t:t.cross(n_),n_,P_ARCH(.2),wood(r),-1);bx(b,f,-.08,3.75,.08,4.0,-.02,.08,wood(r))
     lathe(b,V(((x0+x1)/2,(yb+y1)/2,top)),-Z,[(.52,-.01),(.52,.02),(.47,.05),(.40,.05),(.36,.02),(.36,-.01)],m,24)
 def blocks(b,ring,closed,w,gap,h0,h1,d0,dp,m):       # dentils: boxes at an even pitch, clear of the corners
     P=[V(p) for p in ring];n=len(P)
