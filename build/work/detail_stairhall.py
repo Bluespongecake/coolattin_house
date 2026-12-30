@@ -113,7 +113,8 @@ def patch_model(G):
                     if cut and all(q[0]=='arch' for q in cut): put(EL,'MainHouse',f,'Walls',R,z0,z0+cut[0][2])     # blind panel below an open lunette
                     put(EL,'MainHouse',f,'Walls',R,top,zt[f])
     for w,c,d,k,*_ in ARCHES:
-        if w=='E' and k=='blind': add('MainHouse',3,'Walls',box(*zrect(w,c-.75,c+.75,d-.01,14.09-HALL[2])),F3,zt[3])      # the bedroom side of the drawn borrowed light: a framed blind panel, not a deep niche with the arch's stepped head open to the wall
+        if w=='E' and k=='blind':                         # drawn borrowed light, now a shallow niche in the bedroom behind: close its back, and give it a level head instead of the arch's stepped one
+            add('MainHouse',3,'Walls',box(*zrect(w,c-.75,c+.75,d-.01,d+.04)),F3,zt[3]);add('MainHouse',3,'Walls',box(*zrect(w,c-.38,c+.38,d+.03,14.107-HALL[2])),F3+2.55,zt[3])
     zc=F3+CO+.02;add('MainHouse',3,'Walls',Hb.buffer(.3,join_style=2).difference(Hb),LV['MainHouse'][3][1],zc,name='MH-ST02 upstand')
     # records
     def kill(d):
