@@ -1,6 +1,7 @@
 #!/bin/zsh
 # model -> Blender build -> bake -> pack -> viewer -> checker. SPP=768 for the final build
-cd ${0:A:h}/..; export SPP=${SPP:-128}; B=/Applications/Blender.app/Contents/MacOS/Blender; mkdir -p log out
+cd ${0:A:h}/..; export SPP=${SPP:-128}; B=/Applications/Blender.app/Contents/MacOS/Blender; mkdir -p log out tex
+for t in joinery:j_mirror library:j_lib_W; do [ -f tex/${t#*:}_diff.jpg ] || venv/bin/python work/mktex_${t%:*}.py > log/mktex_${t%:*}.log 2>&1 || echo "no source photographs: ${t%:*} tiles that need them are left out, build.py puts plain colour"; done
 venv/bin/python work/model.py > log/model.log 2>&1 || { tail -5 log/model.log; exit 1; }
 venv/bin/python work/land.py > log/land.log 2>&1 && cp out/{land.json,ground.jpg,mask.png,mask2.png} viewer/assets/ || { echo FAILED land; tail -5 log/land.log; exit 1; }   # the ground follows the model's floors
 for n in build bake pack; do $B -b --python-exit-code 1 -P work/$n.py > log/$n.log 2>&1 || { echo FAILED $n; grep -A14 Traceback log/$n.log; exit 1; }; done

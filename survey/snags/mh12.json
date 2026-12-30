@@ -1,57 +1,5 @@
 [
  {
-  "id": "L2-02",
-  "area": "MH-L2011",
-  "at": [
-   5.9,
-   4.2,
-   7.4
-  ],
-  "kind": "joinery",
-  "severity": 1,
-  "what": "The big cross beam on the columns is flat dark grey, with loose pale brackets and discs stuck along it",
-  "should": "The whole beam is off-white carved plaster: close-set paired brackets with paterae, a moulded edge and a plain white soffit",
-  "evidence": "SURVEY/img/L2_drawing_looking_W_column_screen.jpg, SURVEY/img/L2_drawing_S_wall_front_door.jpg",
-  "real": "The whole beam is off-white carved plaster: close-set paired brackets with paterae, a moulded edge and a plain white soffit",
-  "from": [
-   10.5,
-   4.2,
-   5.2
-  ],
-  "to": [
-   5.5,
-   4.2,
-   6.6
-  ],
-  "picture": "snags/mh12_L2-02.jpg"
- },
- {
-  "id": "L2-03",
-  "area": "MH-L2011",
-  "at": [
-   2.5,
-   4.2,
-   7.6
-  ],
-  "kind": "ceiling",
-  "severity": 1,
-  "what": "West bay ceiling is dark grey-green, like an unlit surface, beside a pale east bay",
-  "should": "The west bay ceiling is off-white, like the east bay",
-  "evidence": "SURVEY/img/L2_drawing_S_wall_W_bay.jpg, SURVEY/img/L2_drawing_looking_W_column_screen.jpg",
-  "real": "The west bay ceiling is off-white, like the east bay",
-  "from": [
-   10.5,
-   4.2,
-   5.2
-  ],
-  "to": [
-   2.5,
-   4.2,
-   7.6
-  ],
-  "picture": "snags/mh12_L2-03.jpg"
- },
- {
   "id": "L2-04",
   "area": "MH-L2011",
   "at": [
@@ -497,8 +445,8 @@
    5.0
   ],
   "kind": "door",
-  "severity": 1,
-  "what": "The lobby between Study and hall: raw brown and mustard wall stands open round the panelling on both sides, front and back",
+  "severity": 2,
+  "what": "The lobby between Study and hall: a bare strip of wall shows on each side of the Study door, inside the lobby",
   "should": "Continuous white panelled linings and frames from room to room",
   "evidence": "SURVEY/img/L2_study_E.jpg, SURVEY/img/L2_hall_NW_doors_under_stair.jpg",
   "real": "Continuous white panelled linings and frames from room to room",
@@ -618,58 +566,6 @@
    7.0
   ],
   "picture": "snags/mh12_L2-44.jpg"
- },
- {
-  "id": "L2-51",
-  "area": "MH-L2-u02",
-  "at": [
-   14.3,
-   21.8,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "East door to the back stair is a very wide pair in a grand doorcase with a dark grey frieze; grey lines run round the panels",
-  "should": "One six-panel door, 0.95 m wide, in a plain white architrave",
-  "evidence": "SURVEY/img/L2_corridor_E_door_backstair.jpg, rooms_L2.json (MH-L2-u02)",
-  "real": "One six-panel door, 0.95 m wide, in a plain white architrave",
-  "from": [
-   12.6,
-   20.4,
-   5.1
-  ],
-  "to": [
-   14.3,
-   21.8,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-51.jpg"
- },
- {
-  "id": "L2-52",
-  "area": "MH-L2-u02",
-  "at": [
-   14.3,
-   16.8,
-   5.4
-  ],
-  "kind": "truth",
-  "severity": 2,
-  "what": "South-east door has a doorcase with a dark grey frieze and cornice",
-  "should": "A plain white architrave with no frieze",
-  "evidence": "SURVEY/img/L2_corridor_closed_door.jpg, SURVEY/img/L2_corridor_SE_door.jpg",
-  "real": "A plain white architrave with no frieze",
-  "from": [
-   12.4,
-   18.2,
-   5.1
-  ],
-  "to": [
-   14.3,
-   16.8,
-   5.4
-  ],
-  "picture": "snags/mh12_L2-52.jpg"
  },
  {
   "id": "L2-53",
@@ -1167,32 +1063,6 @@
   "picture": "snags/mh12_W2-21b.jpg"
  },
  {
-  "id": "L1-05",
-  "area": "MH-L1021",
-  "at": [
-   10.4,
-   20.4,
-   1.6
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "The window at the north end is a frame floating round a deep hole that runs to the floor, with a small sash far behind it",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   9.0,
-   18.2,
-   1.6
-  ],
-  "to": [
-   10.4,
-   20.4,
-   1.6
-  ],
-  "picture": "snags/mh12_L1-05.jpg"
- },
- {
   "id": "L1-07",
   "area": "MH-L1007B",
   "at": [
@@ -1532,58 +1402,6 @@
   "picture": "snags/mh12_W2-72.jpg"
  },
  {
-  "id": "L2-08",
-  "area": "MH-L2011",
-  "at": [
-   0.0,
-   2.4,
-   4.6
-  ],
-  "kind": "joinery",
-  "severity": 2,
-  "what": "Dark grey band under the sash and at the foot of the panelling at each window; every main room on this floor has it",
-  "should": "White panelling from sill to skirting",
-  "evidence": "SURVEY/img/L2_drawing_W_wall.jpg, SURVEY/img/L2_study_W_windows.jpg",
-  "real": "White panelling from sill to skirting",
-  "from": [
-   3.0,
-   2.6,
-   5.0
-  ],
-  "to": [
-   0.0,
-   2.4,
-   4.6
-  ],
-  "picture": "snags/mh12_L2-08.jpg"
- },
- {
-  "id": "L2-09",
-  "area": "MH-L2011",
-  "at": [
-   13.6,
-   4.0,
-   5.4
-  ],
-  "kind": "joinery",
-  "severity": 2,
-  "what": "The cornice over the doorcase has a flat dark grey middle between two white ends; so do most doorcases on this floor",
-  "should": "One white moulded cornice from end to end",
-  "evidence": "SURVEY/img/L2_drawing_N_wall_E_bay.jpg, SURVEY/img/L2_library_W_wall.jpg",
-  "real": "One white moulded cornice from end to end",
-  "from": [
-   10.0,
-   4.0,
-   5.1
-  ],
-  "to": [
-   13.6,
-   4.0,
-   5.4
-  ],
-  "picture": "snags/mh12_L2-09.jpg"
- },
- {
   "id": "L2-45",
   "area": "MH-ST02",
   "at": [
@@ -1634,32 +1452,6 @@
    6.2
   ],
   "picture": "snags/mh12_L2-75.jpg"
- },
- {
-  "id": "L1-29",
-  "area": "MH-L1007",
-  "at": [
-   16.3,
-   18.0,
-   1.5
-  ],
-  "kind": "walking",
-  "severity": 1,
-  "what": "Back stair: you can walk up from the lower floor, but coming down you stop dead on the quarter landing at x 16.3 and cannot reach the bottom",
-  "should": "A clear flight down to the lower floor",
-  "evidence": "SURVEY/img/BS_L1_from_above_S.jpg, SURVEY/img/BS_L1_flight2_N.jpg",
-  "real": "A clear flight down to the lower floor",
-  "from": [
-   17.0,
-   18.0,
-   3.1
-  ],
-  "to": [
-   14.5,
-   18.0,
-   1.6
-  ],
-  "picture": "snags/mh12_L1-29.jpg"
  },
  {
   "id": "W1-01",

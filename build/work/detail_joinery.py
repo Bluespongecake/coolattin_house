@@ -41,7 +41,7 @@ def tinted(base,h,tile,rough,mean,p):          # texture x tint, with the textur
 def wallm(h,r=None):
     if r and r['code'] in FLAT: MT.setdefault('jq_'+h.lstrip('#').lower(),(None,1,lin(h),.93));return 'jq_'+h.lstrip('#').lower()
     return tinted('j_paint',h,3.0,.93,.89,'jw')
-ceilm=lambda h:tinted('j_paint',h,3.0,.95,.89,'jc')
+ceilm=lambda h,r=None:wallm(h,r) if r and r['code'] in FLAT else tinted('j_paint',h,3.0,.95,.89,'jc')
 def fixed():
     MT.update(j_mahog=('j_mahog',1.1,(1,1,1),.38),j_marble=('j_marble',1.3,(1,1,1),.3),j_soot=('j_soot',1.6,(1,1,1),.95),j_books=('j_books',1,(1,1,1),.75),j_damask=('j_damask',1,(1,1,1),.8),j_mirror=('j_mirror',1,(1,1,1),.12),
         j_brass=(None,1,(.42,.28,.10),.32),j_knob=(None,1,(.03,.028,.025),.35),j_iron=(None,1,(.03,.03,.032),.55),j_slab=('limestone',2.5,(.42,.45,.47),.6),j_white=('j_paint',3,(.87,.86,.82),.5),j_grille=(None,1,(.045,.035,.028),.7),
@@ -158,7 +158,7 @@ def wood(r,win=False): s=(r or {}).get('spec',{});return paint(win and s.get('wi
 def skip(kind,it):
     load()
     if it.get('wing') not in WINGS: return False
-    if kind=='window': return not it.get('arch') and not it.get('dummy')
+    if kind=='window': return not(it.get('arch') and it.get('ext')) and not it.get('dummy')
     if kind=='door': return True                        # frames and architraves; leaves still come from build.py through leaf()
     if kind=='element' and it.get('kind')=='Joinery':   # generic skirting, cornice, column plinths and beam; the stair hall's stay
         x,y=it['ext'][0];r=room_at(x,y,it['z0']+.01) or next((r for d in((.06,0),(-.06,0),(0,.06),(0,-.06),(.06,.06),(-.06,-.06),(.06,-.06),(-.06,.06)) for r in[room_at(x+d[0],y+d[1],it['z0']+.01)] if r),None)
@@ -169,6 +169,7 @@ def skip(kind,it):
 def window(bw,bg,it,wm):
     a,c=V((*it['a'],0)),V((*it['b'],0));u=c-a;W=u.length;u/=W;o=V((*it['out'],0));o=(o-u*o.dot(u)).normalized();h=it['z1']-it['z0'];dep=(V((*it['ai'],0))-a).length;ins=min(.075,dep*.4)
     f=F(a-o*ins+Z*it['z0'],u,o);S=SASH;fr=S['frame'];D=S['depth'];hw=dep-ins if dep<.6 else .14;hw=max(.09,min(hw,.16))
+    if it.get('arch'): fan(bw,bg,f,W/2,0,W/2,h,6,.10,wm);bx(bw,f,0,-.05,W,.02,-.03,.03,wm,True,'tb');return      # half-round borrowed light
     bx(bw,f,0,0,fr,h,-hw,.012,wm,True,'lr');bx(bw,f,W-fr,0,W,h,-hw,.012,wm,True,'lr');bx(bw,f,fr,h-fr,W-fr,h,-hw,.012,wm,True,'b');bx(bw,f,fr,0,W-fr,.04,-hw,.03,wm,True,'t')
     nc=2 if W<.8 else 3 if W<1.75 else 4;nr=4 if h>1.5 else 2
     if it['wing']=='WestWing' and it['floor']==1 and h>1.75: nr=5                     # P ext_westwing_court_window.jpg: two rows over three
@@ -810,6 +811,9 @@ def finish():
                 swap(b,i,m);uv=uvs(P)
                 if uv: b.uv[offs[i]:offs[i]+len(P)]=uv
                 elif old!=m: k=MT[m][1];u=Z.cross(n);b.uv[offs[i]:offs[i]+len(P)]=[(p.dot(u)/k,p.z/k) for p in P]
+            elif n.z>.5 and kind=='Walls':                 # top of the wall under a deep window: the inner sill, painted, not the outside stone
+                wz=next((zz for zz,_ in zones if zz['kind']=='window' and zz['floor']==fl and abs(c.z-zz['z0'])<.03 and inside(zz['ring'],c.x,c.y)),None);r=wz and next((ROOM.get((q_['wing'],fl,q_['room'])) for q_ in wz['con']),None)
+                if r: swap(b,i,wood(r,True))
             elif n.z>.5 and kind=='FloorSlab':
                 r=room_at(c.x,c.y,c.z+.06,.05) or near_room(c.x,c.y,c.z) or next((ROOM.get((f['wing'],f['floor'],f['code'])) for f in J['fires'] if abs(f['z0']-c.z)<.1 and math.dist(f['p'],(c.x,c.y))<1.1),None)      # last: the floor of a hearth recess
                 if not r: continue
@@ -822,9 +826,9 @@ def finish():
                 else: m=tinted('j_boards',h,2.4,.42,.57,'jb')
                 k=MT[m][1];swap(b,i,m);b.uv[offs[i]:offs[i]+len(P)]=[(p.x/k,p.y/k) if D=='NS' else (p.y/k,p.x/k) for p in P]
             elif n.z<-.5 and kind in('FloorSlab','CeilingSlab'):
-                r=room_at(c.x,c.y,c.z-.05,.4)
+                r=room_at(c.x,c.y,c.z-.05,.02) or room_at(c.x,c.y,c.z-.05,.4)      # the room under it first: with the slack alone the room above could answer, and lent its ceiling colour
                 if not r: continue
-                s=r['spec'];m=ceilm(s.get('ceiling') or '#e4e1d8')
+                s=r['spec'];m=ceilm(s.get('ceiling') or '#e4e1d8',r)
                 if s.get('ceil_tex'): m='j_cp';MT.setdefault(m,(s['ceil_tex'],.56,tuple(min(1,x/.86) for x in lin(s['ceiling'])),.9))
                 k=MT[m][1];swap(b,i,m);b.uv[offs[i]:offs[i]+len(P)]=[(p.x/k,p.y/k) for p in P]
     print('finish: wall faces',cnt)
