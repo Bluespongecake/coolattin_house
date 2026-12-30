@@ -557,6 +557,7 @@ RF.append(dict(wing='MainHouse',name='Portico pediment',gable=True,mat='limeston
 roof('MainHouse','Portico roof',[(10.0,-1.7,7.36),(13.76,-1.7,7.36),(13.76,0,7.36),(10.0,0,7.36),(11.88,-1.7,8.42),(11.88,0,8.42)],[[3,2,1,0],[0,1,4],[1,2,5,4],[2,3,5],[3,0,4,5]],'lead')
 nx0,nx1=min(c[0] for c in nc),max(c[0] for c in nc);ny=nc[0][1];nb=F1(0,744)[1]
 for c in nc: column('EastWing',c[0],c[1],.24,-.7,3.0)
+flight('SiteWalls',1,(-4.85,21.78),(-8.42,21.78),2.45,0,2.35,13,'West Wing garden steps')      # both plans: east to west beside the south wall, from the sunken place at the garden door up to the lawn; wall and piers: detail_stone.gsteps
 for k in range(6): e=.3*(5-k);add('EastWing','Portico','Portico',box((nx0+nx1)/2-1.55,ny-1.2,(nx0+nx1)/2+1.55,ny+.35+e),-1.6-.15*(k==0) + .15*k,-1.6+.15*(k+1),'granite')
 add('EastWing','Portico','Portico',box(nx0-.4,nb-.6,nx1+.4,ny+.36),-1.9,-.7,'granite')
 add('EastWing','Portico','Portico',box(nx0-.32,nb-.5,nx1+.32,ny+.3),3.0,3.42,'limestone');add('EastWing','Portico','Portico',box(nx0-.55,nb-.5,nx1+.55,ny+.52),3.42,3.6,'limestone')

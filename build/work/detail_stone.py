@@ -253,7 +253,7 @@ def _build(g):
     ed=(V((*ew['ai'],0))-ea).length;ewid=(ec-ea).length
     tb=bld('EastWing',1,'Trim')
     tb.box(ea-eo*.22+V((0,0,ew['z0']-.35)),eu*ewid,eo*.46,V((0,0,.358)),'stoneg')   # outer stone sill, just under the bottom of the leaves, covering the floorboards
-    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g);laundry(g);tunnel(g)
+    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);gsteps(g);yard(g);laundry(g);tunnel(g)
     ex=[p[0] for p in aE];ey=[p[1] for p in aE]
     for x,y,z0,z1,m in PIPES+YPIPES:
         if x>MHX and ey[0]<y<ey[-1]: x=float(np.interp(y,ey[:len(ey)//2+1],ex[:len(ex)//2+1]) if y<ey[len(ey)//2] else np.interp(y,ey[len(ey)//2:],ex[len(ex)//2:]))+.09      # pipes at the bow junctions follow the curve
@@ -648,6 +648,14 @@ def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')
     for x0,x1,y0,y1 in ((-8.6,-.02,.18,.64),(MHX+.02,31.5,0,.45)): bx(b,x0,x1,y0,y1,-.8,3.86,'mossy');bx(c,x0-.05,x1+.05 if x1>1 else x1,y0-.07,y1+.07,3.86,3.99,'mossy')
+def gsteps(g):
+    """garden steps beside the West Wing's south wall: line, wall and two piers from both plans. Under shrubs in fly1_001, where nothing stands above z 1.7 +-.3 at the east end: heights EST, kept low"""
+    s=next(s for s in g['M']['stairs'] if s['name']=='West Wing garden steps');b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping');(x0,y),(x1,_)=s['a'],s['b'];ys=y-s['width']/2;yn=y+s['width']/2;z0,z1=s['z0'],s['z1'];D=(x1-x0,0,z1-z0)
+    b.box((x0,ys-.32,z0+.2),D,(0,.32,0),(0,0,.22),'rubbleg');c.box((x0,ys-.36,z0+.42),D,(0,.40,0),(0,0,.09),'stoneg')
+    for q in (ys-.32,yn-.05): b.face([(x0,q+.02,z0-.6),(x1,q+.02,z0-.6),(x1,q+.02,z1+.2),(x0,q+.02,z0+.2)][::1 if q>y else -1],'rubbleg')      # closed below the treads
+    bx(b,x1-.5,x1,ys-.32,yn,z0-.6,z1,'stoneg')      # top landing, down to the ground
+    bx(g['bld']('SiteWalls',1,'Paving'),x0-.6,-.1,ys-.1,yn+.05,z0-1.1,z0+.01,'stoneg')      # flags along the wall between these steps and the garden door's: fly1_001
+    for a,z in ((x0+.02,z0+.75),(x1-.5,z1+.45)): bx(b,a,a+.5,ys-.55,ys-.05,z0-.6,z,'stoneg');bx(c,a-.05,a+.55,ys-.6,ys,z,z+.1,'stoneg')
 def collision(g):
     """simple stand-ins for walking into: boxes for columns, ramps for steps. Written only with STONE_COL=1, because today's viewer would draw them:
     it must first hide *_col, collide with *_col, and stop colliding with the detailed *_Portico objects."""
