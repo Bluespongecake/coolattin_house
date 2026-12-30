@@ -2,7 +2,7 @@
 import json,math,os,numpy as np
 from shapely.geometry import Polygon,box,Point,LineString,MultiPolygon
 from shapely.ops import unary_union
-from shapely import affinity
+from shapely import affinity,make_valid
 H=os.path.dirname(os.path.abspath(__file__))
 PL={i:json.load(open(f'{H}/plan{i}.json')) for i in (1,2,3)}
 off={1:0,2:737,3:0}
@@ -66,7 +66,8 @@ EL=[]   # elements: prisms grouped by wing/floor/kind
 def add(w,f,k,g,z0,z1,mat=None,name=None):
     if z1-z0<.005: return
     for p in polys(g if hasattr(g,'geom_type') else Polygon(g)):
-        EL.append(dict(wing=w,floor=f,kind=k,ext=ring(p),holes=hol(p),z0=round(z0,4),z1=round(z1,4),mat=mat,name=name))
+        r_=Polygon(ring(p),hol(p))                                            # rounding to 0.1 mm can cross two edges that nearly touch
+        for p in [p] if r_.is_valid else polys(make_valid(r_)): EL.append(dict(wing=w,floor=f,kind=k,ext=ring(p),holes=hol(p),z0=round(z0,4),z1=round(z1,4),mat=mat,name=name))
 mk=lambda i,L:unary_union([Polygon(p['ext'],p['holes']).buffer(0) for p in L])
 WALL={i:mk(i,PL[i]['walls']) for i in PL};WALL[2]=WALL[2].buffer(-.02,join_style=2).buffer(.02,join_style=2)   # joinery: plan.py shifts skewed openings but bends the wall, which leaves 5-25 mm sheets of wall across them; nothing under 4 cm is a real wall
 FOOT={i:mk(i,PL[i]['foot']) for i in PL}
@@ -93,6 +94,7 @@ _f=_at(2,-11.49,41.44);assert len(_f)==1;_f[0].update(quad=[[-11.25,40.94],[-12.
 _op(2,'door',-21.52,36.72,-21.10,37.62,(1.,0),arc=1)                                    # INFERRED: the plan draws a blank wall between two halves of one corridor; the owner says every room is reached indoors
 _o=_at(1,4.05,24.33);assert len(_o)==1;_o[0].update(kind='cased',head=LM-.18-LG,top=LM)          # two openings one above the other: kitchen passage below, half landing above
 _at(1,1.91,25.18)[0]['head']=1.95
+_op(1,'window',.17,20.0,.57,21.8,(-1.,0))                                               # splay missing from the plan reading (its neighbour at y 17.4 has one): the window was walled up inside
 _drop(1,-9.59,25.21);_at(1,-12.05,24.41)[0]['kind']='blind'                             # ponytail: the tunnel starts at this door; opened when the tunnel is built
 for x_,y_ in ((-10.02,29.62),(-10.02,25.80),(-9.13,29.73),(-9.13,25.90),(-12.41,27.02),(-12.41,29.75)):
     for o_ in _at(1,x_,y_): o_.update(z=(LG+.9,LG+2.5),kind='window' if x_<-12 else 'intwindow')     # shuttered windows, not doors: they have sills in the scan
@@ -102,7 +104,9 @@ _kp=next(r for r in PL[1]['rooms'] if not r['code'] and abs(Polygon(r['poly']).b
 PL[1]['rooms'].append(dict(_yc,code='MY-L1-u11',poly=[list(c) for c in _n.exterior.coords]));_yc.update(poly=[list(c) for c in _yg.intersection(YC).exterior.coords],ceil=YT)
 MZ=_kg.intersection(box(-3.65,23,4,25));_s=lambda g:[list(c) for c in g.exterior.coords]
 PL[1]['rooms']+=[dict(_kp,code='WW-L1-u01',poly=_s(MZ),ceil=LM-.18),dict(_kp,code='WW-L1-u02',poly=_s(_kg.difference(box(-3.65,23,4,25)))),dict(_kp,code='WW-L1-u03',poly=_s(_kg.intersection(box(-3.5,23,4,25))),z0=LM)]
+_at(2,11.02,15.99)[0]['kind']='blind'                                    # back of the lobby cupboard, read as a door into the hall wall
 _low=box(-12.62,22.9,-8.9,31.05);FOOT[1]=FOOT[1].union(unary_union([WALL[1],_yg,_kg]+[Polygon(o['quad']).buffer(.01) for o in PL[1]['ops'] if _low.contains(Point(o['c']))]).intersection(_low).buffer(.05,join_style=2).buffer(-.05,join_style=2))
+FOOT[1]=FOOT[1].union(FOOT[1].intersection(box(-9.7,22.9,-7.5,25.6)).buffer(.4,join_style=2).buffer(-.4,join_style=2))      # a .6 x 2.1 m slot left beside it, which the floors above copied
 LOW=unary_union([box(-12.62,22.9,-9.62,31),box(-12.28,30.9,-9.62,36.95)]+[Polygon(r['poly']).buffer(.15,join_style=2) for r in PL[1]['rooms'] if r['code'] in('MY-L1007','MY-L1008')]);LOWON=[]        # yard rooms that open only off this corridor: at its level, so they go with the West Wing
 _gate=box(P(2,582,0)[0],62.5,P(2,671,0)[0],66)
 # ---- stairs (plan-image px) ------------------------------------------------
@@ -161,10 +165,10 @@ ustair('MiddleYard',1,PB(2,608,772,651,872),LV['MiddleYard'][1][0],3.3,'y',18,'M
 WINS=[];DOORS=[];ROOMS=[]
 # East Wing L1 rooms run south of the wing line: keep the higher Main House slab out of them
 EWR=unary_union([Polygon(r['poly']).buffer(.02) for r in PL[1]['rooms'] if r['code'].startswith('EW-L1') or (Polygon(r['poly']).centroid.y>23.7 and Polygon(r['poly']).centroid.x>4.12)]).intersection(box(4.12,22.5,28,23.7))
-def slices(o,z0,z1,spring,rise,n=14):  # solid above an arched head, as thin prisms across the opening
+def slices(o,z0,z1,spring,rise,n=40):  # solid above an arched head, as thin prisms across the opening, closer together where the arch is steep
     a0,a1,b0,b1=o['A0'],o['A1'],o['B0'],o['B1']
     for k in range(n):
-        t0,t1=k/n,(k+1)/n;tm=(t0+t1)/2;zz=spring+rise*math.sqrt(max(0,1-(2*tm-1)**2))
+        t0,t1=[(1-math.cos(math.pi*j/n))/2 for j in(k,k+1)];tm=(t0+t1)/2;zz=spring+rise*math.sqrt(max(0,1-(2*tm-1)**2))
         q=Polygon([a0+(b0-a0)*t0,a0+(b0-a0)*t1,a1+(b1-a1)*t1,a1+(b1-a1)*t0]).buffer(0)
         yield q,zz,z1
 def ends(o):
@@ -244,6 +248,7 @@ for w in LV:
         _REF_OPS[(w, i)] = dedupe_refs(_cur_refs)
         q_=[cut_quad(o, ends) for o in ops]
         wl=wl.difference(unary_union(q_)) if q_ else wl
+        wl=wl.intersection(wl.buffer(-.012).buffer(.03,join_style=2))      # drop the 1-2 cm sheets left along the wing seams: their inner faces looked reversed
         low=(i==1 and w=='WestWing')
         if w=='MainHouse' and i==3:
             nb=box(2.36,-.3,3.74,.17);add(w,i,'Walls',wl.intersection(nb),z0,z0+.75);add(w,i,'Walls',wl.intersection(nb),z0+3.0,zt);wl=wl.difference(nb)

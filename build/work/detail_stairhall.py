@@ -103,7 +103,7 @@ def patch_model(G):
         band=Hb.buffer(.12,join_style=2).difference(Hb)
         add('MainHouse',f,'Walls',band.difference(unary_union([box(*zrect(w,c-h-ZM[f],c+h+ZM[f],0,d)) for w,c,h,d,_ in op[f]])),z0,zt[f])
         for w,c,h,d,cuts in op[f]:
-            br=sorted({0,d}|{min(x,d) for _,_,_,a,b in cuts for x in(a,b)});n=16
+            br=sorted({0,d}|{min(x,d) for _,_,_,a,b in cuts for x in(a,b)});n=40
             xs=sorted({c-h-ZM[f],c+h+ZM[f]}|{c+s*u for _,u,_,_,_ in cuts for s in(1,-1)}|({c+u*math.cos(math.pi*i/n) for t,u,_,_,_ in cuts if t=='arch' for i in range(1,n)}))
             for d0,d1 in zip(br,br[1:]):
                 for a,b in zip(xs,xs[1:]):
