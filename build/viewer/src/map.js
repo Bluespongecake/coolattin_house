@@ -37,11 +37,13 @@ export function makeMap({ $, rooms, cover, north, img, inPoly, nameOf, wing, fil
     const g = big ? 1.25 : 1; ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.yaw); ctx.globalAlpha = big && f !== 'G' && m.floor !== 'G' && m.floor !== f ? .45 : 1; ctx.beginPath(); ctx.moveTo(0, 14 * g / s); ctx.lineTo(8 * g / s, -9 * g / s); ctx.lineTo(-8 * g / s, -9 * g / s); ctx.closePath(); ctx.fillStyle = '#d8402f'; ctx.fill(); if (big) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5 / s; ctx.stroke(); } ctx.restore(); ctx.restore(); furniture(ctx, w, h, s, big ? 1 : 1.5);
   }
   // Room labels: the floor plan's code, and under it, smaller and in brackets, the room's name. A label stays inside its room, upright or turned on its side, and
-  // clear of every other label and of `taken` ([x, y, w, h] on screen). Too little space: first smaller, then without the name, then without the wing's letters.
+  // clear of every other label and of `taken` ([x, y, w, h] on screen). The room you are in comes first, and if nothing fits in it, its code stands under the arrow. Too little space: first smaller, then without the name, then without the wing's letters.
   const GRID = [0, -.5, .5, -.25, .25, -.375, .375, -.125, .125], widths = new Map(), wide = (g, t, px) => { let w = widths.get(t); if (!w) { g.font = '600 100px sans-serif'; widths.set(t, w = g.measureText(t).width / 100); } return w * px; };
-  function labels(g, list, at, s, W, H, sizes, taken) {
-    const put = [], hits = (x, y, w, h) => taken.some(t => x < t[0] + t[2] && x + w > t[0] && y < t[1] + t[3] && y + h > t[1]);
-    for (const q of [...list].sort((a, b) => b.area - a.area)) {
+  const placed = /* the labels of the last drawing, for tests */ { big: {}, small: {} }, over = (l, o, w, h, t) => l < t[0] + t[2] && l + w > t[0] && o < t[1] + t[3] && o + h > t[1];
+  function labels(g, list, at, s, W, H, sizes, taken, here, arrow) {
+    if (arrow) taken.push([arrow[0] - 17, arrow[1] - 17, 34, 34]);
+    const put = [], hits = (...b) => taken.some(t => over(...b, t));
+    for (const q of [...list].sort((a, b) => (b === here) - (a === here) || b.area - a.area)) {
       const X = q.poly.map(p => p[0]), Y = q.poly.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), [a, b] = at(x0, y1), [d, e] = at(x1, y0); if (d < 0 || a > W || e < 0 || b > H) continue;
       const n = nameOf(q), cut = q.code.replace(/^[A-Z]+-/, ''), m = n.split(' '), k = Math.ceil(m.length / 2), texts = [...(n ? [[q.code, `(${n})`], ...(m[1] ? [[q.code, '(' + m.slice(0, k).join(' '), m.slice(k).join(' ') + ')']] : [])] : [])], tries = [];
       for (const set of [texts, [[q.code]], [[cut]]]) for (const px of sizes) for (const turn of [false, true]) for (const t of set) tries.push([t, px, turn]);
@@ -52,8 +54,20 @@ export function makeMap({ $, rooms, cover, north, img, inPoly, nameOf, wing, fil
           taken.push([l, o, w, h]); put.push({ code: q.code, text: t, box: [l, o, w, h] }); g.save(); g.translate(x, y); if (turn) g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillStyle = '#22251f';
           t.forEach((r, i) => { g.font = i ? `${px * .85}px sans-serif` : `600 ${px}px sans-serif`; g.fillText(r, 0, px * (.36 + 1.15 * (i - (t.length - 1) / 2))); }); g.restore(); break search; }
       }
+      if (q === here && arrow && put.at(-1)?.code !== q.code) { const px = sizes[0], w = wide(g, q.code, px) + 8, h = px * 1.3, l = clamp(arrow[0] - w / 2, 0, W - w), o = arrow[1] + 18 + h > H ? arrow[1] - 18 - h : arrow[1] + 18; if (l < arrow[0] && l + w > arrow[0] && o > 0) { taken.push([l, o, w, h]); put.push({ code: q.code, text: [q.code], box: [l, o, w, h] }); g.save(); g.fillStyle = '#f3dfae'; g.fillRect(l, o, w, h); g.fillStyle = '#22251f'; g.font = `600 ${px}px sans-serif`; g.textAlign = 'center'; g.fillText(q.code, l + w / 2, o + px); g.restore(); } }
     }
-    labels.last = put;
+    (g === c ? placed.big : placed.small).labels = put;
+  }
+  function wings(g, f, at, s, W, H, px, taken) { // the names of the wings, on open ground as near to the middle of each as there is space; from far off, across the rooms
+    const by = new Map(), rects = [], put = []; for (const r of rooms) if (r.floor === f) { const X = r.poly.map(p => p[0]), Y = r.poly.map(p => p[1]), [a, b] = at(Math.min(...X), Math.max(...Y)), [d, e] = at(Math.max(...X), Math.min(...Y)), n = wing(r), q = by.get(n) || by.set(n, { a: 0, x: 0, y: 0, b: [1e9, 1e9, -1e9, -1e9] }).get(n); rects.push([a, b, d - a, e - b]); const c = at(...r.c); q.a += r.area; q.x += r.area * c[0]; q.y += r.area * c[1]; q.b = [Math.min(q.b[0], a), Math.min(q.b[1], b), Math.max(q.b[2], d), Math.max(q.b[3], e)]; }
+    g.save(); g.font = `600 ${px}px Georgia,serif`; g.textAlign = 'center'; g.lineWidth = px / 3; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,23,20,.85)'; g.fillStyle = '#fff';
+    for (const [n, q] of [...by].sort((u, w) => w[1].a - u[1].a)) {
+      const w = g.measureText(n).width + 6, h = px * 1.4, x = q.x / q.a, y = q.y / q.a, spots = [], bad = (X, Y) => X < w / 2 || Y < h / 2 || X > W - w / 2 || Y > H - h / 2 || taken.some(t => over(X - w / 2, Y - h / 2, w, h, t)), x0 = q.b[0] - w / 2 - 4, x1 = q.b[2] + w / 2 + 4, y0 = q.b[1] - h / 2 - 4, y1 = q.b[3] + h / 2 + 4;
+      for (let i = 0; i <= 24; i++) for (let j = 0; j <= 24; j++) spots.push([x0 + (x1 - x0) * i / 24, y0 + (y1 - y0) * j / 24]); spots.sort((u, v) => Math.hypot(u[0] - x, u[1] - y) - Math.hypot(v[0] - x, v[1] - y));
+      const p = spots.find(([X, Y]) => !bad(X, Y) && !rects.some(t => over(X - w / 2, Y - h / 2, w, h, t))) || (s < 5 && !bad(x, y) ? [x, y] : null); if (!p || s < 1.5) continue; // the whole estate: the house is a speck
+      const b = [p[0] - w / 2, p[1] - h / 2, w, h]; taken.push(b); put.push({ name: n, box: b }); g.strokeText(n, p[0], p[1] + px * .36); g.fillText(n, p[0], p[1] + px * .36);
+    }
+    g.restore(); (g === c ? placed.big : placed.small).wings = put;
   }
   function furniture(g, w, h, s, k) { // scale bar and true north; k: size
     let u = 1; for (const q of [1, 2, 5, 10, 20, 50, 100, 200, 500]) if (q * s < 160) u = q; g.save(); g.font = `${11 * k}px sans-serif`; g.fillStyle = 'rgba(20,23,20,.8)'; g.fillRect(8 * k, h - 32 * k, u * s + 20 * k, 26 * k); g.fillStyle = '#fff'; g.fillRect(18 * k, h - 13 * k, u * s, 2 * k); g.textAlign = 'left'; g.fillText(u + ' m', 18 * k, h - 18 * k);
@@ -62,7 +76,7 @@ export function makeMap({ $, rooms, cover, north, img, inPoly, nameOf, wing, fil
   function draw() {
     if (root.hidden) return; const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (cv.width !== Math.round(W * d)) cv.width = Math.round(W * d); if (cv.height !== Math.round(H * d)) cv.height = Math.round(H * d);
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H); const m = me(); paint(c, W, H, v, floor, m.floor === floor ? m.room : null, true);
-    labels(c, rooms.filter(q => q.floor === plan(floor)), to, v.s, W, H, [12, 10.5, 9], [[0, 0, 46, 46], [0, H - 36, 190, 36]]);
+    const taken = [[0, 0, 46, 46], [0, H - 36, 190, 36]], mine = m.floor === floor; labels(c, rooms.filter(q => q.floor === plan(floor)), to, v.s, W, H, [12, 10.5, 9], taken, mine ? m.room : null, mine || m.floor === 'G' ? to(m.x, m.y) : null); wings(c, plan(floor), to, v.s, W, H, 14, taken);
     redB.classList.toggle('on', red.group.visible); redB.disabled = !red.list.length; for (const l of layers) if (l.b) l.b.classList.toggle('on', seen(l));
   }
   const to = (x, y) => [(x - v.x) * v.s + W / 2, H / 2 - (y - v.y) * v.s], from = (a, b) => [(a - W / 2) / v.s + v.x, (H / 2 - b) / v.s + v.y];
@@ -97,8 +111,8 @@ export function makeMap({ $, rooms, cover, north, img, inPoly, nameOf, wing, fil
   small.onclick = e => { const [x, y] = sAt(e), f = shownFloor(); small.blur(); if (!travel(x, y, f, roomIn(x, y, f))) small.title = 'There is nowhere to stand near that spot'; }; small.onkeydown = e => { if (e.key === 'Enter') open(); };
   small.onmousemove = e => { const f = shownFloor(), [x, y] = sAt(e), r = roomIn(x, y, f); small.title = r ? `Go to ${r.code}${nameOf(r) ? ` (${nameOf(r)})` : ''}, ${wing(r)}, level ${f}` : 'Go here'; };
   const api = { open, close, draw, travel, isOpen: () => !root.hidden, layer: l => { layers.push(l); if (l.label) { l.b = btn(l.label, () => { if (l.set) l.set(!seen(l)); else l.on = !seen(l); draw(); }); nav.insertBefore(l.b, gap); } draw(); return l; }, mark: k => { marks.push(k); draw(); return k; }, marks, layers,
-    screen: (x, y) => { const r = cv.getBoundingClientRect(), [a, b] = to(x, y); return [r.left + a, r.top + b]; }, floor: () => floor, labels: () => labels.last, view: () => ({ ...v }),
-    small() { const m = me(), q = sv(), w = small.width, h = small.height; sc.clearRect(0, 0, w, h); paint(sc, w, h, q, m.floor === 'G' ? m.near : m.floor, m.room, false); if (m.room) labels(sc, rooms.filter(r => r.floor === m.floor), (x, y) => [(x - q.x) * q.s + w / 2, h / 2 - (y - q.y) * q.s], q.s, w, h, [17, 15], [[0, 0, 66, 66], [0, h - 52, 200, 52], [w - 66, 0, 66, 40], [w / 2 - 17, h / 2 - 17, 34, 34]]); // corners: north, scale, the button; middle: the arrow
+    screen: (x, y) => { const r = cv.getBoundingClientRect(), [a, b] = to(x, y); return [r.left + a, r.top + b]; }, floor: () => floor, placed, view: () => ({ ...v }),
+    small() { const m = me(), q = sv(), w = small.width, h = small.height; sc.clearRect(0, 0, w, h); paint(sc, w, h, q, m.floor === 'G' ? m.near : m.floor, m.room, false); const at = (x, y) => [(x - q.x) * q.s + w / 2, h / 2 - (y - q.y) * q.s], f = m.floor === 'G' ? m.near : m.floor, taken = [[0, 0, 66, 66], [0, h - 52, 200, 52], [w - 66, 0, 66, 40]]; /* corners: north, scale, the button */ placed.small.wings = []; if (m.room) labels(sc, rooms.filter(r => r.floor === m.floor), at, q.s, w, h, [17, 15], taken, m.room, at(m.x, m.y)); else { placed.small.labels = []; const [a, b] = at(m.x, m.y); taken.push([a - 17, b - 17, 34, 34]); wings(sc, f, at, q.s, w, h, 18, taken); }
     } };
   return api;
 }
