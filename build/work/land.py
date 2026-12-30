@@ -21,7 +21,7 @@ def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,line
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
 def ground_of(M):
-    """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; safe when the key is missing."""
+    """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; without the key: courts -.10 as before, and the photographed lawn at 2.2 (a new default, not the old terrain)."""
     g=M.get('ground') or {};return {k:float(g.get('courts',{}).get(k,-.10)) for k in('inner','middle','outer')},float(g.get('lawn',2.2)),[Polygon(r) for r in g.get('buried',[])]
 
 def finalise_terrain(M,z,gx,gy):
@@ -203,7 +203,9 @@ if __name__=='__main__':
     setp([(-39,38),(-17,38),(-17,64),(-39,64)],-.08);setp([(-46,38),(-39,38),(-39,64),(-46,64)],-.3);setp([(-17,38),(-10,38),(-10,64),(-17,64)],-.3)
     setp([(-91,43),(-47,43),(-47,59),(-91,59)],-.06);setp([(-97,36),(-91,36),(-91,55),(-97,55)],-.3);setp([(-91,37),(-47,37),(-47,43),(-91,43)],-.3);setp([(-97,59),(-64,59),(-64,64),(-97,64)],-.3)
     setp([(-97,65),(-40,65),(-40,72),(-97,72)],lambda x,y:-.5+0*x);(lambda m:setp([(-40,64),(-9,64),(-9,72),(-40,72)],lambda x,y:m+(-.35-m)*(lambda t:t*t*(3-2*t))(np.clip((np.hypot(x+29.6,y-63.5)-3)/8,0,1))))(ground_of(M)[0]['middle'])   # the drive meets the Middle Yard gate at the court's level
-    (lambda g:setp([(-62,20),(-46,20),(-46,37),(-62,37)],lambda x,y:np.interp(y,[31,37],[g,g-.6])))(ground_of(M)[1])   # SW View.jpeg, solved: lawn about 2.2 at the west gable, 1.6 at the laundry house
+    # West of the photographed windows the lawn falls to the west door's threshold (x -60.1 to -58.7, z 0); no picture shows this bit
+    def lawn(x,y,g=ground_of(M)[1]): h=np.interp(y,[31,37],[g,g-.6]);return h-(h+.1)*np.clip((-55.6-x)/3,0,1)*np.clip((y-30)/4.5,0,1)
+    setp([(-62,20),(-46,20),(-46,37),(-62,37)],lawn)   # SW View.jpeg, solved: lawn about 2.2 at the west gable, 1.6 at the laundry house
     setp([(-8,68),(10,60),(16,64),(-6,74)],-1.4)
     core=~np.isnan(fix);d=EDT(~core);edge=np.clip((d-6)/34,0,1);edge=edge*edge*(3-2*edge);z=np.where(core,fix,Z);idx=EDT(~core,return_indices=True)[1];near=fix[idx[0],idx[1]]
     z=np.where(core,fix,near*(1-edge)+Z*edge)
