@@ -114,7 +114,7 @@ def build(g,K,nb):
      +[(V((0,PN,F)),V((0,-1,0)),[q for c in WINX for q in(c-RN-.22,c+RN+.22)]+[14.06,14.50],[LEDGE+.2,SPR,FRZ-.004]),(V((BACK,0,F)),V((1,0,0)),[q for c in WINY for q in(c-RA+.01,c+RA-.01)],[LEDGE+.02,SPR]),(V((0,39.03,F)),V((0,-1,0)),[q for c in WINX for q in(c-RN+.01,c+RN-.01)],[LEDGE+.02,SPR])])
     jm=g['bs'].get((E,2,'Mouldings_nocollide'))                # joinery's corridor skirting hides both its ends behind the responds and bakes black: drawn again below, in short lengths
     if jm: fans(jm,V,[],lambda c,n:14.45<c.x<14.66 and 26.2<c.y<PS and c.z<F+.4)
-    st=nb(1,'NorthStair',E);tr=nb(2,'StairTrim_nocollide',E);wf=nb(2,'StairWindows_nocollide',E);wg=nb(2,'StairGlass_nocollide',E);bc=nb(2,'StairBalustrade_col',E);SM='sh_step'
+    st=nb(1,'NorthStair',E);tr=nb(2,'StairTrim_nocollide',E);cl=nb(2,'Ceiling_nocollide',E);wf=nb(2,'StairWindows_nocollide',E);wg=nb(2,'StairGlass_nocollide',E);bc=nb(2,'StairBalustrade_col',E);SM='sh_step'
     n=sum(NF);r=(F-g0)/n;X=V((1,0,0));Y=V((0,1,0));xl=XF1-(NF[0]-1)*G1;y2=YF2-(NF[1]-1)*G2;y3=YF3-(NF[2]-1)*G2
     def tread(o,G_,W,wd,t,go,z0=None):                          # walls on both sides, plastered raking soffit
         c=lambda a,b,z:o+G_*a+W*b+Z*z;s=G_.cross(W).z<0;f=lambda *p:st._f(p if s else p[::-1],SM);k=3
@@ -198,7 +198,7 @@ def build(g,K,nb):
             for s in(-.075,-.02,.035): tr.box(p+d*s+q*.012+Z*(z+.14),d*.04,q*.022,Z*(h-.375),WH)
             tr.box(p-d*.085+q*.016+Z*(z+.095),d*.17,q*.022,Z*.020,WH)
     zc=ct-.04;y_=[P0+.02]+mid(WINY)+[PN]
-    pan=lambda x0,y0,x1,y1,m:tr.pan(lambda a,b,c:V((x0+x1-a,b,zc-c)),x0,y0,x1,y1,[(x0+m[0],x1-m[1])],[(y0+m[2],y1-m[3])],'sh_cove',.036,.07)
+    pan=lambda x0,y0,x1,y1,m:cl.pan(lambda a,b,c:V((x0+x1-a,b,zc-c)),x0,y0,x1,y1,[(x0+m[0],x1-m[1])],[(y0+m[2],y1-m[3])],'sh_cove',.036,.07)
     for i in range(4): pan(PW,y_[i],PE,y_[i+1],(.30,.30,.32 if i==0 else .20,.34 if i==3 else .20))
     pan(PE,PS,PX,PN,(.24,.34,.32,.34))
     # ---------- vase balusters [web_int_eastwing_stair2.jpg]
