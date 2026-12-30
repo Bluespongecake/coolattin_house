@@ -83,7 +83,9 @@ WALL[2]=WALL[2].union(_n)
 for a_,b_,o_ in (((948,26),(986,43),(0,1)),((1037,26),(1075,43),(0,1)),((912,60),(927,104),(-1,0))):
     q_=PB(2,*a_,*b_);PL[2]['ops']=[o for o in PL[2]['ops'] if not q_.buffer(.1).contains(Point(o['c']))]
     PL[2]['ops'].append(dict(kind='window',quad=[list(c) for c in list(q_.exterior.coords)[:-1]],w=1.4,dep=.6,u=[abs(o_[1]),abs(o_[0])],out=list(o_),span=[],arc=0,c=list(q_.centroid.coords[0])))
-FOOT[2]=FOOT[2].union(PB(2,912,26,1104,60))
+FOOT[2]=FOOT[2].union(PB(2,912,26,1104,60)).union(Polygon(next(r for r in PL[2]['rooms'] if r['code']=='MY-L2001')['poly']).buffer(.35,join_style=2))      # the plan reading left this room outside the building: no floor, no ceiling, the room below open to the roof (snag S6)
+for o in PL[2]['ops']:
+    if abs(o['c'][0]+10.66)<.1 and abs(o['c'][1]-58.67)<.1: o['kind']='door'      # its door, from the corridor MY-L2002
 # hand corrections from the scan (SURVEY/stairs_L1_L3.md)
 _at=lambda i,x,y:[o for o in PL[i]['ops'] if abs(o['c'][0]-x)<.3 and abs(o['c'][1]-y)<.3]
 for x_,y_ in ((13.0,35.9),(13.0,32.8),(13.0,29.4),(14.3,37.6)):        # step lines across EW-ST001 read as cased openings: the stair runs straight through, no lintels
@@ -174,6 +176,9 @@ _z=run('WestWing',3,'MH-ST004 top flight',_z,(7.3-_z)/7,[('f',(3.75,24.52),(2.0,
 sB=PB(1,3275*.62+840,1093,3275*.62+890,1113) if False else None
 i1w=int(3275*.62)
 q0=P(1,i1w+865,1090);q1=P(1,i1w+865,1114);flight('EastWing',1,(q0[0],q0[1]+.55),(q0[0],q0[1]-.35),1.9,LG,0,5,'EW-L1003 steps')
+# yard house stair, floor plan 2: one flight north along the west wall of the middle compartment, quarter landing, three risers east. ponytail: risers .2, treads .22, to fit the room; the plan draws only the upper part
+flight('OuterYard',1,(-73.93,59.95),(-73.93,62.37),.80,0,2.4,12,'OY-ST01 lower');landing('OuterYard',1,box(-74.33,62.37,-73.53,63.2),2.4,'OY-ST01 landing');flight('OuterYard',1,(-73.53,62.78),(-73.09,62.78),.82,2.4,3.0,3,'OY-ST01 upper')
+hole('OuterYard',2,unary_union([box(-74.34,60.85,-73.53,63.22),box(-73.54,62.37,-73.09,63.22)]))
 flight('MiddleYard',1,(-11.02,36.97),(-11.02,38.37),1.56,LG,0,5,'MY-L1004 steps');hole('MiddleYard',1,box(-11.87,36.9,-10.18,38.37))      # INFERRED: beyond the boarded door at the end of the scan
 flight('OuterYard',1,(-56.23,38.55),(-58.03,38.55),1.40,LG,0,6,'OY-L1001 steps')
 ustair('MiddleYard',1,PB(2,608,772,651,872),LV['MiddleYard'][1][0],3.3,'y',18,'MY-ST001');ustair('MiddleYard',1,PB(2,166,423,238,499),LV['MiddleYard'][1][0],3.3,'x',18,'MY-ST002',-1);ustair('MiddleYard',1,PB(2,1028,423,1089,499),LV['MiddleYard'][1][0],3.3,'x',18,'MY-ST01')
@@ -513,8 +518,8 @@ site=WALL[1].difference(built.buffer(.05)).difference(_gate).intersection(box(-9
 for p in polys(site.buffer(-.04).buffer(.04)):
     if p.area<.25 or p.distance(_tp)<.05: continue            # the tunnel's own walls are below the lawn: detail_stone
     c=p.representative_point();y=c.y
-    if y<31.2 and c.x<-9: z0,z1,m=-1.2,1.5,'rubble'            # lawn level 1.6 (Survey C): terrace / retaining walls south of the yards
-    elif y<1.2: continue                                   # ashlar walls by detail_stone
+    if y<31.2 and c.x<-9: continue                         # walls of the sunken area south of the Middle Yard: read from the plan in broken pieces
+    if y<1.2: continue                                   # ashlar walls by detail_stone
     elif c.x>-9.7 and y>36 : continue                      # curved screen wall by detail_stone
     elif 63<y<64 and -39<c.x<-17: continue                 # yard gate wall by detail_stone
     else: z0,z1,m=-1.2,2.6,'rubble'
@@ -523,6 +528,7 @@ for p in polys(site.buffer(-.04).buffer(.04)):
 # ---- porticoes, bridge, garden steps ----------------------------------------------
 CY=[]
 def cyl(w,x,y,r,z0,z1,mat='limestone',r1=None): CY.append(dict(wing=w,x=round(x,3),y=round(y,3),r=r,r1=r1 or r,z0=z0,z1=z1,mat=mat))
+add('WestWing',1,'CeilingSlab',box(-12.28,30.38,-9.62,31.0),3.2,3.3)      # strip between the corridor's lean-to roof and the yard range's upper floor
 def column(w,x,y,r,z0,z1): add(w,'Portico','Portico',box(x-r*1.35,y-r*1.35,x+r*1.35,y+r*1.35),z0,z0+.16,'limestone');cyl(w,x,y,r*1.2,z0+.16,z0+.28);cyl(w,x,y,r,z0+.28,z1-.3,r1=r*.84);cyl(w,x,y,r*1.12,z1-.3,z1-.16);add(w,'Portico','Portico',box(x-r*1.3,y-r*1.3,x+r*1.3,y+r*1.3),z1-.16,z1,'limestone')
 for k in range(5): e=.32*(4-k);add('MainHouse','Portico','Portico',box(10.0-e,-1.95-e,13.76+e,.0),G_S-.3 if k==0 else G_S+.15*k,G_S+.15*(k+1),'limestone')
 for x in (10.55,13.21): column('MainHouse',x,-1.45,.21,3.5,6.75);add('MainHouse','Portico','Portico',box(x-.2,-.16,x+.2,0),3.5,6.75,'limestone')
@@ -536,7 +542,6 @@ add('EastWing','Portico','Portico',box(nx0-.4,nb-.6,nx1+.4,ny+.36),-1.9,-.7,'gra
 add('EastWing','Portico','Portico',box(nx0-.32,nb-.5,nx1+.32,ny+.3),3.0,3.42,'limestone');add('EastWing','Portico','Portico',box(nx0-.55,nb-.5,nx1+.55,ny+.52),3.42,3.6,'limestone')
 pb=box(nx0-.35,nb-.3,nx1+.35,ny+.32);add('EastWing','Portico','Portico',pb.difference(box(nx0-.05,nb-1,nx1+.05,ny+.02)),3.6,4.45,'limestone');add('EastWing','Portico','Portico',pb.buffer(.07,join_style=2).difference(box(nx0-.12,nb-1,nx1+.12,ny-.05)),4.45,4.58,'limestone')
 br=PB(2,609,888,652,1010);None and flight('SiteWalls',1,(br.centroid.x,br.bounds[1]),(br.centroid.x,br.bounds[1]-1.8),br.bounds[2]-br.bounds[0],3.28,2.4,6,'Garden steps')
-g=PB(2,1137,1093,1228,1158);flight('SiteWalls',1,(g.centroid.x,g.bounds[3]),(g.centroid.x,g.bounds[1]),g.bounds[2]-g.bounds[0],3.5,2.0,10,'West Wing garden steps')
 for c in colm: cyl('MainHouse',c[0],c[1],.23,3.7,7.5,'white');add('MainHouse',2,'Joinery',box(c[0]-.32,c[1]-.32,c[0]+.32,c[1]+.32),3.5,3.72,'white');add('MainHouse',2,'Joinery',box(c[0]-.32,c[1]-.32,c[0]+.32,c[1]+.32),7.5,7.66,'white')
 xb=colm[0][0];ya,yb_=sorted((colm[0][1],colm[1][1]));add('MainHouse',2,'Joinery',box(xb-.27,ya-1.0,xb+.27,yb_+1.0),7.66,8.1,'white')
 # dome drum + skirtings and ceiling cornices

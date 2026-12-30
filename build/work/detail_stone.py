@@ -7,9 +7,9 @@ import math,os
 import numpy as np
 V=None
 # ---------------------------------------------------------------- dimensions
-MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.50,.52,.53),.6),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
+MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.15,.155,.165),.7),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
- 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.36,.13,.09),.6),
+ 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.24,.085,.06),.7),
  'limewash':('st_cement',3.1,(1,.99,.94),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
@@ -479,7 +479,7 @@ def court(g):
     bld=g['bld'];q=SW_;b=bld('SiteWalls',1,'Walls');c=bld('SiteWalls',1,'Coping');z0,zs,zt=q['ground']-.6,q['string'],q['top'];O=q['outer']
     prof=[(.05,z0),(.05,q['ground']+.28),(0,q['ground']+.32),(0,zs)];top=[(0,zs),(.05,zs+.02),(.07,zs+.07),(.13,zs+.12),(.13,zs+.17),(.02,zs+.20)];cap=[(.02,zs+.20),(.02,zt-.13),(.07,zt-.12),(.07,zt-.02),(.03,zt)]
     I=offs(O,-q['t'],False);I[0]=(12.15-q['t'],39.78);k=3;sweep(b,O[:k],prof,'ashlark');sweep(b,O[k-1:],prof,'ashlarw');sweep(c,O,top,'stoneg');sweep(c,O,cap,'mossy')
-    for i in range(len(O)-1): b.face([(*I[i+1],z0),(*I[i],z0),(*I[i],zt),(*I[i+1],zt)],'rubble');up(c,[(*offs(O,.03,False)[i],zt),(*offs(O,.03,False)[i+1],zt),(*I[i+1],zt+.03),(*I[i],zt+.03)],'mossy')
+    for i in range(len(O)-1): b.face([(*I[i+1],z0),(*I[i],z0),(*I[i],zt),(*I[i+1],zt)],'ashlarw');up(c,[(*offs(O,.03,False)[i],zt),(*offs(O,.03,False)[i+1],zt),(*I[i+1],zt+.03),(*I[i],zt+.03)],'mossy')
     xa,xb,sp,rs=q['gate'];yo,yi=62.63,62.63-q['t'];K=16;A=[(xa+(xb-xa)*(1-math.cos(math.pi*i/K))/2,sp+rs*math.sin(math.pi*i/K)) for i in range(K+1)];xl=-9.62      # gateway: elliptical arch between pilasters
     for yy,s in ((yo,-1),(yi,1)):
         f=lambda P:b.face([(x,yy,z) for x,z in (P if s>0 else P[::-1])],'ashlarw')
@@ -495,15 +495,16 @@ def court(g):
     for X in (xa+.10,xb-.10): lathe(c,X,yo+.05,[(.20,z0),(.19,q['ground']+.35),(.13,q['ground']+.52),(.05,q['ground']+.58)],'stoneg',12,True)
     cx=(xa+xb)/2;gates(bld('SiteWalls',1,'Gates'),xa,xb,yi+.2,q['ground']+.06,lambda x:max(sp+.02,sp+rs*math.sqrt(max(0,1-((x-cx)/1.4)**2))-.10))
     # court wall and plank door
+    bld('WestWing',1,'Trim').face([(-9.65,30.40,1.80),(-9.65,23.02,1.80),(-9.65,23.02,3.05),(-9.65,30.40,3.05)],'ashlarw')      # over the yard corridor's lean-to roof the wall is outside again: stone, not plaster
     d0,d1,dz=CT['door'];gd,ct=CT['ground'],CT['top'];w=bld('WestWing',1,'Trim')
     for x0,x1,z_0 in ((-9.60,d0,gd-.5),(d1,-2.38,gd-.5),(d0,d1,dz)): bx(w,x0,x1,45.70,46.22,z_0,ct-.10,'ashlark')
     bx(w,-9.60,-2.38,45.62,46.30,ct-.10,ct,'mossy');bx(w,d0-.1,d1+.1,45.68,46.26,dz,dz+.16,'stoned');bx(w,d0,d1,45.92,45.97,gd+.05,dz,'paint')
     for i in range(1,7): x=d0+(d1-d0)*i/7;bx(w,x-.006,x+.006,45.97,45.974,gd+.05,dz,'iron')
     for x0,x1 in ((-9.55,-8.0),): bx(w,x0+.25,x1-.05,41.49,41.52,gd,.90,'paint');bx(w,x0+.25,x1-.05,41.49,41.51,.95,1.92,'iron');[bx(w,x-.012,x+.012,41.51,41.535,.95,1.92,'paint') for x in np.linspace(x0+.3,x1-.1,8)]       # part-glazed north door with barred overlight, fixed: inside floor level not known
     P=[(4.12,41.5),(4.12,44.06),(2.4,46.2),(-2.40,46.2),(-2.40,41.5)];sweep(w,P,[(.035,gd-.6),(.035,.0),(0,.03)],'ashlark')
-    slab(bld('SiteWalls',1,'Roof'),[(8.6,39.80),(11.6,39.80),(11.6,40.85),(8.6,40.85)],2.0,2.12,'rubble','mossy');bx(b,8.6,9.05,39.80,41.0,z0,2.0,'rubble')       # the pier is the end of a small roofed lobby, North View
+    slab(bld('SiteWalls',1,'Roof'),[(8.6,39.80),(11.6,39.80),(11.6,40.85),(8.6,40.85)],2.0,2.12,'ashlarw','mossy');bx(b,8.6,9.05,39.80,41.0,z0,2.0,'ashlarw')       # the pier is the end of a small roofed lobby, North View
     # wedge store behind the screen wall: outline North View +-.5, with two glazed ridges
-    rf=bld('SiteWalls',1,'Roof');back=[(2.35,55.0),(1.0,56.75),(-.75,58.55),(-2.35,59.95)];fr=[(-3.2,58.5),(-1.9,57.4),(-1.1,56.2),(-.35,55.5),(.0,55.7),(1.35,54.2)];P=back+fr;slab(rf,P,gd-.4,1.55,'rubble','lead')
+    rf=bld('SiteWalls',1,'Roof');back=[(2.35,55.0),(1.0,56.75),(-.75,58.55),(-2.35,59.95)];fr=[(-3.2,58.5),(-1.9,57.4),(-1.1,56.2),(-.35,55.5),(.0,55.7),(1.35,54.2)];P=back+fr;slab(rf,P,gd-.4,1.55,'ashlarw','lead')
     fr2=[back[-1]]+fr+[back[0]];sweep(rf,fr2[::-1] if False else fr2,[(0,1.5),(0,1.78),(-.28,1.78),(-.28,1.5)],'stoneg')
     for x,y in ((-1.35,58.05),(-.35,57.1)): lathe(rf,x,y,[(.55,1.55),(.55,1.75),(.02,2.05)],'glass' if False else 'leadw',4)
 # ---------------------------------------------------------------- Middle Yard. C = Survey C (solved owner photo, +-7 cm in the yard; E = by eye); PLAN for wall planes
@@ -528,12 +529,12 @@ def yard(g):
         for f,c,w_,a,e in YB:
             if f==name: H.append((c-w_/2,c+w_/2,a,e,pl-s*.09,1,None))
         for lo,hi,b in ((-1.75,3.30,wl),(3.30,YL['bed']+.02,wu)):
-            U=sorted({u0,u1,*([-12.62] if name=='SgE' else [37.2,43.64] if name=='Wout' else []),*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*([1.85] if name=='SgE' and lo<1.85 else [3.7] if name=='Wout' and hi>3.7 else []),*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
+            U=sorted({u0,u1,*([-12.62] if name=='SgE' else [37.2,43.64] if name=='Wout' else [52.3] if name=='Eout' else []),*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*([1.85] if name=='SgE' and lo<1.85 else [3.7] if name=='Wout' and hi>3.7 else []),*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
             for a,c in zip(U,U[1:]):
                 for e,f in zip(Z,Z[1:]):
                     if name=='SgE' and b is wl and a>-12.7 and f<1.9: continue      # the yard corridor runs on through here to the kitchen passage, up to its low roof
                     if name=='Wout' and 37.2<(a+c)/2<43.64 and f<3.75: continue      # the laundry house stands against it
-                    if not any(h[0]<(a+c)/2<h[1] and h[2]<(e+f)/2<h[3] for h in H): F(b,[pt(a,pl,e),pt(c,pl,e),pt(c,pl,f),pt(a,pl,f)],out,m)
+                    if not any(h[0]<(a+c)/2<h[1] and h[2]<(e+f)/2<h[3] for h in H): F(b,[pt(a,pl,e),pt(c,pl,e),pt(c,pl,f),pt(a,pl,f)],out,'yashlar' if name=='Eout' and (b is wu or a<52.2) else m)       # Eout: ashlar above and along the south part, slaty rubble below in the north part (tour ext_westwing_court_yardrange, ext_north_arch_yardrange)
         for a,c,e,f,d,bl,o in H:
             b=wu if e>3.2 else wl;e=max(e,-1.75)
             for P,n in (([pt(a,pl,e),pt(a,pl,f),pt(a,d,f),pt(a,d,e)],ue),([pt(c,pl,e),pt(c,pl,f),pt(c,d,f),pt(c,d,e)],[-q for q in ue]),([pt(a,pl,f),pt(c,pl,f),pt(c,d,f),pt(a,d,f)],(0,0,-1)),([pt(a,pl,e),pt(c,pl,e),pt(c,d,e),pt(a,d,e)],(0,0,1))): F(b,P,n,'stoneg')
@@ -589,7 +590,7 @@ def yard(g):
     y=30.66;bx(t1,-28.52,-27.48,y-.03,y,1.66,3.22,'stoneg');bx(t1,-28.40,-27.60,y-.05,y-.03,1.70,3.12,'paint');bx(t1,-28.75,-27.25,y-.42,y,3.34,3.46,'stoneg')
     for x in (-28.62,-27.50): t1.box((x,y,3.06),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
     bx(sc_,-28.75,-27.25,26.2,30.66,1.45,1.62,'stoneg')
-    bx(t1,-9.50,-9.46,46.75,47.75,-1.75,.75,'paint')        # doorway in the range beside the court wall, tour (door leaf EST)
+    bx(t1,-9.50,-9.47,46.75,47.75,-1.75,.60,'iron');bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # dark doorway under a lintel beside the court wall, tour ext_westwing_court_yardrange (not opened: the plan draws no room door here)
     # two-leaf sash count is joinery's; low recess frame of the outer west door comes from the opening itself
 def laundry(g):
     """outer yard, south range: coped gables standing above the lower roof at each step (OYS in model.py). fly2_047, fly2_067, tour "Stable yard"""
@@ -600,7 +601,7 @@ def laundry(g):
         b.face([(x1,y,z) for y,z in P],'rubbleg');b.face([(x0,y,z) for y,z in P[::-1]],'rubbleg')
         for (ya,za),(yb,zb) in zip(P,P[1:]+P[:1]): b.face([(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)][::-1],'rubbleg')
         for ya in (y0,y1):      # coping slabs on both slopes
-            s=1 if ya<ym else -1;b.box((x0-.06,ya-s*.12,zs+T-.1-.12*k),(x1-x0+.12,0,0),(0,ym-ya+s*.12,(ym-ya+s*.12)*s*k),(0,0,.12),'mossy')
+            s=1 if ya<ym else -1;b.box((x0-.03,ya-s*.05,zs+T-.1-.05*k),(x1-x0+.06,0,0),(0,ym-ya+s*.05,(ym-ya+s*.05)*s*k),(0,0,.08),'mossy')
 def tunnel(g):
     """Vaulted, limewashed passage under the lawn from the yard corridor to the laundry house. Outline and the seven slits: plan (TUN in model.py). Heights, slits high in the
     north wall, channel along it, rail with a pipe along the south wall: photograph web_int_kitchen_windows_and_tunnel_2026. Inside faces only: earth lies round it."""
@@ -638,7 +639,7 @@ TUNW=6
 def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')
-    for x0,x1,y0,y1 in ((-8.6,-.02,.18,.64),(MHX+.02,31.5,0,.45)): bx(b,x0,x1,y0,y1,-.8,3.86,'ashlarw');bx(c,x0-.05,x1+.05 if x1>1 else x1,y0-.07,y1+.07,3.86,3.99,'mossy')
+    for x0,x1,y0,y1 in ((-8.6,-.02,.18,.64),(MHX+.02,31.5,0,.45)): bx(b,x0,x1,y0,y1,-.8,3.86,'mossy');bx(c,x0-.05,x1+.05 if x1>1 else x1,y0-.07,y1+.07,3.86,3.99,'mossy')
 def collision(g):
     """simple stand-ins for walking into: boxes for columns, ramps for steps. Written only with STONE_COL=1, because today's viewer would draw them:
     it must first hide *_col, collide with *_col, and stop colliding with the detailed *_Portico objects."""
