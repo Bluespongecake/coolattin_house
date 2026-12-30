@@ -19,8 +19,10 @@ X0,Y0,X1,Y1=-820,-960,680,540;N=4096;R=(X1-X0)/N       # cover map
 def P(pts): return np.int32([[(x-X0)/R*16,(Y1-y)/R*16] for x,y in pts])
 def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,lineType=cv2.LINE_AA,shift=4)
 # --- final terrain rule: ground under every building stays below its lowest floor
-COURT_LEVEL=-.10
 NORTH_COURT_LEVEL=-1.72
+def ground_of(M):
+    """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; safe when the key is missing."""
+    g=M.get('ground') or {};return {k:float(g.get('courts',{}).get(k,-.10)) for k in('inner','middle','outer')},float(g.get('lawn',2.2)),[Polygon(r) for r in g.get('buried',[])]
 
 def finalise_terrain(M,z,gx,gy):
     import shapely
@@ -30,19 +32,27 @@ def finalise_terrain(M,z,gx,gy):
     def poly(ext,holes=()):
         return shapely.make_valid(Polygon(ext,holes))
 
-    buildings=[]
-    for w,levels in M['levels'].items():
-        ps=[poly(f['ext'],f.get('holes',[])) for k,fs in M['foot'].items() if k[:-1]==w for f in fs]
-        rs=[r for r in M['rooms'] if r['wing']==w]
-        slabs=[e for e in M['elements'] if e['wing']==w and e['kind']=='FloorSlab']
-        ps += [poly(r['poly'],r.get('holes',[])) for r in rs]
-        ps += [poly(e['ext'],e.get('holes',[])) for e in slabs if e['floor']==1]
-        if not ps: continue
-        low=min([v[0] for v in levels.values()]+[r['z0'] for r in rs]+[e['z1'] for e in slabs])
-        # Every floor slab and room on the lowest storey defines the protected interior.
-        protected=[poly(r['poly'],r.get('holes',[])) for r in rs if r['z0']<=low+.001]
-        protected += [poly(e['ext'],e.get('holes',[])) for e in slabs if e['z1']<=low+.001]
-        buildings.append((w,unary_union(ps),low-.05,unary_union(protected)))
+    levels_,lawn,rings=ground_of(M)
+    buried=shapely.make_valid(unary_union(rings)) if rings else Polygon()   # rooms under the lawn do not pull the ground down
+    over=unary_union([box(-62,20,-46.6,37.25),box(-46.7,20,-38.5,31)])   # garden lawn that runs flush up to the laundry house and the west gable (SW View.jpeg)
+
+    # One entry per floor level of each wing: the ground is held below a building part's own lowest floor, not the wing's.
+    buildings=[];rooms_at={}
+    for w in M['levels']:
+        out_=lambda ps:unary_union(ps).difference(buried)
+        hidden=lambda p:buried.contains(p.representative_point())
+        rs=[(p,r['z0']) for r in M['rooms'] if r['wing']==w for p in [poly(r['poly'],r.get('holes',[]))] if r['floor']==1 and not hidden(p)]
+        sl=[(p,e['z1']) for e in M['elements'] if e['wing']==w and e['kind']=='FloorSlab' and e['floor']==1 for p in [poly(e['ext'],e.get('holes',[]))] if not hidden(p)]
+        parts={}
+        for p,h in rs+sl: parts.setdefault(round(h,3),[]).append(p)
+        if not parts: continue
+        parts={h:out_(ps) for h,ps in parts.items()}
+        whole=out_([poly(f['ext'],f.get('holes',[])) for k,fs in M['foot'].items() if k[:-1]==w for f in fs]+list(parts.values()))
+        main=max(parts,key=lambda h:parts[h].area)
+        near={h:g.buffer(.65).intersection(whole) for h,g in parts.items()}      # .65: with the walls round it
+        near[main]=near[main].union(whole.difference(unary_union(list(near.values()))))
+        for h,g in near.items():
+            buildings.append((w,g,h-.05,whole));rooms_at[len(buildings)-1]=out_([p for p,z0 in rs if round(z0,3)==h])
     allb=unary_union([b[1] for b in buildings])
 
     O=[tuple(p) for p in SW_['outer']]
@@ -51,9 +61,8 @@ def finalise_terrain(M,z,gx,gy):
         'middle':box(-39.2,37.9,-16.8,63.8),
         'outer':box(-91.4,40.3,-46.2,59.4),
     }
-    common=unary_union(list(yards.values()))
     north=poly([(-10.2,41.4)]+O[2:]+[(-10.2,O[-1][1])])
-    courts=[(common,COURT_LEVEL),(north,NORTH_COURT_LEVEL)]
+    courts=[(b,levels_[k]) for k,b in yards.items()]+[(north,NORTH_COURT_LEVEL)]
 
     # The inner court is held up behind the screen wall: its level must not run out into the forecourt.
     forecourt=box(3.9,40.95,14.5,44)
@@ -71,11 +80,11 @@ def finalise_terrain(M,z,gx,gy):
         # Flatten each enclosed court, blending outside its perimeter.
         for court,level in courts:
             d=distance(court);m=(d<1.5)&(~inside)
-            if level==COURT_LEVEL: m&=~mask(forecourt)
+            if court is not north: m&=~mask(forecourt)
             t=smooth(d[m]/1.5)
             out[m]=level*(1-t)+out[m]*t
 
-        for w,b,cap,protected in buildings:
+        for w,b,cap,whole in buildings:
             x0,y0,x1,y1=b.bounds
             ids=np.flatnonzero((xx>=x0-2)&(xx<=x1+2)&(yy>=y0-2)&(yy<=y1+2))
             d=np.full(len(out),np.inf);d[ids]=shapely.distance(pts[ids],b)
@@ -88,32 +97,35 @@ def finalise_terrain(M,z,gx,gy):
             if w=='MainHouse':
                 south=(yy<.7)&(xx>-4.5)&(xx<27.1)&(d<1.9)
                 out[south]=src[south]
+        keep=mask(over)&~inside;t=np.clip((-38.5-xx[keep])/2.5,0,1);out[keep]=src[keep]*t+out[keep]*(1-t)
 
         # Carry each flat court across its enclosing wall, up to the cells protecting the rooms.
         cellx=x[:-1,:-1];celly=y[:-1,:-1]
         cells=shapely.box(cellx.ravel(),celly.ravel(),cellx.ravel()+step,celly.ravel()+step)
         constraints={}
         forbidden=np.zeros(len(out),bool)
-        for w,b,cap,protected in buildings:
-            rooms=unary_union([poly(r['poly'],r.get('holes',[])) for r in M['rooms'] if r['wing']==w and r['z0']-.05<=cap+.001])
+        for i,(w,b,cap,whole) in enumerate(buildings):
+            rooms=rooms_at[i]
             if rooms.is_empty: continue
             hit=np.zeros(len(cells),bool)
             idx=shapely.STRtree(cells).query(rooms,predicate='intersects')
             hit[idx]=True
             h=hit.reshape(cellx.shape);v=np.zeros(shape,bool)
             v[:-1,:-1]|=h;v[1:,:-1]|=h;v[:-1,1:]|=h;v[1:,1:]|=h
-            constraints[w]=(v.ravel(),cap)
+            constraints[i]=(v.ravel(),cap)
 
         for court,level in courts:
             d=distance(court)
             out[(d<1e-6)&(~inside)]=level
             out[inside&(d<.65)]=level
 
+        cover=mask(buried)&~inside;out[cover]=np.maximum(out[cover],lawn-.6)   # .6: the lawn's fall towards the laundry house
+
         # Final guarantee: every grid cell touching a room is below that room's floor.
-        for w,b,cap,protected in buildings:
-            interior=mask(b)&(distance(b.boundary)>.6)
+        for w,b,cap,whole in buildings:
+            interior=mask(b)&(distance(whole.boundary)>.6)
             out[interior]=np.minimum(out[interior],cap)
-        for w,(v,cap) in constraints.items():
+        for v,cap in constraints.values():
             out[v]=np.minimum(out[v],cap)
         return np.floor(out.reshape(shape)*100+.000001)/100
 
@@ -186,7 +198,9 @@ if __name__=='__main__':
     setp([(-4,2),(0,2),(0,23),(-4,23)],1.12);setp([(-47,4),(-6,4),(-6,22),(-10,29),(-46,29)],2.35);setp([(-46,30),(-10,30),(-10,38),(-46,38)],-.3)
     setp([(-39,38),(-17,38),(-17,64),(-39,64)],-.08);setp([(-46,38),(-39,38),(-39,64),(-46,64)],-.3);setp([(-17,38),(-10,38),(-10,64),(-17,64)],-.3)
     setp([(-91,43),(-47,43),(-47,59),(-91,59)],-.06);setp([(-97,36),(-91,36),(-91,55),(-97,55)],-.3);setp([(-91,37),(-47,37),(-47,43),(-91,43)],-.3);setp([(-97,59),(-64,59),(-64,64),(-97,64)],-.3)
-    setp([(-97,65),(-40,65),(-40,72),(-97,72)],lambda x,y:-.5+0*x);setp([(-40,65),(-9,66),(-9,72),(-40,72)],-.35);setp([(-8,68),(10,60),(16,64),(-6,74)],-1.4)
+    setp([(-97,65),(-40,65),(-40,72),(-97,72)],lambda x,y:-.5+0*x);(lambda m:setp([(-40,64),(-9,64),(-9,72),(-40,72)],lambda x,y:m+(-.35-m)*(lambda t:t*t*(3-2*t))(np.clip((np.hypot(x+29.6,y-63.5)-3)/8,0,1))))(ground_of(M)[0]['middle'])   # the drive meets the Middle Yard gate at the court's level
+    (lambda g:setp([(-62,20),(-46,20),(-46,37),(-62,37)],lambda x,y:np.interp(y,[31,37],[g,g-.6])))(ground_of(M)[1])   # SW View.jpeg, solved: lawn about 2.2 at the west gable, 1.6 at the laundry house
+    setp([(-8,68),(10,60),(16,64),(-6,74)],-1.4)
     core=~np.isnan(fix);d=EDT(~core);edge=np.clip((d-6)/34,0,1);edge=edge*edge*(3-2*edge);z=np.where(core,fix,Z);idx=EDT(~core,return_indices=True)[1];near=fix[idx[0],idx[1]]
     z=np.where(core,fix,near*(1-edge)+Z*edge)
     for k in range(500):       # relax everything that is not pinned; far field pinned to the DEM
