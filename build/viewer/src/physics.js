@@ -9,10 +9,13 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z), { r: RAD, eye: EYE, top: TOP,
 const RING = [[0, 0], ...Array.from({ length: 8 }, (_, i) => [Math.cos(i * Math.PI / 4) * .15, Math.sin(i * Math.PI / 4) * .15])];
 export const DIRS = Array.from({ length: 16 }, (_, i) => V(Math.cos(i * Math.PI / 8), 0, Math.sin(i * Math.PI / 8)));
 
-export function makeWorld({ groundZ, inFoot, indoors, bounds }) { // ground functions take plan x, y
+export function makeWorld({ groundZ, inFoot, indoors, inRoom = () => false, bounds }) { // ground functions take plan x, y
   const colliders = [], doors = [], trunks = new Map(), W = { colliders, doors, cut: 1e4 };
-  const ground = (x, z) => inFoot(x, -z) ? -1e3 : groundZ(x, -z);
-  const base = (x, z) => groundZ(x, -z) - (inFoot(x, -z) ? 4 : 0); // a sphere may go below the lawn only inside the building's own footprint
+  // The lawn counts as ground except over the building's footprint, and except for a body inside a room that lies under it (a tunnel): there the
+  // earth neither refuses the body nor lifts it. Within a step of the feet it is always ground, so a walker on the lawn above stays on the lawn.
+  const buried = (x, z, y) => groundZ(x, -z) > y + STEP + .06 && inRoom(x, -z, y + 1); // y = feet
+  const ground = (x, z, y) => inFoot(x, -z) || buried(x, z, y) ? -1e3 : groundZ(x, -z);
+  const base = (x, z, y) => { const g = groundZ(x, -z); return inFoot(x, -z) ? g - 4 : g > y && inRoom(x, -z, y) ? -1e3 : g; }; // y = the sphere's middle. It may go below the lawn only in the footprint or in a room
   // ---------- what is solid
   W.add = (geometry, on = () => true, clips = false) => { geometry.boundsTree = new MeshBVH(geometry); colliders.push({ geo: geometry, bvh: geometry.boundsTree, on, clips }); };
   const CELL = 8, key = (i, j) => i * 100003 + j;
@@ -49,7 +52,7 @@ export function makeWorld({ groundZ, inFoot, indoors, bounds }) { // ground func
   const leafDir = (l, a = l.a * l.s * Math.PI / 2) => { const c = Math.cos(a), s = Math.sin(a); return [l.ux * c + l.uz * s, -l.ux * s + l.uz * c]; };
   const place = (p, walk) => walk ? (seg.start.set(p.x, p.y - EYE + STEP + RAD, p.z), seg.end.set(p.x, p.y - EYE + TOP - RAD, p.z)) : (seg.start.copy(p), seg.end.copy(p));
   // tolerances are nested so that nothing one test accepts is refused by the next: standing up .6, moving 1, staying put 1.5
-  W.clear = (p, walk, r = RAD, tol = TOL * 1.5) => { if (walk ? p.y - EYE < ground(p.x, p.z) - BODY.climbGround : p.y < base(p.x, p.z) + r) return false; let ok = true; place(p, walk); touch(r - tol, () => { ok = false; return true; }); return ok; };
+  W.clear = (p, walk, r = RAD, tol = TOL * 1.5) => { if (walk ? p.y - EYE < ground(p.x, p.z, p.y - EYE) - BODY.climbGround : p.y < base(p.x, p.z, p.y) + r) return false; let ok = true; place(p, walk); touch(r - tol, () => { ok = false; return true; }); return ok; };
   function resolve(p, walk, r = RAD, n = 5) { // push p (the eye) out of what it overlaps; false if it cannot be cleared
     const x = p.x, z = p.z;
     for (let i = 0; i < n; i++) {
@@ -58,7 +61,7 @@ export function makeWorld({ groundZ, inFoot, indoors, bounds }) { // ground func
         if (walk) { if (ny < -.3 && d <= TOL) return false; const h = Math.hypot(nx, nz); if (h < .3) { if (d > TOL) bad = true; return bad; } const k = Math.min(r, d / h) / h; hit = Math.max(hit, d); for (const q of [seg.start, seg.end]) { q.x += nx * k; q.z += nz * k; } }
         else { if (!nx && !ny && !nz) return bad = true; hit = Math.max(hit, d); seg.start.x += nx * d; seg.start.y += ny * d; seg.start.z += nz * d; seg.end.copy(seg.start); }
       });
-      if (bad) return false; p.x = seg.start.x; p.z = seg.start.z; if (!walk) { p.y = seg.start.y; const g = base(p.x, p.z) + r + .1; if (g > p.y) { if (g > p.y + .4) return false; p.y = g; } } // a bank, not a slope: solid
+      if (bad) return false; p.x = seg.start.x; p.z = seg.start.z; if (!walk) { p.y = seg.start.y; const g = base(p.x, p.z, p.y) + r + .1; if (g > p.y) { if (g > p.y + .4) return false; p.y = g; } } // a bank, not a slope: solid
       if (hit < TOL * .5) return true; if (Math.hypot(p.x - x, p.z - z) > .5) return false;
     }
     return W.clear(p, walk, r);
@@ -66,16 +69,16 @@ export function makeWorld({ groundZ, inFoot, indoors, bounds }) { // ground func
   // ---------- ground under the feet: mean of a ring of probes, which turns a flight of stairs into a ramp
   const from = V();
   W.floor = (x, z, y, far = 60) => { // y = feet
-    let top = -1e3; const hs = [];
-    for (const [i, [a, b]] of RING.entries()) { const h = W.cast(from.set(x + a, y + STEP + RAD, z + b), DOWN, i ? STEP + RAD + .6 : far); let g = h ? h.point.y : -1e3; const e = ground(x + a, z + b); if (e > g && e < y + BODY.climbGround + .05) g = e; if (g > y + STEP + .06 && g !== e) continue; hs.push(g); if (g > top) top = g; }
-    if (top < -900) { const e = groundZ(x, -z); return e <= y + BODY.climbGround ? e : -1e3; } // every floor here is hidden: stand on the plain ground
+    let top = -1e3; const hs = [], under = !inFoot(x, -z) && buried(x, z, y); // asked once, for the middle of the body
+    for (const [i, [a, b]] of RING.entries()) { const h = W.cast(from.set(x + a, y + STEP + RAD, z + b), DOWN, i ? STEP + RAD + .6 : far); let g = h ? h.point.y : -1e3; const e = under ? -1e3 : ground(x + a, z + b, y); if (e > g && e < y + BODY.climbGround + .05) g = e; if (g > y + STEP + .06 && g !== e) continue; hs.push(g); if (g > top) top = g; }
+    if (top < -900) { if (under) return -1e3; const e = groundZ(x, -z); return e <= y + BODY.climbGround ? e : -1e3; } // every floor here is hidden: stand on the plain ground
     let s = 0, n = 0; for (const g of hs) if (g > top - STEP) { s += g; n++; } return s / n;
   };
   // ---------- body state
   const vel = V(), safe = V(), t = V(), B = { vel, vy: 0, air: false, walk: false, safe, hasSafe: false, unstuck: 0, from: 0, still: 0, free: 0 };
   W.body = B; W.reset = (p, walk) => { vel.set(0, 0, 0); B.vy = 0; B.air = false; B.walk = walk; if (W.clear(p, walk)) { safe.copy(p); B.hasSafe = true; } };
   function go(p, x, z, h) { // one walking piece: horizontal move, then the feet follow the ground. Changes p only if all is well
-    t.set(x, p.y, z); if (!resolve(t, true)) return false; const y = p.y - EYE; if (ground(t.x, t.z) > y + BODY.climbGround) return false; const g = W.floor(t.x, t.z, y), drop = y - g;
+    t.set(x, p.y, z); if (!resolve(t, true)) return false; const y = p.y - EYE; if (ground(t.x, t.z, y) > y + BODY.climbGround) return false; const g = W.floor(t.x, t.z, y), drop = y - g;
     if (drop > 100) return false; // nothing underneath at all
     if (!(B.free > 0) && (B.air ? Math.max(B.from, y) : y) - g > BODY.ledge && (!B.air || Math.max(B.from, y) - W.floor(p.x, p.z, y) <= BODY.ledge) && (inFoot(p.x, -p.z) || indoors(p.x, -p.z, y))) return false; // do not step off a gallery or into a stairwell
     if (W.cast(p, t.clone().sub(p).normalize(), p.distanceTo(t))) return false;
@@ -106,10 +109,10 @@ export function makeWorld({ groundZ, inFoot, indoors, bounds }) { // ground func
   const t2 = V(), t3 = V(), d3 = V();
   W.sweep = (p, to, r = RAD) => { // move a sphere from p towards `to`, sliding along what it meets; false if it had to stop
     d3.copy(to).sub(p); const L = d3.length(), n = Math.max(1, Math.ceil(L / (r * .5))); d3.divideScalar(n);
-    for (let i = 0; i < n; i++) { t3.copy(p).add(d3); t3.x = Math.max(bounds[0], Math.min(bounds[2], t3.x)); t3.z = Math.max(-bounds[3], Math.min(-bounds[1], t3.z)); const g = base(t3.x, t3.z) + r + .1; if (g > t3.y + .4) return false; t3.y = Math.min(1500, Math.max(t3.y, g)); if (!resolve(t3, false, r) || W.cast(p, V().copy(t3).sub(p).normalize(), p.distanceTo(t3), { doors: true })) return false; p.copy(t3); W.trace?.push(p.toArray()); } return true;
+    for (let i = 0; i < n; i++) { t3.copy(p).add(d3); t3.x = Math.max(bounds[0], Math.min(bounds[2], t3.x)); t3.z = Math.max(-bounds[3], Math.min(-bounds[1], t3.z)); const g = base(t3.x, t3.z, t3.y) + r + .1; if (g > t3.y + .4) return false; t3.y = Math.min(1500, Math.max(t3.y, g)); if (!resolve(t3, false, r) || W.cast(p, V().copy(t3).sub(p).normalize(), p.distanceTo(t3), { doors: true })) return false; p.copy(t3); W.trace?.push(p.toArray()); } return true;
   };
   W.guard = (p, walk) => { // last line of defence: remember the last good place and go back to it if ever embedded or out of the world
-    const lost = !(p.y > base(p.x, p.z) - 3) || (walk && p.y - EYE < ground(p.x, p.z) - BODY.climbGround - .1);
+    const lost = !(p.y > base(p.x, p.z, p.y) - 3) || (walk && p.y - EYE < ground(p.x, p.z, p.y - EYE) - BODY.climbGround - .1);
     if (!lost && W.clear(p, walk)) { safe.copy(p); B.hasSafe = true; return true; } B.unstuck++; vel.set(0, 0, 0); B.vy = 0;
     t.copy(p); if (!lost && resolve(t, walk, RAD, 8) && !W.cast(safe, t2.copy(t).sub(safe).normalize(), safe.distanceTo(t))) { p.copy(t); return false; }
     if (B.hasSafe && W.clear(safe, walk)) { p.copy(safe); return false; } const s = W.stand(safe.x, safe.z, safe.y - EYE + .3); if (s) p.copy(s); else W.onLost?.(p); return false;
@@ -117,7 +120,7 @@ export function makeWorld({ groundZ, inFoot, indoors, bounds }) { // ground func
   // ---------- nearest clear place to stand near a point (feet somewhere below y); ok(x, z, feet) can restrict it
   W.stand = (x, z, y, { reach = 4, near = 0, drop = 60, ok = () => true } = {}) => {
     for (let r = near; r <= reach; r += .25) for (let k = 0, m = r ? Math.max(8, Math.ceil(r * 12)) : 1; k < m; k++) {
-      const a = k / m * 6.2832, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, h = W.cast(from.set(px, y, pz), DOWN, drop), e = ground(px, pz), g = Math.max(h ? h.point.y : -1e3, e <= y + 1.2 ? e : -1e3); if (g < -900 || !ok(px, pz, g)) continue;
+      const a = k / m * 6.2832, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, h = W.cast(from.set(px, y, pz), DOWN, drop), e = ground(px, pz, y), g = Math.max(h ? h.point.y : -1e3, e <= y + 1.2 ? e : -1e3); if (g < -900 || !ok(px, pz, g)) continue;
       const f = W.floor(px, pz, g), q = V(px, f + EYE, pz); if (Math.abs(f - g) < STEP && W.clear(q, true)) return q;
     }
     return null;
