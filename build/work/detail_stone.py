@@ -125,8 +125,20 @@ def sweep(b,path,prof,m,closed=False,base=0):
             for a,c in zip(r,r[1:]):
                 o=(*path[i],a[2]);e=(*path[i],c[2]);q=[o,a,c,e];q=[p for k,p in enumerate(q) if k==0 or math.dist(p,q[k-1])>1e-4]
                 if len(q)>2: b._f(q[::-1] if s>0 else q,m)
+CORE_=[]      # outlines (rings, holes included) of the ground that lies well inside the building on the principal floor
+def _in(x,y): return sum((a[1]>y)!=(b[1]>y) and x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0] for r in CORE_ for a,b in zip(r,r[1:]+r[:1]))%2==1
 def cutpath(path,ops,z0,z1,mg=.1):
-    """drop the stretches of a path that an opening interrupts between z0 and z1"""
+    """drop the stretches of a path that run inside the building (where another wing joins on), or that an opening interrupts between z0 and z1"""
+    runs=[[]]
+    for a,b in zip(path,path[1:]):
+        n=max(1,math.ceil(math.dist(a,b)/.05));P=[(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n) for k in range(n+1)]
+        for k in range(n):
+            if _in((P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2): runs+=[[]] if runs[-1] else []
+            elif not runs[-1]: runs[-1]=[P[k],P[k+1]]
+            elif k: runs[-1][-1]=P[k+1]
+            else: runs[-1].append(P[1])
+    return [q for l in runs if l for q in _cutpath(l,ops,z0,z1,mg)]
+def _cutpath(path,ops,z0,z1,mg):
     out=[];cur=[path[0]]
     for a,b in zip(path,path[1:]):
         l=math.dist(a,b);u=((b[0]-a[0])/l,(b[1]-a[1])/l);iv=[]
@@ -204,7 +216,7 @@ def build(g):
 SMOOTH=[0]
 def _build(g):
     global V
-    V=g['Vector'];M,bld=g['M'],g['bld'];OP=[dict(a=k['a'],b=k['b'],z0=k['z0'],z1=k['z1'],wing=k['wing'],floor=k['floor']) for k in M['windows']+M['doors'] if k['ext']]
+    V=g['Vector'];M,bld=g['M'],g['bld'];CORE_[:]=M['core'];OP=[dict(a=k['a'],b=k['b'],z0=k['z0'],z1=k['z1'],wing=k['wing'],floor=k['floor']) for k in M['windows']+M['doors'] if k['ext']]
     def arc(side):       # best circle through the plan's bow points
         R=[p for f in M['foot']['MainHouse3'] for p in f['ext'] if (p[0]>24.1 if side>0 else p[0]<-.3) and p[1]<17];A=np.array([[2*x,2*y,1] for x,y in R]);c=np.linalg.lstsq(A,np.array([x*x+y*y for x,y in R]),rcond=None)[0];r=math.sqrt(c[2]+c[0]**2+c[1]**2);X=MHX if side>0 else 0;dy=math.sqrt(r*r-(X-c[0])**2);a=math.atan2(dy,(X-c[0]))
         k=18;return [(c[0]+r*math.cos(t),c[1]+r*math.sin(t)) for t in ([-a+2*a*i/k for i in range(k+1)] if side>0 else [a+(2*math.pi-2*a)*i/k for i in range(k+1)])]
@@ -514,9 +526,10 @@ def yard(g):
         for f,c,w_,a,e in YB:
             if f==name: H.append((c-w_/2,c+w_/2,a,e,pl-s*.09,1,None))
         for lo,hi,b in ((-1.75,3.30,wl),(3.30,YL['bed']+.02,wu)):
-            U=sorted({u0,u1,*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
+            U=sorted({u0,u1,*([-12.62] if name=='SgE' else []),*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*([1.85] if name=='SgE' and lo<1.85 else []),*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
             for a,c in zip(U,U[1:]):
                 for e,f in zip(Z,Z[1:]):
+                    if name=='SgE' and b is wl and a>-12.7 and f<1.9: continue      # the yard corridor runs on through here to the kitchen passage, up to its low roof
                     if not any(h[0]<(a+c)/2<h[1] and h[2]<(e+f)/2<h[3] for h in H): F(b,[pt(a,pl,e),pt(c,pl,e),pt(c,pl,f),pt(a,pl,f)],out,m)
         for a,c,e,f,d,bl,o in H:
             b=wu if e>3.2 else wl;e=max(e,-1.75)
@@ -592,5 +605,5 @@ def smooth(b,name,par):
     import bmesh
     SMOOTH[0]+=sum(len(f)-2 for f in b.f);o=b.obj(name,par);bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-4);bm.to_mesh(o.data);bm.free();o.data.shade_smooth();o.data.set_sharp_from_angle(angle=math.radians(38));return o
 if __name__=='__main__':      # self-check without Blender
-    p=[(0,0),(10,0),(10,5)];assert [len(s) for s in cutpath(p,[dict(a=(4,0),b=(5,0),z0=0,z1=2)],1,1.1)]==[2,3]
+    p=[(0,0),(10,0),(10,5)];assert [len(s) for s in cutpath(p,[dict(a=(4,0),b=(5,0),z0=0,z1=2)],1,1.1)]==[2,3];CORE_[:]=[[(3,-1),(7,-1),(7,2),(3,2)]];q=cutpath(p,[],1,1.1);CORE_[:]=[];assert [round(l[0][0],2) for l in q]==[0,7] and [len(l) for l in q]==[2,3],q
     assert offs([(0,0),(1,0),(1,1),(0,1)],1,True)[0]==(-1,-1);assert len(clip([(0,0,0),(2,0,0),(2,2,0),(0,2,0)],0,1,1))==4;print('ok')

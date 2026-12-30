@@ -12,12 +12,14 @@ def P(i,x,y): o=ORG[i];q=warp(i,o[0]+(x+off[i])/26,o[1]-y/26);return float(q[0])
 def PB(i,x0,y0,x1,y1): a=P(i,x0,y0);b=P(i,x1,y1);return box(min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0]),max(a[1],b[1]))
 def F1(px,py): return (275.5-px*72/110)/8.965,(py*72/110-106.9)/8.965      # from the 110-dpi sheet-1 raster
 G_S=2.75                       # south forecourt level
-LV={'MainHouse':{1:(0,3.5),2:(3.5,8.5),3:(8.5,12.6)},'EastWing':{1:(-.7,3.5),2:(3.5,8.5)},'WestWing':{1:(0,3.5),2:(3.5,7.3),3:(7.3,10.7)},
+LG=-.95                       # East Wing halls, kitchens, yard corridor and tunnel: one level in the scan, 4.45 below the principal floor; the north door threshold is -.93 in the photographs
+LM=1.2                        # half landing of the link stair and the passage from it over the kitchen passage
+LV={'MainHouse':{1:(0,3.5),2:(3.5,8.5),3:(8.5,12.6)},'EastWing':{1:(LG,3.5),2:(3.5,8.5)},'WestWing':{1:(LG,3.5),2:(3.5,7.3),3:(7.3,10.7)},
     'MiddleYard':{1:(0,3.3),2:(3.3,6.1)},'OuterYard':{1:(0,3.0),2:(3.0,5.3)}}
 SL=.3
 sl=lambda w,i: .5 if (w,i)==('MainHouse',2) else SL      # ceiling-to-floor depth; scan: principal rooms 4.48-4.52 clear in 5.00
-WIN={('MainHouse',1):(.85,2.48),('MainHouse',2):(.67,3.50),('MainHouse',3):(.75,3.00),('EastWing',1):(.57,3.35),('EastWing',2):(.78,3.54),
- ('WestWing',1):(1.0,2.7),('WestWing',2):(.65,3.03),('WestWing',3):(.67,2.60),('MiddleYard',1):(.25,2.30),('MiddleYard',2):(.6,2.0),('OuterYard',1):(.95,2.2),('OuterYard',2):(.6,1.8)}
+WIN={('MainHouse',1):(.85,2.48),('MainHouse',2):(.67,3.50),('MainHouse',3):(.75,3.00),('EastWing',1):(-.13-LG,2.65-LG),('EastWing',2):(.78,3.54),
+ ('WestWing',1):(1.0-LG,2.7-LG),('WestWing',2):(.65,3.03),('WestWing',3):(.67,2.60),('MiddleYard',1):(.25,2.30),('MiddleYard',2):(.6,2.0),('OuterYard',1):(.95,2.2),('OuterYard',2):(.6,1.8)}
 NEWOPS=[dict(kind='window',quad=[[a,39.78],[b,39.78],[b,38.66],[a,38.66]],w=b-a,u=[1.,0.],out=[0.,1.],c=[(a+b)/2,39.5],arc=0,z=(-.59,.88)) for a,b in ((12.64,13.58),(15.16,16.06))]   # East Wing stair hall, North Entrance photo
 WWOPS=[dict(kind='window',quad=[[a,41.49],[b,41.49],[b,40.34],[a,40.34]],w=b-a,u=[1.,0.],out=[0.,1.],c=[(a+b)/2,41.0],arc=0,z=(.05,1.92)) for a,b in ((-3.50,-2.47),(-7.2,-5.95))]      # West Wing barred windows to the north court
 def _sh(i,x,y,dx,dy):      # copies of drawn openings, moved to where the photographs show one that the plan leaves out
@@ -51,8 +53,9 @@ REG['MainHouse']=box(-4,-.05,28,23.64).difference(box(-10,22.9,-.02,24))
 def reg(i):
     r={'MainHouse':REG['MainHouse'].difference(box(-9.62,22.7,-.02,23.64))}      # West Wing garden front: this strip and its top corner window are the wing's, not the house's (4K 001, SW View)
     r['WestWing']=unary_union([box(-9.62,22.7,0,48),box(0,23.64,4.12,48)]).difference(r['MainHouse'])
+    if i==1 and LOWON: r['WestWing']=r['WestWing'].union(LOW)
     r['EastWing']=unary_union([box(4.12,23.64,28,28),box(11.2,23.64,28,50)])
-    r['MiddleYard']=box(-46.45,31.0 if i==1 else 30.4,-9.62,65).difference(box(xgW,62.6,xgE,65))
+    r['MiddleYard']=box(-46.45,31.0 if i==1 else 30.4,-9.62,65).difference(box(xgW,62.6,xgE,65)).difference(LOW if i==1 and LOWON else Polygon())
     r['OuterYard']=unary_union([box(-98.5,36.9,-46.45,58),box(-98.5,58,-64,65)])
     return r
 xgW,xgE=-38.9,-17.0
@@ -82,7 +85,25 @@ _at=lambda i,x,y:[o for o in PL[i]['ops'] if abs(o['c'][0]-x)<.3 and abs(o['c'][
 for x_,y_ in ((13.0,35.9),(13.0,32.8),(13.0,29.4),(14.3,37.6)):        # step lines across EW-ST001 read as cased openings: the stair runs straight through, no lintels
     assert _at(2,x_,y_),(x_,y_);PL[2]['ops']=[o for o in PL[2]['ops'] if o not in _at(2,x_,y_)]
 WALL[1]=WALL[1].difference(box(14.6,17.45,17.62,20.3))                 # block under the back stair's upper flight, drawn as solid
-_o=_at(1,7.7,16.4);assert len(_o)==1;_q=box(7.09,15.97,8.42,17.03);WALL[1]=WALL[1].difference(_q.buffer(.01));_o[0].update(quad=[list(c) for c in list(_q.exterior.coords)[:-1]])
+_o=_at(1,7.7,16.4);assert len(_o)==1;_q=box(6.90,15.97,8.42,17.03);WALL[1]=WALL[1].difference(_q.buffer(.01));_o[0].update(quad=[list(c) for c in list(_q.exterior.coords)[:-1]])
+# the way through the house: what the scan shows and the plan reading missed
+_drop=lambda i,x,y:PL[i].update(ops=[o for o in PL[i]['ops'] if o not in _at(i,x,y)])
+def _op(i,kind,x0,y0,x1,y1,out,**k): PL[i]['ops'].append(dict(kind=kind,quad=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],w=(y1-y0 if out[0] else x1-x0),dep=x1-x0 if out[0] else y1-y0,u=[abs(out[1]),abs(out[0])],out=list(out),span=[],arc=k.pop('arc',0),c=[(x0+x1)/2,(y0+y1)/2],**k))
+_f=_at(2,-11.49,41.44);assert len(_f)==1;_f[0].update(quad=[[-11.25,40.94],[-12.8,41.09],[-12.81,41.87],[-11.25,41.86]],w=1.55,c=[-12.03,41.44]);_op(2,'cased',-11.08,40.90,-10.27,41.90,(0,1.))      # corridor end beside the chimney, read as one wide fireplace
+_op(2,'door',-21.52,36.72,-21.10,37.62,(1.,0),arc=1)                                    # INFERRED: the plan draws a blank wall between two halves of one corridor; the owner says every room is reached indoors
+_o=_at(1,4.05,24.33);assert len(_o)==1;_o[0].update(kind='cased',head=LM-.18-LG,top=LM)          # two openings one above the other: kitchen passage below, half landing above
+_at(1,1.91,25.18)[0]['head']=1.95
+_drop(1,-9.59,25.21);_at(1,-12.05,24.41)[0]['kind']='blind'                             # ponytail: the tunnel starts at this door; opened when the tunnel is built
+for x_,y_ in ((-10.02,29.62),(-10.02,25.80),(-9.13,29.73),(-9.13,25.90),(-12.41,27.02),(-12.41,29.75)):
+    for o_ in _at(1,x_,y_): o_.update(z=(LG+.9,LG+2.5),kind='window' if x_<-12 else 'intwindow')     # shuttered windows, not doors: they have sills in the scan
+_yc=next(r for r in PL[1]['rooms'] if not r['code'] and abs(Polygon(r['poly']).bounds[3]-36.72)<.1 and Polygon(r['poly']).bounds[0]>-12.4);_yc['code']='MY-L1-u10'      # yard corridor: its south end is a low lean-to, hidden behind the hedge in SW View
+YC=box(-12.7,22.7,-9.62,30.4);YT=1.6;_n=Polygon(_yc['poly']).difference(YC);_yg=Polygon(_yc['poly'])
+_kp=next(r for r in PL[1]['rooms'] if not r['code'] and abs(Polygon(r['poly']).bounds[0]+8.94)<.1);_kg=Polygon(_kp['poly']);PL[1]['rooms'].remove(_kp)
+PL[1]['rooms'].append(dict(_yc,code='MY-L1-u11',poly=[list(c) for c in _n.exterior.coords]));_yc.update(poly=[list(c) for c in _yg.intersection(YC).exterior.coords],ceil=YT)
+MZ=_kg.intersection(box(-3.65,23,4,25));_s=lambda g:[list(c) for c in g.exterior.coords]
+PL[1]['rooms']+=[dict(_kp,code='WW-L1-u01',poly=_s(MZ),ceil=LM-.18),dict(_kp,code='WW-L1-u02',poly=_s(_kg.difference(box(-3.65,23,4,25)))),dict(_kp,code='WW-L1-u03',poly=_s(_kg.intersection(box(-3.5,23,4,25))),z0=LM)]
+_low=box(-12.62,22.9,-8.9,31.05);FOOT[1]=FOOT[1].union(unary_union([WALL[1],_yg,_kg]+[Polygon(o['quad']).buffer(.01) for o in PL[1]['ops'] if _low.contains(Point(o['c']))]).intersection(_low).buffer(.05,join_style=2).buffer(-.05,join_style=2))
+LOW=unary_union([box(-12.62,22.9,-9.62,31),box(-12.28,30.9,-9.62,36.95)]+[Polygon(r['poly']).buffer(.15,join_style=2) for r in PL[1]['rooms'] if r['code'] in('MY-L1007','MY-L1008')]);LOWON=[]        # yard rooms that open only off this corridor: at its level, so they go with the West Wing
 _gate=box(P(2,582,0)[0],62.5,P(2,671,0)[0],66)
 # ---- stairs (plan-image px) ------------------------------------------------
 ST=[];HOLES={}
@@ -90,14 +111,14 @@ def flight(w,f,a,b,width,z0,z1,n,name,kind='stone'):   # a->b centreline of firs
     ST.append(dict(wing=w,floor=f,a=list(a),b=list(b),width=width,z0=z0,z1=z1,n=n,name=name,style=kind))
 def hole(w,f,g): HOLES[(w,f)]=unary_union([HOLES.get((w,f),Polygon()),g])
 def landing(w,f,g,z,name): add(w,f,'Stairs',g,z-.18,z,'stone',name)
-def ustair(w,fl,B,z0,z1,axis,n,name,up=1):
+def ustair(w,fl,B,z0,z1,axis,n,name,up=1,fw=.95):      # fw: clear width of a flight as drawn
     x0,y0,x1,y1=B.bounds;h=(z0+z1)/2
     if axis=='y':
-        wd=(x1-x0)/2-.06;L=wd if up>0 else -wd;ys,ye=(y0,y1-wd) if up>0 else (y1,y0+wd)
+        wd=min(fw,(x1-x0)/2-.06);L=wd if up>0 else -wd;ys,ye=(y0,y1-wd) if up>0 else (y1,y0+wd)
         flight(w,fl,(x1-wd/2,ys),(x1-wd/2,ye),wd,z0,h,n//2,name+' lower');flight(w,fl,(x0+wd/2,ye),(x0+wd/2,ys),wd,h,z1,n-n//2,name+' upper')
         landing(w,fl,box(x0,min(ye,ye+L),x1,max(ye,ye+L)),h,name+' landing')
     else:
-        wd=(y1-y0)/2-.06;L=wd if up>0 else -wd;xs,xe=(x0,x1-wd) if up>0 else (x1,x0+wd)
+        wd=min(fw,(y1-y0)/2-.06);L=wd if up>0 else -wd;xs,xe=(x0,x1-wd) if up>0 else (x1,x0+wd)
         flight(w,fl,(xs,y1-wd/2),(xe,y1-wd/2),wd,z0,h,n//2,name+' lower');flight(w,fl,(xe,y0+wd/2),(xs,y0+wd/2),wd,h,z1,n-n//2,name+' upper')
         landing(w,fl,box(min(xe,xe+L),y0,max(xe,xe+L),y1),h,name+' landing')
     hole(w,fl+1,B)
@@ -122,18 +143,19 @@ _z=run('MainHouse',1,'MH-ST03 L1-L2',0,3.5/19,[('f',(14.75,18.0),(16.3,18.0),1.0
 _z=run('MainHouse',2,'MH-ST03 L2-L3',3.5,5/28,[('f',(16.2,17.93),(16.5,17.93),.95,2),('l',16.5,17.45,17.46,18.45),('f',(16.98,18.45),(16.98,21.5),.95,11),('l',16.5,21.5,17.46,22.45),('f',(16.5,21.98),(15.5,21.98),.94,4),('l',14.6,21.5,15.5,22.45),('f',(15.05,21.5),(15.05,18.6),.9,11)]);assert abs(_z-8.5)<1e-6
 hole('MainHouse',2,unary_union([box(15.55,18.4,17.46,21.5),box(16.2,17.45,17.46,18.41),box(16.5,21.49,17.46,22.45)]));hole('MainHouse',3,box(14.6,18.6,17.46,22.45))
 # EW-ST001: 9 + 11 + 11, flights 2 and 3 in one straight line south
-_z=run('EastWing',1,'EW-ST001',-.7,4.2/31,[('f',(17.3,37.85),(14.15,37.85),2.65,9),('l',12.1,36.45,14.15,39.17),('f',(13.07,36.45),(13.07,32.65),1.94,11),('l',12.1,30.0,14.04,32.65),('f',(13.07,30.0),(13.07,26.15),1.94,11)]);assert abs(_z-3.5)<1e-6
+_z=run('EastWing',1,'EW-ST001',LG,(3.5-LG)/31,[('f',(17.3,37.85),(14.15,37.85),2.65,9),('l',12.1,36.45,14.15,39.17),('f',(13.07,36.45),(13.07,32.65),1.94,11),('l',12.1,30.0,14.04,32.65),('f',(13.07,30.0),(13.07,26.15),1.94,11)]);assert abs(_z-3.5)<1e-6
 hole('EastWing',2,unary_union([box(12.1,26.15,14.04,36.46),box(12.1,36.45,17.3,39.17)]))
 Y=lambda v:P(2,0,v)[1]
 # link well, one stack: East Wing L1 hall up to L2 (13 + 14), then MH-ST004 L2 up to West Wing L3
-_z=run('EastWing',1,'EW-L1003 hall stair',-.7,4.2/27,[('f',(9.95,25.3),(6.85,25.3),.8,13,.14),('l',4.3,23.95,6.85,25.75),('f',(4.95,24.4),(8.35,24.4),.82,14,(4.2-13*.14)/14)]);assert abs(_z-3.5)<1e-6
+_z=run('EastWing',1,'EW-L1003 hall stair',LG,.17,[('f',(9.95,25.3),(6.85,25.3),.8,13,(LM-LG)/13),('l',4.3,23.95,6.85,25.75),('f',(4.95,24.4),(8.35,24.4),.82,14,(3.5-LM)/14)]);assert abs(_z-3.5)<1e-6
 hole('EastWing',2,box(4.95,23.9,8.36,25.0))
 _z=run('EastWing',2,'MH-ST004',3.5,.175,[('f',(4.95,24.4),(8.4,24.4),.82,14),('l',8.4,23.95,11.15,25.95),('l',4.9,25.0,8.4,25.95),('l',3.75,23.95,4.9,25.95)])
 _z=run('WestWing',3,'MH-ST004 top flight',_z,(7.3-_z)/7,[('f',(3.75,24.52),(2.0,24.52),1.0,7)]);hole('WestWing',3,box(2.0,24.0,4.2,25.03))
 # MH/EW 0.7 m change of level at L1
 sB=PB(1,3275*.62+840,1093,3275*.62+890,1113) if False else None
 i1w=int(3275*.62)
-q0=P(1,i1w+865,1090);q1=P(1,i1w+865,1114);flight('EastWing',1,(q0[0],q0[1]+.55),(q0[0],q0[1]-.35),1.9,-.7,0,4,'EW-L1003 steps')
+q0=P(1,i1w+865,1090);q1=P(1,i1w+865,1114);flight('EastWing',1,(q0[0],q0[1]+.55),(q0[0],q0[1]-.35),1.9,LG,0,5,'EW-L1003 steps')
+flight('MiddleYard',1,(-11.02,36.97),(-11.02,38.37),1.56,LG,0,5,'MY-L1004 steps');hole('MiddleYard',1,box(-11.87,36.9,-10.18,38.37))      # INFERRED: beyond the boarded door at the end of the scan
 ustair('MiddleYard',1,PB(2,608,772,651,872),LV['MiddleYard'][1][0],3.3,'y',18,'MY-ST001');ustair('MiddleYard',1,PB(2,166,423,238,499),LV['MiddleYard'][1][0],3.3,'x',18,'MY-ST002',-1);ustair('MiddleYard',1,PB(2,1028,423,1089,499),LV['MiddleYard'][1][0],3.3,'x',18,'MY-ST01')
 # ---- walls, openings, slabs per wing/floor ----------------------------------
 WINS=[];DOORS=[];ROOMS=[]
@@ -154,6 +176,7 @@ def ends(o):
     A=f(A);B=f(B);return dict(A0=A[0],A1=A[1],B0=B[0],B1=B[1],outv=out)
 from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs, mark_splays, apply_stair_xforms, apply_similarity
 _XFORMS = align_wing_floors(FOOT, WALL, PL, reg, LV)
+LOWON.append(1)
 apply_stair_xforms(ST, HOLES, EL, _XFORMS, ring, hol)
 _REF_OPS = {}
 for w in LV:
@@ -171,7 +194,7 @@ for w in LV:
             if w=='WestWing' and i==3 and o['c'][1]<22.95: continue      # drawn projecting frame; the splay behind it is the opening
             if w=='EastWing' and i==1 and o['kind']=='door' and 40.0<o['c'][1]<42.0 and (abs(o['c'][0]-18.65)<.4 or abs(o['c'][0]-21.73)<.4): continue   # EW-3: drop blocked vestibule flank doors into solid portico wall
             if w=='WestWing' and i==3 and o['kind']=='intwindow' and abs(o['c'][0]-2.69)<.4 and abs(o['c'][1]-35.88)<.4: continue  # WW-2: drop intwindow-30 overlapping door-16 at (2.69, 35.88)
-            if w=='WestWing' and i==1 and o['kind']=='intwindow' and ((abs(o['c'][0]+2.08)<.4 and abs(o['c'][1]-43.90)<.4) or (abs(o['c'][0]+9.29)<.4 and abs(o['c'][1]-25.90)<.4)): continue  # WW-3: drop L1 intwindows blocked by solid walls
+            if w=='WestWing' and i==1 and o['kind']=='intwindow' and ((abs(o['c'][0]+2.08)<.4 and abs(o['c'][1]-43.90)<.4)): continue  # WW-3: drop L1 intwindows blocked by solid walls
             if w=='WestWing' and i==2 and o['kind'] in ('window','intwindow') and abs(o['c'][0]+9.53)<.4 and 43.0<o['c'][1]<48.0: continue  # WW-3: drop L2 windows blocked by Middle Yard east wall
             if w=='MiddleYard' and i==1 and o['kind']=='extdoor' and o['c'][1]<32: continue          # garden door stands at lawn level: detail_stone
             if w=='MiddleYard' and i==2 and o['kind']=='door' and abs(o['c'][0]+27.85)<.3 and o['c'][1]<32: continue      # a window, not a door (SW View)
@@ -240,7 +263,7 @@ for w in LV:
                 if w=='MainHouse' and i==1 and o['c'][1]<.8: add(w,i,'Walls',q,z0,zt);continue      # opening buried under the south steps
                 if k=='window' and i==1 and o['w']>2.0 and w in('OuterYard','MiddleYard'): add(w,i,'Walls',q,z0+2.7,zt);continue   # open cart bay
                 arch=w=='EastWing' and i==2 and ((o['c'][0]<13.2 and o['c'][1]>27) or (o['c'][1]>39 and o['c'][0]<16.6))
-                if w=='WestWing' and i==1 and o['c'][1]>41.5: s,h=.02,2.3
+                if w=='WestWing' and i==1 and o['c'][1]>41.5: s,h=.02-LG,2.3-LG
                 if arch: s,h=.33,3.09
                 if 'z' in o: s,h=o['z'][0]-z0,o['z'][1]-z0
                 add(w,i,'Walls',q if not(w=='MainHouse' and i>1 and k=='window') else q.intersection(fo.difference(fo.buffer(-.34,join_style=2))),z0,z0+s)   # joinery: window embrasures run down to the floor, only the outer .34 m stands below the sill
@@ -254,16 +277,19 @@ for w in LV:
                 if w=='MainHouse' and i==2 and np.hypot(o['c'][0]-15.53,o['c'][1]-7.9)<.4: k='door';h=2.25;o['arc']=1;e['outv']=np.array([0.,1.]);Q_=q.bounds;e.update(A0=np.array([Q_[0],Q_[3]]),B0=np.array([Q_[2],Q_[3]]),A1=np.array([Q_[0],Q_[1]]),B1=np.array([Q_[2],Q_[1]]))   # joinery: Library to Dining Room door under the bookcase, head scaled from Library_night.jpeg
                 if k=='extdoor': h={'MiddleYard':2.37,'MainHouse':3.27 if i==2 else 2.2,'EastWing':2.7}.get(w,2.3)
                 if k=='extdoor' and w=='EastWing' and i==1 and np.hypot((e['A0'][0]+e['B0'][0])/2-25.91,(e['A0'][1]+e['B0'][1])/2-28.591)<.3: h=WIN[('EastWing',1)][1]       # glazed bay door: head level with the heads of the adjacent sash windows
+                if w=='WestWing' and i==1 and k=='cased':      # splay of a window: its head goes with the window's
+                    h=next((o_['z'][1]-z0 if 'z' in o_ else WIN[(w,i)][1] if o_['c'][1]<41.5 else 2.3-LG for o_ in ops if o_['kind'] in('window','intwindow') and np.hypot(o_['c'][0]-o['c'][0],o_['c'][1]-o['c'][1])<.75),h)
+                h=o.get('head',h)
                 gal=w=='MainHouse' and i==3 and 5.6<o['c'][0]<14.6 and 7.6<o['c'][1]<16.2 and o['w']>.8
                 if gal:
                     hw=wdt/2
                     for qq,a,b in slices(e,z0,zt,z0+2.35,min(hw,.62)): add(w,i,'Walls',qq,a,b)
-                else: add(w,i,'Walls',q,z0+h,zt)
+                else: add(w,i,'Walls',q,z0+h,o.get('top',zt))
                 if k in('door','extdoor'): DOORS.append(dict(wing=w,floor=i,name=nm,a=e['A0'].tolist(),b=e['B0'].tolist(),ai=e['A1'].tolist(),bi=e['B1'].tolist(),out=e['outv'].tolist(),z0=z0,z1=z0+(2.35 if gal else h),ext=k=='extdoor',dbl=(o['arc']>=2 and wdt>1.0) or wdt>1.7,arcs=o['arc'],wide=wdt>2.0,fan=(w=='MainHouse' and i==2 and k=='extdoor')))
         hl=HOLES.get((w,i),Polygon())
         if i==1: fs_=fo.difference(EWR) if w=='MainHouse' else fo.union(EWR) if w=='EastWing' else fo
         else: fs_=fo
-        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl),z0-sl(w,i-1) if i>1 else z0-.25,z0)
+        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(box(4.25,23.55,12.1,24) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
         if i==1 and w=='MainHouse' : pass
         top=max(LV[w]);low_top=None
         if i==top: add(w,i,'CeilingSlab',fo.difference(Point(P(3,540,795)).buffer(2.35,32) if w=='MainHouse' else Polygon()),zt,z1)
@@ -271,12 +297,16 @@ for w in LV:
             up=unary_union([FOOT[j].intersection(reg(j)[w]) for j in (i+1,)])
             pr=fo.difference(up).buffer(-.25,join_style=2).buffer(.25,join_style=2)
             for p in polys(pr):
+                if w=='WestWing' and p.intersection(YC).area>6: p=p.intersection(YC);add(w,i,'CeilingSlab',p,YT-.02,YT);add(w,'Roof','FlatRoof',p,YT,YT+.25,'lead','Flat roof');continue      # north of it the yard's upper floor is the roof
                 if p.area>6 and w in('WestWing','EastWing'): add(w,i,'CeilingSlab',p,zt-.02,zt);_zr=3.28 if w=='WestWing' else z1;add(w,'Roof','FlatRoof',p,_zr-.08,_zr,'lead','Flat roof');add(w,'Roof','Parapet',p.difference(p.buffer(-.35,join_style=2)).difference(up.buffer(.5)),_zr,_zr+(.17 if w=='WestWing' else .45),'ashlar')
         for rm in _raw_rooms:
             p=Polygon(rm['poly'],rm['holes']).buffer(0)
             if p.area<1.2 or not rg.contains(p.representative_point()): continue
             if not fo.contains(p.representative_point()): continue
-            ROOMS.append(dict(wing=w,floor=i,code=rm['code'],printed=rm['printed'],poly=rm['poly'],holes=rm['holes'],area=round(p.area,2),z0=z0,z1=zt,c=list(p.representative_point().coords[0])))
+            ROOMS.append(dict(wing=w,floor=i,code=rm['code'],printed=rm['printed'],poly=rm['poly'],holes=rm['holes'],area=round(p.area,2),z0=rm.get('z0',z0),z1=rm.get('ceil',zt),void=p.intersection(hl).area>.9*p.area,c=list(p.representative_point().coords[0])))
+add('EastWing',1,'Walls',box(4.25,23.45,11.9,23.59),LG,0)                       # Main House wall below its own floor, seen from the lower link passage
+# passage from the half landing to the garden door, over the kitchen passage
+add('WestWing',1,'FloorSlab',MZ.buffer(.02,join_style=2),LM-.18,LM);add('WestWing',1,'Walls',MZ.intersection(box(-3.66,23,-3.5,25)),LM,3.2)
 WINS.append(dict(wing='MainHouse',floor=3,name='MainHouse-L3-dummy',a=[2.35,0],b=[3.75,0],out=[0,-1],z0=8.5+.75,z1=8.5+3.0,arch=False,ext=True,dummy=True,ai=[2.35,.3],bi=[3.75,.3]))
 # plans draw each opening as nested outlines (frame zone + splay): keep the outermost
 def dedupe(L):
@@ -311,15 +341,34 @@ def under(EL):
 _w=apply_similarity(box(8.3,23.95,11.12,25.74).union(box(4.2,24.6,8.4,25.2)), _XFORMS[('EastWing', 2)])                       # link stair's upper landing: nothing stands on it, the door heads below stop at its slab
 EL[:]=[dict(e,ext=ring(p),holes=hol(p),**k_) for e in EL for p,k_ in ([(None,{})] if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z1']>5.78 and Polygon(e['ext'],e['holes']).buffer(0).intersection(_w).area>1e-3) else
     [(p,{}) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).difference(_w))]+([(p,dict(z1=5.77)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).intersection(_w))] if e['z0']<5.7 else [])) if p is not None] + [e for e in EL if not(e['kind']=='Walls' and e['wing']=='EastWing' and e['floor']==2 and e['z1']>5.78 and Polygon(e['ext'],e['holes']).buffer(0).intersection(_w).area>1e-3)]
+# and no wall of the floor above stands on a flight or hangs lower than 2 m over it
+def over(EL):
+    out=[]
+    for e in EL:
+        cut=[]
+        if e['kind']=='Walls':
+            g=Polygon(e['ext'],e['holes']).buffer(0)
+            for s_ in ST:
+                if s_['wing']!=e['wing'] or s_['floor']+1!=e['floor']: continue
+                a,b=np.array(s_['a']),np.array(s_['b']);u=(b-a)/np.hypot(*(b-a));v=np.array([-u[1],u[0]])*(s_['width']/2-.02)
+                for k in range(s_['n']):
+                    if e['z0']<s_['z0']+(s_['z1']-s_['z0'])*(k+1)/s_['n']+2.0<e['z1']+2.0: p=a+(b-a)*k/s_['n'];q=a+(b-a)*(k+1)/s_['n'];cut.append(Polygon([p-v,q-v,q+v,p+v]).buffer(.005,join_style=2))
+        c=unary_union(cut) if cut else None
+        if c is None or g.intersection(c).area<1e-3: out.append(e)
+        else: out+=[dict(e,ext=ring(p),holes=hol(p)) for p in polys(g.difference(c))]
+    return out
+EL[:]=over(EL)
+EL[:]=[x for e in EL for x in ([e] if not(e['wing']=='WestWing' and e['floor']==1 and e['kind']=='Walls' and e['z1']>YT and Polygon(e['ext'],e['holes']).buffer(0).intersection(YC).area>1e-3) else [dict(e,ext=ring(p),holes=hol(p)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).difference(YC))]+[dict(e,ext=ring(p),holes=hol(p),z1=YT) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).intersection(YC)) if e['z0']<YT-.02])]
 _b=len(EL);EL[:]=under(EL);print('walls trimmed under stairs',len(EL)-_b)
 # merge duplicate / missing codes
-cnt={}
+cnt={'WestWing1':3}
 for r in ROOMS:
     if not r['code'] and r['floor']==2 and r['wing']=='WestWing' and max(p[0] for p in r['poly'])<-8.7: r['code']='WW-L2-u02'     # keeps its number: u01 was taken out by the owner
     if not r['code']: k=f"{r['wing']}{r['floor']}";cnt[k]=cnt.get(k,0)+1;r['code']={'MainHouse':'MH','EastWing':'EW','WestWing':'WW','MiddleYard':'MY','OuterYard':'OY'}[r['wing']]+f"-L{r['floor']}-u{cnt[k]:02d}";r['uncoded']=True
+for r in ROOMS: r['void']=r['void'] or r['code']=='WW-L2-u01'      # not rooms: stairwells seen through the floor above, and a shaft the plan draws with no door
 # ---- foundations down to the graded ground, SE retaining wall
 for w_ in LV:
-    f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
+    f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon())).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
 add('SiteWalls',1,'Walls',box(23.95,.0,31.5,.45),-.8,4.0,'rubble');add('SiteWalls',1,'Coping',box(23.95,-.06,31.6,.51),4.0,4.12,'limestone')
 # ---- mouldings ---------------------------------------------------------------
 fo=lambda w,i:FOOT[i].intersection(reg(i)[w]).buffer(.05,join_style=2).buffer(-.05,join_style=2)
@@ -493,13 +542,14 @@ for e in EL:
 for d in DOORS:
     if d['wing']=='EastWing' and d['floor']==1 and d['ext'] and abs((d['a'][0]+d['b'][0])/2-11.25)<.1 and abs((d['a'][1]+d['b'][1])/2-27.73)<.1:
         old=d['z0'];d['z0']=0.0
-        ya,yb=sorted((d['a'][1],d['b'][1]))
+        ya,yb=sorted((d['a'][1],d['b'][1]));nr=5
         add('EastWing',1,'Stairs',box(11.20,ya,12.25,yb),old-.10,-.005,'stone','Inner courtyard threshold')
-        for j in range(1,4):
+        for j in range(1,nr):
             x=12.25+(j-1)*.28
-            add('EastWing',1,'Stairs',box(x,ya,x+.28,yb),old-.10,-.005+j*(old+.005)/4,'stone','Inner courtyard internal step')
+            add('EastWing',1,'Stairs',box(x,ya,x+.28,yb),old-.10,-.005+j*(old+.005)/nr,'stone','Inner courtyard internal step')
 DOORS.append(dict(wing='EastWing',floor=1,name='EastWing-L1-north-door',a=[20.86,42.65],b=[19.24,42.65],ai=[20.86,42.25],bi=[19.24,42.25],out=[0.,1.],z0=-.93,z1=1.70,ext=True,dbl=True,arcs=2,wide=False,fan=False))      # north doorway: leaves and frame by joinery, doorcase and overlight by detail_stone
-json.dump(dict(elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
+_core=unary_union([Polygon(e['ext'],e['holes']).buffer(.02) for e in [dict(ext=ring(p),holes=hol(p)) for w in LV for p in polys(FOOT[2].intersection(reg(2)[w]))]]).buffer(-.25)
+json.dump(dict(core=[q for p in polys(_core) for q in [ring(p)]+hol(p)],elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
 import collections;print(len(EL),'solids',len(WINS),'windows',len(DOORS),'doors',len(ROOMS),'rooms');print({k:round(sum(r['area'] for r in ROOMS if r['wing']==k)) for k in LV});print('EW x',ex0,exm,ex1,'N',eyn,eyN,'MY',yb,xW1,xE0,yr,'OY',s,w_,n1,n2)
 
 #STONE
