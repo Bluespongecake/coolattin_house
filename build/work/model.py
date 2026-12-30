@@ -360,7 +360,15 @@ def over(EL):
 EL[:]=over(EL)
 EL[:]=[x for e in EL for x in ([e] if not(e['wing']=='WestWing' and e['floor']==1 and e['kind']=='Walls' and e['z1']>YT and Polygon(e['ext'],e['holes']).buffer(0).intersection(YC).area>1e-3) else [dict(e,ext=ring(p),holes=hol(p)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).difference(YC))]+[dict(e,ext=ring(p),holes=hol(p),z1=YT) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).intersection(YC)) if e['z0']<YT-.02])]
 # East Wing hall stair, top flight: the wall drawn above it on the principal floor overhangs its north edge
-def cutw(q,ok): EL[:]=[x for e in EL for x in ([e] if not(e['kind']=='Walls' and ok(e) and Polygon(e['ext'],e['holes']).buffer(0).intersects(q)) else [dict(e,ext=ring(p),holes=hol(p)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0).difference(q))])]
+def cutw(q,ok,lo=-99,hi=99):            # cut q out of the walls, between the heights lo and hi only
+    out=[]
+    for e in EL:
+        g=Polygon(e['ext'],e['holes']).buffer(0)
+        if not(e['kind']=='Walls' and ok(e) and g.intersects(q)): out.append(e);continue
+        out+=[dict(e,ext=ring(p),holes=hol(p)) for p in polys(g.difference(q))]
+        for z0_,z1_ in((e['z0'],min(lo,e['z1'])),(max(hi,e['z0']),e['z1'])):
+            if z1_-z0_>.01: out+=[dict(e,ext=ring(p),holes=hol(p),z0=z0_,z1=z1_) for p in polys(g.intersection(q))]
+    EL[:]=out
 cutw(box(4.95,23.94,8.57,24.85),lambda e:e['wing']=='EastWing' and e['floor']==2 and e['z0']<5.55)
 _b=len(EL);EL[:]=under(EL);print('walls trimmed under stairs',len(EL)-_b)
 # merge duplicate / missing codes
@@ -559,7 +567,7 @@ for v in WINS:
     r_=[LineString([c_-o_*.02,c_-o_*1.3]).intersection(Polygon(r['poly'],r['holes']).buffer(0)) for r in ROOMS if r['floor']==v['floor']];t=[Point(c_).distance(g) for g in r_ if not g.is_empty]
     if not t or not .05<min(t)<1.2: continue
     k_=min(t)+.01;L_=LineString([c_-o_*.02,c_-o_*(k_-.02)])
-    if any(e['kind']=='Walls' and e['z0']<zm<e['z1'] and L_.intersection(Polygon(e['ext'],e['holes']).buffer(0)).length>1e-3 for e in EL): cutw(Polygon([A_+(I_-A_)*.05,B_+(J_-B_)*.05,J_-o_*max(0,k_-(c_-(I_+J_)/2)@o_),I_-o_*max(0,k_-(c_-(I_+J_)/2)@o_)]).buffer(0),lambda e:e['z0']<zm<e['z1']);print('cleared behind',v['name'],round(min(t),2))
+    if any(e['kind']=='Walls' and e['z0']<zm<e['z1'] and L_.intersection(Polygon(e['ext'],e['holes']).buffer(0)).length>1e-3 for e in EL): cutw(Polygon([A_+(I_-A_)*.05,B_+(J_-B_)*.05,J_-o_*max(0,k_-(c_-(I_+J_)/2)@o_),I_-o_*max(0,k_-(c_-(I_+J_)/2)@o_)]).buffer(0),lambda e:e['z0']<zm<e['z1'],v['z0'],v['z1']);print('cleared behind',v['name'],round(min(t),2))
 # the walls beside the yard steps go down to the corridor's floor, not only to the yard's
 _h=HOLES[('MiddleYard',1)].intersection(box(-12.7,36.5,-9.4,38.7));_low=unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['z0']<-.5])
 for p in polys(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['wing']=='MiddleYard' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]).intersection(_h.buffer(.4,join_style=2)).difference(_low.buffer(.001))): add('MiddleYard',1,'Walls',p,LG,0)
