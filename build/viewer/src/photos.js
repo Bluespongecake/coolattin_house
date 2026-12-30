@@ -25,7 +25,7 @@ export async function photos({ $, cam, begin, end, resize }) {
   $('cmps').append(...list.map((p, i) => B(p.title, () => open(i))));
   return {
     open, close, set, list, all, get cur() { return c; },
-    size(w, h) { const k = Math.min(w, (h - bar.offsetHeight) / c.aspect); return [Math.round(k), Math.round(k * c.aspect)]; },
-    lens(cv) { cam.fov = Math.atan(c.aspect / 2 / c.f) * 360 / Math.PI; cam.near = c.near || .06; const r = { left: cv.offsetLeft + 'px', top: cv.offsetTop + 'px', width: cv.offsetWidth + 'px', height: cv.offsetHeight + 'px' }; Object.assign(img.style, r); Object.assign(stage.style, r); }
+    size(c, w, h) { const k = Math.min(w, (h - bar.offsetHeight) / c.aspect); return [Math.round(k), Math.round(k * c.aspect)]; },
+    lens(c, cv) { cam.fov = Math.atan(c.aspect / 2 / c.f) * 360 / Math.PI; cam.near = c.near || .06; const r = { left: cv.offsetLeft + 'px', top: cv.offsetTop + 'px', width: cv.offsetWidth + 'px', height: cv.offsetHeight + 'px' }; Object.assign(img.style, r); Object.assign(stage.style, r); }
   };
 }
