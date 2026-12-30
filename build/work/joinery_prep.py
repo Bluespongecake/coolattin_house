@@ -223,7 +223,7 @@ def openside(a,b,S):                                                 # is there 
 assert openside((0,0),(1,0),box(0,0,1,1)) and not openside((0,0),(1,0),box(0,-1,1,0))
 for z in ZN:
     z['ring']=rnd(z['P'].exterior.coords[:-1] if z['P'].exterior.is_ccw else z['P'].exterior.coords[:-1][::-1]);S=solid(z.pop('zm'));del z['P']
-    if z['kind']!='window': z['open']=[openside(a,b,S) for a,b in zip(z['ring'],z['ring'][1:]+z['ring'][:1])]      # a lining here would stand across the way through
+    z['open']=[openside(a,b,S) for a,b in zip(z['ring'],z['ring'][1:]+z['ring'][:1])]      # a lining here would stand across the way through
 json.dump(dict(rooms=out,zones=ZN,fires=FP,lib=LIB),open(H+'/joinery.json','w'));json.dump(fin,open(H+'/finishes.json','w'),indent=1)
 if os.path.isdir(SURVEY):
     json.dump(fin,open(SURVEY+'/finishes.json','w'),indent=1)
