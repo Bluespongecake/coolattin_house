@@ -98,7 +98,7 @@ _op(1,'window',.17,20.0,.57,21.8,(-1.,0))                                       
 _op(2,'fire',19.20,33.87,20.74,34.47,(0,-1.));_op(1,'fire',19.19,31.88,21.11,32.18,(0,-1.))      # East Wing hearths the plan reading took for part of the room: Lady Fitzwilliam's Room, Main Hall
 for q_ in ([[18.40,40.77],[19.08,41.47],[18.64,42.09],[18.03,41.49]],[[21.20,41.47],[21.83,40.70],[22.19,41.48],[21.55,42.08]]):      # splays of the bay's side windows: they stood open from floor to ceiling
     n_=np.array(q_[2])+q_[3]-q_[0]-q_[1];n_/=np.hypot(*n_);t_=np.array([-n_[1],n_[0]])*.03;t_=t_ if t_@(np.array(q_[1])-q_[0])>0 else -t_;q_=[(np.array(p)+s*t_).tolist() for p,s in zip(q_,(-1,1,1,-1))];PL[2]['ops'].append(dict(kind='window',quad=q_,w=.95,dep=.8,u=[float(-n_[1]),float(n_[0])],out=n_.tolist(),span=[],arc=0,c=np.mean(q_,0).tolist()))
-_at(1,20.19,40.23)[0]['head']=3.30;_at(1,17.05,37.36)[0]['seg']=(3.15,.40)                # EWL1001_E.jpg, web_int_eastwing_vaulted_hall_steps.jpg: glazed doors under an overlight; segmental arch to the stair
+_at(1,20.19,40.23)[0]['head']=3.42;_at(1,17.05,37.36)[0]['seg']=(3.15,.40)                # EWL1001_E.jpg, web_int_eastwing_vaulted_hall_steps.jpg: glazed doors under an overlight; segmental arch to the stair
 for x_ in(19.0,21.34): _at(1,x_,41.08)[0]['kind']='cased'                                  # East Wing porch: open recesses on the scan (plan2_EWL1.png), not doors on to a blank wall
 _drop(1,-9.59,25.21);_at(1,-12.05,24.41)[0]['kind']='blind'                             # ponytail: the tunnel starts at this door; opened when the tunnel is built
 for x_,y_ in ((-10.02,29.62),(-10.02,25.80),(-9.13,29.73),(-9.13,25.90),(-12.41,27.02),(-12.41,29.75)):
