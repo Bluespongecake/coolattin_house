@@ -338,5 +338,39 @@
    "floor plans",
    "P SW View"
   ]
+ },
+ {
+  "code": "MY-L1-south-openings",
+  "floor": 1,
+  "what": "three unglazed openings in the Middle Yard's south wall (OUT-033 to 035)",
+  "where": [
+   -44.15,
+   31.3,
+   0.55
+  ],
+  "status": "open",
+  "why": "no picture shows what fills them",
+  "sources_checked": [
+   "SW View",
+   "fly1_001",
+   "tour"
+  ]
+ },
+ {
+  "code": "OY-laundry-tall-south",
+  "floor": 1,
+  "what": "eaves and window heights on the garden side of the tallest laundry part, x -73.7 to -56.2",
+  "where": [
+   -65,
+   37.2,
+   3.4
+  ],
+  "status": "open",
+  "why": "outside SW View's frame and hidden by trees from the air; it keeps the yard side's heights",
+  "sources_checked": [
+   "SW View",
+   "fly2_047",
+   "fly2_067"
+  ]
  }
 ]
