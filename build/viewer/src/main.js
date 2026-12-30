@@ -10,6 +10,7 @@ import { buildPlants } from './plants.js';
 import { makeWorld, BODY, DIRS } from './physics.js';
 import { merge, moveLeaf } from './merge.js';
 import { redMarks } from './unsure.js';
+import { estate } from './estate.js';
 const $ = id => document.getElementById(id), V = (x, y, z) => new THREE.Vector3(x, y, z), P = (x, y, z) => V(x, z, -y), clamp = THREE.MathUtils.clamp;
 const Q = new URLSearchParams(location.search), A = 'assets/';
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('clt.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('clt.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
@@ -32,7 +33,7 @@ const keys = {}, groups = {}, bounds = [-6000, -6000, 6000, 6000], EYE = BODY.ey
 const grid = (g, x, y) => { const u = clamp((x - g.x0) / g.step, 0, g.n[0] - 1.001), v = clamp((y - g.y0) / g.step, 0, g.n[1] - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j, z = g.z, n = g.n[0]; return (z[j * n + i] * (1 - a) + z[j * n + i + 1] * a) * (1 - b) + (z[(j + 1) * n + i] * (1 - a) + z[(j + 1) * n + i + 1] * a) * b; };
 const inInner = (x, y) => { const g = L.inner; return x > g.x0 && y > g.y0 && x < g.x0 + g.n[0] - 1 && y < g.y0 + g.n[1] - 1; };
 const inDetail = (x, y) => { const g=L.detail; return !!g && x>=g.x0 && y>=g.y0 && x<=g.x0+(g.n[0]-1)*g.step && y<=g.y0+(g.n[1]-1)*g.step; };
-const groundZ = (x, y) => inDetail(x, y) ? grid(L.detail, x, y) : inInner(x, y) ? grid(L.inner, x, y) : x > L.cover[0] && x < L.cover[2] && y > L.cover[1] && y < L.cover[3] ? grid(L.outer, x, y) : grid(L.far, x, y);
+const groundZ = (x, y) => inDetail(x, y) ? grid(L.detail, x, y) : inInner(x, y) ? grid(L.inner, x, y) : x > L.cover[0] && x < L.cover[2] && y > L.cover[1] && y < L.cover[3] ? estate.bed(x, y, grid(L.outer, x, y)) : grid(L.far, x, y);
 const inFoot = (x, y) => { const g = L.inner, w = g.n[0] - 1; if (!inInner(x, y)) return false; return footPx.data[4 * ((Math.min(1023, (1 - (y - g.y0) / w) * 1024) | 0) * 1024 + ((x - g.x0) / w * 1024 | 0))] > 127; };
 const W = makeWorld({ groundZ, inFoot, bounds, indoors: (x, y, z) => [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].some(([a, b]) => roomAt(x + a, y + b, z + .3)) });
 function gridGeo(g, skip, dz) {
@@ -64,7 +65,7 @@ async function terrain(tex) {
   const add = (n, geo, mat) => { const o = new THREE.Mesh(geo, mat); o.name = n; o.receiveShadow = true; o.renderOrder = /^Terrain/.test(n) ? 2 : 0; scene.add(o); return o; }; // the ground is drawn after the house, so rooms do not pay for it
   const D = L.detail;
   add('TerrainInner', gridGeo(I, D ? (x, y) => x >= D.x0 && y >= D.y0 && x < D.x0 + (D.n[0]-1)*D.step && y < D.y0 + (D.n[1]-1)*D.step : undefined), m);
-  if (D) add('TerrainDetail', gridGeo(D), m); add('TerrainOuter', gridGeo(L.outer, (x, y) => x >= I.x0 && y >= I.y0 && x < I.x0 + w && y < I.y0 + w), m);
+  if (D) add('TerrainDetail', gridGeo(D), m); add('TerrainOuter', gridGeo(L.outer, (x, y) => x >= I.x0 && y >= I.y0 && x < I.x0 + w && y < I.y0 + w, estate.sink), m);
   const fm = new THREE.MeshStandardMaterial({ roughness: 1 }); // hills beyond the estate: invented field pattern, real heights
   fm.onBeforeCompile = s => {
     s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
@@ -74,7 +75,7 @@ async function terrain(tex) {
       float v=h2(id+7.).x,wd=smoothstep(.56,.6,ns(vW.xz/420.)*.7+ns(vW.xz/110.)*.3);vec3 c=mix(vec3(.055,.095,.022),vec3(.14,.17,.05),v);c=mix(c,vec3(.24,.21,.09),step(.88,v));
       c=mix(c,vec3(.02,.035,.012),1.-smoothstep(.02,.06,b-a));c=mix(c,vec3(.018,.035,.014)*(.7+.6*ns(vW.xz/9.)),wd);diffuseColor.rgb=c;`);
   };
-  const ins = (x, y) => x > C[0] && x < C[2] && y > C[1] && y < C[3]; add('TerrainFar', gridGeo(L.far, null, (x, y) => ins(x, y) ? -18 : 0), fm);
+  const ins = (x, y) => x > C[0] && x < C[2] && y > C[1] && y < C[3]; add('TerrainFar', gridGeo(L.far, null, (x, y) => ins(x, y) ? (x > C[0] + 100 && x < C[2] - 100 && y > C[1] + 100 && y < C[3] - 100 ? -18 : -2) : 0), fm);
   // estate walls, buildings and flags
   const [st, stn] = await Promise.all([T('stone_wall_04_diff.jpg'), T('stone_wall_04_nor_gl.jpg', 0)]), sm = new THREE.MeshStandardMaterial({ map: st, normalMap: stn, roughness: 1 }), boxes = [], caps = [];
   const wallBox = (a, b, z0, z1, t, out) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), g = new THREE.BoxGeometry(l, z1 - z0, t), u = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < u.count; i++) u.setXY(i, (Math.abs(g.attributes.normal.getX(i)) > .5 ? p.getZ(i) : p.getX(i)) / 2.4, (p.getY(i) + p.getZ(i) * (g.attributes.normal.getY(i) ? 1 : 0)) / 2.4); g.rotateY(Math.atan2(b[1] - a[1], b[0] - a[0])); g.translate((a[0] + b[0]) / 2, (z0 + z1) / 2, -(a[1] + b[1]) / 2); out.push(g); };
@@ -83,6 +84,7 @@ async function terrain(tex) {
   const solid = (n, list, mat) => { if (!list.length) return; const o = add(n, mergeGeometries(list), mat); o.castShadow = true; if (!/Pins|Flags/.test(n)) { const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position.clone()); g.setIndex(o.geometry.index ? [...o.geometry.index.array] : [...Array(o.geometry.attributes.position.count).keys()]); W.add(g); } return o; };
   solid('GardenWalls', boxes, sm); solid('GardenCoping', caps, new THREE.MeshStandardMaterial({ color: 0x8f8a7d, roughness: 1 })); solid('EstateBuildings', wh, new THREE.MeshStandardMaterial({ color: 0xd8d3c6, roughness: .95 })); solid('EstateRoofs', rf, new THREE.MeshStandardMaterial({ color: 0x4b5058, roughness: .8, side: THREE.DoubleSide }));
   const pole = [], fl = []; for (const [x, y] of L.pins) { const z = groundZ(x, y), a = new THREE.CylinderGeometry(.015, .015, 2.2, 6), f = new THREE.PlaneGeometry(.5, .34); a.translate(x, z + 1.1, -y); f.translate(x + .26, z + 2, -y); pole.push(a); fl.push(f); W.addTrunk(x, -y, z, z + 2.2, .02); } solid('Pins', pole, new THREE.MeshStandardMaterial({ color: 0xf4f1e6 })); solid('Flags', fl, new THREE.MeshStandardMaterial({ color: 0xc3271d, side: THREE.DoubleSide }));
+  await estate.build({ scene, add, W, groundZ, wind, tex: U, ground: m, stone: sm, wallBox });
 }
 function grassBlades() { // blades wrap round the camera; height and cover are read from textures
   const DG = L.detail || L.inner;
@@ -218,10 +220,10 @@ function drawTint() { tint.clear(); if (!tintOn) return; for (const r of R.rooms
 function drawMarks() { mk.children.forEach(o => { o.geometry.dispose(); o.material.dispose(); }); mk.clear(); marks.forEach((m, i) => { const o = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), new THREE.MeshBasicMaterial({ color: MK[m.t][1], toneMapped: false })); o.position.set(...m.p); o.userData.i = i; mk.add(o); }); mk.updateMatrixWorld(true); store.set('marks', marks); $('mtxt').textContent = marks.length ? `${marks.length} marker${marks.length > 1 ? 's' : ''} placed.` : ''; }
 let mapT = 0; const mctx = $('map').getContext('2d'); let gImg;
 function drawMap() {
-  const c = mctx, W = 500, H = 380, x = cam.position.x, y = -cam.position.z, near = Math.hypot(x + 35, y - 30) < 130, z = cam.position.y, f = room ? room.floor : z > 11 ? 3 : z > 5.2 ? 2 : 1, s = room ? 11 : near ? 4 : .42; c.clearRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); c.scale(s, -s); c.translate(-x, -y);
+  const c = mctx, W = 500, H = 380, x = cam.position.x, y = -cam.position.z, near = Math.hypot(x + 35, y - 30) < 130, z = cam.position.y, f = room ? room.floor : z > 11 ? 3 : z > 5.2 ? 2 : 1, all = room ? null : estate.view(L), s = all ? all.s : room ? 11 : near ? 4 : .42; c.clearRect(0, 0, W, H); c.save(); c.translate(W / 2, H / 2); c.scale(s, -s); c.translate(-(all || { x }).x, -(all || { y }).y);
   if (gImg) { c.save(); c.scale(1, -1); c.globalAlpha = .8; c.drawImage(gImg, L.cover[0], -L.cover[3], L.cover[2] - L.cover[0], L.cover[3] - L.cover[1]); c.restore(); }
   for (const r of R.rooms) if (r.floor === f) { c.beginPath(); r.poly.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fillStyle = r === room ? '#d9b36a' : uses[r.code] ? UC[uses[r.code]] : '#e6e2d4'; c.fill(); c.strokeStyle = '#22251f'; c.lineWidth = 1.6 / s; c.stroke(); }
-  red?.map(c, f, s);
+  if (!room) estate.map(c, s); red?.map(c, f, s);
   c.translate(x, y); c.rotate(yaw); c.beginPath(); c.moveTo(0, 14 / s); c.lineTo(8 / s, -9 / s); c.lineTo(-8 / s, -9 / s); c.closePath(); c.fillStyle = '#d8402f'; c.fill(); c.restore();
   if (room) { c.fillStyle = '#22251f'; c.font = '600 17px sans-serif'; c.textAlign = 'center'; for (const r of R.rooms) if (r.floor === f && r.area > 9) { const u = (r.c[0] - x) * s + W / 2, v = -(r.c[1] - y) * s + H / 2; if (u > 20 && u < W - 20 && v > 14 && v < H - 6) c.fillText(r.code.split('-')[1], u, v); } }
 }
@@ -314,7 +316,7 @@ function step(dt) {
   uFloor.value = !room && !cmp && (cutLvl || Object.values(groups).some(g => !g.visible)) ? .55 : .014; // opened-up building seen from outside: light the rooms
   for (const o of merge.indoor) { const b = o.geometry.boundingSphere; o.visible = uFloor.value > .1 || o.localToWorld(near.copy(b.center)).distanceTo(p) < b.radius + 25; }
   wind.value += dt; if (!cmp) setRoom(mode === 'orbit' ? undefined : roomAt(p.x, -p.z, p.y) ?? (room && inFoot(p.x, -p.z) && p.y > room.z0 && p.y < room.z1 + .3 ? room : undefined)); // a doorway still belongs to the room just left
-  cam.updateMatrixWorld(); plants.userData.update(p, false, cam); grass.userData.cp.copy(p); const high = p.y - groundZ(clamp(p.x, -800, 660), clamp(-p.z, -940, 520)); grass.visible = high < 14 && !(room && high > 3); torch.position.copy(p); light(); adapt(dt); if (skyMesh) skyMesh.position.copy(p); if ((mapT += dt) > .12 && !cmp) { mapT = 0; drawMap(); }
+  cam.updateMatrixWorld(); plants.userData.update(p, false, cam); grass.userData.cp.copy(p); const high = p.y - groundZ(clamp(p.x, L.cover[0], L.cover[2]), clamp(-p.z, L.cover[1], L.cover[3])); grass.visible = high < 14 && !(room && high > 3); torch.position.copy(p); light(); adapt(dt); if (skyMesh) skyMesh.position.copy(p); if ((mapT += dt) > .12 && !cmp) { mapT = 0; drawMap(); }
 }
 // Resolution follows the measured frame time: down when slow, back up after a calm spell, and left alone if lowering it does not help.
 const AQ = { t: 0, n: 0, calm: 0, wait: 3, was: 0, off: 0 };
@@ -327,8 +329,8 @@ function adaptive(ms) {
 function loop(t) { requestAnimationFrame(loop); const ms = t - last; fpsT += ms; last = t; if (++frames % 30 === 0) { fps = 30000 / fpsT; fpsT = 0; } if (started) adaptive(ms); step(ms / 1000); renderer.render(scene, cam); }
 let grass;
 async function init() {
-  const say = s => $('load').textContent = s; resize(); const tx = new THREE.TextureLoader(); [L, R] = await Promise.all(['land.json', 'rooms.json'].map(f => fetch(A + f).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); }))); gImg = await new Promise((k, j) => { const i = new Image(); i.onload = () => k(i); i.onerror = j; i.src = A + 'ground.jpg'; });
-  await photoSky(); say('Laying out the grounds…'); await terrain(tx); say('Building the house…'); await loadHouse(p => say(p ? `Building the house… ${Math.min(99, p * 100 | 0)}%` : 'Building the house…')); say('Planting trees…'); await new Promise(r => setTimeout(r, 20)); plants = buildPlants(renderer, L.trees, scene, wind); for (const t of L.trees) { const h = t[4] * (.9 + t[5] * .25), [r, H] = [[.46, 6], [.34, 18], [1.1, 1.9], [.42, 11]][t[3]]; W.addTrunk(t[0], -t[1], t[2] - 1, t[2] + H * h, r * h); } { const f = L.far; bounds.splice(0, 4, f.x0 + 20, f.y0 + 20, f.x0 + (f.n[0] - 1) * f.step - 20, f.y0 + (f.n[1] - 1) * f.step - 20); } grass = grassBlades(); setSky('photo'); red = await redMarks({ url: A + 'unsure.json', scene, rooms: R.rooms, clips, $, store, goRoom, goPoint, inPoly, cast: W.cast, room: roomBy }); red.camera(cam); W.onLost = p => { p.copy(W.stand(SPOTS[0][2][0], -SPOTS[0][2][1], 50) || SKY[0]); }; ui();
+  const say = s => $('load').textContent = s; resize(); const tx = new THREE.TextureLoader(); [L, R] = await Promise.all(['land.json', 'rooms.json'].map(f => fetch(A + f).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); }))); estate.load(L); gImg = await new Promise((k, j) => { const i = new Image(); i.onload = () => k(i); i.onerror = j; i.src = A + 'ground.jpg'; });
+  await photoSky(); say('Laying out the grounds…'); await terrain(tx); say('Building the house…'); await loadHouse(p => say(p ? `Building the house… ${Math.min(99, p * 100 | 0)}%` : 'Building the house…')); say('Planting trees…'); await new Promise(r => setTimeout(r, 20)); plants = buildPlants(renderer, L.trees, scene, wind); for (const t of L.trees) { const h = t[4] * (.9 + t[5] * .25), [r, H] = [[.46, 6], [.34, 18], [1.1, 1.9], [.42, 11]][t[3]]; W.addTrunk(t[0], -t[1], t[2] - 1, t[2] + H * h, r * h); } { const f = L.far; bounds.splice(0, 4, f.x0 + 20, f.y0 + 20, f.x0 + (f.n[0] - 1) * f.step - 20, f.y0 + (f.n[1] - 1) * f.step - 20); } grass = grassBlades(); setSky('photo'); red = await redMarks({ url: A + 'unsure.json', scene, rooms: R.rooms, clips, $, store, goRoom, goPoint, inPoly, cast: W.cast, room: roomBy }); red.camera(cam); W.onLost = p => { p.copy(W.stand(SPOTS[0][2][0], -SPOTS[0][2][1], 50) || SKY[0]); }; SPOTS.push(...estate.spots(groundZ)); estate.ui({ scene, $, store, L, groundZ, V }); ui();
   setMode('orbit'); orbitHome(); say(`${R.rooms.length} rooms, five wings, and the estate around them.`); $('go').hidden = false;
   const go = i => { started = true; $('start')?.remove(); letGo(); for (const k of ['panel', 'map', 'help']) $(k).hidden = false; spot(i); }; $('goW').onclick = () => go(0); $('goF').onclick = () => go(10);
   window.app = { go, spot, goRoom, startCmp, endCmp, setSky, setCut, look: (p, t) => look(P(...p), P(...t)), setMode, step, sim, keys, cam, renderer, scene, groups, doors: W.doors, render: () => renderer.render(scene, cam), W, BODY, orbit, red, goPoint, stats: loadHouse.stats, ghosts: merge.ghosts, cutY: () => W.cut, quality: () => quality, adaptive, torch, tint, pins: () => mk.children.length, lines: () => ml.children.length, locked: () => document.pointerLockElement === cv, marks: () => marks, R: () => R, groundZ, inFoot, roomAt, mode: () => mode, view: () => ({ yaw, pitch }), info: () => ({ fps: Math.round(fps), p: cam.position.toArray().map(v => +v.toFixed(2)), room: room?.code, amb: +amb.toFixed(3), exp: +renderer.toneMappingExposure.toFixed(2), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), floorAt: (x, y, z) => W.floor(x, -y, z), solar, turn: (a, b) => { yaw = a; pitch = b; } };
