@@ -2,7 +2,7 @@
 //   cd build; node ../survey/twoway.mjs [name filter]        exit 1 if a stair stops the walker in either direction, or a door does so one way only
 import fs from 'fs';import {pathToFileURL} from 'url';
 const {open}=await import(pathToFileURL(process.cwd()+'/work/shot.mjs')),M=JSON.parse(fs.readFileSync('work/model.json')),want=process.argv[2]||'';
-const KNOWN=/^MY-ST00[12]$|garden steps|WestWing-L3-door-22$|MiddleYard-L1-extdoor-7$|OuterYard/;      // printed, not counted: two yard stairs that do not fit their place and the door beside one (unsure_A.json), the garden steps under a window, a .5 m deep cupboard, the stables
+const KNOWN=/^MY-ST00[12]$|WestWing-L3-door-22$|MiddleYard-L1-extdoor-7$|OuterYard/;      // printed, not counted: two yard stairs that do not fit their place and the door beside one (unsure_A.json), a .5 m deep cupboard, the stables
 const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),R=[];
 const fl={};for(const s of M.stairs)(fl[s.name.replace(/ (\d+|lower|upper)$/,'')]??=[]).push(s);                     // flights of one stair, in climbing order
 for(const[n,F]of Object.entries(fl)){const P=[];for(const s of F.sort((p,q)=>p.z0-q.z0)){const e=.4/Math.max(len(s.a,s.b),.01);const A=L(s.a,s.b,-e),B=P.at(-1),F0=P.at(-2);if(B){const u=[B[0]-F0[0],B[1]-F0[1]],l=len(F0,B),t=((A[0]-B[0])*u[0]+(A[1]-B[1])*u[1])/l/l;P.push([...L(F0,B,1+t),s.z0]);}P.push([...A,s.z0],[...s.a,s.z0],[...s.b,s.z1],[...L(s.a,s.b,1+e),s.z1]);}R.push([n,'stair',P]);}   // on to and off each flight square, with a square turn on the landing

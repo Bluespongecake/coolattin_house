@@ -88,7 +88,7 @@ export const estate = {
     const sw = (id, k, f) => { let on = !!store.get(k, false); const b = $(id), go = () => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); f(on); }; b.onclick = () => { on = !on; store.set(k, on); go(); }; go(); };
     sw('eOwn', 'eOwn', v => { lines.visible = v; estate.own = v; $('eKey').hidden = !v; }); sw('eNames', 'eNames', v => { names.visible = v; }); sw('eMap', 'eMap', v => { wideMap = v; });
   },
-  spots(groundZ) { if (!D) return []; const z = (x, y, h) => [x, y, groundZ(x, y) + h], g = D.gate.c; return [['Front gate', 'walk', [-818.5, -456.5, 0], z(...g, 1.1)], ['Front drive, on the golf course', 'walk', [-262, -99, 0], z(-316, -145, 1.2)], ['Coolboy Stream', 'walk', [-46.2, 396.5, 0], z(-73, 416, -1)], ['Walled garden', 'walk', [-560.5, 5, 0], z(-548, 5.24, 2.35)], ['Whole estate', 'fly', [-60, -1130, 640], [-60, -120, -10]]]; },
+  spots(groundZ) { if (!D) return []; const z = (x, y, h) => [x, y, groundZ(x, y) + h], g = D.gate.c; return [['Front gate', 'walk', [-818.5, -456.5, 0], z(...g, 1.1)], ['Front drive, on the golf course', 'walk', [-262, -99, 0], z(-316, -145, 1.2)], ['Coolboy Stream', 'walk', [-46.2, 396.5, 0], z(-73, 416, -1)], ['Walled garden, west arch', 'walk', [-560.5, 5, 0], z(-548, 5.24, 2.35)], ['Whole estate', 'fly', [-60, -1130, 640], [-60, -120, -10]]]; },
   view: L => wideMap && D ? { s: Math.min(500 / (L.cover[2] - L.cover[0]), 380 / (L.cover[3] - L.cover[1])), x: (L.cover[0] + L.cover[2]) / 2, y: (L.cover[1] + L.cover[3]) / 2 } : null, // small map showing everything
   map(c, s) { // small map, plan metres
     if (!D) return; const path = p => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); }; c.lineJoin = 'round';

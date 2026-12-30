@@ -200,8 +200,8 @@ if __name__=='__main__':
     setp([(0,1.5),(24,1.5),(24,23),(0,23)],1.0);setp([(24,1),(30,1),(30,25),(28,42),(24,42)],lambda x,y:np.interp(y,[0,10,24,28,36,42],[1.0,.8,-.35,-.75,-1.35,-1.72]))  # EW-2: grade east flank down to -0.75 at extdoor-25 & stop MH pin at y=23
     setp([(11,23),(24,23),(24,40),(11,40)],-1.2);setp([(11.8,39.8),(29,39.8),(28,52),(11.8,52)],-1.72);setp([(4.0,41.0),(12.5,41.0),(12.5,52),(4.0,52)],-1.72);setp([(4,26),(11.3,26),(11.3,40.0),(4,40.0)],-.12)  # EW-1 (S5): flat inner yard (-0.12) & flat north forecourt (-1.72) up to screen wall
     setp([(-10,41.5),(4.2,41.5),(4.2,52),(-10,52)],-1.72);setp([(-10,52),(6,52),(4,58),(-9,64)],lambda x,y:np.interp(y,[52,64],[-1.72,-1.15]));setp([(-9,23),(4,23),(4,41.3),(-9,41.3)],-.3)  # WW-1 (S4): stop WW pin at y=41.3 & grade WW north court flat to -1.72
-    setp([(-7,4),(0,4),(0,23),(-7,23)],0.)   # fly1_001: flat gravel floor under the barred windows; level read off the garden door's steps, +-.25
-    setp([(-47,4),(-10.3,4),(-10.3,23),(-46,23)],2.35);setp([(-46,30),(-10,30),(-10,38),(-46,38)],-.3)
+    setp([(-5,4),(0,4),(0,23),(-5,23)],0.)   # fly1_001: flat gravel floor under the barred windows; level read off the garden door's steps, +-.25
+    setp([(-47,4),(-9,4),(-9,23),(-46,23)],2.35);setp([(-46,30),(-10,30),(-10,38),(-46,38)],-.3)
     setp([(-46,22),(-17.6,22),(-17.6,29.1),(-46,29.1)],lambda x,y:np.interp(y,[23,26],[2.35,STRIP]))      # lawn level up to the retaining wall; the sunken strip behind it is cut in finalise_terrain
     setp([(-17.7,22),(-9.9,22),(-9.9,25.1),(-17.7,25.1)],lambda x,y:2.35-np.clip((x+16.5)/2,0,1)*np.interp(y,[20,23,25],[0,.5,.9]))      # falls to the lower wall and roof beside the lean-to
     setp([(-17,26),(-13,26),(-13,30),(-17,30)],-.2);setp([(-46,30),(-13,30),(-13,30.1),(-46,30.1)],-.2)      # wider sunken place before the corridor's windows
@@ -209,8 +209,8 @@ if __name__=='__main__':
     setp([(-91,43),(-47,43),(-47,59),(-91,59)],-.06);setp([(-97,36),(-91,36),(-91,55),(-97,55)],-.3);setp([(-91,37),(-47,37),(-47,43),(-91,43)],-.3);setp([(-97,59),(-64,59),(-64,64),(-97,64)],-.3)
     setp([(-97,65),(-40,65),(-40,72),(-97,72)],lambda x,y:-.5+0*x);(lambda m:setp([(-40,64),(-9,64),(-9,72),(-40,72)],lambda x,y:m+(-.35-m)*(lambda t:t*t*(3-2*t))(np.clip((np.hypot(x+29.6,y-63.5)-3)/8,0,1))))(ground_of(M)[0]['middle'])   # the drive meets the Middle Yard gate at the court's level
     # West of the photographed windows the lawn falls to the west door's threshold (x -60.1 to -58.7, z 0); no picture shows this bit
-    def lawn(x,y,g=ground_of(M)[1]): h=np.interp(y,[31,37],[g,g-.6]);return h-(h+.1)*np.clip((-55.6-x)/3,0,1)*np.clip((y-30)/4.5,0,1)
-    setp([(-62,20),(-46,20),(-46,37),(-62,37)],lawn)   # SW View.jpeg, solved: lawn about 2.2 at the west gable, 1.6 at the laundry house
+    def lawn(x,y,g=ground_of(M)[1]): h=np.interp(y,[31,37],[g,g-.8]);return h-(h+.1)*np.clip((-55.6-x)/3,0,1)*np.clip((y-30)/4.5,0,1)
+    setp([(-62,20),(-46,20),(-46,37),(-62,37)],lawn)   # SW View.jpeg, solved: lawn about 2.2 at the west gable, 1.4 at the laundry house, just under the sills
     setp([(-8,68),(10,60),(16,64),(-6,74)],-1.4)
     core=~np.isnan(fix);d=EDT(~core);edge=np.clip((d-6)/34,0,1);edge=edge*edge*(3-2*edge);z=np.where(core,fix,Z);idx=EDT(~core,return_indices=True)[1];near=fix[idx[0],idx[1]]
     z=np.where(core,fix,near*(1-edge)+Z*edge)

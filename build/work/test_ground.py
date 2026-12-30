@@ -14,7 +14,7 @@ d=[at(-29.5,y) for y in np.arange(61,68,.25)]
 if abs(d[10]-courts['middle'])>.03: bad.append(('gate',d[10],courts['middle']))
 if abs(np.diff(d)).max()>.06: bad.append(('step in the drive at the gate',abs(np.diff(d)).max()))
 g=np.r_[[at(x,33) for x in np.arange(-55,-48)]]
-if g.min()<lawn-.6: bad.append(('garden lawn sinks by the laundry house',g.min()))
+if g.min()<lawn-.85: bad.append(('garden lawn sinks by the laundry house',g.min()))
 for w in M['windows']:      # the sunken strip south of the Middle Yard keeps its lower windows clear
     x,y=[(w['a'][i]+w['b'][i])/2+w['out'][i]*.6 for i in(0,1)]
     if -46<x<-12.6 and 26<y<31 and w['z0']<1.6 and at(x,y)>w['z0']: bad.append((w['name'],'window buried',at(x,y),w['z0']))
