@@ -535,9 +535,10 @@ for p in polys(site.buffer(-.04).buffer(.04)):
     add('SiteWalls',1,'Walls',p,z0,z1,m)
     if m=='mossy': add('SiteWalls',1,'Coping',p.buffer(.08,join_style=2),z1,z1+.18,'limestone')
 # sunken area along the Middle Yard's south wall and the yard corridor's windows, floor plan 1: 1.5 m wide inside its retaining wall, two cross walls under the garden door's bridge
+STRIP=1.0      # the ground between the garden's retaining wall and this sunken area; land.py must agree (its strip y 26 to 30)
 _ar=unary_union([box(-17.28,26.13,-12.40,30.80),box(-45.79,29.15,-17.28,30.80)]).difference(unary_union(list(FOOT[1].geoms) if hasattr(FOOT[1],'geoms') else [FOOT[1]]))
 _aw=_ar.buffer(.5,join_style=2).difference(_ar).difference(FOOT[1]).intersection(box(-46.40,25.6,-12.40,30.40))
-add('SiteWalls',1,'Floors',_ar,YD-.17,YD-.07,'cobble');add('SiteWalls',1,'Walls',_aw,YD-.17,2.40,'rubble');add('SiteWalls',1,'Coping',_aw,2.40,2.50,'limestone')      # EST: top just over the lawn (2.35)
+add('SiteWalls',1,'Floors',_ar,YD-.17,YD-.07,'cobble');add('SiteWalls',1,'Walls',_aw,YD-.17,STRIP+.05,'rubble');add('SiteWalls',1,'Coping',_aw,STRIP+.05,STRIP+.15,'limestone')      # EST: top just over the strip
 for x in (-29.19,-26.94): add('SiteWalls',1,'Walls',box(x,29.15,x+.29,30.62),YD-.17,1.0,'rubble')
 _ar=unary_union([_ar.buffer(.35,join_style=2).intersection(box(-46.3,26.0,-12.3,31.1)),_aw.buffer(-.12)])      # the cut in the ground runs into the walls
 # ---- porticoes, bridge, garden steps ----------------------------------------------
