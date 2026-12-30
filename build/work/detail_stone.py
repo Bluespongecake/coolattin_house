@@ -397,7 +397,8 @@ def north_portico(g):
     for y in (cy,w+.25): trig(V((e1,y,0)),V((0,1,0)),V((1,0,0)));trig(V((e0,y,0)),V((0,1,0)),V((-1,0,0)))
     c0,c1,cf=17.60,22.70,45.04;zb,zt=c1z,q['blk'];rg=[(c1,w),(c1,cf),(c0,cf),(c0,w)];sweep(b,rg,[(0,zb),(0,zt-.14),(.02,zt-.13),(.06,zt-.09),(.06,zt-.01),(.0,zt)],m);T=rg;Ti=offs(rg,-.30,False)      # blocking course as a parapet round a lead flat
     for i in range(3): up(b,[(*T[i],zt),(*T[i+1],zt),(*Ti[i+1],zt),(*Ti[i],zt)],m);b.face([(*Ti[i],zb+.1),(*Ti[i+1],zb+.1),(*Ti[i+1],zt),(*Ti[i],zt)][::-1],m)
-    up(b,[(c0+.1,w-1.3,zb+.12),(c1-.1,w-1.3,zb+.12),(c1-.1,cf-.1,zb+.12),(c0+.1,cf-.1,zb+.12)],'lead')
+    fl=[(22.6,41.40),(22.27,41.64),(21.69,42.22),(21.30,42.60)]      # round the canted bay above: a plain rectangle came up through that room's floor
+    b.prism([(22.6,cf-.1),(17.6+.1,cf-.1)]+[(40.2-x,y) for x,y in fl]+fl[::-1],[],zb+.10,zb+.12,'lead','lead','lead')
     for x0,x1 in ((17.56,17.96),(18.35,18.73),(21.48,21.89),(22.29,22.74)): bx(b,x0,x1,cf-.02,cf+.05,zb,zt-.12,m);bx(b,x0-.03,x1+.03,cf,cf+.12,zt-.12,zt+.005,m)      # pedestals over the columns
     for y0,y1 in ((44.45,44.99),(w+.02,w+.42)):
         for X,s in ((c0,-1),(c1,1)): bx(b,X,X+s*.05,y0,y1,zb,zt-.12,m);bx(b,X,X+s*.12,y0-.03,y1+.03,zt-.12,zt+.005,m)

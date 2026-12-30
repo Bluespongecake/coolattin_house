@@ -17,8 +17,9 @@ LM=1.2                        # half landing of the link stair and the passage f
 LV={'MainHouse':{1:(0,3.5),2:(3.5,8.5),3:(8.5,12.6)},'EastWing':{1:(LG,3.5),2:(3.5,8.5)},'WestWing':{1:(LG,3.5),2:(3.5,7.3),3:(7.3,10.7)},
     'MiddleYard':{1:(0,3.3),2:(3.3,6.1)},'OuterYard':{1:(0,3.0),2:(3.0,5.3)}}
 # South range of the outer yard, three roofs stepping at coped gables (flyover fly2_047 and fly2_067, tour stop "Stable yard"; solved +-.3 m): x from, x to, eaves, rise to the ridge
-OYS=[(-98.5,-73.73,3.0,1.95),(-73.73,-56.2,4.8,2.1),(-56.2,-46.4,3.8,2.1)]
-oy_eaves=lambda x,y:next(e for a,b,e,_ in OYS if x<b or b==-46.4) if y<44.5 else 3.0
+OYS=[(-98.5,-73.73,3.0,1.95),(-73.73,-56.2,4.8,2.1),(-56.2,-46.4,3.8,1.9)]
+OYSE=3.2      # the eastern part's garden side is lower than its yard side: SW View (eaves 3.2, windows 1.5 to 2.65) against flyover fly2_047 (3.8, 1.65 to 3.4)
+oy_eaves=lambda x,y:OYSE if x>-56.2 and y<38.2 else next(e for a,b,e,_ in OYS if x<b or b==-46.4) if y<44.5 else 3.0
 SL=.3
 sl=lambda w,i: .5 if (w,i)==('MainHouse',2) else SL      # ceiling-to-floor depth; scan: principal rooms 4.48-4.52 clear in 5.00
 WIN={('MainHouse',1):(.85,2.48),('MainHouse',2):(.67,3.50),('MainHouse',3):(.75,3.00),('EastWing',1):(-.13-LG,2.65-LG),('EastWing',2):(.78,3.54),
@@ -118,6 +119,7 @@ _kp=next(r for r in PL[1]['rooms'] if not r['code'] and abs(Polygon(r['poly']).b
 PL[1]['rooms'].append(dict(_yc,code='MY-L1-u11',poly=[list(c) for c in _n.exterior.coords]));_yc.update(poly=[list(c) for c in _yg.intersection(YC).exterior.coords],ceil=YT)
 MZ=_kg.intersection(box(-3.65,23,4,25));_s=lambda g:[list(c) for c in g.exterior.coords]
 PL[1]['rooms']+=[dict(_kp,code='WW-L1-u01',poly=_s(MZ),ceil=LM-.18),dict(_kp,code='WW-L1-u02',poly=_s(_kg.difference(box(-3.65,23,4,25)))),dict(_kp,code='WW-L1-u03',poly=_s(_kg.intersection(box(-3.5,23,4,25))),z0=LM)]
+for _i,_y in((1,23.60),(2,23.95),(3,23.62)): FOOT[_i]=FOOT[_i].union(box(-9.50,23.10,-8.28,25.35));WALL[_i]=WALL[_i].union(box(-9.0,23.12,-8.25,_y))      # a drawing line had cut a slot through the West Wing's south wall by its corner, on every floor: open to the sky inside
 _low=box(-12.62,22.9,-8.9,31.05);FOOT[1]=FOOT[1].union(unary_union([WALL[1],_yg,_kg]+[Polygon(o['quad']).buffer(.01) for o in PL[1]['ops'] if _low.contains(Point(o['c']))]).intersection(_low).buffer(.05,join_style=2).buffer(-.05,join_style=2))
 LOW=unary_union([box(-12.62,22.9,-9.62,31),box(-12.28,30.9,-9.62,36.95)]+[Polygon(r['poly']).buffer(.15,join_style=2) for r in PL[1]['rooms'] if r['code'] in('MY-L1007','MY-L1008')]);LOWON=[]        # yard rooms that open only off this corridor: at its level, so they go with the West Wing
 _gate=box(P(2,582,0)[0],62.5,P(2,671,0)[0],66)
@@ -125,7 +127,7 @@ for o in PL[1]['ops']:      # laundry house: openings rise with the walls (heigh
     x_,y_=o['c']
     if not(-73<x_<-46.4 and 37<y_<44): continue
     if o['w']>2: o['head']=3.4                              # the big cart opening
-    elif o['kind']=='window': o['z']=(1.95,3.5) if x_>-56.2 else (2.5,4.3)
+    elif o['kind']=='window': o['z']=(2.5,4.3) if x_<-56.2 else (1.65,3.4) if y_>40.4 else (1.5,2.65)
 # ---- stairs (plan-image px) ------------------------------------------------
 ST=[];HOLES={}
 def flight(w,f,a,b,width,z0,z1,n,name,kind='stone'):   # a->b centreline of first..last nosing
@@ -340,7 +342,7 @@ for e in [e for e in EL if (e['wing'],e['floor'],e['kind'])==('OuterYard',1,'Wal
     for p in polys(g.intersection(_up)): _oy.append(dict(e,ext=ring(p),holes=hol(p),z1=zt))
     g=g.difference(_up)
     for x0_,x1_,ev,_ in OYS:
-        for h,y0_,y1_ in ((ev,30,44.5),(3.0,44.5,70)):
+        for h,y0_,y1_ in ((OYSE if x1_==-46.4 else ev,30,38.2),(ev,38.2,44.5),(3.0,44.5,70)):
             for p in polys(g.intersection(box(x0_,y0_,x1_,y1_))): _oy.append(dict(e,ext=ring(p),holes=hol(p),z1=h))
 EL+=[e for e in _oy if e['z1']-e['z0']>.005]
 for r in ROOMS:
@@ -499,6 +501,7 @@ def f1b(a,b,c,d): p=F1(a,b);q=F1(c,d);return min(p[0],q[0]),min(p[1],q[1]),max(p
 CELL=.7
 s=f1b(1060,672,1636,761);w_=f1b(1668,655,1754,913);n1=f1b(1525,975,1754,1038);n2=f1b(1300,975,1525,1038)
 for k,(a,b,ev,ri) in enumerate(OYS): hip('OuterYard','South range roof '+'WCE'[k],max(a,s[0]-1.6)+(.2 if k else 0),s[1],b-.2,s[3],ev,ri,gable=(1,1),ov=.2)
+for k in(0,1): RF[-1]['v'][k]=(*RF[-1]['v'][k][:2],OYSE)
 hip('OuterYard','West range roof',w_[0],w_[1],w_[2],w_[3],3.0,1.95,gable=(1,1),ov=.2)
 hip('OuterYard','North low roof',n1[0],n1[1],_up.bounds[0]-.2,n1[3],3.0,1.5,gable=(1,1),ov=.2);hip('OuterYard','Yard house roof',*_up.bounds,5.3,1.7,gable=(1,0),ov=.25)
 # gables get stone pediment panels
