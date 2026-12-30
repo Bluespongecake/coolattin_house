@@ -9,7 +9,7 @@ V=None
 # ---------------------------------------------------------------- dimensions
 MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.50,.52,.53),.6),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
- 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.36,.13,.09),.6),
+ 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'kerb':('st_granite',2.4,(.60,.58,.53),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.36,.13,.09),.6),
  'limewash':('st_cement',3.1,(1,.99,.94),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
@@ -516,7 +516,7 @@ YPIPES=[(x,30.56 if -38.9<x<-17.1 else 30.26,1.5,6.0,'pipered') for x in(-38.75,
 YSTK=[(x,y,lx,ly,z,n) for x,p in((-13.30,(2,3,0,2)),(-42.68,(2,2,0,3))) for (y,lx,ly,z),n in zip(((63.5,1.25,.75,9.55),(53.6,1.25,.75,9.55),(47.4,2.0,.85,9.0),(41.3,1.3,.85,11.25)),p)]+[(-39.0,34.55,.85,1.3,11.25,2),(-17.0,34.55,.85,1.3,11.25,4)]       # x,y,size,cap z,pots; sizes EST from SW View
 YGATE=dict(x0=-31.80,x1=-27.40,pw=1.06,y=(63.17,63.80),wall=1.30,pier=1.45)       # C +-.3; wall line from the plan
 def yard(g):
-    M,bld=g['M'],g['bld'];YL['set']=M['ground']['courts']['middle'];OPS=M['windows']+M['doors'];wl=bld('MiddleYard',1,'Cladding');wu=bld('MiddleYard',2,'Cladding');tr=bld('MiddleYard',2,'Trim');t1=bld('MiddleYard',1,'Trim');rf=bld('MiddleYard','Roof','Roof');co=bld('MiddleYard','Roof','Cornice')
+    M,bld=g['M'],g['bld'];YL['set']=M['ground']['courts']['middle']+.03;OPS=M['windows']+M['doors'];wl=bld('MiddleYard',1,'Cladding');wu=bld('MiddleYard',2,'Cladding');tr=bld('MiddleYard',2,'Trim');t1=bld('MiddleYard',1,'Trim');rf=bld('MiddleYard','Roof','Roof');co=bld('MiddleYard','Roof','Cornice')
     def F(b,P,o,m):
         n=(V(P[1])-V(P[0])).cross(V(P[-1])-V(P[0]));b.face(P if n.dot(V(o))>0 else P[::-1],m)
     for name,(ax,s,pl,u0,u1,m) in YF.items():
@@ -544,7 +544,7 @@ def yard(g):
     y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.06,z0,z1,'stoneg')
     D=sorted((min(o['a'][0],o['b'][0]),max(o['a'][0],o['b'][0])) for o in M['doors'] if o['wing']=='MiddleYard' and o['ext'] and o['floor']==1 and o['out'][1]>.8 and 37<o['a'][1]<39)
     for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.04,-1.75,z0,'stoneg')
-    bx(t1,-38.76,-17.18,y+.02,y+1.1,YL['set']-.3,YL['set']+.03,'stoneg')       # flagged strip along the bays
+    bx(t1,-38.76,-17.18,y+.02,y+1.1,YL['set']-.3,YL['set']+.03,'kerb')       # flagged strip along the bays
     # cornice round everything, gables, roofs
     P=[(-9.50,41.52),(-9.50,64.28),(-17.18,64.28),(-17.18,38.55),(-38.76,38.55),(-38.76,64.28),(-46.60,64.28),(-46.60,30.36),(-38.95,30.36),(-38.95,30.66),(-17.05,30.66),(-17.05,30.36),(-9.60,30.36)]
     h=YL['top']-YL['bed'];sweep(co,P,[(0,0),(.03,.02),(.05,.09),(.05,.17),(.13,.23),(.21,.31),(.22,.40),(.14,h)],'stoneg',base=YL['bed']);sweep(co,P,[(.14,h),(.13,h+.02),(-.2,h+.05)],'leadw',base=YL['bed'])
@@ -584,7 +584,7 @@ def yard(g):
     # setts in panels, granite kerb lines to the corners, drain
     pv=bld('SiteWalls',1,'Paving');z=gd;X0,X1,Y0,Y1=-38.76,-17.18,38.55,63.2;mx,my=-28.0,50.8
     for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z+.005),(*c,z+.005),(mx,my,z+.005)],'setts')
-    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.14,'granite',r=.004)
+    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.10,'kerb',r=.004)
     bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z+.007,'iron')
     # garden door on the stair's half landing: hood on two brackets, bridge over the sunken area up to the lawn (tour picture ext_yard_south_door_bridge, upper-floor plan)
     y=30.66;d=next(d for d in M['doors'] if d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and d['a'][1]<32);zs,zh=d['z0'],d['z1'];cx=(d['a'][0]+d['b'][0])/2;w=abs(d['a'][0]-d['b'][0])/2
