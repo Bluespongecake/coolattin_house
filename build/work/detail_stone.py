@@ -232,6 +232,8 @@ def _build(g):
     fo=[dict(o,a=(o['a'][0],-pj),b=(o['b'][0],-pj)) if o in so else o for o in mho]
     for prof,z in (([(0,0),(.07,.02),(.07,.10),(.02,.15),(0,.15)],MH['str1'][0]),([(0,0),(.05,.0),(.05,.24),(0,.28)],MH['str2'][0])):
         for p in cutpath(low,fo,z,z+.13): sweep(b,p,prof,'stoneg',base=z)
+    for path,m in (([(MHX,0)]+aE+[(MHX,MHY)],'renderE'),(aW+[(0,0)],'cement')):      # wall between the strings: the walls' own corners sit behind the lower string, so the bake made this band black
+        for p in cutpath(path,fo,3.6,3.96): sweep(b,p,[(.012,3.595),(.012,3.965)],m)
     for p in cutpath([(MHX,3.0)]+aE+[(MHX,21.5)],mho,.6,.8,.0)+cutpath([(0,21.9)]+aW+[(0,1.6)],mho,.6,.8,.0): sweep(b,p,[(0,0),(.07,.01),(.08,.13),(0,.17)],'stoneg',base=MH['sill1'][0])
     c=bld('MainHouse','Roof','Cornice');sweep(c,MHR,P_MH,'stoneg',True,MH['bed']);sweep(c,MHR,P_MHL,'lead',True,MH['bed'])
     for path,m in ((front,'render'),([(MHX,0)]+aE+[(MHX,MHY)],'renderE'),([(MHX,MHY),(0,MHY)]+aW+[(0,0)],'cement')): sweep(c,path,[(.012,-.62),(.012,0)],m,base=MH['bed'])      # wall between the L3 ceiling and the cornice
@@ -264,7 +266,7 @@ def surrounds(g):
         a,c=V((*k['a'],0)),V((*k['b'],0));u=c-a;W=u.length;u/=W;o=V((*k['out'],0));o=(o-u*o.dot(u)).normalized();f=k['floor'];mh=k['wing']=='MainHouse';b=bld(k['wing'],f,'Trim');mid=(a+c)/2;south=mh and abs(k['a'][1])<.1 and abs(k['out'][1])>.8
         if south: off=BRK[2] if BRK[0]<k['a'][0]<BRK[1] else .036;a=a+o*off;c=c+o*off  # S1 fix: all south flank lintels sit proud of y=-0.036 render skin
         z0,z1=V((0,0,k['z0'])),k['z1'];s='stonew' if south else 'stoneg';dep=(V((*k['ai'],0))-V((*k['a'],0))).length;ins=min(.13,dep*.4)       # only the south lintels are painted white
-        if f==1 and (mh and mid[0]<.5 or k['wing']=='WestWing' and (abs(mid[1]-23.1)<.3 or abs(mid[1]-41.5)<.3)):      # white bars: fly1_001 (west side, West Wing south), tour ext_westwing_court_wall (north court)
+        if f==1 and (mh and mid[0]<.5 or k['wing']=='WestWing' and (abs(mid[1]-23.1)<.3 or abs(mid[1]-41.5)<.3) or k['wing']=='EastWing' and abs(mid[1]-26.25)<.1):      # white bars: fly1_001 (west side, West Wing south), tour ext_westwing_court_wall (north court), ext_court_between_wings_link_north_wall_4k (link)
             n=round(W/.14);h=k['z1']-k['z0']
             for i in range(1,n): b.box(a+u*(W*i/n-.011)+o*.015+z0,u*.022,o*.022,V((0,0,h)),'paint')
             for t in (.25,.75): b.box(a+o*.012+z0+V((0,0,h*t)),u*W,o*.028,V((0,0,.035)),'paint')
@@ -384,6 +386,7 @@ def north_portico(g):
         z=q['ped'];sweep(b,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],[(.05,z),(.05,z+.10),(.03,z+.14),(.0,z+.18),(0,2.36),(.02,2.37),(.02,2.40),(0,2.41),(0,2.50),(.06,2.60),(.07,2.61),(.07,q['soff'])],m,True)
     for x0,x1 in ((17.60,18.02),(22.32,22.74)): pil(x0,x1,w-.02,w+.36)
     for x0,x1 in ((18.36,18.84),(21.45,21.93)): pil(x0,x1,w-.05,w+.07)
+    for x0,x1 in ((18.05,18.33),(18.85,18.955),(21.96,22.29)): bx(b,x0,x1,w-.01,w+.03,q['ped'],2.55,m)      # wall in the slits beside the pilasters: its own corners are hidden, so it baked black
     e0,e1,ef=q['ent'];z0=q['soff'];f0,f1=q['frz'];c0z,c1z=q['cor'];ring=[(e1,w),(e1,ef),(e0,ef),(e0,w)]        # runs so that outside is on its right
     sweep(b,ring,[(0,z0),(0,z0+.13),(.012,z0+.13),(.012,f0-.05),(.04,f0-.05),(.04,f0),(0,f0),(0,f1),(.05,f1+.01),(.09,c0z-.01),(.36,c0z),(.37,c0z+.07),(.43,c1z-.05),(.43,c1z),(.06,c1z+.05)],m)
     d=.46;zs=z0+.16;bx(b,e0,e1,ef-d,ef,z0,z0+.02,m);bx(b,e0,e0+d,w,ef-d,z0,z0+.02,m);bx(b,e1-d,e1,w,ef-d,z0,z0+.02,m)        # beams over the columns, then the plain soffit between

@@ -615,6 +615,7 @@ for d in DOORS:
             add('EastWing',1,'Stairs',box(x,ya,x+.28,yb),old-.10,-.005+j*(old+.005)/nr,'stone','Inner courtyard internal step')
 DOORS.append(dict(wing='EastWing',floor=1,name='EastWing-L1-north-door',a=[20.86,42.65],b=[19.24,42.65],ai=[20.86,42.25],bi=[19.24,42.25],out=[0.,1.],z0=-.93,z1=1.70,ext=True,dbl=True,arcs=2,wide=False,fan=False))      # north doorway: leaves and frame by joinery, doorcase and overlight by detail_stone
 _core=unary_union([Polygon(e['ext'],e['holes']).buffer(.02) for e in [dict(ext=ring(p),holes=hol(p)) for w in LV for p in polys(FOOT[2].intersection(reg(2)[w]))]]).buffer(-.25)
+add('WestWing',1,'Walls',box(-2.40,43.35,-2.08,44.45),1.15,3.2)      # no lintel stood over this doorway to the yard: the room's inside finish showed outdoors
 # nothing solid between an outside window and the room it lights: slivers of wall, or a partition drawn into the recess (checked by survey/check_windows_wall_behind.py)
 for v in WINS:
     if not v.get('ext') or v.get('dummy'): continue
