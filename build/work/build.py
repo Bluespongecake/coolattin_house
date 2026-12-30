@@ -156,7 +156,7 @@ for s in M['stairs']:
     for i in range(n):
         o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
         b.box((o.x,o.y,zb),g*1.02,l,(0,0,zt-zb),'stone')
-    if s['wing']!='SiteWalls' and n>5:   # iron balustrade + mahogany rail, open side only where a well exists
+    if s['wing']!='SiteWalls' and n>5 and 'top flight' not in s['name']:   # iron balustrade + mahogany rail, open side only where a well exists
         for sd in ((1,-1) if 'ST02' in s['name'] else (1,)):
             for i in range(n):
                 for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);b.box((p.x-.009,p.y-.009,z),(.018,0,0),(0,.018,0),(0,0,.88+r*(t-.5)),'iron')
