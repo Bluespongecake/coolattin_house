@@ -194,7 +194,7 @@ for r in [r for r in M['roofs'] if not skip('roof',r)]:
                     if ((q[1]-q[0]).cross(q[2]-q[0]).z>0)!=(i>0): q=q[::-1]
                     b.face(q,'lead' if i else 'ceiling')
             else: b.face(P,'lead' if i else 'limestone')
-        else: b.face(P,mm)
+        else: b.face(P,detail_stone.extmat(r['wing'],1,P[0],(0,1)) if r['wing']=='OuterYard' and abs((P[1]-P[0]).cross(P[2]-P[0]).normalized().z)<.01 else mm)      # gable ends are walls
     if mm=='slate' and 'pediment' not in r['name']:   # lead rolls on hips and ridges
         ed={}
         for fc in r['f'][1:]:
