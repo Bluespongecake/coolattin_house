@@ -47,13 +47,16 @@ def finalise_terrain(M,z,gx,gy):
 
     O=[tuple(p) for p in SW_['outer']]
     yards={
-        'inner':box(3.9,25.9,11.9,41.4),
+        'inner':box(3.9,25.9,11.9,40.9),   # stops under the screen wall, which stands on y 40.78-41.40
         'middle':box(-39.2,37.9,-16.8,63.8),
         'outer':box(-91.4,40.3,-46.2,59.4),
     }
     common=unary_union(list(yards.values()))
     north=poly([(-10.2,41.4)]+O[2:]+[(-10.2,O[-1][1])])
     courts=[(common,COURT_LEVEL),(north,NORTH_COURT_LEVEL)]
+
+    # The inner court is held up behind the screen wall: its level must not run out into the forecourt.
+    forecourt=box(3.9,40.95,14.5,44)
 
     def smooth(t):
         t=np.clip(t,0,1);return t*t*(3-2*t)
@@ -68,6 +71,7 @@ def finalise_terrain(M,z,gx,gy):
         # Flatten each enclosed court, blending outside its perimeter.
         for court,level in courts:
             d=distance(court);m=(d<1.5)&(~inside)
+            if level==COURT_LEVEL: m&=~mask(forecourt)
             t=smooth(d[m]/1.5)
             out[m]=level*(1-t)+out[m]*t
 
