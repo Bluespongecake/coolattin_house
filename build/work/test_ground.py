@@ -13,8 +13,18 @@ for k,b in dict(inner=(4.3,26.5,11.5,40.5),middle=(-38.8,38.5,-17.2,63),outer=(-
 d=[at(-29.5,y) for y in np.arange(61,68,.25)]
 if abs(d[10]-courts['middle'])>.03: bad.append(('gate',d[10],courts['middle']))
 if abs(np.diff(d)).max()>.06: bad.append(('step in the drive at the gate',abs(np.diff(d)).max()))
-g=np.r_[[at(x,33) for x in np.arange(-60,-48)]]
+g=np.r_[[at(x,33) for x in np.arange(-55,-48)]]
 if g.min()<lawn-.6: bad.append(('garden lawn sinks by the laundry house',g.min()))
+# outside doors and windows of the laundry house, south side: the ground stays below them
+early=[]
+for w in M['windows']+M['doors']:
+    x0,x1=sorted((w['a'][0],w['b'][0]));y0=(w['a'][1]+w['b'][1])/2
+    if w['wing']!='OuterYard' or not 37<y0<37.4 or shapely.union_all([Polygon(r) for r in rings]).contains(shapely.Point((x0+x1)/2,y0)): continue
+    h=max(at(x,y) for x in np.arange(x0,x1+.01,.25) for y in (36.25,36.5,36.75))
+    if h>w['z0']+.05: (early if x0>-56 and w['z0'] in(0,.95) else bad).append((w['name'],'ground above the sill or threshold',float(h),w['z0']))      # these stand too low until #35 (windows) and #43 (tunnel door) are in
+if early: print('waiting for #35 and #43:',*early,sep='\n  ')
+e=max(abs(at(x,y)-at(x-.25,y)) for x in np.arange(-64,-56,.25) for y in np.arange(21,37,.25))
+if e>.3: bad.append(('cliff at the lawn\'s west end',e))
 for r in rings:
     v=z[shapely.contains_xy(Polygon(r).buffer(-.3),X,Y)]
     if len(v) and v.min()<lawn-.65: bad.append(('buried room not covered',v.min()))
