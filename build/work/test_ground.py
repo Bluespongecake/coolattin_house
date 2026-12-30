@@ -2,7 +2,7 @@
 import sys;sys.path.insert(0,'work');sys.argv=['x','none']
 import json,numpy as np,shapely
 from shapely.geometry import Polygon
-from land import ground_of,C
+from land import ground_of,C,STRIP
 M=json.load(open(C+'work/model.json'));D=json.load(open(C+'out/land.json'))['detail'];z=np.array(D['z']).reshape(D['n'][::-1])
 X,Y=np.meshgrid(D['x0']+np.arange(D['n'][0])*D['step'],D['y0']+np.arange(D['n'][1])*D['step']);at=lambda x,y:z[round((y-D['y0'])/D['step']),round((x-D['x0'])/D['step'])]
 courts,lawn,rings=ground_of(M);bad=[]
@@ -19,7 +19,8 @@ for w in M['windows']:      # the sunken strip south of the Middle Yard keeps it
     x,y=[(w['a'][i]+w['b'][i])/2+w['out'][i]*.6 for i in(0,1)]
     if -46<x<-12.6 and 26<y<31 and w['z0']<1.6 and at(x,y)>w['z0']: bad.append((w['name'],'window buried',at(x,y),w['z0']))
 if max(at(x,y) for x in np.arange(12,16,.25) for y in (39.75,*np.arange(40,48,.5)))>-1.5: bad.append('soil heaped on the north forecourt by the screen wall (issue 13)')
-if min(at(x,24) for x in np.arange(-45,-14))<1.6: bad.append('the lawn falls away before the retaining wall')
+g=min(at(x,y) for x in np.arange(-45,-18,.5) for y in np.arange(22,28.7,.25))
+if g<STRIP-.15: bad.append(('the lawn falls away before the retaining wall',float(g)))
 # outside doors and windows of the laundry house, south side: the ground stays below them
 early=[]
 for w in M['windows']+M['doors']:

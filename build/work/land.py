@@ -20,6 +20,7 @@ def P(pts): return np.int32([[(x-X0)/R*16,(Y1-y)/R*16] for x,y in pts])
 def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,lineType=cv2.LINE_AA,shift=4)
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
+STRIP=2.35      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard: lawn level. PR 51 lowers that wall and needs 1.0 here
 def ground_of(M):
     """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; without the key: courts -.10 as before, and the photographed lawn at 2.2 (a new default, not the old terrain)."""
     g=M.get('ground') or {};return {k:float(g.get('courts',{}).get(k,-.10)) for k in('inner','middle','outer')},float(g.get('lawn',2.2)),[Polygon(r) for r in g.get('buried',[])]
@@ -34,7 +35,7 @@ def finalise_terrain(M,z,gx,gy):
 
     levels_,lawn,rings=ground_of(M)
     buried=shapely.make_valid(unary_union(rings)) if rings else Polygon()   # rooms under the lawn do not pull the ground down
-    over=unary_union([box(-62,20,-46.6,37.25),box(-46.7,20,-12.6,25.2),box(-12.7,20,-9.7,23.1)])   # garden lawn held up to the laundry house, the retaining wall and the low lean-to (SW View.jpeg)
+    over=unary_union([box(-62,20,-46.6,37.25),box(-46.7,20,-17.5,29.05),box(-17.6,20,-12.6,25.2),box(-12.7,20,-7.4,22.8)])   # garden lawn held up to the laundry house, the retaining wall and the low lean-to (SW View.jpeg)
 
     # One entry per floor level of each wing: the ground is held below a building part's own lowest floor, not the wing's.
     buildings=[];rooms_at={}
@@ -98,6 +99,7 @@ def finalise_terrain(M,z,gx,gy):
                 south=(yy<.7)&(xx>-4.5)&(xx<27.1)&(d<1.9)
                 out[south]=src[south]
         keep=mask(over)&~inside;out[keep]=src[keep]
+        sunk=mask(box(-45.9,28.95,-17.4,31))&~inside;out[sunk]=np.minimum(out[sunk],-.2)      # narrow sunken strip between the retaining wall (y 28.7 to 29.2) and the south range's lower windows
 
         # Carry each flat court across its enclosing wall, up to the cells protecting the rooms.
         cellx=x[:-1,:-1];celly=y[:-1,:-1]
@@ -181,8 +183,9 @@ if __name__=='__main__':
     fill(L['gravel'],drive,255);fill(L['gravel'],[(-5,0),(25.5,0),(27,-8),(20,-16),(8,-19),(-3,-13)],255)
     for ln,w in (([(1032,1060),(930,1045),(830,1020),(760,990),(690,945),(620,885),(560,830),(500,760),(440,680),(390,590),(365,500),(290,460)],3.4),([(655,522),(560,500),(430,470),(290,460)],3.2)): cv2.polylines(L['gravel'],[P(q(ln))],False,255,round(w/R),cv2.LINE_AA,shift=4)
     fill(L['cobble'],[(-39.1,38.2),(-16.8,38.2),(-16.8,64.3),(-39.1,64.3)],255);fill(L['gravel'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255)
+    GATEWAY=[(-90,54.75),(-98.5,54.75),(-104,54.5),(-111,57.5),(-114,63),(-105,65),(-98.5,59.25),(-90,59.25)];fill(L['gravel'],GATEWAY,255)      # the yard's gravel runs out through the west gateway to the drive, fly2_069_plan_yards
     fill(L['gravel'],[(5,40.5),(12,40.5),(12,39.6),(25,39.6),(28,47),(26,53),(4,56)],255);fill(L['gravel'],[(-9.6,41.5),(4.2,41.5),(11.5,41.2),(8,52),(0,60),(-9.6,64)],255);fill(L['cobble'],[(4,26.5),(11.4,26.5),(11.4,41.0),(4,41.0)],255);fill(L['gravel'],[(-30,64),(-25,64),(-24,72),(-31,72)],255)
-    fill(L['gravel'],[(-7,5),(.5,5),(.5,23.3),(-7.4,23.3)],255);fill(L['gravel'],[(-46,26.1),(-12.5,26.1),(-12.5,31.2),(-46,31.2)],255)   # west foot and the sunken strip
+    fill(L['gravel'],[(-7,5),(.5,5),(.5,23.3),(-7.4,23.3)],255)   # west foot
     fill(L['lawn'],[(-60,-1),(-14,-1),(-14,19.6),(-50,19.6),(-62,14)],255)   # mown lawn, off the aerial
     # --- heights
     rng=np.random.default_rng(1)
@@ -199,7 +202,9 @@ if __name__=='__main__':
     setp([(-10,41.5),(4.2,41.5),(4.2,52),(-10,52)],-1.72);setp([(-10,52),(6,52),(4,58),(-9,64)],lambda x,y:np.interp(y,[52,64],[-1.72,-1.15]));setp([(-9,23),(4,23),(4,41.3),(-9,41.3)],-.3)  # WW-1 (S4): stop WW pin at y=41.3 & grade WW north court flat to -1.72
     setp([(-7,4),(0,4),(0,23),(-7,23)],0.)   # fly1_001: flat gravel floor under the barred windows; level read off the garden door's steps, +-.25
     setp([(-47,4),(-10.3,4),(-10.3,23),(-46,23)],2.35);setp([(-46,30),(-10,30),(-10,38),(-46,38)],-.3)
-    setp([(-46,22),(-13,22),(-13,25),(-46,25)],lambda x,y:np.interp(y,[22,25],[2.35,1.45]));setp([(-46,26),(-13,26),(-13,30),(-46,30)],-.2)      # bank down to the retaining wall (y 25.2 to 26.2), then the sunken strip under the south range's lower windows
+    setp([(-46,22),(-17.6,22),(-17.6,29.1),(-46,29.1)],lambda x,y:np.interp(y,[23,26],[2.35,STRIP]))      # lawn level up to the retaining wall; the sunken strip behind it is cut in finalise_terrain
+    setp([(-17.7,22),(-9.9,22),(-9.9,25.1),(-17.7,25.1)],lambda x,y:2.35-np.clip((x+16.5)/2,0,1)*np.interp(y,[20,23,25],[0,.5,.9]))      # falls to the lower wall and roof beside the lean-to
+    setp([(-17,26),(-13,26),(-13,30),(-17,30)],-.2);setp([(-46,30),(-13,30),(-13,30.1),(-46,30.1)],-.2)      # wider sunken place before the corridor's windows
     setp([(-39,38),(-17,38),(-17,64),(-39,64)],-.08);setp([(-46,38),(-39,38),(-39,64),(-46,64)],-.3);setp([(-17,38),(-10,38),(-10,64),(-17,64)],-.3)
     setp([(-91,43),(-47,43),(-47,59),(-91,59)],-.06);setp([(-97,36),(-91,36),(-91,55),(-97,55)],-.3);setp([(-91,37),(-47,37),(-47,43),(-91,43)],-.3);setp([(-97,59),(-64,59),(-64,64),(-97,64)],-.3)
     setp([(-97,65),(-40,65),(-40,72),(-97,72)],lambda x,y:-.5+0*x);(lambda m:setp([(-40,64),(-9,64),(-9,72),(-40,72)],lambda x,y:m+(-.35-m)*(lambda t:t*t*(3-2*t))(np.clip((np.hypot(x+29.6,y-63.5)-3)/8,0,1))))(ground_of(M)[0]['middle'])   # the drive meets the Middle Yard gate at the court's level
@@ -264,6 +269,7 @@ if __name__=='__main__':
     for i in range(34): x,y=-57.5+i*1.25+rng.normal()*.15,.3+rng.normal()*.2;out.append([round(x,1),round(y,1),round(float(hz(np.array([x]),np.array([y]))[0]),2),2,round(rng.uniform(.42,.68)-.004*i,2),round(rng.random(),2)])
     for x,y,sz in((-45.2,22,.5),(-39.3,22.1,.4),(-37.6,22.1,.38),(-34.5,22.2,.45),(-33,22,.42),(-26.4,22.4,.6),(-24.4,22.4,.45)): out.append([x,y,round(float(hz(np.array([x]),np.array([y]))[0]),2),2,sz,round(rng.random(),2)])
     bank([(-22,22.3),(-13.5,21.8)],.12,12,.42,.5);bank([(-10.3,17.5),(-9.6,5)],.2,11,.38,.5)      # clipped hedge under the West Wing and the west front
+    for a,b in((-45.5,-29.6),(-26.4,-14.5)): bank([(a,24.7),(b,24.7)],.08,round((b-a)/.42),.2,.3)      # cut hedge along the range with a gap at the garden door, web_ext_yard_south_front_2021
     bank([(-57.5,20.6),(-51,19)],.3,7,.22,.36);bank([(-66,12),(-61,18.5)],.8,8,.35,.5)      # saplings before the laundry house; rough bank west of them
     seen=Polygon([(-88,-18),(-76,-30),(0,-16),(-9,22),(-58,20)]);out=[t for t in out if t[3]==2 or not seen.covers(Point(t[:2]))]      # SW View.jpeg was taken from here and shows no tree in between
     for x,y,k,sz in((-98,30,1,.85),(-92,28.5,1,.95),(-86,30.5,1,.9),(-80,28,0,.7),(-74,30,1,.8),(-69,31,0,.55),(-95,25,1,.7),(-83,25.5,1,.75),(-77,24.5,0,.55)): out.append([x,y,round(float(hz(np.array([x*1.]),np.array([y*1.]))[0]),2),k,sz,round(rng.random(),2)])      # wood south of the Outer Yard, tall conifers in the drone film, kept clear of the garden view
@@ -290,7 +296,7 @@ if __name__=='__main__':
     lay('field',(.44,.47,.23));treeM=cv2.resize(tree.astype(np.float32),(N,N));treeM=np.maximum(G(treeM,3),G(L['wood']/255.,2)*.9)[...,None];col=col*(1-treeM)+np.array([.15,.125,.07])*treeM*(1+.12*n2[...,None])
     st=(np.sign(np.sin((wx*.8+wy*.6)*2*np.pi/14))*.5)[...,None];lay('walled',(.40,.43,.2));lay('fairway',(.31,.44,.14),1,st*.022+n1[...,None]*.012);lay('tee',(.38,.47,.21),1,np.sign(np.sin(wx*3))[...,None]*.012);lay('green',(.41,.52,.25),1,np.sign(np.sin((wx-wy)*2.2))[...,None]*.012)
     lay('lawn',(.42,.45,.16),1,n2[...,None]*.02+np.sign(np.sin(wy*2.6))[...,None]*.012);lay('path',(.44,.42,.38),.95);lay('gravel',(.60,.52,.40),1,n2[...,None]*.02);lay('cobble',(.42,.41,.37))
-    L['yard']=np.zeros((N,N),np.uint8);fill(L['yard'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255);lay('yard',(.37,.33,.27),1,n2[...,None]*.035)      # Outer Yard: worn grey-brown gravel, ext_stableyard_E.jpg
+    L['yard']=np.zeros((N,N),np.uint8);fill(L['yard'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255);fill(L['yard'],GATEWAY,255);lay('yard',(.37,.33,.27),1,n2[...,None]*.035)      # Outer Yard: worn grey-brown gravel, ext_stableyard_E.jpg
     L['yard'][:]=0;fill(L['yard'],[(-54,44),(-46.4,44),(-46.4,59.4),(-54,59.4)],255);lay('yard',(.52,.49,.44),.8,n2[...,None]*.02)      # paler concrete at the east end; its edge is not surveyed
     lay('bunker',(.80,.73,.58),1,n2[...,None]*.02);lay('water',(.09,.12,.09))
     col*=(1+.035*n3[...,None]);Image.fromarray(np.uint8(np.clip(col,0,1)*255)).save(C+'out/ground.jpg',quality=88)
