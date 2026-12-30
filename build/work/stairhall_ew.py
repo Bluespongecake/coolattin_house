@@ -20,8 +20,15 @@ def patch_model(G):
     from shapely.geometry import box,Polygon,Point
     from shapely.ops import unary_union
     from detail_stairhall import put
+    from align_floors import apply_similarity
+    import numpy as np
     EL,WINS,ST,ROOMS,LV,polys,ring,hol=[G[k] for k in('EL','WINS','ST','ROOMS','LV','polys','ring','hol')]
     F,g0=LV['EastWing'][2][0],LV['EastWing'][1][0];zt=LV['EastWing'][2][1]-G['SL'];zb=F-G['SL']+.005;w='EastWing';W=lambda R,a,b:put(EL,w,2,'Walls',R,a,b,name='EW-ST001 wall')
+    _xf2=G.get('_XFORMS',{}).get(('EastWing',2),(1.0,np.eye(2),np.zeros(2)))
+    _box0=box
+    def box(x0,y0,x1,y1): return apply_similarity(_box0(x0,y0,x1,y1), _xf2)
+    def _pt(x,y):
+        s,R,t=_xf2; q=s*(R@np.array([x,y],float))+t; return float(q[0]),float(q[1])
     open_=box(PW,P0,PE,PN).union(box(PW,PS,PX,PN));yN=39.76
     zone=unary_union([box(11.28,26.3,PE,yN),box(PW,PS,PX,yN),box(14.60,35.66,16.56,PS+.05),box(PW,25.9,PE,26.3)]);floorhole=box(XW-.02,YF3-(NF[2]-1)*G2,XE+.02,YN_+.02).union(box(XE,YS_-.02,PX+.11,YN_+.02))
     near=box(11.2,25.8,17.7,40);out=[]
@@ -74,8 +81,9 @@ def patch_model(G):
     for R,a,b in arch_boxes(xr(25.90,P0),c,r,S,F,zt): W(R,a,b)
     ctr=lambda d:((d['a'][0]+d['b'][0])/2,(d['a'][1]+d['b'][1])/2)
     for d in WINS:
-        if d['wing']==w and d['floor']==2 and d['ext'] and any(math.hypot(ctr(d)[0]-x,ctr(d)[1]-y)<.3 for x,y in [(11.28,y) for y in WINY]+[(x,39.76) for x in WINX]): d['ew']=True
+        if d['wing']==w and d['floor']==2 and d['ext'] and any(math.hypot(ctr(d)[0]-x,ctr(d)[1]-y)<.3 for x,y in [_pt(11.28,y) for y in WINY]+[_pt(x,39.76) for x in WINX]): d['ew']=True
     WINS[:]=[d for d in WINS if not(d['wing']==w and d['floor']==2 and not d.get('ew') and not d['ext'] and box(11.2,26.3,14.7,39.8).contains(Point(ctr(d))))]
+    box=_box0
     n=sum(NF);r=(F-g0)/n;xl=XF1-(NF[0]-1)*G1;y2=YF2-(NF[1]-1)*G2;y3=YF3-(NF[2]-1)*G2             # lower walls stop under the stair
     cap=[(box(xl+G1*(NF[0]-2-i),YS_-.03,xl+G1*(NF[0]-1-i),YN_+.03),g0) for i in range(NF[0]-1)]+[(box(PW,YF2,xl,YN_+.03),g0+NF[0]*r)]+[(box(PW,YF2-G2*(i+1),PE,YF2-G2*i),g0+r*(NF[0]+i+1)) for i in range(NF[1]-1)]+[(box(PW,YF3,PE,y2),g0+r*(NF[0]+NF[1]))]+[(box(PW,YF3-G2*(i+1),PE,YF3-G2*i),g0+r*(NF[0]+NF[1]+i+1)) for i in range(NF[2]-1)]
     jam=unary_union([box(16.62,30,20,36.25),box(16.62,38.47,20,50)]);cap=[(q.difference(jam),t) for q,t in cap]      # the hall wall beside the first steps stays
@@ -91,7 +99,7 @@ def patch_model(G):
     EL[:]=out;ST[:]=[s for s in ST if not s['name'].startswith('EW-ST001')];fl=lambda a,b,wd,i,k,nm:ST.append(dict(wing=w,floor=1,a=a,b=b,width=wd,z0=g0+i*r,z1=g0+(i+k)*r,n=k,name='EW-ST001 '+nm,style='stone'))
     m=(XW+XE)/2;fl([XF1,(YS_+YN_)/2],[XF1-NF[0]*G1,(YS_+YN_)/2],YN_-YS_,0,NF[0],'flight 1');fl([m,YF2],[m,YF2-NF[1]*G2],XE-XW,NF[0],NF[1],'flight 2');fl([m,YF3],[m,YF3-NF[2]*G2],XE-XW,NF[0]+NF[1],NF[2],'flight 3')     # the last step is the landing
     ROOMS[:]=[rm for rm in ROOMS if not(rm['wing']==w and rm['floor']==1 and Polygon(rm['poly']).buffer(0).contains(Point(14.43,37.41)))]     # not a room: the ground under flight 1
-    ROOMS[:]=[rm for rm in ROOMS if not(rm['wing']==w and rm['floor']==2 and box(XE,PS,PX,PN).buffer(.1).contains(Polygon(rm['poly']).centroid) and Polygon(rm['poly']).area<8)]
+    ROOMS[:]=[rm for rm in ROOMS if not(rm['wing']==w and rm['floor']==2 and apply_similarity(_box0(XE,PS,PX,PN), _xf2).buffer(.1).contains(Polygon(rm['poly']).centroid) and Polygon(rm['poly']).area<8)]
     G['landing'](w,1,box(XW,YF2,XF1-(NF[0]-1)*G1,YN_),g0+NF[0]*r,'EW-ST001 landing 1');G['landing'](w,1,box(XW,YF3,XE,YF2-(NF[1]-1)*G2),g0+(NF[0]+NF[1])*r,'EW-ST001 landing 2')
 def build(g,K,nb):
     from detail_stairhall import NOSE,ORN,WH,MTS,handrail
