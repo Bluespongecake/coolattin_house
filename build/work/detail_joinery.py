@@ -312,6 +312,7 @@ def ew_bay_door(d): return hall_glazed(d) or d.get('wing')=='EastWing' and d.get
 def ew_bay_levels(d):
     # top of the hinged leaves, top of the fixed transom rail, above the threshold
     h=d['z1']-d['z0']
+    if hall_glazed(d): return 2.68,3.07       # leaves up to the hall's impost, which runs across as the transom: EWL1001_E.jpg
     return h*154/244,h*161/244
 def leaf(g,i,k,wd,ht):
     """mesh for leaf k of door i: hinge at x=0, thickness across y, origin on the floor. Cached: equal doors share one mesh. None = not ours"""
@@ -323,14 +324,21 @@ def leaf(g,i,k,wd,ht):
         if r: col[V((*c['n'],0)).dot(Z.cross(u))>0]=r['spec'].get('wood') or '#dedad0';rs.append(r)
     dv=next(iter(col.values()),'#dedad0');cols=(col.get(True,dv),col.get(False,dv));cols=cols[::-1] if k else cols     # the second leaf is turned end for end
     is_lib_jib=(d.get('name')=='MainHouse-L2-cased-3')
-    style='lib_jib' if is_lib_jib else 'ew_glazed' if ew_bay_door(d) else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
-    if style=='ew_glazed': cols=('#f3f1ea','#f3f1ea')
-    key=(round(wd,2),round(ht,2),style,cols)+((k,) if style=='ew_glazed' else ())
+    style='lib_jib' if is_lib_jib else 'hall_glazed' if hall_glazed(d) else 'ew_glazed' if ew_bay_door(d) else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
+    if style in('ew_glazed','hall_glazed'): cols=('#f3f1ea','#f3f1ea')
+    key=(round(wd,2),round(ht,2),style,cols)+((k,) if style in('ew_glazed','hall_glazed') else ())
     if key in LEAF: return LEAF[key]
     b=g['B']();t=.021;ma,mb=paint(cols[0],.4),paint(cols[1],.4);y0=.012;h=ht-.018;x0,x1=.002,wd-.0005;w=x1-x0
     fa=F((x0,t,y0),(1,0,0),(0,1,0));fb=F((x0,-t,y0),(1,0,0),(0,-1,0))
     st=min(.115,w*.16);cc=[(st/w,.5-.045/w*1.0),(.5+.045/w,1-st/w)] if w>.56 else [(st/w,1-st/w)]
-    if style=='ew_glazed':                          # P owner photo and web_int_eastwing_bay_frenchdoor_and_walledgarden_gate_2026.jpg: two by two panes over one raised panel
+    if style=='hall_glazed':                        # P EWL1001_E.jpg: one large pane over one sunk panel
+        st=.09;lo0,lo1=h*.385,h*.965
+        for f,m in((fa,ma),(fb,mb)):
+            panels(b,f,0,0,w,lo0,[(st/w,1-st/w)],[(.31,.74)],m,shade=(dim(m,.55),dim(m,.78),dim(m,.93)))
+            rect(b,f,0,lo1,w,h,0,m);rect(b,f,0,lo0,st,lo1,0,m);rect(b,f,w-st,lo0,w,lo1,0,m)
+            for (a,c_,nn) in(((st,lo0),(st,lo1),V((1,0,0))),((w-st,lo0),(w-st,lo1),V((-1,0,0))),((st,lo0),(w-st,lo0),Z),((st,lo1),(w-st,lo1),-Z)): q(b,[f(*a,0),f(*c_,0),f(*c_,-t),f(*a,-t)],nn,m)
+        rect(b,fa,st,lo0,w-st,lo1,-t,'glass')
+    elif style=='ew_glazed':                        # P owner photo and web_int_eastwing_bay_frenchdoor_and_walledgarden_gate_2026.jpg: two by two panes over one raised panel
         st=.068;gx0,gx1=st,w-st
         H=d['z1']-d['z0'];S=SASH
         lo0=H*59/244-y0;lo1=h-H*5/244
@@ -381,8 +389,8 @@ def leaf(g,i,k,wd,ht):
         f=F((wd-.034,s*t,h-.14),(1,0,0),(0,s,0))
         bx(b,f,-.015,-.12,.015,.12,0,.012,'j_knob',False,'lrtb')   # dark vertical latch at the head of the meeting stiles
         bx(b,f,-.025,.02,.025,.055,.012,.025,'j_knob',False,'lrtb')
-    for s in(() if style=='ew_glazed' else (-1,) if style=='lib_jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
-        f=F((wd-.065,s*t,1.0),(1,0,0),(0,s,0));kc='j_knob';lathe(b,f(0,0,0),f.n,[(.024,0),(.024,.004),(.009,.006),(.009,.03),(.022,.036),(.027,.047),(.022,.058),(0,.062)],kc,8)
+    for s in(() if style=='ew_glazed' or style=='hall_glazed' and k==0 else (-1,) if style=='lib_jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
+        f=F((wd-.065,s*t,.90 if style=='hall_glazed' else 1.0),(1,0,0),(0,s,0));kc='j_knob';lathe(b,f(0,0,0),f.n,[(.024,0),(.024,.004),(.009,.006),(.009,.03),(.022,.036),(.027,.047),(.022,.058),(0,.062)],kc,8)
         if style=='six': bx(b,f,-.03,.1,.03,.4,0,.003,'j_knob',False,'');bx(b,f,-.008,-.1,.008,-.06,0,.004,'j_knob',False,'')
     for zz in((.25,ht-.25) if ht<2 else (.25,ht/2,ht-.25)): bx(b,F((0,t-.004,zz),(0,1,0),(-1,0,0)),-.004,-.05,.012,.05,-.004,.004,'j_brass')
     palette(b);ob=b.obj('leafmesh',None);me=ob.data;g['bpy'].data.objects.remove(ob);LEAF[key]=me;return me
@@ -411,13 +419,15 @@ def frame(z,d,bw,bg):
         y0,y1=oh,h-e
         bx(bw,f,e,y0,e+st,y1,-.025,.025,m,True,'lr')
         bx(bw,f,W-e-st,y0,W-e,y1,-.025,.025,m,True,'lr')
-        bx(bw,f,W/2-cw,y0,W/2+cw,y1,-.03,.03,m,True,'lr')
-        for gx0,gx1 in ((e+st,W/2-cw),(W/2+cw,W-e-st)):
+        hg=hall_glazed(d)                        # hall: one undivided overlight, and the impost moulding across the transom
+        if hg:
+            for s in(1,-1): sweep(bw,[f(e,oh,.055*s),f(W-e,oh,.055*s)][::1 if left(u).dot(o)*s>0 else -1],left,Z,P_IMP,m)
+        else: bx(bw,f,W/2-cw,y0,W/2+cw,y1,-.03,.03,m,True,'lr')
+        for gx0,gx1 in ((e+st,W-e-st),) if hg else ((e+st,W/2-cw),(W/2+cw,W-e-st)):
             bx(bw,f,gx0,y1-.02,gx1,y1,-.025,.025,m,True,'b')
             gy1=y1-.02;bar=S['bar']/2
             sx=(gx0+gx1)/2;sy=(y0+gy1)/2
-            bx(bw,f,sx-bar,y0,sx+bar,gy1,-.018,.018,m,True,'lr')
-            bx(bw,f,gx0,sy-bar,gx1,sy+bar,-.018,.018,m,True,'tb')
+            if not hg: bx(bw,f,sx-bar,y0,sx+bar,gy1,-.018,.018,m,True,'lr');bx(bw,f,gx0,sy-bar,gx1,sy+bar,-.018,.018,m,True,'tb')
             rect(bg,f,gx0,y0,gx1,gy1,0,'glass')
         for s0,s1 in((e,e+.014),(W-e-.014,W-e)): bx(bw,f,s0,0,s1,dh,-.05,-.026,m,False,'lr')
     elif d['fan']:
@@ -468,11 +478,13 @@ def barrel(r,b):
     for (ya,za),(yb,zb) in zip(Q,Q[1:]): q(b,[(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)],-Z,m)
 def vault(r,b):
     """EW-L1001: groined vault over the hall and over the bay south of the piers, a cross arch between. P EWL1001_E.jpg, web_int_basement_room_fireplace_northhall_2026.jpg (ring), web_int_eastwing_vaulted_hall_steps.jpg"""
-    m=ceilm(r['spec'].get('ceiling') or '#d6d5cf');zs=r['z0']+3.07;top=r['z1']-.012;x0,x1=r['bb'][0],r['bb'][2];ys=sorted({p[1] for p in r['ring']});pier=[p for p in r['ring'] if 33.7<p[1]<34.6]
+    from detail_stairhall import kit
+    b=G['bs'].setdefault((r['wing'],r['floor'],'VaultMouldings_nocollide'),kit(G)[2]())      # welds and smooths: flat strips each kept their own light and showed as facets
+    m=ceilm(r['spec'].get('ceiling') or '#d6d5cf');zs=r['z0']+3.07;top=r['z1']-.012;xf=x0=max(p[0] for p in r['ring'] if 36<p[1]<39 and p[0]<18);x1=r['bb'][2];pier=[p for p in r['ring'] if 33.7<p[1]<34.6]
     pw=max(p[0] for p in pier if p[0]<20);pe=min(p[0] for p in pier if p[0]>20);ya,yb=33.68,34.89;y0,y1=r['bb'][1],r['bb'][3]
     def seg(t,h,a): R=(h*h+a*a)/(2*h);return math.sqrt(max(0,R*R-(t*a)**2))-(R-h)         # segmental arch: height at t (-1..1) of half span a, rise h
     assert abs(seg(0,1,2.7)-1)<1e-9 and abs(seg(1,1,2.7))<1e-9
-    H=top-zs;n=16;T=[-1+2*i/n for i in range(n+1)];hz=lambda t:zs+H*seg(t,1,2.2)
+    H=top-zs;n=24;T=[-1+2*i/n for i in range(n+1)];hz=lambda t:zs+H*seg(t,1,2.2)
     for (u0,u1),(v0,v1) in(((x0,x1),(yb,y1)),((x0,x1),(y0,ya))):                       # two crossing barrels of one profile meet on the diagonals; every strip is flat, so it takes the light evenly
         P=lambda u,v,z:V(((u0+u1)/2+(u1-u0)/2*u,(v0+v1)/2+(v1-v0)/2*v,z))
         for t0,t1 in zip(T,T[1:]):
@@ -482,15 +494,27 @@ def vault(r,b):
                     for sw in(0,1):
                         p=[P(*(a[::-1] if sw else a),hz(a[0])) for a in R_];p=[c for m_,c in enumerate(p) if (c-p[m_-1]).length>1e-5]
                         if len(p)>2: q(b,p,-Z,m)
-    cx,hw=(pw+pe)/2,(pe-pw)/2;h=H-.10;Q=[(cx+hw*t,zs+seg(t,h,hw)) for t in T]
+    cx,hw=(pw+pe)/2,(pe-pw)/2;h=H-.22;Q=[(cx+hw*t,zs+seg(t,h,hw)) for t in T]
     for (xa,za),(xb,zb) in zip(Q,Q[1:]):
         q(b,[(xa,ya,za),(xb,ya,zb),(xb,yb,zb),(xa,yb,za)],-Z,m)
         for y,nn in((ya,V((0,-1,0))),(yb,V((0,1,0)))): q(b,[(xa,y,za),(xb,y,zb),(xb,y,top+.01),(xa,y,top+.01)],nn,m)
-    d=V((0,-1,0));n_=V((1,0,0));f=F(V((min(p[0] for p in r['ring'] if p[1]>35),37.36,r['z0'])),d,n_);hw=1.115;arc=[f(hw*t,3.15+.40*math.sqrt(max(0,1-t*t))) for t in(-math.cos(math.pi*i/14) for i in range(15))]      # surround and keystone of the arch to the stair
+    wd_=wood(r);low=lambda n_:lambda t:t.cross(n_) if t.cross(n_).z<0 else -t.cross(n_)
+    RIB=[(0,-.02),(0,.03),(.045,.03),(.065,.014),(.065,-.02)];GR=[(-.05,-.06),(-.05,.006),(-.025,.022),(.025,.022),(.05,.006),(.05,-.06)]
+    for v0,v1,yw in((yb,y1,y1),(y0,ya,y0)):              # ribs on the groins and round the wall arches, a moulded face on the cross arch: EWL1001_E.jpg, web_int_eastwing_vaulted_hall_steps.jpg
+        X=lambda t:(x0+x1)/2+(x1-x0)/2*t;Y=lambda t:(v0+v1)/2+(v1-v0)/2*t;ny=V((0,-1 if yw==y1 else 1,0))
+        for xw,nx in((x0,V((1,0,0))),(x1,V((-1,0,0)))): sweep(b,[(xw,Y(t),hz(t)) for t in T],low(nx),nx,RIB,wd_,-1)
+        sweep(b,[(X(t),yw,hz(t)) for t in T],low(ny),ny,RIB,wd_,-1)
+        for sy in(-1,1):
+            for sx in(-1,1):                                  # each stops under the ring in the middle of the main vault
+                R0=.44 if yw==y1 else 0;t0=R0/math.hypot((x1-x0)/2,(v1-v0)/2);sweep(b,[(X(sx*t),Y(sy*t),hz(t)) for t in(t0,*[t for t in T if t>t0+.02])],lambda t:Z.cross(t).normalized(),-Z,GR,wd_,-1)
+    for y,ny in((ya,V((0,-1,0))),(yb,V((0,1,0)))): sweep(b,[(x,y,z) for x,z in Q],lambda t,ny=ny:-low(ny)(t),ny,P_ARCH(.2),wd_,-1)
+    d=V((0,-1,0));n_=V((1,0,0));xb=min(p[0] for p in r['ring'] if p[1]>35);f=F(V((xf,37.36,r['z0'])),d,n_);hw=1.115      # on the hall's face of the wall; the reveal behind it is lined up to the stair
+    arc=[f(hw*t,3.14+.40*math.sqrt(max(0,1-t*t))) for t in(-math.cos(math.pi*i/28) for i in range(29))]      # surround and keystone of the arch to the stair
     wm_=wallm(r['spec'].get('wall') or '#cfcbc0',r)
-    top_=[V((c.x,c.y,hz((c.y-(yb+y1)/2)/((y1-yb)/2))+.02)) for c in arc[::-1]];q(b,[c+n_*.004 for c in arc+top_],n_,wm_)      # one facing over the stepped head, up to the vault
-    sweep(b,[f(-hw,.38),*arc,f(hw,.38)],lambda t:t.cross(n_),n_,P_ARCH(.2),wood(r),-1);bx(b,f,-.09,3.50,.09,3.78,-.02,.09,wood(r))
-    n_=V((0,-1,0));f=F(V((20.195,y1,r['z0'])),V((-1,0,0)),n_);hw=.90;arc=[f(hw*t,3.49+.28*math.sqrt(max(0,1-t*t))) for t in(-math.cos(math.pi*i/14) for i in range(15))]      # the same frame over the north entrance door, standing on the impost: tour view ss=6, heights scaled off it
+    top_=[V((c.x,c.y,hz((c.y-(yb+y1)/2)/((y1-yb)/2))+.02)) for c in arc]
+    for i in range(len(arc)-1): q(b,[c+n_*.004 for c in(arc[i],arc[i+1],top_[i+1],top_[i])],n_,wm_);q(b,[arc[i],arc[i+1],arc[i+1]+n_*(xb-xf),arc[i]+n_*(xb-xf)],-Z,wm_)      # one facing over the stepped head, up to the vault
+    sweep(b,[f(-hw,3.07),*arc,f(hw,3.07)],lambda t:t.cross(n_),n_,P_ARCH(.2),wood(r),-1);bx(b,f,-.09,3.50,.09,3.78,-.02,.09,wood(r))
+    n_=V((0,-1,0));f=F(V((20.195,y1,r['z0'])),V((-1,0,0)),n_);hw=.90;arc=[f(hw*t,3.49+.28*math.sqrt(max(0,1-t*t))) for t in(-math.cos(math.pi*i/28) for i in range(29))]      # the same frame over the north entrance door, standing on the impost: tour view ss=6, heights scaled off it
     sweep(b,[f(-hw,3.12),*arc,f(hw,3.12)],lambda t:t.cross(n_),n_,P_ARCH(.2),wood(r),-1);bx(b,f,-.08,3.75,.08,4.0,-.02,.08,wood(r))
     lathe(b,V(((x0+x1)/2,(yb+y1)/2,top)),-Z,[(.52,-.01),(.52,.02),(.47,.05),(.40,.05),(.36,.02),(.36,-.01)],m,24)
 def blocks(b,ring,closed,w,gap,h0,h1,d0,dp,m):       # dentils: boxes at an even pitch, clear of the corners
