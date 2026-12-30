@@ -22,3 +22,5 @@ build/viewer/photos/*
 !build/viewer/photos/README.md
 !build/viewer/photos/cams.json
 build/geo/satw.png
+build/viewer/assets/brick.jpg
+build/viewer/assets/granite.jpg
