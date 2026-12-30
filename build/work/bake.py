@@ -41,6 +41,16 @@ key=np.concatenate([np.round(CO*50),np.round(NR*8)],1).astype(np.int64);u,inv=np
 np.save(S+'work/bake.npy',v.astype(np.float16));bpy.data.objects.remove(px)
 off=0;jp=[];jc=[]
 import sys;sys.path.insert(0,S+'work');import detail_stone;detail_stone.lift(v,T);v[:,:3]*=detail_stone.stain(CO,NR)        # broad weathering of the real walls, from the owner's photographs
+# flat-coloured surfaces (joinery_rooms.FLAT and the stair hall's cove): one even, neutral light for each room, so that no baked shading shows on them
+import sys;sys.path.insert(0,S+'work');from joinery_rooms import FLAT
+nm=np.array([x.name for x in um]);ql=np.repeat(mi,lt);RC=np.array([(*r['c'],r['z0'],r['z1']) for r in M['rooms'] if r['code'] in FLAT])
+def even(w_,t): v[w_,:3]=np.sort(v[w_,:3].mean(1))[len(w_)*3//4:].mean();print('flat',t,len(w_),'corners, light',round(float(v[w_[0],0]),3))      # mean of the brightest quarter, so that the paint keeps its stated colour
+CZ=np.repeat(np.add.reduceat(CO[:,2],ls)/lt,lt)      # height of each face's middle: its corners can lie on a floor line, between two rooms
+s_=np.flatnonzero(np.char.startswith(nm,'jq_')[ql]);g_=(np.hypot(CO[s_,None,0]-RC[None,:,0],CO[s_,None,1]-RC[None,:,1])+50*((CZ[s_,None]<RC[None,:,2])|(CZ[s_,None]>RC[None,:,3]+.2))).argmin(1)
+for g in np.unique(g_): even(s_[g_==g],[r['code'] for r in M['rooms'] if r['code'] in FLAT][g])
+s_=np.flatnonzero(np.char.startswith(nm,'sh_cove')[ql])
+for t,w_ in(('hall cove',s_[CO[s_,1]<25]),('north stair panels',s_[CO[s_,1]>=25])):
+    if len(w_): even(w_,t)
 for o in T:
     m=o.data;L=len(m.loops);c=v[off:off+L].copy();off+=L
     if 'Joinery' in o.name: k_=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get('loop_total',k_);n_=np.empty(len(m.polygons)*3,np.float32);m.polygons.foreach_get('normal',n_);up_=np.repeat(np.abs(n_[2::3])<.1,k_);vi=np.empty(L,np.int32);m.loops.foreach_get('vertex_index',vi);p=np.empty(len(m.vertices)*3,np.float32);m.vertices.foreach_get('co',p);jp.append(p.reshape(-1,3)[vi][up_]);jc.append(c[up_])

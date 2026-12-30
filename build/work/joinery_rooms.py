@@ -22,7 +22,7 @@ ROOMS={
  'MH-ST02':dict(evidence='seen',wall='#d8b254',floor='#b9b6ad',floor_finish='hex',ceiling='#e8e5dc',wood='#ddd8ca',skirting=SK2,src='dining_room_entrance_detail.jpeg'),
  'MH-L3015':dict(evidence='seen',wall='#a8c0b6',dado=dict(h=.80,colour='#d3d1dc',rail='#d3d1dc'),skirting=dict(h=.24,colour='#d3d1dc'),wood='#c2cdc8',floor='#8f8380',board_dir='EW',ceiling='#aab3a6',cornice=dict(style='small'),src='L3015_*.jpg'),
  'MH-L3014':dict(evidence='seen',wall='#c0cbc3',dado=dict(h=.76,colour='#c9d3d0',rail='#c9d3d0'),skirting=dict(h=.21,colour='#c9d3d0'),wood='#c4cfc9',floor='#5d3f3a',board_dir='EW',ceiling='#cdd2c8',cornice=dict(style='plain'),src='L3014_*.jpg'),
- 'MH-L3010':dict(evidence='seen',wall='#86c2b6',dado=dict(h=.76,colour='#93cdc8',rail='#93cdc8'),skirting=dict(h=.21,colour='#93cdc8'),wood='#79bdb5',floor='#a28070',board_dir='NS',ceiling='#93bcae',cornice=dict(style='small'),src='L3010_*.jpg'),
+ 'MH-L3010':dict(evidence='seen',wall='#86c2b6',dado=dict(h=.76,colour='#93cdc8',rail='#93cdc8'),skirting=dict(h=.21,colour='#93cdc8'),wood='#79bdb5',floor='#a28070',board_dir='NS',ceiling='#93bcae',cornice=dict(style='small'),win_wood='#c6d0d3',src='L3010_*.jpg'),
  'MH-L3009':dict(evidence='seen',wall='#dccfba',dado=dict(h=.76,colour='#d8ccb8',rail='#dedacf'),skirting=dict(h=.21,colour='#dedacf'),wood='#e4e1d8',floor='#a0958b',board_dir='NS',ceiling='#d8d0c2',cornice=dict(style='small'),src='L3009_*.jpg'),
  'MH-L3007':dict(evidence='seen',wall='#e4d5ba',dado=dict(h=.76,colour='#e3dfd6',rail='#e3dfd6'),skirting=dict(h=.21,colour='#e3dfd6'),wood='#e4e1d8',floor='#8a5f4c',floor_finish='carpet',ceiling='#ddd5c5',cornice=dict(style='small'),src='L3007_*.jpg'),
  'MH-L3-u02':dict(evidence='seen',wall='#8a7450',dado=dict(h=.85,colour='#8a7450',rail='#d9d2b8'),skirting=SK3,wood='#dcd6bd',floor='#7d7368',board_dir='NS',ceiling='#dedacf',cornice=dict(style='grand3'),src='web_int_family_corridor.jpg'),
@@ -61,3 +61,5 @@ LIB=dict(y=7.29,top=2.76,counter=1.05,door=(15.03,16.01),bays=((14.02,15.02),(16
 #    ^ all scaled from Library_night.jpeg, tied to the plan at the doorway jamb (x 16.01) and the hearth centre (x 18.46); it lands on the east corner (x 22.87) to 2 cm
 FITTINGS={'MH-L2010':[dict(box=[13.9,6.88,15.02,7.4],h=2.7),dict(box=[16.03,6.88,23.0,7.4],h=2.7)],
  'MH-L2017':[dict(box=[6.44,22.19,7.6,22.8],h=.9)]}      # low cupboard, L2_billiards_N_wall.jpg
+# rooms whose walls are one flat colour, without paint texture or baked shading: the curved rooms and the turquoise room (the owner's choice)
+FLAT={'MH-L1017','MH-L1008','MH-L2-u01','MH-L2009','MH-L3015','MH-L3004','MH-L3010'}
