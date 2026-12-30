@@ -21,3 +21,4 @@ app.min.js
 build/viewer/photos/*
 !build/viewer/photos/README.md
 !build/viewer/photos/cams.json
+build/geo/satw.png
