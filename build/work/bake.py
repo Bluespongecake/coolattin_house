@@ -58,6 +58,16 @@ CZ=np.repeat(np.add.reduceat(CO[:,2],ls)/lt,lt)      # height of each face's mid
 s_=np.flatnonzero(np.char.startswith(nm,'jq_')[ql]);g_=(np.hypot(CO[s_,None,0]-RC[None,:,0],CO[s_,None,1]-RC[None,:,1])+50*((CZ[s_,None]<RC[None,:,2])|(CZ[s_,None]>RC[None,:,3]+.2))).argmin(1)
 for g in np.unique(g_): even(s_[g_==g],[r['code'] for r in M['rooms'] if r['code'] in FLAT][g])
 s_=np.flatnonzero(np.char.startswith(nm,'sh_cove')[ql])
+# the stair hall's yellow walls: light was read at the corners of many uneven cells and streaked above the arches and under the cornice. A broad average along each wall
+# keeps the fall of the daylight (bright under the dome, dim under the flights) and drops the streaks
+def broad(P,A,L,Q,s=1.5):                                   # area-weighted gaussian average of L (at P) seen from Q
+    return np.concatenate([(lambda w:w@L/w.sum(1)[:,None])(np.exp(-((q[:,None]-P[None])**2).sum(2)/(2*s*s))*A) for q in np.array_split(Q,max(1,len(Q)//400))])
+assert np.allclose(broad(np.array([[0,0,0],[1,0,0.]]),np.ones(2),np.ones((2,3)),np.array([[.5,0,0.]])),1)
+_a=np.zeros((len(ls),3));_c=CO-CO[ls][lp];_n=np.roll(_c,-1,0);_n[ls+lt-1]=0;np.add.at(_a,lp,np.cross(_c,_n));AR=(np.linalg.norm(_a,axis=1)/2/lt)[lp]      # each corner's share of its face
+y_=np.flatnonzero(np.char.startswith(nm,'sh_yellow')[ql]);_,g_=np.unique(np.round(NR[y_,:2]),axis=0,return_inverse=True);g_=g_.ravel()
+for g in np.unique(g_):
+    w_=y_[g_==g];_,k_=np.unique(np.round(CO[w_]/.3),axis=0,return_inverse=True);k_=k_.ravel();a_=np.bincount(k_,AR[w_])+1e-9;av=lambda x:np.stack([np.bincount(k_,AR[w_]*x[:,c]) for c in range(3)],1)/a_[:,None]
+    u_,i_=np.unique(np.round(CO[w_],2),axis=0,return_inverse=True);v[w_,:3]=broad(av(CO[w_]),a_,av(v[w_,:3]),u_)[i_.ravel()];print('hall wall',len(w_),'corners, light',v[w_,1].min().round(3),v[w_,1].max().round(3))
 # their skirtings, rails and cornices: a bow is many short lengths, each baked for itself, so light and dark lengths alternated. One light along the room for each height and tilt of the moulding
 import json
 def within(R,p):                                         # points of p inside ring R
@@ -65,12 +75,15 @@ def within(R,p):                                         # points of p inside ri
     for (xa,ya),(xb,yb) in zip(R,R[1:]+R[:1]): c^=((ya>y)!=(yb>y))&(x<(xb-xa)*(y-ya)/((yb-ya) or 1e-9)+xa)
     return c
 assert list(within([[0,0],[2,0],[2,1],[0,1]],np.array([[1,.5],[3,.5]])))==[True,False]
-mo=np.repeat([o.name.split('.')[0].endswith('Mouldings_nocollide') for o in T],[len(o.data.loops) for o in T]);CX=np.stack([np.repeat(np.add.reduceat(CO[:,k],ls)/lt,lt) for k in(0,1)],1)
+mo=np.repeat([o.name.split('.')[0].endswith(('Mouldings_nocollide','JoineryLinings_nocollide')) for o in T],[len(o.data.loops) for o in T]);CX=np.stack([np.repeat(np.add.reduceat(CO[:,k],ls)/lt,lt) for k in(0,1)],1)
 for r in json.load(open(S+'work/joinery.json'))['rooms']:
     if r['code'] not in FLAT: continue
     w_=np.flatnonzero(mo&(CZ>r['z0']-.05)&(CZ<r['z1']+.05));w_=w_[within(r['ring'],CX[w_])]
     if not len(w_): continue
-    _,g=np.unique(np.stack([np.round(CO[w_,2]*100),np.round(NR[w_,2]*4)],1),axis=0,return_inverse=True);g=g.ravel();c_=np.bincount(g);l_=np.bincount(g,v[w_,:3].mean(1))/c_;l_/=np.sort(l_[g])[len(w_)*3//4:].mean();v[w_,:3]=np.clip(l_,.72,1)[g][:,None]*LT[r['code']];print('mouldings',r['code'],len(w_))      # neutral, as bright as the walls and never under .72 of them: the profile still reads, the soot along the ceiling does not
+    _,g=np.unique(np.stack([np.round(CO[w_,2]*100),np.round(NR[w_,2]*4)],1),axis=0,return_inverse=True);g=g.ravel();c_=np.bincount(g);l_=np.bincount(g,v[w_,:3].mean(1))/c_;l_/=np.sort(l_[g])[len(w_)*3//4:].mean();v[w_,:3]=np.clip(l_,.72,1)[g][:,None]*LT[r['code']]
+    if r['code'] in M['bows']:                               # upright trim round the openings of a bow: the faces turned aside a shade darker, so that its profile reads
+        x,y,_=M['bows'][r['code']];d=np.stack([x-CO[w_,0],y-CO[w_,1]],1);d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9;up=np.abs(NR[w_,2])<.3;v[w_[up],:3]*=(.70+.30*np.abs((NR[w_,:2]*d).sum(1)))[up,None]
+    print('mouldings',r['code'],len(w_))      # neutral, as bright as the walls and never under .72 of them: the profile still reads, the soot along the ceiling does not
 for t,w_ in(('hall cove',s_[CO[s_,1]<25]),('north stair panels',s_[CO[s_,1]>=25])):
     if len(w_): even(w_,t)
 for o in T:
