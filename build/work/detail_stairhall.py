@@ -375,7 +375,7 @@ def upper(g,K,nb):                                             # entablature, co
         a,b_=V((*ptsH[i],0)),V((*ptsH[(i+1)%4],0));d=(b_-a);Lw=d.length;d/=Lw;r=d.cross(Z);k=round((Lw-.5)/.34)
         for j in range(k+1): p=a+d*(.25+(Lw-.5)*j/k)+Z*(F3+FR+h-.168);co.box(p-d*.05+r*.046,d*.10,r*.135,Z*.045,WH)
         for j in range(int(Lw/.34)): p=a+d*((j+.25)*.34)+Z*(F3+FR+.058);co.box(p-d*.06+r*.014,d*.12,r*.012,Z*.013,WH)
-    cv=nb(3,'HallCove_nocollide');e=PROJ-.01;bx=(x0+e,y0+e,x1-e,y1-e);B_=COVE_TOP-CO;cx,cy=DOME;RR=R0+.03
+    cv=nb(3,'Ceiling_nocollide');e=PROJ-.01;bx=(x0+e,y0+e,x1-e,y1-e);B_=COVE_TOP-CO;cx,cy=DOME;RR=R0+.03
     def zc(x,y):                                                # quarter ellipse off every wall, groins softened towards the top
         f=lambda d:B_*math.sqrt(max(0,1-(1-min(max(d,0),COVE_A)/COVE_A)**2));a,b_=f(min(x-bx[0],bx[2]-x)),f(min(y-bx[1],bx[3]-y));k=.10*min(1,min(a,b_)/.25)
         if k<1e-6: return CO+min(a,b_)
