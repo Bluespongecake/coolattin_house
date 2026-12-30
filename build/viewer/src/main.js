@@ -119,6 +119,7 @@ async function loadHouse(onP) {
   const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const g = await ld.loadAsync(A + 'house.glb', e => onP(e.total ? e.loaded / e.total : 0)); house = g.scene; scene.add(house); house.updateMatrixWorld(true);
   const parts = [], solid = new Map(), dl = new Map(), mats = new Map(), v = V(), old = [];
   house.traverse(o => { if (/^(MainHouse|EastWing|WestWing|MiddleYard|OuterYard)_(L\d(_CeilingSlab|_Ceiling_nocollide)?|Roof|Portico)$/.test(o.name) || o.name === 'SiteWalls') groups[o.name] = o; });
+  for (const n in groups) { const o = groups[n]; if (!o.isMesh) continue; const h = groups[n] = new THREE.Group(); h.name = n; o.parent.add(h); h.updateMatrixWorld(true); h.attach(o); } // a layer of one material loads as a bare mesh: give it a holder, as the loose meshes are thrown away below
   house.traverse(o => {
     if (!o.isMesh) return; let layer = null, door = null, light, col = true, draw = true, inside = false;
     for (let p = o; p && p !== house; p = p.parent) { const n = p.name; light ??= p.userData.amb; if (/^Door(?!s)/.test(n)) door = p; if (/nocollide/i.test(n)) col = false; if (/_col(?![a-z])/i.test(n)) draw = false; if (/_inside/i.test(n)) inside = true; if (!layer && groups[n] === p) layer = p; } layer ||= house; old.push(o);
