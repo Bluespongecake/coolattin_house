@@ -151,5 +151,90 @@
    "SURVEY/img",
    "owner photos"
   ]
+ },
+ {
+  "code": "MH-L3004",
+  "floor": "L3",
+  "what": "design and height of the chimneypiece on the south wall",
+  "where": [
+   22.3,
+   8.25,
+   9.2
+  ],
+  "status": "partial",
+  "why": "place and width come from the scan plan; no picture shows it",
+  "sources_checked": [
+   "tour stills",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "EW-L2001",
+  "floor": "L2",
+  "what": "design and height of the chimneypiece",
+  "where": [
+   19.97,
+   34.45,
+   4.2
+  ],
+  "status": "partial",
+  "why": "the recess shows on the scan plan; no picture shows the surround",
+  "sources_checked": [
+   "tour stills",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "EW-L2005",
+  "floor": "L2",
+  "what": "design and height of the chimneypiece",
+  "where": [
+   20.43,
+   25.9,
+   4.2
+  ],
+  "status": "partial",
+  "why": "the recess shows on the scan plan; no picture shows the surround",
+  "sources_checked": [
+   "tour stills",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MH-L1-NE",
+  "floor": "L1",
+  "what": "wall finish, chimneypiece and door frames of the Butler's Pantry",
+  "where": [
+   20.4,
+   19.0,
+   1.2
+  ],
+  "status": "partial",
+  "why": "seen only from above on the scan plan",
+  "sources_checked": [
+   "tour stills",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "WW-L2 passage",
+  "floor": "L2",
+  "what": "wall over the opening from the West Wing to the Middle Yard",
+  "where": [
+   -9.47,
+   34.4,
+   6.4
+  ],
+  "status": "partial",
+  "why": "built to close a hole to the sky; not seen",
+  "sources_checked": [
+   "tour stills",
+   "SURVEY/img",
+   "owner photos"
+  ]
  }
 ]

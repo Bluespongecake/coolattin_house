@@ -443,7 +443,7 @@ def mouldings(r):
         for l in r.get('prail',[]): sweep(b,P3(l,z0+(d.get('h') or 2.6)),left,Z,P_IMP if d.get('impost') else P_PIC,wood(r))
     if s.get('vault')=='barrel': barrel(r,b)
     elif s.get('vault'): vault(r,b)
-    if r['code'] in('EW-L1003','EW-L1005','MH-L1004'): return       # basement passage under the north stair: its outline runs across the open flights
+    if r['code'] in('EW-L1003','EW-L1005','MH-L1004','MH-L1007B'): return       # basement passage under the north stair, closet under the back stair: the outline runs across the open flights
     c=s.get('cornice')
     if not c or s.get('plain'): return
     st=c.get('style_key') or c.get('style') or 'plain'
