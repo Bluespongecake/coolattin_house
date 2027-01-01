@@ -3,7 +3,7 @@ Old pixels, heights and plants are copied unchanged; only the new land is painte
 import sys;sys.path.insert(0,'work');sys.argv=['x','none']
 import json,math,numpy as np,cv2;from PIL import Image;from scipy.ndimage import gaussian_filter as G,map_coordinates as MC,distance_transform_edt as EDT
 from shapely.geometry import shape,LineString,Point,box;from shapely.ops import unary_union,linemerge;from shapely import transform
-from land import ll2h,h2ll,tilepx,dem,C
+from land import ll2h,h2ll,tilepx,dem,C,DRIVE,LANES,COURTS,WAYW
 L=json.load(open(C+'out/land.json'));OC=L['cover'];R=(OC[2]-OC[0])/4096;AX,AY=380,820      # new pixels west and north
 N=4096+AY;X0,Y0,X1,Y1=OC[0]-AX*R,OC[1],OC[0]+(N-AX)*R,OC[3]+AY*R;COV=box(X0,Y0,X1,Y1)
 osm={e['id']:e for e in json.load(open(C+'geo/osm.json'))['elements']};H=lambda i:np.column_stack(ll2h([q['lon'] for q in osm[i]['geometry']],[q['lat'] for q in osm[i]['geometry']]))
@@ -100,7 +100,7 @@ trk[~new]=0;tint(trk,(.44,.42,.38))
 tar=np.zeros((N,N),np.uint8);grv=np.zeros((N,N),np.uint8);verge=np.zeros((N,N),np.uint8);wet=np.zeros((N,N),np.uint8)
 for r in RD:
     if r['kind']=='tar': tar|=line(r['pts'],r['w']+.2);verge|=line(r['pts'],r['w']+3.4)
-    else: grv|=line(r['pts'],r['w']+.3);verge|=line(r['pts'],r['w']+2.)
+    else: grv|=line(r['pts'],r['w']-.9);verge|=line(r['pts'],r['w']+2.)
 apron=[(-829,-456.5),(-824,-451),(-819.2,-441),(-814.6,-441),(-810,-450),(-803,-455.5)];cv2.fillPoly(grv,[P(apron)],255,cv2.LINE_AA,shift=4)   # gravel mouth between road and gate, from the panorama
 for r in RV: wet|=line(r['pts'],2*r['hw']+7)
 ol=line(OLD,6)|line([(-545.8,5.3),(-520,6.3)],3);tint(ol,(.36,.42,.15),1.5);tint(verge,(.36,.40,.16),2);tint(wet,(.25,.24,.13),4);tint(grv,(.55,.50,.42));tint(tar,(.30,.30,.30))
@@ -153,7 +153,26 @@ assert PC[HOUSE].contains(Point(12,12))
 def lines(g): g=linemerge(g) if g.geom_type!='LineString' else g;return [np.round(samp(l,max(2.,min(4.,l.length/2))),1).tolist() for l in getattr(g,'geoms',[g]) if l.length>1.5]
 hb=PC[HOUSE].boundary;ob=unary_union([PC[i].boundary for i in OTH]).difference(hb.buffer(1.2));print('house title',round(PC[HOUSE].area/4046.86,2),'acres; others',round(unary_union([PC[i] for i in OTH]).area/4046.86,2))
 js=lambda p,n=2:np.round(p,n).tolist()
+# ---------- drive.png: distances from the gravel's edge and from the middle of the lane, .1 m a pixel (what each channel holds: viewer/src/gravel.js)
+DB=(-185.,-34.,51.,92.);DR=.1;W_,H_=round((DB[2]-DB[0])/DR),round((DB[3]-DB[1])/DR);dp=lambda p:np.int32(np.column_stack([((np.asarray(p)[:,0]-DB[0])/DR-.5)*16,((DB[3]-np.asarray(p)[:,1])/DR-.5)*16]));db=box(*DB).buffer(8)
+side=lambda p,n=400:samp(LineString(p),LineString(p).length/n);o_,i_=side(chaikin(DRIVE[:21])),side(chaikin(DRIVE[21:]));mid=np.array([(p+i_[np.hypot(*(i_-p).T).argmin()])/2 for p in o_]);mid=np.column_stack([G(mid[:,k],6,mode='nearest') for k in(0,1)])      # the traced outline: 21 points up its outer side, the rest back along the inner one
+mid=mid[np.argmax(mid[:,0]>27):]      # from the forecourt's east end on
+LN=[(mid,0)]+[(samp(LineString(chaikin(([(-3.,-3.6)] if k==0 else [])+list(p))),1.),w) for k,(p,w) in enumerate(LANES)]+[(r['pts'],r['w']) for r in RD if r['kind']=='gravel' and LineString(r['pts']).intersects(db)]
+for i,e in osm.items():      # the same mapped ways as land.py paints
+    t=e.get('tags',{})
+    if i not in{k for d in DEF for k in d[3]} and e.get('geometry') and t.get('highway') in('service','track','path','footway'):
+        p=H(i)
+        if LineString(p).intersects(db) and np.hypot(*(p.mean(0)+(20,-20)))>=115: LN.append((samp(LineString(chaikin(p)),1.),WAYW[t['highway']]))
+on=np.zeros((H_,W_),np.uint8);ml=np.full((H_,W_),255,np.uint8);lane=np.zeros((H_,W_),np.uint8);ct=on.copy()
+cv2.fillPoly(on,[dp(np.vstack([chaikin(DRIVE[:21]),chaikin(DRIVE[21:])]))],255,shift=4)
+for p in COURTS: cv2.fillPoly(on,[dp(p)],255,shift=4);cv2.fillPoly(ct,[dp(p)],255,shift=4)
+for p,w in LN:
+    if w: cv2.polylines(on,[dp(p)],False,255,round(w/DR),shift=4)
+    cv2.polylines(ml,[dp(p)],False,0,1,shift=4)
+    if w==0 or w>2.5: cv2.polylines(lane,[dp(p)],False,255,round(3.8/DR),shift=4)
+on=G(np.float32(on)/255,5)>.5;sdf=EDT(on)-EDT(~on)      # corners eased over half a metre
+Image.fromarray(np.dstack([np.uint8(np.clip(128+sdf*DR*40,0,255)),np.uint8(np.clip(EDT(ml)*DR*100,0,255)),np.uint8(np.clip(G(np.where(G(np.float32(ct),12)>60,0,lane).astype(np.float32),9),0,255))])).save(O+'drive.png')
 L['walls']=[]
-L.update(cover=[round(float(v),3) for v in(X0,Y0,X1,Y1)],outer=dict(x0=float(ox[0]),y0=float(oy[0]),n=[len(ox),len(oy)],step=5,z=np.round(OZ,2).ravel().tolist()),trees=rz,
+L.update(drive=list(DB),cover=[round(float(v),3) for v in(X0,Y0,X1,Y1)],outer=dict(x0=float(ox[0]),y0=float(oy[0]),n=[len(ox),len(oy)],step=5,z=np.round(OZ,2).ravel().tolist()),trees=rz,
  estate=dict(rivers=[dict(name=r['name'],hw=r['hw'],pts=js(r['pts'])) for r in RV],roads=[dict(name=r['name'],kind=r['kind'],w=r['w'],pts=js(r['pts'])) for r in RD],bridges=js(np.array(BR)),gate=GATE,club=CLUB,garden=WG,apron=apron,house=lines(hb),others=lines(ob)))
 json.dump(L,open(O+'land.json','w'),separators=(',',':'));print('cover',L['cover'],'plants',len(rz))

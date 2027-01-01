@@ -18,6 +18,13 @@ def dem(f,ox,oy,z,x,y,blur=0):
 X0,Y0,X1,Y1=-820,-960,680,540;N=4096;R=(X1-X0)/N       # cover map
 def P(pts): return np.int32([[(x-X0)/R*16,(Y1-y)/R*16] for x,y in pts])
 def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,lineType=cv2.LINE_AA,shift=4)
+# --- drives traced by eye from the aerials, px in the z19 mosaic. estate.py measures its sharp edges and wheel tracks from the same lines
+q19=lambda pts:list(zip(*px2h([a for a,_ in pts],[b for _,b in pts],252674,171375,19)))
+DRIVE=q19([(1030,1055),(1060,1120),(1090,1170),(1130,1198),(1190,1190),(1230,1160),(1290,1150),(1325,1110),(1345,1050),(1352,960),(1365,900),(1385,850),(1370,800),(1330,765),(1290,745),(1250,700),(1180,660),(1060,610),(950,580),(800,530),(650,515),(650,530),(800,548),(950,600),(1060,630),(1170,670),(1215,710),(1225,790),(1260,820),(1310,850),(1345,905),(1340,960),(1335,1040),(1310,1095),(1270,1130),(1235,1115),(1090,1060)])
+LANES=[(q19(ln),w) for ln,w in (([(1032,1060),(930,1045),(830,1020),(760,990),(690,945),(620,885),(560,830),(500,760),(440,680),(390,590),(365,500),(290,460)],3.4),([(655,522),(560,500),(430,470),(290,460)],3.2))]
+FORE=[(-5,0),(25.5,0),(27,-8),(20,-16),(8,-19),(-3,-13)];GATEWAY=[(-90,54.75),(-98.5,54.75),(-104,54.5),(-111,57.5),(-114,63),(-105,65),(-98.5,59.25),(-90,59.25)]      # GATEWAY: the yard's gravel runs out through the west gateway to the drive, fly2_069_plan_yards
+COURTS=[FORE,[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],GATEWAY,[(5,40.5),(12,40.5),(12,39.6),(25,39.6),(28,47),(26,53),(4,56)],[(-9.6,41.5),(4.2,41.5),(11.5,41.2),(8,52),(0,60),(-9.6,64)],[(-30,64),(-25,64),(-24,72),(-31,72)],[(-7,5),(.5,5),(.5,23.3),(-7.4,23.3)]]
+WAYW={'path':1.6,'footway':1.6,'track':3,'service':3.4}
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
 STRIP=1.0      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard; model.py has the same STRIP
@@ -174,18 +181,15 @@ if __name__=='__main__':
         elif t.get('landuse') in('farmland','meadow','grass'): fill(L['field'],p,255)
         elif t.get('highway') in('service','track','unclassified','tertiary','residential','path','footway'):
             if math.hypot(np.mean([a for a,_ in p])+20,np.mean([b for _,b in p])-20)<115: continue
-            w={'path':1.6,'footway':1.6,'track':3,'service':3.4}.get(t['highway'],5.5);cv2.polylines(L['path'],[P(p)],False,255,max(1,round(w/R)),cv2.LINE_AA,shift=4)
+            w=WAYW.get(t['highway'],5.5);cv2.polylines(L['path'],[P(p)],False,255,max(1,round(w/R)),cv2.LINE_AA,shift=4)
         elif t.get('barrier')=='wall': walls.append([[round(float(a),2),round(float(b),2)] for a,b in p]);print('wall',len(p),[tuple(np.round(q)) for q in p[:6]])
         elif t.get('natural')=='tree_row' or t.get('barrier')=='hedge': rows.append(p)
-    # --- traced by eye from the aerials, px in the z19 mosaic
-    q=lambda pts:list(zip(*px2h([a for a,_ in pts],[b for _,b in pts],252674,171375,19)))
-    drive=q([(1030,1055),(1060,1120),(1090,1170),(1130,1198),(1190,1190),(1230,1160),(1290,1150),(1325,1110),(1345,1050),(1352,960),(1365,900),(1385,850),(1370,800),(1330,765),(1290,745),(1250,700),(1180,660),(1060,610),(950,580),(800,530),(650,515),(650,530),(800,548),(950,600),(1060,630),(1170,670),(1215,710),(1225,790),(1260,820),(1310,850),(1345,905),(1340,960),(1335,1040),(1310,1095),(1270,1130),(1235,1115),(1090,1060)])
-    fill(L['gravel'],drive,255);fill(L['gravel'],[(-5,0),(25.5,0),(27,-8),(20,-16),(8,-19),(-3,-13)],255)
-    for ln,w in (([(1032,1060),(930,1045),(830,1020),(760,990),(690,945),(620,885),(560,830),(500,760),(440,680),(390,590),(365,500),(290,460)],3.4),([(655,522),(560,500),(430,470),(290,460)],3.2)): cv2.polylines(L['gravel'],[P(q(ln))],False,255,round(w/R),cv2.LINE_AA,shift=4)
-    fill(L['cobble'],[(-39.1,38.2),(-16.8,38.2),(-16.8,64.3),(-39.1,64.3)],255);fill(L['gravel'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255)
-    GATEWAY=[(-90,54.75),(-98.5,54.75),(-104,54.5),(-111,57.5),(-114,63),(-105,65),(-98.5,59.25),(-90,59.25)];fill(L['gravel'],GATEWAY,255)      # the yard's gravel runs out through the west gateway to the drive, fly2_069_plan_yards
-    fill(L['gravel'],[(5,40.5),(12,40.5),(12,39.6),(25,39.6),(28,47),(26,53),(4,56)],255);fill(L['gravel'],[(-9.6,41.5),(4.2,41.5),(11.5,41.2),(8,52),(0,60),(-9.6,64)],255);fill(L['cobble'],[(4,26.5),(11.4,26.5),(11.4,41.0),(4,41.0)],255);fill(L['gravel'],[(-30,64),(-25,64),(-24,72),(-31,72)],255)
-    fill(L['gravel'],[(-7,5),(.5,5),(.5,23.3),(-7.4,23.3)],255)   # west foot
+    q=q19;L['lane']=np.zeros((N,N),np.uint8);fill(L['lane'],DRIVE,255)
+    for ln,w in LANES: cv2.polylines(L['lane'],[P(ln)],False,255,round(w/R),cv2.LINE_AA,shift=4)
+    L['gravel']|=L['lane']
+    for p in COURTS: fill(L['gravel'],p,255)
+    fill(L['cobble'],[(-39.1,38.2),(-16.8,38.2),(-16.8,64.3),(-39.1,64.3)],255);
+    fill(L['cobble'],[(4,26.5),(11.4,26.5),(11.4,41.0),(4,41.0)],255)
     fill(L['lawn'],[(-60,-1),(-14,-1),(-14,19.6),(-50,19.6),(-62,14)],255)   # mown lawn, off the aerial
     # --- heights
     rng=np.random.default_rng(1)
@@ -295,7 +299,7 @@ if __name__=='__main__':
         mm=m(k)*a;col=col*(1-mm)+(np.array(rgb)+(mod if np.ndim(mod) else 0))*mm
     lay('field',(.44,.47,.23));treeM=cv2.resize(tree.astype(np.float32),(N,N));treeM=np.maximum(G(treeM,3),G(L['wood']/255.,2)*.9)[...,None];col=col*(1-treeM)+np.array([.15,.125,.07])*treeM*(1+.12*n2[...,None])
     st=(np.sign(np.sin((wx*.8+wy*.6)*2*np.pi/14))*.5)[...,None];lay('walled',(.40,.43,.2));lay('fairway',(.31,.44,.14),1,st*.022+n1[...,None]*.012);lay('tee',(.38,.47,.21),1,np.sign(np.sin(wx*3))[...,None]*.012);lay('green',(.41,.52,.25),1,np.sign(np.sin((wx-wy)*2.2))[...,None]*.012)
-    lay('lawn',(.42,.45,.16),1,n2[...,None]*.02+np.sign(np.sin(wy*2.6))[...,None]*.012);lay('path',(.44,.42,.38),.95);lay('gravel',(.60,.52,.40),1,n2[...,None]*.02);lay('cobble',(.42,.41,.37))
+    lay('lawn',(.42,.45,.16),1,n2[...,None]*.02+np.sign(np.sin(wy*2.6))[...,None]*.012);lay('path',(.44,.42,.38),.95);lay('gravel',(.60,.52,.40),1,n2[...,None]*.02);lay('lane',(.50,.49,.445),1,n2[...,None]*.02);fore=np.zeros((N,N),np.uint8);fill(fore,FORE,255);L['fore']=fore;lay('fore',(.60,.52,.40),1,n2[...,None]*.02);lay('cobble',(.42,.41,.37))
     L['yard']=np.zeros((N,N),np.uint8);fill(L['yard'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255);fill(L['yard'],GATEWAY,255);lay('yard',(.37,.33,.27),1,n2[...,None]*.035)      # Outer Yard: worn grey-brown gravel, ext_stableyard_E.jpg
     L['yard'][:]=0;fill(L['yard'],[(-54,44),(-46.4,44),(-46.4,59.4),(-54,59.4)],255);lay('yard',(.52,.49,.44),.8,n2[...,None]*.02)      # paler concrete at the east end; its edge is not surveyed
     lay('bunker',(.80,.73,.58),1,n2[...,None]*.02);lay('water',(.09,.12,.09))

@@ -477,6 +477,20 @@ for r in ROOMS: r['void']=r['void'] or r['code']=='WW-L2-u01'      # not rooms: 
 # ---- foundations down to the graded ground, SE retaining wall
 for w_ in LV:
     f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon()).buffer(.4,join_style=2)).difference(unary_union([Polygon(r['poly']).buffer(.13) for r in ROOMS if r['floor']==1 and r['wing']!=w_])).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else _pit if w_=='OuterYard' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
+# ADDED, owner 2027-01-01 (not on any floor plan): the doorway from the north court ("inner yard") through the yard's east range, by passage MY-L1003, to the Middle Yard. Place and head
+# from the drone film and tour ext_westwing_court_yardrange2. The court lies at -1.72 and the passage at YD: steps in the wall's thickness are INFERRED, nobody has pictured them
+NDY=(46.75,47.75);NDX=(-9.5,-9.95,-10.73);NDZ=-1.67      # jambs | outer face, first and last riser | threshold
+_dq=box(-10.40,NDY[0],-9.30,NDY[1]);_pt=box(NDX[2],NDY[0],-9.30,NDY[1])
+cutw(_dq,lambda e:e['wing'] in('MiddleYard','WestWing') and e['floor']==1,-9,.60);cutw(box(-10.40,NDY[0],NDX[1],NDY[1]),lambda e:e['wing']=='MiddleYard' and e['floor']==1,.5,1.15)      # inner part of the head is higher, over the steps
+for e in [e for e in EL if e['wing'] in('MiddleYard','WestWing') and e['floor']==1 and e['kind'] in('FloorSlab','Foundation')]:
+    g=Polygon(e['ext'],e['holes']).buffer(0);_c=_pt if e['wing']=='MiddleYard' else box(-9.80,46.25,-9.30,48.10)      # the West Wing's own sliver of footing would show beside the jambs
+    if g.intersects(_c): EL.remove(e);EL.extend(dict(e,ext=ring(p),holes=hol(p)) for p in polys(g.difference(_c)))
+add('MiddleYard',1,'FloorSlab',box(NDX[2],NDY[0],-9.5,NDY[1]),NDZ-.3,NDZ)
+for y_ in (NDY[0]-.15,NDY[1]): add('MiddleYard',1,'Foundation',box(NDX[2]-.15,y_,-9.62,y_+.15),NDZ-.3,YD-.25,'ashlar')      # sides of the steps, up to the underside of the floor. Not 'Walls': floors leave those out of their top
+add('MiddleYard',1,'Foundation',box(NDX[2]-.15,NDY[0],NDX[2],NDY[1]),NDZ-.3,YD-.25,'ashlar')
+for y_ in (NDY[0]-.15,NDY[1]): add('MiddleYard',1,'Foundation',box(-9.64,y_,-9.53,y_+.15),NDZ-.3,YD+.02,'ashlar')      # jambs, in place of that sliver, kept behind the stone face
+flight('MiddleYard',1,(NDX[1],sum(NDY)/2),(NDX[2],sum(NDY)/2),NDY[1]-NDY[0],NDZ,YD,4,'MY-L1003 steps')
+DOORS.append(dict(wing='MiddleYard',floor=1,name='MiddleYard-L1-extdoor-added',a=[NDX[0],NDY[0]],b=[NDX[0],NDY[1]],ai=[NDX[1],NDY[0]],bi=[NDX[1],NDY[1]],out=[1.,0.],z0=NDZ,z1=.60,ext=True,dbl=False,arcs=1,wide=False,fan=False,added='Owner, 1 January 2027: this door exists but is on no floor plan'))
 for e_ in [e for e in EL if e['wing']=='MainHouse' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]:                         # the East Wing's lower floor runs up to this wall .95 below the Main House's: carry the wall down to it
     for p_ in polys(Polygon(e_['ext'],e_['holes']).buffer(0).intersection(box(11.3,22.95,22.95,23.66))): add('EastWing',1,'Walls',p_,LG,0)
 add('EastWing',1,'Walls',box(16.64,23.18,17.27,23.42),LG,0)

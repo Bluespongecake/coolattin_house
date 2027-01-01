@@ -57,7 +57,7 @@ def skip(kind,it):
     if kind=='element': return w in WING and (it['kind'] in('Portico','Cornice') or (it['kind']=='Trim' and w=='MainHouse'))
     return False
 _LF={}
-lite=lambda d:d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and math.dist(d['a'],d['b'])<1.9 and d['a'][1]>32
+lite=lambda d:d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and math.dist(d['a'],d['b'])<1.9 and d['a'][1]>32 and not d.get('added')
 TRZ=1.28      # underside of the light over the yard doors, same pictures as MYZ in model.py
 def leaf(g,i,k,wd,ht):
     """Middle Yard outside doors: vertical boards; the narrower ones stop at a transom under a glazed light"""
@@ -602,7 +602,7 @@ def yard(g):
     # tour picture: nearly level, far end about 2.7 m out at z 1.0 +-.15. ponytail: stops at the lawn, which stands 1.3 m too high there until land.py lowers the strip
     yb=28.65;sc_.box((cx-w-.15,y,zs-.17),(2*w+.3,0,0),(0,yb-y,1.03-zs),(0,0,.16),'stoneg')
     for x in (cx-w-.33,cx+w+.15): sc_.box((x,y,zs-.17),(.18,0,0),(0,yb-y,1.03-zs),(0,0,.62),'stoneg')
-    bx(t1,-9.50,-9.47,46.75,47.75,-1.75,.60,'iron');bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # dark doorway under a lintel beside the court wall, tour ext_westwing_court_yardrange (not opened: the plan draws no room door here)
+    bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # lintel of the doorway beside the court wall, tour ext_westwing_court_yardrange; the way through is in model.py (NDY)
     # two-leaf sash count is joinery's; low recess frame of the outer west door comes from the opening itself
 def laundry(g):
     """outer yard, south range: coped gables standing above the lower roof at each step (OYS in model.py). fly2_047, fly2_067, tour "Stable yard"""

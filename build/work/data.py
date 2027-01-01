@@ -26,7 +26,7 @@ for r in M['rooms']:
     for q in M['windows']:
         if WR.get(q['name'])==r['code']: wa+=np.hypot(*(np.array(q['b'])-q['a']))*(q['z1']-q['z0']);nw+=1
     h=r['z1']-r['z0'];R.append(dict(code=r['code'],wing=r['wing'],floor=r['floor'],area=r['area'],height=round(h,2),volume=round(r['area']*h,1),perimeter=round(p.exterior.length,1),ext_wall_len=round(ext,1),ext_wall_area=round(max(0,ext*h-wa),1),windows=nw,window_area=round(wa,1),printed=r['printed'],poly=r['poly'],z0=r['z0'],z1=r['z1'],c=[round(v,2) for v in r['c']]))
-json.dump(dict(rooms=R,cams=json.load(open(S+'work/cams.json'))),open(S+'viewer/assets/rooms.json','w'),separators=(',',':'))
+json.dump(dict(added=[dict(floor=d['floor'],a=d['a'],b=d['b'],out=d['out'],note=d['added']) for d in M['doors'] if d.get('added')],rooms=R,cams=json.load(open(S+'work/cams.json'))),open(S+'viewer/assets/rooms.json','w'),separators=(',',':'))
 with open(S+'out/room_schedule.csv','w',newline='') as f:
     k=['code','wing','floor','area','height','volume','perimeter','ext_wall_len','ext_wall_area','windows','window_area','printed'];c=csv.writer(f);c.writerow(['Room code','Wing','Floor','Area m2','Ceiling height m (est.)','Volume m3','Perimeter m','External wall m','External wall net area m2','Windows','Window area m2','Dimension printed on plan (oversized - see README)']);[c.writerow([r[q] for q in k]) for r in sorted(R,key=lambda r:(r['wing'],r['floor'],r['code']))]
 print(len(R),'rooms',round(sum(r['area'] for r in R)),'m2')

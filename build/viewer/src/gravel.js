@@ -1,0 +1,20 @@
+// The gravel drives, one look for the painted ground near the house (main.js) and the strips further out (estate.js).
+// drive.png (work/estate.py), box metres x0,y0,x1,y1 in land.json "drive": R = metres inside the gravel's edge (128 = the edge, 40 a metre), G = metres from the
+// middle of the lane (100 a metre), B = how far it is a lane with two wheel tracks (courts and forecourt: 0). Distances stay straight between texels, so the edge is sharp close up.
+export const driveGLSL = b => `uniform sampler2D dm;
+  vec4 drv(vec2 p){ vec2 u=(p-vec2(${b[0].toFixed(2)},${b[1].toFixed(2)}))/vec2(${(b[2] - b[0]).toFixed(2)},${(b[3] - b[1]).toFixed(2)}); if(u.x<.002||u.y<.002||u.x>.998||u.y>.998) return vec4(-9.,9.,0.,0.); vec3 t=textureLod(dm,u,0.).rgb*255.; return vec4((t.r-128.)/40.,t.g/100.,t.b/255.,1.); }
+  vec2 drvAway(vec2 p,float d,float w){ vec2 g=vec2(drv(p+vec2(.3,0.)).x-drv(p-vec2(.3,0.)).x,drv(p+vec2(0.,.3)).x-drv(p-vec2(0.,.3)).x); float l=length(g); return l<.05?p:p+g/l*((d>0.?max(d,w):min(d,-w))-d); }\n`; // the spot w metres clear of the edge, on the same side: the land-cover picture is blurred across it
+export const gravelGLSL = `uniform sampler2D vd,vn;
+  float gH(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5); } float gN(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(gH(i),gH(i+vec2(1,0)),f.x),mix(gH(i+vec2(0,1)),gH(i+1.),f.x),f.y); }
+  vec3 gD(sampler2D t,vec2 p){ return texture2D(t,p).rgb/max(textureLod(t,p,10.).rgb,vec3(.02)); }
+  float gEdge(vec2 p,float d){ float e=d+(gN(p*2.3)-.5)*.16+(gN(p*11.)-.5)*.07, w=max(fwidth(d)*.7,.012); return smoothstep(-w,w,e); } // 1 on the gravel
+  // tint: the gravel's colour, green: the grass beside it. lat: metres from the middle of the lane. n.xy: bump, n.z: how much of it is grass
+  vec3 gravel(vec2 p,vec3 tint,vec3 green,float d,float lat,float trk,sampler2D fine,sampler2D leaf,out vec3 n){
+    float a=gN(p*1.1)*.6+gN(p*4.7)*.4, big=gN(p*.16), rut=trk*exp(-pow((lat-.80+(a-.5)*.14)/.30,2.));
+    vec3 loose=mix(gD(vd,p*.62),gD(vd,p*.171+.37),.3), packed=mix(vec3(1.),gD(fine,p*.5),.7);
+    vec3 c=tint*(.84+.3*big)*mix(loose,packed*vec3(1.13,1.11,1.07),rut*.8);
+    c*=1.-.22*trk*smoothstep(.0,.35,a-.45)*(1.-rut);
+    float mid=trk*(1.-smoothstep(.30,.50,lat+(a-.5)*.30)), g=mid*smoothstep(.20,.42,gN(p*.9+7.)*.45+gN(p*6.3)*.55);
+    g=max(g,(1.-smoothstep(.05,.55,d))*smoothstep(.60,.72,gN(p*3.1+3.)*.5+gN(p*9.)*.5)*.8); // weeds creeping in from the verge
+    c=mix(c,green*mix(vec3(1.),gD(leaf,p*.6),.9)*.92,g); c*=1.-.30*(1.-smoothstep(0.,.10,d));
+    n=vec3((texture2D(vn,p*.62).xy*2.-1.)*(1.-.65*rut)*(1.-g),g); return c; }\n`;

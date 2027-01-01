@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { driveGLSL, gravelGLSL } from './gravel.js';
 import { garden } from './garden.js';
 const CELL = 24, DEPTH = .6, key = (x, y) => Math.floor(x / CELL) * 100003 + Math.floor(y / CELL), sm = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
 let D = null, segs = new Map(), wideMap = false;
@@ -19,7 +20,7 @@ export const estate = {
   bed(x, y, z) { const q = near(x, y); return !q || q[0] > 4.5 ? z : z + (Math.min(z, q[1] - DEPTH) - z) * (1 - sm(-1, 4.5, q[0])); }, // ground height with the river bed cut in
   sink(x, y) { const q = near(x, y); return q && q[0] < 6.5 ? -4 : 0; }, // the coarse ground mesh ducks under the fine river strip
   deck(x, y) { if (D) for (const b of D.bridges) { const dx = b[2] - b[0], dy = b[3] - b[1], l = Math.hypot(dx, dy), u = ((x - b[0]) * dx + (y - b[1]) * dy) / l, v = ((x - b[0]) * dy - (y - b[1]) * dx) / l; if (u >= -.01 && u <= l + .01 && Math.abs(v) < b[4] / 2 + .3) return b.z0 + (b.z1 - b.z0) * u / l; } return -1e3; },
-  async build({ scene, add, W, groundZ, wind, tex, ground, stone, wallBox }) {
+  async build({ L, scene, add, W, groundZ, wind, tex, ground, stone, wallBox }) {
     if (!D) return; const top = (x, y) => Math.max(groundZ(x, y), estate.deck(x, y)); for (const b of D.bridges) { b.z0 = groundZ(b[0], b[1]) + .06; b.z1 = groundZ(b[2], b[3]) + .06; }
     // a strip swept along a line: offs = sideways offsets, zf = height at a point; uv = (metres sideways, metres along)
     const strip = (pts, offs, zf, attr) => {
@@ -40,13 +41,13 @@ export const estate = {
     // ---------- roads and drive: painted strips a few centimetres over the ground, soft at the edges
     const rm = new THREE.MeshStandardMaterial({ roughness: .95, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -24 });
     rm.onBeforeCompile = s => {
-      s.uniforms.sd = { value: tex.sd }; s.vertexShader = 'attribute vec2 kd; varying vec2 vS,vK; varying vec3 vQ;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvS=uv; vK=kd; vQ=position;');
-      s.fragmentShader = `varying vec2 vS,vK; varying vec3 vQ; uniform sampler2D sd; vec3 dt(vec2 p){ return texture2D(sd,p).rgb/max(textureLod(sd,p,10.).rgb,vec3(.02)); }
+      for (const k of ['sd', 'gd', 'vd', 'vn']) s.uniforms[k] = { value: tex[k] }; s.uniforms.dm = { value: tex.dm }; s.vertexShader = 'attribute vec2 kd; varying vec2 vS,vK; varying vec3 vQ;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvS=uv; vK=kd; vQ=position;');
+      s.fragmentShader = `varying vec2 vS,vK; varying vec3 vQ; uniform sampler2D sd,gd; vec3 rN;\n${driveGLSL(L.drive)}${gravelGLSL} vec3 dt(vec2 p){ return texture2D(sd,p).rgb/max(textureLod(sd,p,10.).rgb,vec3(.02)); }
         float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);} float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}\n` + s.fragmentShader.replace('#include <map_fragment>', `
         vec2 q=vQ.xz; float e=vK.x-abs(vS.x), n=ns(q*1.7)*.6+ns(q*5.3)*.4, tr=exp(-pow((abs(vS.x)-.78)/.3,2.)), big=ns(q*.13); vec3 c;
-        if(vK.y>.5){ float fr=1.-smoothstep(8.,45.,distance(cameraPosition,vQ)), pb=(h1(floor(q*31.))*.55+h1(floor(q*17.+3.))*.45-.5)*fr; c=vec3(.335,.285,.21)*mix(vec3(1.),dt(q*.55),.95)*(.8+.34*big)*(1.+pb*.85*(1.-.55*tr)); c=mix(c,c*vec3(1.3,1.27,1.2),tr*.85); c=mix(c,vec3(.13,.115,.085),smoothstep(.66,.8,ns(q*.55+4.))*.45); float mid=(1.-smoothstep(.12,.5,abs(vS.x)))*smoothstep(.42,.62,n)*.55; c=mix(c,vec3(.085,.105,.035),mid); diffuseColor.a=smoothstep(0.,.42,e-n*.3); }
+        rN=vec3(0.); if(vK.y>.5){ vec2 pl=vec2(vQ.x,-vQ.z); if(drv(pl).w>.5) discard; c=gravel(pl,vec3(.214,.205,.166),vec3(.10,.135,.022),e,abs(vS.x),step(2.3,vK.x*2.)*step(vK.x,4.),sd,gd,rN); rN.xy*=1.-smoothstep(30.,140.,distance(cameraPosition,vQ)); diffuseColor.a=gEdge(pl,e-.1); }
         else { c=vec3(.088,.088,.086)*mix(vec3(1.),dt(q*1.3),.38)*(.85+.32*big)*(1.+.16*exp(-pow((abs(abs(vS.x)-vK.x*.5)-.72)/.28,2.))); c=mix(c,vec3(.052),smoothstep(.72,.78,ns(q*.31+9.))*.5)*(1.+(h1(floor(q*60.))-.5)*.35*(1.-smoothstep(5.,25.,distance(cameraPosition,vQ)))); diffuseColor.a=smoothstep(0.,.2,e-n*.12); }
-        diffuseColor.rgb=c;`);
+        diffuseColor.rgb=c;`).replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(rN.x*.9,0.,-rN.y*.9,0.)).xyz);');
     };
     const rs = D.roads.map(r => { const h = r.w / 2, g = r.kind === 'gravel' ? 1 : 0; return strip(r.pts, [-h, -h * .5, 0, h * .5, h], (x, y, o) => top(x, y) + .07 + (g ? 0 : .04 * (1 - Math.abs(o) / h)), [h, g]); });
     { const a = D.apron, s = new THREE.ShapeGeometry(new THREE.Shape(a.map(p => new THREE.Vector2(...p)))), p = s.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setXYZ(i, x, groundZ(x, y) + .06, -y); } s.deleteAttribute('uv'); s.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(p.count * 2).fill(3), 2)); s.setAttribute('kd', new THREE.Float32BufferAttribute(Array.from({ length: p.count }, () => [9, 1]).flat(), 2)); s.computeVertexNormals(); rs.unshift(s); }
