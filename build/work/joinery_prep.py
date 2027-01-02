@@ -29,13 +29,13 @@ for f in ('rooms_L1','rooms_L3','rooms_WW','rooms_EW','rooms_L2'):
         except Exception as e: print('SURVEY FILE UNREADABLE',f,e)
 print('survey rooms',len(SV))
 # ---------- rooms: true wall faces at ceiling level (every opening is sealed there by its lintel)
-RM=[]
+RM=[];BOW=M.get('bows',{})
 for r in M['rooms']:
     if r['wing'] not in WINGS: continue
     p=Polygon(r['poly'],r['holes']).buffer(0);W=solid(r['z1']-.04);x0,y0,x1,y1=p.bounds
     free=box(x0-.6,y0-.6,x1+.6,y1+.6).difference(W).buffer(-.005,join_style=2).buffer(.005,join_style=2);c=p.representative_point()
     q=[g for g in polys(free) if g.contains(c)];out=q[0] if q else p
-    if out.area>p.area*1.6+1 or out.area<p.area*.6: out=p          # not sealed at the top: fall back to the plan outline
+    if out.area>p.area*1.6+1 or out.area<p.area*.6: out=max(polys(q[0].intersection(p.buffer(.08,join_style=2))),key=lambda g:g.area) if q and q[0].area>p.area else p          # not sealed at the top: the walls that are there, and the plan's outline across the gaps
     out=out.buffer(.05,join_style=2).buffer(-.05,join_style=2)       # drop slivers and arrowhead nibs
     out=max(polys(out),key=lambda g:g.area).simplify(.004)
     RM.append(dict(code=r['code'],wing=r['wing'],floor=r['floor'],z0=r['z0'],z1=r['z1'],P=out,area=r['area']))
@@ -51,10 +51,13 @@ def zone(kind,i,it):
     zc=max(v[1] for k,v in M['levels'][it['wing']].items() if int(k)==it['floor'])-(.54 if (it['wing'],it['floor'])==('MainHouse',2) else .34);zm=it['z0']+min(1.1,(it['z1']-it['z0'])*.45)
     q=Polygon([it['a'],it['b'],it['bi'],it['ai']]).buffer(0);c=q.centroid;b=c.buffer(2.2)
     Z=solid(zc).intersection(b).difference(solid(zm).buffer(.003)).buffer(.04,join_style=2).buffer(-.04,join_style=2)
+    oth=[Polygon([o['a'],o['b'],o['bi'],o['ai']]).buffer(.005,join_style=2) for k in('windows','doors') for o in M[k] if o is not it and o['floor']==it['floor'] and min(o['z1'],it['z1'])>max(o['z0'],it['z0'])]+([z['P'].buffer(.005) for z in ZN if z['kind']=='window' and z['floor']==it['floor']] if kind!='window' else [])
+    Z=Z.difference(unary_union([p for p in oth if p.centroid.distance(c)>.6 and p.intersection(q).area<.3*q.area]).difference(q))      # two openings that touch stay two: a door's lining ran on through the window beside it, its panelled soffit across the glass (owner, 2027-01-02)
     g=[p for p in polys(Z.buffer(-.01).buffer(.01,join_style=2)) if p.intersects(q.buffer(-.02))]
     if not g: return
     g=max(g,key=lambda p:p.intersection(q).area).simplify(.004)
     if g.area>6: return
+    if kind=='cased' and any(z['floor']==it['floor'] and min(z['z1'],it['z1'])>max(z['z0'],it['z0']) and z['P'].intersection(g).area>.7*g.area for z in ZN): return      # drawn twice on the plan
     con=[];L=g.exterior
     for r in RM:
         if not(r['z0']-.3<=zm<=r['z1']+.3) or r['P'].distance(g)>.06: continue
@@ -62,13 +65,17 @@ def zone(kind,i,it):
         sg=[(p,q) for l in s for p,q in zip(l.coords,l.coords[1:])]
         if not sg: continue
         p,q=max(sg,key=lambda t:math.dist(*t));l=math.dist(p,q)
+        arc=BOW.get(r['code'])
+        if arc and all(abs(math.dist(v,arc[:2])-arc[2])<.03 for t in sg for v in t):      # an opening in a bow: many short faces, trimmed on the chord
+            v=[v for t in sg for v in t];p,q=max(((a,b) for a in v for b in v),key=lambda t:math.dist(*t));l=math.dist(p,q)
+        else: arc=None
         if l<.3: continue
-        e=((q[0]-p[0])/l,(q[1]-p[1])/l);t=[(x-p[0])*e[0]+(y-p[1])*e[1] for a in sg for x,y in a if abs(-(x-p[0])*e[1]+(y-p[1])*e[0])<.05];t0,t1=min(t)+.04,max(t)-.04
+        e=((q[0]-p[0])/l,(q[1]-p[1])/l);t=[(x-p[0])*e[0]+(y-p[1])*e[1] for a in sg for x,y in a if abs(-(x-p[0])*e[1]+(y-p[1])*e[0])<(.2 if arc else .05)];t0,t1=min(t)+.04,max(t)-.04
         if t1-t0<.35: continue
         A=(p[0]+e[0]*t0,p[1]+e[1]*t0);B=(p[0]+e[0]*t1,p[1]+e[1]*t1)
         u=((B[0]-A[0])/math.dist(A,B),(B[1]-A[1])/math.dist(A,B));m=((A[0]+B[0])/2,(A[1]+B[1])/2);n=(-u[1],u[0])
         if not r['P'].contains(Point(m[0]+n[0]*.12,m[1]+n[1]*.12)): A,B=B,A;u=(-u[0],-u[1]);n=(-n[0],-n[1])
-        con.append(dict(room=r['code'],wing=r['wing'],a=rnd([A])[0],b=rnd([B])[0],n=[round(v,5) for v in n]))   # left to right seen from... b->a ; n points into the room
+        con.append(dict(room=r['code'],wing=r['wing'],a=rnd([A])[0],b=rnd([B])[0],n=[round(v,5) for v in n],arc=arc))   # left to right seen from... b->a ; n points into the room
     ZN.append(dict(kind=kind,i=i,wing=it['wing'],floor=it['floor'],z0=it['z0'],z1=it['z1'],c=[round(c.x,3),round(c.y,3)],P=g,zm=zm,con=con,arch=it.get('arch',False),ext=it.get('ext',False)))
 for k,n in (('windows','window'),('doors','door')):
     for i,it in enumerate(M[k]):
@@ -149,6 +156,7 @@ def fire(fl,x,y,w,dep,src,cut,code=None):
         if q and q[0]<1.1: c.append((q[0],r,q))
     if not c: return
     d,r,q=min(c,key=lambda t:t[0])
+    if r['code']=='MH-L2-u01': q=(d,(1.34,8.50),(0.,1.),2.)      # straight across the bow, on the backing model.py puts there
     if r['code'] in HALL or r['code']=='MH-L2015' or any(f==fl and math.dist((x,y),p)<.8 for f,p in seen): return
     seen.append((fl,(x,y)));s={**(r['spec'].get('fire') or {})}
     if r['code'] in FIRES: s={**s,**FIRES[r['code']]}
@@ -224,7 +232,7 @@ assert openside((0,0),(1,0),box(0,0,1,1)) and not openside((0,0),(1,0),box(0,-1,
 for z in ZN:
     z['ring']=rnd(z['P'].exterior.coords[:-1] if z['P'].exterior.is_ccw else z['P'].exterior.coords[:-1][::-1]);S=solid(z.pop('zm'));del z['P']
     z['open']=[openside(a,b,S) for a,b in zip(z['ring'],z['ring'][1:]+z['ring'][:1])]      # a lining here would stand across the way through
-json.dump(dict(rooms=out,zones=ZN,fires=FP,lib=LIB),open(H+'/joinery.json','w'));json.dump(fin,open(H+'/finishes.json','w'),indent=1)
+json.dump(dict(bows=BOW,rooms=out,zones=ZN,fires=FP,lib=LIB),open(H+'/joinery.json','w'));json.dump(fin,open(H+'/finishes.json','w'),indent=1)
 if os.path.isdir(SURVEY):
     json.dump(fin,open(SURVEY+'/finishes.json','w'),indent=1)
     U=[dict(code=r['code'],floor=r['floor'],what='finishes, joinery and fittings of the whole room',where=[round(v,2) for v in RC[r['code']]['P'].representative_point().coords[0]]+[r['z0']+1.2],status=r['spec']['evidence'],why='only on the floor plan; built plain and neutral',sources_checked=['tour captures in SURVEY/img','PROJ/images','web photographs in SURVEY/img']) for r in out if r['spec']['evidence'] in('plan_only','none')]

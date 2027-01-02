@@ -39,13 +39,15 @@ def dim(m,k):
 def tinted(base,h,tile,rough,mean,p):          # texture x tint, with the texture's own mean divided out so the wall comes out the stated colour
     n=f'{p}_{h.lstrip("#").lower()}';MT.setdefault(n,(base,tile,tuple(min(1,c/mean) for c in lin(h)),rough));return n
 def wallm(h,r=None):
+    if r and r['code']=='MH-L2-u01': return tinted('j_wash',h,2.6,.93,.80,'jq_wash')      # Study: soft paint texture, still under the one even light of the flat rooms (bake.py)
     if r and r['code'] in FLAT: MT.setdefault('jq_'+h.lstrip('#').lower(),(None,1,lin(h),.93));return 'jq_'+h.lstrip('#').lower()
     return tinted('j_paint',h,3.0,.93,.89,'jw')
-ceilm=lambda h,r=None:wallm(h,r) if r and r['code'] in FLAT else tinted('j_paint',h,3.0,.95,.89,'jc')
+def jibm(z,o): r=next(ROOM[(c['wing'],z['floor'],c['room'])] for c in z['con'] if V((*c['n'],0)).dot(V(o) if len(o)>2 else V((*o,0)))<0);return wallm(r['spec'].get('wall') or '#dedad0',r)      # the paint of the room on a jib door's hidden side
+ceilm=lambda h,r=None:wallm(h,dict(code='MH-L3010')) if r and r['code'] in FLAT else tinted('j_paint',h,3.0,.95,.89,'jc')
 def fixed():
     MT.update(j_mahog=('j_mahog',1.1,(1,1,1),.38),j_marble=('j_marble',1.3,(1,1,1),.3),j_soot=('j_soot',1.6,(1,1,1),.95),j_books=('j_books',1,(1,1,1),.75),j_damask=('j_damask',1,(1,1,1),.8),j_mirror=('j_mirror',1,(1,1,1),.12),
         j_brass=(None,1,(.42,.28,.10),.32),j_knob=(None,1,(.03,.028,.025),.35),j_iron=(None,1,(.03,.03,.032),.55),j_slab=('limestone',2.5,(.42,.45,.47),.6),j_white=('j_paint',3,(.87,.86,.82),.5),j_grille=(None,1,(.045,.035,.028),.7),
-        j_frieze=('j_frieze',1,(1,.98,.93),.6),j_scroll=('j_scroll',1,(1,.98,.93),.6),j_libfrieze=('j_libfrieze',1,(1,.98,.93),.7),j_drawfrieze=('j_drawfrieze',1,(1,.98,.93),.7),j_rose=('j_rose',1,(.95,.93,.88),.8),j_shadow=(None,1,(.02,.018,.016),1))
+        j_frieze=('j_frieze',1,(1,.98,.93),.6),j_scroll=('j_scroll',1,(1,.98,.93),.6),j_band=('j_band',1,(1,.98,.93),.6),j_libfrieze=('j_libfrieze',1,(1,.98,.93),.7),j_drawfrieze=('j_drawfrieze',1,(1,.98,.93),.7),j_rose=('j_rose',1,(.95,.93,.88),.8),j_shadow=(None,1,(.16,.15,.135),1))
 # ---------- one swatch texture for every plain paint and metal, so that a leaf, or a floor's joinery, is one draw call and not one per colour
 PAL={};PALF=H+'/../tex/j_palette_diff.jpg'
 def srgb(x): return max(0,min(1,12.92*x if x<.0031308 else 1.055*x**(1/2.4)-.055))
@@ -154,6 +156,8 @@ def inside(r,x,y):
 def room_at(x,y,z,tol=.02):
     for r in RG.get((int(x//2),int(y//2)),()):
         if r['z0']-tol<=z<=r['z1']+tol and inside(r['ring'],x,y): return r
+def around(r,pp,k):                             # texture runs round a bow without a seam at every facet: distance along the circle, height
+    x,y,R=J['bows'][r['code']];a=[math.atan2(p.y-y,p.x-x) for p in pp];m=a[0];return [(R*(m+(t-m+math.pi)%(2*math.pi)-math.pi)/k,p.z/k) for t,p in zip(a,pp)]
 def wood(r,win=False): s=(r or {}).get('spec',{});return paint(win and s.get('win_wood') or s.get('wood') or '#dedad0')
 def skip(kind,it):
     load()
@@ -188,6 +192,7 @@ def near(p,a,b,t=.05):
 def embrasure(z,it,kind,bw,bf,lined=True):
     """linings of the hole through the wall (unless another module draws them), architraves on every room face"""
     top,z0=z['z1'],z['z0'];con=z['con'];C=[(V((*c['a'],0)),V((*c['b'],0)),V((*c['n'],0)),ROOM.get((c['wing'],z['floor'],c['room'])) or next((r for r in J['rooms'] if r['code']==c['room']),None)) for c in con]
+    ARC={(c['a'][0],c['a'][1]):c['arc'] for c in con if c.get('arc')};rnd2=lambda p:next((v for k,v in ARC.items() if math.dist(k,(p.x,p.y))<1e-3),None);tol=.14 if ARC else .08
     C=[c for c in C if c[3]];hallz=[c for c in C if c[3]['hall']];r0=next((c[3] for c in C if not c[3]['hall']),C[0][3] if C else None)
     if not r0: return
     plain=r0['spec'].get('plain');is_lib_jib=(it is not None and it.get('name')=='MainHouse-L2-cased-3');m=wood(r0,kind=='window');zf=min(c[3]['z0'] for c in C) if kind=='window' else z0;toF=kind=='window' and z['wing']=='MainHouse' and z['floor']>1
@@ -196,7 +201,7 @@ def embrasure(z,it,kind,bw,bf,lined=True):
     if it: a,b_=V((*it['a'],0)),V((*it['b'],0));o=V((*it['out'],0)).normalized();dep=(V((*it['ai'],0))-a).length
     for (p,r),open_ in zip(ring_edges(z),z.get('open') or [False]*99):
         L=(r-p).length
-        if not lined or open_ and (kind!='window' or abs((r-p).dot(o))<L*.5) or L<.02 or any(near(p,c[0],c[1],.08) and near(r,c[0],c[1],.08) for c in C): continue
+        if not lined or open_ and (kind!='window' or abs((r-p).dot(o))<L*.5) or L<.02 or any(near(p,c[0],c[1],tol) and near(r,c[0],c[1],tol) for c in C): continue
         if kind=='window' and abs((r-p).dot(o))<L*.5 and max(-(p-a).dot(o),-(r-a).dot(o))<.3: continue      # the outer edge, square or skewed as in the bows
         if kind=='window' and (p-a).dot(o)>-dep*.9 and (r-a).dot(o)>-dep*.9 and dep<.5: continue            # box zone, hidden behind the sash frame
         if kind=='window' and any(abs((r-p).dot(c[2]))<L*.5 and min((p-c[0]).dot(c[2]),(r-c[0]).dot(c[2]))>-.03 for c in C): continue      # the open side toward the room, where the splay runs past the room's face
@@ -211,9 +216,9 @@ def embrasure(z,it,kind,bw,bf,lined=True):
             if long_:
                 e=.02
                 if sill>.25: panels(bw,f,0,0,L,sill,[(.14,.86)],[(.22,.86)],m,.012)
-                rect(bw,f,0,sill,L,hgt,.004,'j_shadow');lo=sill+.012;mid=(lo+hgt)/2
+                rect(bw,f,0,sill,L,hgt,.004,dim(m,.5));lo=sill+.004;mid=(lo+hgt)/2
                 for s0,s1,rw in((lo,mid-.003,SHUT_ROWS[:3]),(mid+.003,hgt-.015,SHUT_ROWS[3:])):
-                    k0,k1=(0,.5) if rw is SHUT_ROWS[:3] or rw[0][0]<.5 else (.5,1);panels(bw,f,.012,s0,L-.012,s1,[(.13,.87)],[((x-k0)/.5,(y-k0)/.5) for x,y in rw],m,.026,edge=.024)
+                    k0,k1=(0,.5) if rw is SHUT_ROWS[:3] or rw[0][0]<.5 else (.5,1);panels(bw,f,.003,s0,L-.003,s1,[(.13,.87)],[((x-k0)/.5,(y-k0)/.5) for x,y in rw],m,.026,edge=.024)
                 lathe(bw,f(L*.5,lo+(hgt-lo)*.36,.026),n,[(.007,0),(.007,.014),(.014,.02),(.012,.03),(0,.033)],'j_knob',6)
             else: rect(bw,f,0,0,L,hgt,.008,m)
         else:
@@ -224,10 +229,10 @@ def embrasure(z,it,kind,bw,bf,lined=True):
     if lined and not z.get('arch') and not(z['floor']==3 and hallz):
         q(bw,[p+Z*(top-.006) for p in R],-Z,m) if len(R)<5 else [q(bw,[R[i]+Z*(top-.006) for i in t],-Z,m) for t in tess(R)]
         if C and not plain:
-            c=C[0];w=(c[1]-c[0]).length;d=(c[1]-c[0]).normalized();n=-c[2];deep=max(((p-c[0]).dot(n) for p in R))
+            c=C[0];w=(c[1]-c[0]).length;d=(c[1]-c[0]).normalized();n=-c[2];sg=.09 if rnd2(c[0]) else 0;deep=max(((p-c[0]).dot(n) for p in R))
             wi=w if kind!='window' else min(w,(b_-a).length)
-            dd=deep-(.3 if kind=='window' else .1)
-            if dd>.25 and wi>.5: panels(bw,F(c[0]+d*(w-wi)/2+n*.05+Z*(top-.007),d,-Z,n),.02,.02,wi-.02,dd,[(.07,.47),(.53,.93)] if wi>.7 else [(.1,.9)],[(.12,.88)],m,.008,edge=.008)
+            dd=deep-(.3 if kind=='window' else .1)-sg
+            if dd>.25 and wi>.5: panels(bw,F(c[0]+d*(w-wi)/2+n*(.05+sg)+Z*(top-.007),d,-Z,n),.02,.02,wi-.02,dd,[(.07,.47),(.53,.93)] if wi>.7 else [(.1,.9)],[(.12,.88)],m,.008,edge=.008)
     # sill board, breast panel and seat
     if kind=='window' and C:
         ca,cb,n,r=C[0];ai=V((*it['ai'],0));t=(b_-a).normalized();xs=[(p-a).dot(t) for p in R if -(p-a).dot(o)>min(dep,.34)-.03 and -(p-a).dot(o)<min(dep,.34)+.25]
@@ -244,23 +249,27 @@ def embrasure(z,it,kind,bw,bf,lined=True):
             if ok:
                 dp=(ca-a).dot(-o)-dd;ww=(cb-ca).length;fs=F(ca-n*.03+Z*zf,(cb-ca).normalized(),n);sh=.44
                 bx(bf,fs,.0,.41,ww,sh+.01,-dp+.03,.05,m);rect(bf,fs,0,0,ww,.41,0,m)
-                for q0,q1 in((.06,.48),(.52,.94)): bx(bf,fs,ww*q0,.09,ww*q1,.35,0,.012,m);rect(bf,fs,ww*q0+.03,.12,ww*q1-.03,.32,.013,'j_grille')
+                for q0,q1 in((.06,.48),(.52,.94)): bx(bf,fs,ww*q0,.09,ww*q1,.35,0,.012,m);rect(bf,fs,ww*q0+.03,.12,ww*q1-.03,.32,.017,'j_grille')
         else: bx(bw,F(ca+Z*z0,(cb-ca).normalized(),n),-.05,-.035,(cb-ca).length+.05,.0,-.02,.05,m)
     # architraves
     for ca,cb,n,r in C:
         if r['hall'] or (kind=='cased' and (cb-ca).length>1.75): continue
         if is_lib_jib and r['code']=='MH-L2010': continue  # J4 fix: hidden bookshelf door has no white architrave on Library side
         if any(c.get('dup') and c['room']==r['code'] and abs(c['a'][0]-ca.x)+abs(c['a'][1]-ca.y)<.02 for c in z['con']): continue
+        if it and it.get('jib') and n.dot(V((*it['out'],0)))<0:      # jib door: a flat band round it, in the wall's own paint (owner's photograph, 2027-01-02)
+            d=(cb-ca).normalized();ff=F(ca+Z*r['z0'],d,n);w=(cb-ca).length;hh=top-r['z0'];[bx(bw,ff,x0,y0,x1,y1,0,.006,jibm(z,it['out'])) for x0,y0,x1,y1 in((-.09,0,0,hh+.09),(w,0,w+.09,hh+.09),(0,hh,w,hh+.09))];continue
         d=(cb-ca).normalized();w=(cb-ca).length;hh=top-r['z0'];aw=ARCHI[r['floor']];mm=wood(r,kind=='window');z_=r['z0'];pl=0 if (kind=='window' and not toF) else (r['spec'].get('skirting') or {}).get('h',.2)*1.02;b0=z0-.035 if pl==0 else z_+pl
         if top+aw>r['z1']-.05: aw=max(.05,r['z1']-.05-top)
         ff=F(ca+Z*z_,d,n);pr=P_ARCH(aw)
         if r['spec'].get('plain'): pr=[(0,0),(0,.02),(aw,.02),(aw,0)]
-        sl,sr=tilt(r,ca,-d,n),tilt(r,cb,d,n);path=[ff(0,b0-z_),ff(0,hh),ff(w,hh),ff(w,b0-z_)]
+        sl,sr=tilt(r,ca,-d,n),tilt(r,cb,d,n);path=[ff(0,b0-z_),ff(0,hh),ff(w,hh),ff(w,b0-z_)];arc=rnd2(ca)
+        if arc:                                    # the head follows the curve of the wall
+            sag=lambda x:math.sqrt(arc[2]**2-(x-w/2)**2)-math.sqrt(arc[2]**2-w*w/4);k_=max(4,round(w/.12));path[2:2]=[ff(w*i/k_,hh,-sag(w*i/k_)) for i in range(1,k_)]
         sweep(bw,path,lambda t:sl if t.z>.5 else sr if t.z<-.5 else Z.copy(),n,pr,mm,-1)
         if pl:
             for s,sv in((0,sl),(1,sr)): nn=sv.cross(Z);bx(bw,F(ff(0 if s==0 else w,0),sv if s else -sv,nn if nn.dot(n)>0 else -nn),-aw-.008 if s==0 else -.004,0,.004 if s==0 else aw+.008,pl,-.02,.052,mm)
         dc=r['spec'].get('doorcase');dc=dc.get(wall_of(n),dc.get('')) if isinstance(dc,dict) else dc
-        if kind=='door' and dc and r['floor']==2 and not(r['code']=='MH-L2009' and abs(z['c'][0]-22.01)<.4 and z['c'][1]>14) and not(r['code']=='MH-L2017' and w<1.35 and abs(z['c'][0]-3.9)<.3): doorcase(bw,ff,w,hh,aw,mm,dc)
+        if kind=='door' and dc and r['floor']==2 and not(r['code']=='MH-L2009' and abs(z['c'][0]-22.01)<.4 and z['c'][1]>14) and not(r['code']=='MH-L2017' and w<1.35 and abs(z['c'][0]-3.9)<.3): doorcase(bw,F(ff.o+n*.03,d,n) if arc else ff,w,hh,aw,mm,dc,.1 if arc else .02)
         if (kind=='window' or it and it.get('ext')) and r['spec'].get('win_cornice'):
             cd={'MH-L2011':.75}.get(r['code'],.44 if r['spec'].get('cornice',{}).get('style')=='library' else .5);y=r['z1']-r['z0']-cd-.02 if r['spec']['win_cornice'] is True else hh+aw+.12;y=max(y,hh+aw+.05)
             if y<r['z1']-r['z0']-.1: mc=paint(r['spec']['win_cornice']) if isinstance(r['spec']['win_cornice'],str) else mm;bx(bw,ff,-aw-.1,y-.13,w+aw+.1,y,-.02,.16,mc);bx(bw,ff,-aw-.13,y,w+aw+.13,y+.05,-.02,.2,mc)
@@ -281,7 +290,7 @@ def tilt(r,p,d,n):
 def tess(R):
     from mathutils.geometry import tessellate_polygon
     return tessellate_polygon([R])
-def doorcase(b,f,w,h,aw,m,kind):
+def doorcase(b,f,w,h,aw,m,kind,bk=.02):
     """frieze and broken cornice over an architrave. P dining_room_entrance_detail.jpeg (hall), L2_library_W_wall.jpg (consoles)"""
     y=h+aw;x0,x1=-aw,w+aw;fh=.135 if kind!='console' else max(.135,3.17-y-.1);W=x1-x0      # Drawing Room and Library door: 3.17 to the top, tour ruler
     if kind=='console':
@@ -293,7 +302,7 @@ def doorcase(b,f,w,h,aw,m,kind):
             for (d0,h0),(d1,h1) in zip(pf,pf[1:]):
                 q(b,[f(s,h0,d0),f(s+.09,h0,d0),f(s+.09,h1,d1),f(s,h1,d1)],f.n,m);q(b,[f(s,h0,-.02),f(s,h0,d0),f(s,h1,d1),f(s,h1,-.02)],-f.u,m);q(b,[f(s+.09,h0,-.02),f(s+.09,h0,d0),f(s+.09,h1,d1),f(s+.09,h1,-.02)],f.u,m)
             bx(b,f,s,y-.4,s+.09,y-.38,-.02,.045,m)
-    bx(b,f,x0,y,x1,y+.012,-.02,.05,m);bx(b,f,x0,y+.012,x1,y+fh,-.02,.028,m)
+    bx(b,f,x0,y,x1,y+.012,-bk,.05,m);bx(b,f,x0,y+.012,x1,y+fh,-bk,.028,m)
     if kind!='plain': t='j_scroll' if kind=='console' else 'j_frieze';e=.09 if kind=='console' else 0;grid(b,f,x0+e,y+.014,x1-e,y+fh-.002,.03,t,.05,uv=True)
     if kind=='frieze':
         for s in(x0,x1-.1): bx(b,f,s,y+.012,s+.1,y+fh,.028,.04,m);rect(b,f,s+.003,y+.016,s+.097,y+fh-.003,.041,t,[(.002,0),(.085,0),(.085,1),(.002,1)])
@@ -303,7 +312,7 @@ def doorcase(b,f,w,h,aw,m,kind):
             r=f.n*(h1-h0)-Z*(d1-d0);p=lambda d,hh,s:f(xa-d if s==0 else xb+d,y+fh+hh,d);q(b,[p(d0,h0,0),p(d0,h0,1),p(d1,h1,1),p(d1,h1,0)],r,m)
             for s,uu in((0,-f.u),(1,f.u)):
                 X=lambda d:xa-d if s==0 else xb+d
-                q(b,[f(X(d0),y+fh+h0,-.02),f(X(d0),y+fh+h0,d0),f(X(d1),y+fh+h1,d1),f(X(d1),y+fh+h1,-.02)],uu*(h1-h0)-Z*(d1-d0),m)
+                q(b,[f(X(d0),y+fh+h0,-bk),f(X(d0),y+fh+h0,d0),f(X(d1),y+fh+h1,d1),f(X(d1),y+fh+h1,-bk)],uu*(h1-h0)-Z*(d1-d0),m)
     cor(x0,x1,0);cor(x0-.012,x0+.17,.028);cor(x1-.17,x1+.012,.028)
 # ---------- door leaves (build.py places and hinges them)
 LEAF={}
@@ -318,18 +327,19 @@ def ew_bay_levels(d):
 def leaf(g,i,k,wd,ht):
     """mesh for leaf k of door i: hinge at x=0, thickness across y, origin on the floor. Cached: equal doors share one mesh. None = not ours"""
     load();d=g['M']['doors'][i]
-    if d['wing'] not in WINGS: return None
+    if d['wing'] not in WINGS or d.get('plank'): return None
     global MT,G;G=g;MT=g['MT'];fixed();z=next((z for z in J['zones'] if z['kind']=='door' and z['i']==i),None);u=V((d['b'][0]-d['a'][0],d['b'][1]-d['a'][1],0)).normalized();col={};rs=[]
     for c in(z or {}).get('con',[]):
         r=ROOM.get((c['wing'],z['floor'],c['room']))
         if r: col[V((*c['n'],0)).dot(Z.cross(u))>0]=r['spec'].get('wood') or '#dedad0';rs.append(r)
     dv=next(iter(col.values()),'#dedad0');cols=(col.get(True,dv),col.get(False,dv));cols=cols[::-1] if k else cols     # the second leaf is turned end for end
     is_lib_jib=(d.get('name')=='MainHouse-L2-cased-3')
-    style='lib_jib' if is_lib_jib else 'hall_glazed' if hall_glazed(d) else 'ew_glazed' if ew_bay_door(d) else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
+    style='lib_jib' if is_lib_jib else 'jib' if d.get('jib') else 'hall_glazed' if hall_glazed(d) else 'ew_glazed' if ew_bay_door(d) else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
     if style in('ew_glazed','hall_glazed'): cols=('#f3f1ea','#f3f1ea')
     key=(round(wd,2),round(ht,2),style,cols)+((k,) if style in('ew_glazed','hall_glazed') else ())
     if key in LEAF: return LEAF[key]
     b=g['B']();t=.021;ma,mb=paint(cols[0],.4),paint(cols[1],.4);y0=.012;h=ht-.018;x0,x1=.002,wd-.0005;w=x1-x0
+    if style=='jib': x0+=.006;x1-=.006;w=x1-x0;h-=.006;mb=jibm(z,d['out'])      # a shadow gap all round
     fa=F((x0,t,y0),(1,0,0),(0,1,0));fb=F((x0,-t,y0),(1,0,0),(0,-1,0))
     st=min(.115,w*.16);cc=[(st/w,.5-.045/w*1.0),(.5+.045/w,1-st/w)] if w>.56 else [(st/w,1-st/w)]
     if style=='hall_glazed':                        # P EWL1001_E.jpg: one large pane over one sunk panel
@@ -382,15 +392,16 @@ def leaf(g,i,k,wd,ht):
             rect(b,fl,t_s+.004,y_a,wd-t_s-.004,y_a+hh,U-.05,'j_books',[(0.504,v0),(0.99,v0),(0.99,v1),(0.504,v1)])
         rect(b,fl,t_s+.004,sh[4],wd-t_s-.004,ht-.008,U-.05,'j_books',[(0.004,0.50),(0.49,0.50),(0.49,0.66),(0.004,0.66)])
     else:
-        rw=[(.07,.46),(.54,.94)] if style=='plain' else DOOR_ROWS if style=='six' else [(.05,.27),(.32,.54),(.59,.78),(.83,.95)]
-        for f,m in((fa,ma),(fb,mb)): panels(b,f,0,0,w,h,cc,rw,m,raised=style!='plain',shade=(dim(m,.55),dim(m,.78),dim(m,.93)))   # leaves carry one flat ambient value in the viewer, so the mouldings get their shadow in paint
+        rw=[(.07,.46),(.54,.94)] if style in('plain','jib') else DOOR_ROWS if style=='six' else [(.05,.27),(.32,.54),(.59,.78),(.83,.95)]
+        if style=='jib': rect(b,fb,0,0,w,h,0,mb)
+        for f,m in((fa,ma),(fb,mb))[:1 if style=='jib' else 2]: panels(b,f,0,0,w,h,cc,rw,m,raised=style!='plain',shade=(dim(m,.55),dim(m,.78),dim(m,.93)))   # leaves carry one flat ambient value in the viewer, so the mouldings get their shadow in paint
     if style!='lib_jib':
         for p,r,nn,m in(((x0,y0),(x0,y0+h),(-1,0,0),ma),((x1,y0),(x1,y0+h),(1,0,0),ma),((x0,y0),(x1,y0),(0,0,-1),ma),((x0,y0+h),(x1,y0+h),(0,0,1),ma)): q(b,[(p[0],-t,p[1]),(r[0],-t,r[1]),(r[0],t,r[1]),(p[0],t,p[1])],V(nn),m)
     for s in((1,-1) if style=='ew_glazed' and k==0 else ()):
         f=F((wd-.034,s*t,h-.14),(1,0,0),(0,s,0))
         bx(b,f,-.015,-.12,.015,.12,0,.012,'j_knob',False,'lrtb')   # dark vertical latch at the head of the meeting stiles
         bx(b,f,-.025,.02,.025,.055,.012,.025,'j_knob',False,'lrtb')
-    for s in(() if style=='ew_glazed' or style=='hall_glazed' and k==0 else (-1,) if style=='lib_jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
+    for s in(() if style=='ew_glazed' or style=='hall_glazed' and k==0 else (-1,) if style=='lib_jib' else (1,) if style=='jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
         f=F((wd-.065,s*t,.90 if style=='hall_glazed' else 1.0),(1,0,0),(0,s,0));kc='j_knob';lathe(b,f(0,0,0),f.n,[(.024,0),(.024,.004),(.009,.006),(.009,.03),(.022,.036),(.027,.047),(.022,.058),(0,.062)],kc,8)
         if style=='six': bx(b,f,-.03,.1,.03,.4,0,.003,'j_knob',False,'');bx(b,f,-.008,-.1,.008,-.06,0,.004,'j_knob',False,'')
     for zz in((.25,ht-.25) if ht<2 else (.25,ht/2,ht-.25)): bx(b,F((0,t-.004,zz),(0,1,0),(-1,0,0)),-.004,-.05,.012,.05,-.004,.004,'j_brass')
@@ -409,10 +420,11 @@ def fan(b,bg,f,cx,y0,R,ry,nb,hr,m,top=None):
         t=math.pi*i/nb;xa,ya=cx-hr*math.cos(t),y0+hr*math.sin(t);xb,yb=cx-R*math.cos(t),y0+ry*math.sin(t);dv=u*(xb-xa)+Z*(yb-ya);l=dv.length;dv/=l;bx(b,F(f(xa,ya),dv.cross(o),o,dv),-.012,0,.012,l,-.014,.014,m,True,'lr')
 def frame(z,d,bw,bg):
     """door frame and stop round the leaf, fanlight of the front door"""
-    a,c=V((*d['a'],0)),V((*d['b'],0));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-a).length;p=a-o*(dep-.04 if d['name']=='MainHouse-L2-cased-3' else min(dep*.5,.25));h=d['z1']-d['z0'];r=next((ROOM.get((x['wing'],z['floor'],x['room'])) for x in z['con']),None) if z else None
-    m=paint('#f3f1ea',.4) if ew_bay_door(d) else wood(r);f=F(p+Z*d['z0'],u,o);e=.05;hf=2.55 if d['fan'] else h
-    for s0,s1 in((0,e),(W-e,W)): bx(bw,f,s0,0,s1,h,-.055,.055,m,True,'lr')
-    bx(bw,f,e,h-e,W-e,h,-.055,.055,m,True,'b')
+    a,c=V((*d['a'],0)),V((*d['b'],0));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-a).length;p=a-o*(dep-.04 if d['name']=='MainHouse-L2-cased-3' else dep-.021 if d.get('jib') else min(dep*.5,.25));h=d['z1']-d['z0'];r=next((ROOM.get((x['wing'],z['floor'],x['room'])) for x in z['con']),None) if z else None
+    m=paint('#f3f1ea',.4) if ew_bay_door(d) else wood(r);f=F(p+Z*d['z0'],u,o);e=.05;hf=2.55 if d['fan'] else h;jb=d.get('jib');lo=-.021 if jb else -.055
+    if jb: m=jibm(z,d['out'])
+    for s0,s1 in((0,e),(W-e,W)): bx(bw,f,s0,0,s1,h,lo,.055,m,True,'lr')
+    bx(bw,f,e,h-e,W-e,h,lo,.055,m,True,'b')
     if ew_bay_door(d):
         # Fixed transom rail and fixed eight-pane overlight; only the two leaves below it open.
         dh,oh=ew_bay_levels(d);S=SASH;st=.03;cw=.068
@@ -434,8 +446,9 @@ def frame(z,d,bw,bg):
     elif d['fan']:
         bx(bw,f,e,hf,W-e,hf+.09,-.06,.06,m,True,'tb');y0=hf+.09;R=(W-2*e)/2;H=h-e-y0;ry=min(R,H-.02);fan(bw,bg,f,W/2,y0,R,ry,8,.2,m,h-e)
     else:
-        for s0,s1 in((e,e+.014),(W-e-.014,W-e)): bx(bw,f,s0,0,s1,h-e,-.05,-.026,m,False,'lr')
-        bx(bw,f,e,h-e-.014,W-e,h-e,-.05,-.026,m,False,'b')
+        t0,t1=(.026,.05) if jb else (-.05,-.026);m='j_shadow' if jb else m
+        for s0,s1 in((e,e+.014),(W-e-.014,W-e)): bx(bw,f,s0,0,s1,h-e,t0,t1,m,bool(jb),'lr')
+        bx(bw,f,e,h-e-.014,W-e,h-e,t0,t1,m,bool(jb),'b')
 # ---------- mouldings round a room
 def left(d): return Z.cross(d)
 def mouldings(r):
@@ -461,7 +474,7 @@ def mouldings(r):
     if st not in CORN: t=st.lower();dr=float(c.get('drop') or .15);st='cove' if 'cove' in t and dr>.4 else 'grand' if any(k in t for k in('dentil','modillion','frieze','enrich')) or dr>.24 else 'small' if dr<.1 else 'plain'
     if 'cornice' in s and st in('grand','library') and r['floor']==3: st='grand3'
     m=ceilm(c.get('colour') or '#e9e6de');ring=P3(r['ring'],r['z1'])
-    mats={'library':{4:('j_libfrieze',2.05)},'band':{2:('j_libfrieze',2.4)}}.get(st)
+    mats={'library':{4:('j_libfrieze',2.05)},'band':{2:('j_band',6.911)}}.get(st)
     if r['code']=='MH-L2011': return drawing_ceiling(r,b,m)
     ok=[ring] if not r.get('open') else r['open']
     sweep(b,ring,left,Z,CORN[st],m,closed=True,mats=mats)
@@ -522,8 +535,13 @@ def blocks(b,ring,closed,w,gap,h0,h1,d0,dp,m):       # dentils: boxes at an even
     P=[V(p) for p in ring];n=len(P)
     for i in range(n if closed else n-1):
         p,r=P[i],P[(i+1)%n];L=(r-p).length
+        d=(r-p)/L if L else V((0,0,0))
+        if L<.5 and closed and all(d.dot((P[(i+a+1)%n]-P[(i+a)%n]).normalized())>.98 for a in(-1,1)):      # a facet of a bow: the row runs on over it at the same pitch
+            k=max(1,round(L/(w+gap)));f=F(p,d,left(d))
+            for j in range(k): x=(j+.5)*L/k-w/2;bx(b,f,x,h0,x+w,h1,d0,d0+dp,m,False,'lrb')
+            continue
         if L<.3: continue
-        d=(r-p)/L;k=int((L-d0*2)/(w+gap));o0=(L-k*(w+gap)+gap)/2;f=F(p,d,left(d))
+        k=int((L-d0*2)/(w+gap));o0=(L-k*(w+gap)+gap)/2;f=F(p,d,left(d))
         for j in range(k): x=o0+j*(w+gap);bx(b,f,x,h0,x+w,h1,d0,d0+dp,m,False,'lrb')
 def rose(b,cx,cy,z,R):
     n=40
@@ -560,13 +578,13 @@ def drawing_ceiling(r,b,m):
         dpt=max([abs(p[1]-cy) for p in r['ring'] if abs(p[0]-xb)<.4 and abs(p[1]-cy)<1]+[0]);column(bf,xb,cy+e*(dpt+.03),r['z0'],bz0,.2,False);yc=min((c[1] for c in col),key=lambda v:abs(v-cy))-e*.341;bx(bf,F(V((xb,0,r['z0'])),V((1,0,0)),V((0,-1,0))),-.341,0,.341,.17,-cy,-yc,'j_white',True)      # one plinth under the pair
 def column(b,x,y,z0,z1,r,base=True):
     m='j_white';c=V((x,y,0));f=F(V((x,y,z0)),V((1,0,0)),V((0,-1,0)))
-    if base: bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True);lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35)],m,24)
+    if base: bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True);lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35),(r*.85,z0+.352)],m,24)      # closed in under the flutes: the red wall pier inside showed through
     n=20;za,zb=z0+(.35 if base else .17),z1-.42;ring=lambda t,k:r*(1-.14*t*t)*(1 if k%4 in(0,1) else .94)          # twenty flutes, arrises kept
     R=[]
     for t in(0,.33,.66,1): R.append([V((x+ring(t,k)*math.cos(2*math.pi*(k+.0)/(n*4)),y+ring(t,k)*math.sin(2*math.pi*k/(n*4)),za+(zb-za)*t)) for k in range(n*4)])
     for A,B_ in zip(R,R[1:]):
         for k in range(n*4): j=(k+1)%(n*4);q(b,[A[k],A[j],B_[j],B_[k]],(A[k]+A[j])/2-V((x,y,A[k].z)),m)
-    lathe(b,c,Z,[(r*.87,zb),(r*.98,zb+.02),(r*.98,zb+.05),(r*.88,zb+.06),(r*.9,zb+.16),(r*1.0,zb+.3),(r*1.12,zb+.36)],m,24)
+    lathe(b,c,Z,[(r*.78,zb-.001),(r*.87,zb),(r*.98,zb+.02),(r*.98,zb+.05),(r*.88,zb+.06),(r*.9,zb+.16),(r*1.0,zb+.3),(r*1.12,zb+.36)],m,24)
     for a in range(4):                               # corner volutes and leaves
         t=math.pi/4+a*math.pi/2;dr=V((math.cos(t),math.sin(t),0));lathe(b,V((x,y,zb+.27))+dr*r*1.18-Z.cross(dr)*.035,Z.cross(dr),[(0,-.002),(.075,0),(.075,.07),(0,.072)],m,12)
         for s in range(3): t2=t+(s-1)*.52;d2_=V((math.cos(t2),math.sin(t2),0));f=F(V((x,y,zb+.06))+d2_*r*.88,Z.cross(d2_),d2_);q(b,[f(-.045,0,.0),f(.045,0,.0),f(.05,.1,.02),f(-.05,.1,.02)],d2_,m);q(b,[f(-.05,.1,.02),f(.05,.1,.02),f(.02,.16,.055),f(-.02,.16,.055)],d2_,m)
@@ -802,20 +820,26 @@ def finish():
                     sz=list(x.get('size_m') or x.get('tex_size_m') or [0,r['z1']-r['z0']]);sz[0]=sz[0] or (bb[2]-bb[0] if side in 'NS' else bb[3]-bb[1]);x0,zz0=x.get('from_left',0),x.get('from_floor',0);return [((p.dot(d)-o-x0)/sz[0],(p.z-r['z0']-zz0)/sz[1]) for p in pp]
                 da=s.get('dado');zs=[p.z for p in P];cut=r['z0']+da['h'] if da and da.get('h') else None
                 if cut and min(zs)<cut-.005 and da.get('colour'):
-                    dm=wallm(da['colour'],r)
-                    if max(zs)<=cut+.005: swap(b,i,dm);continue
+                    dm=wallm(da['colour'],r);rd=r['code']=='MH-L2-u01'
+                    if max(zs)<=cut+.005:
+                        swap(b,i,dm)
+                        if rd: b.uv[offs[i]:offs[i]+len(P)]=around(r,P,2.6)
+                        continue
                     if len(P)==4 and abs(min(zs)-sorted(zs)[1])<1e-4:              # split at the rail
                         lo=[p if p.z<cut else V((p.x,p.y,cut)) for p in P];hi=[p if p.z>cut else V((p.x,p.y,cut)) for p in P]
                         for j,vi in enumerate(b.f[i]): b.v[vi]=tuple(lo[j])
-                        swap(b,i,dm);b._f(hi,m,uvs(hi));continue
-                swap(b,i,m);uv=uvs(P)
+                        swap(b,i,dm);b._f(hi,m,around(r,hi,2.6) if rd else uvs(hi))
+                        if rd: b.uv[offs[i]:offs[i]+len(P)]=around(r,lo,2.6)
+                        continue
+                swap(b,i,m);uv=around(r,P,2.6) if r['code']=='MH-L2-u01' else uvs(P)
                 if uv: b.uv[offs[i]:offs[i]+len(P)]=uv
                 elif old!=m: k=MT[m][1];u=Z.cross(n);b.uv[offs[i]:offs[i]+len(P)]=[(p.dot(u)/k,p.z/k) for p in P]
             elif n.z>.5 and kind=='Walls':                 # top of the wall under a deep window: the inner sill, painted, not the outside stone
                 wz=next((zz for zz,_ in zones if zz['kind']=='window' and zz['floor']==fl and abs(c.z-zz['z0'])<.03 and inside(zz['ring'],c.x,c.y)),None);r=wz and next((ROOM.get((q_['wing'],fl,q_['room'])) for q_ in wz['con']),None)
                 if r: swap(b,i,wood(r,True))
             elif n.z>.5 and kind=='FloorSlab':
-                r=room_at(c.x,c.y,c.z+.06,.05) or near_room(c.x,c.y,c.z) or next((ROOM.get((f['wing'],f['floor'],f['code'])) for f in J['fires'] if abs(f['z0']-c.z)<.1 and math.dist(f['p'],(c.x,c.y))<1.1),None)      # last: the floor of a hearth recess
+                r=room_at(c.x,c.y,c.z+.06,.05) or next((q_ for a_,b_ in((.2,0),(-.2,0),(0,.2),(0,-.2)) for q_ in[room_at(c.x+a_,c.y+b_,c.z+.06,.05)] if q_),None) or near_room(c.x,c.y,c.z) or next((ROOM.get((f['wing'],f['floor'],f['code'])) for f in J['fires'] if abs(f['z0']-c.z)<.1 and math.dist(f['p'],(c.x,c.y))<1.1),None)      # beside a wall: a face half under it; last: the floor of a hearth recess
+                if fl==2 and w=='MainHouse' and 4.4<c.x<5.68 and 10.72<c.y<12.51: r=ROOM[('MainHouse',2,'MH-L2-u01')]      # lobby: the Study's boards run through to the hall flags (L2_hall_W_study_door_stair.jpg)
                 if not r: continue
                 s=r['spec'];ff=str(s.get('floor_finish') or '').lower();h=s.get('floor') or '#8d7b66';D=s.get('board_dir') or 'EW'
                 if r['floor']==1 and r['wing']!='WestWing' and not s.get('floor_finish') : continue        # flags stay

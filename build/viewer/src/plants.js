@@ -73,22 +73,28 @@ export function buildPlants(renderer, trees, scene, wind) {
   const KINDS = [0, 1, 2, 3], NEAR = [70, 90, 240, 12], groups = KINDS.map(() => []);
   trees.forEach(t => groups[t[3]].push(t));
   const near = [], bark = new THREE.MeshStandardMaterial({ color: 0x5b4f41, roughness: 1 }), root = new THREE.Group(); root.name = 'Trees'; scene.add(root);
-  const sway = (m, amp) => { m.onBeforeCompile = s => { s.uniforms.uT = wind; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+  // Changing over from mesh to picture, by distance from the eye (height counts less, as in the sort below). Across the band the picture first
+  // dithers in behind the whole mesh, then the mesh dithers out: never a hole, never a jump. uE: where the last of the meshes ends.
+  const EDGE = 161, edges = KINDS.map(() => ({ value: EDGE })), eye = { value: V(0, 0, 0) } /* not cameraPosition: that is the sun's while shadows are drawn */, fade = (s, uE, mesh) => {
+    s.uniforms.uE = uE; s.uniforms.uEye = eye; s.vertexShader = 'uniform float uE; uniform vec3 uEye; varying float vF;\n' + s.vertexShader.replace('#include <begin_vertex>', `vec3 fd=uEye-vec3(instanceMatrix[3]); vF=smoothstep(uE*.65,uE,sqrt(fd.x*fd.x+fd.z*fd.z+.3*fd.y*fd.y));\n#include <begin_vertex>`);
+    s.fragmentShader = 'varying float vF;\n' + s.fragmentShader.replace('#include <map_fragment>', `float fn=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); if(${mesh ? 'fn<vF*2.-1.' : 'fn>=vF*2.'}) discard;\n#include <map_fragment>`);
+  };
+  const sway = (m, amp, uE) => { m.onBeforeCompile = s => { fade(s, uE, true); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal), nonPerturbedNormal=normal;'); /* both sides of a leaf card take the light of the crown, as the picture does */ s.uniforms.uT = wind; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       vec3 ip=vec3(instanceMatrix[3]); float ph=uT*1.3+ip.x*.3+ip.z*.2; transformed.xz+=vec2(sin(ph+position.y*.6),cos(ph*.8+position.x))*${amp}*position.y;`); }; return m; };
+  const still = (m, uE) => { m.onBeforeCompile = s => fade(s, uE, true); return m; };
   KINDS.forEach(k => {
     const sp = species(k), tex = leafTexture(k), lg = cards(sp.L, sp.c, sp.sq), wg = mergeGeometries(sp.W.map(g => g.toNonIndexed()));
-    const lm = sway(new THREE.MeshStandardMaterial({ map: tex, alphaTest: .42, side: THREE.DoubleSide, roughness: .85 }), '.0035');
+    const lm = sway(new THREE.MeshStandardMaterial({ map: tex, alphaTest: .42, side: THREE.DoubleSide, roughness: 1 }), '.0035', edges[k]);
     // ---- impostor: albedo + coverage captured once with flat light
     const rt = new THREE.WebGLRenderTarget(512, 1024, { samples: 4, type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
     const s2 = new THREE.Scene(), a = new THREE.Mesh(lg, new THREE.MeshLambertMaterial({ map: tex, alphaTest: .42, side: THREE.DoubleSide })), b = new THREE.Mesh(wg, new THREE.MeshLambertMaterial({ color: 0x5b4f41 }));
     s2.add(a, b, new THREE.HemisphereLight(0xffffff, 0x8f8f8f, 2.6)); const cam = new THREE.OrthographicCamera(-sp.w, sp.w, sp.H + .4, -.4, .1, 60); cam.position.z = 30;
     const tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; renderer.setRenderTarget(rt); renderer.setClearColor(k === 1 ? 0x26351c : 0x35461f, 0); renderer.clear(); renderer.render(s2, cam); renderer.setRenderTarget(null); renderer.toneMapping = tm;
     const quads = [0].map(an => { const g = new THREE.PlaneGeometry(sp.w * 2, sp.H + .8); g.translate(0, (sp.H + .8) / 2 - .4, 0); g.rotateY(an); const n = g.attributes.normal, p = g.attributes.position; for (let i = 0; i < n.count; i++) { const v = V(p.getX(i) * .16, .75, p.getZ(i) * .16 + .0001).normalize(); n.setXYZ(i, v.x, v.y, v.z); } return g; });
-    const fm = new THREE.MeshStandardMaterial({ map: rt.texture, alphaTest: .33, side: THREE.DoubleSide, roughness: 1 }), G = groups[k], far = new THREE.InstancedMesh(mergeGeometries(quads), fm, G.length);
-    // hide an impostor while its full mesh is on screen
-    fm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    const fm = new THREE.MeshStandardMaterial({ color: new THREE.Color().setScalar([1, 1, 1.6, 1.6][k]) /* as bright as the mesh */, map: rt.texture, alphaTest: .33, side: THREE.DoubleSide, roughness: 1 }), G = groups[k], far = new THREE.InstancedMesh(mergeGeometries(quads), fm, G.length);
+    fm.onBeforeCompile = s => { fade(s, edges[k], false); s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       vec3 c0=vec3(instanceMatrix[3]); vec2 sc=vec2(length(vec3(instanceMatrix[0])),length(vec3(instanceMatrix[1]))); vec3 tc=normalize(cameraPosition-c0), rt=normalize(vec3(tc.z,0.,-tc.x)), cu=normalize(cross(tc,rt)), up2=normalize(mix(vec3(0.,1.,0.),cu,.55));
-      vec3 wp=rt*position.x*sc.x+up2*position.y*sc.y; if(instanceColor.b>1.5) wp=vec3(0.); transformed=wp;`)
+      vec3 wp=rt*position.x*sc.x+up2*position.y*sc.y; if(vF<=0.) wp=vec3(0.); /* the whole tree is a mesh */ transformed=wp;`)
       .replace('#include <beginnormal_vertex>',`vec3 tc0=normalize(cameraPosition-vec3(instanceMatrix[3])), r0_=normalize(vec3(tc0.z,0.,-tc0.x)); vec3 objectNormal=normalize(r0_*(uv.x-.5)*1.7+vec3(0.,1.,0.)*(uv.y*1.3-.1)+tc0*.55);`)
       .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*objectNormal;')
       .replace('#include <project_vertex>','vec4 mvPosition=viewMatrix*vec4(c0+transformed,1.); gl_Position=projectionMatrix*mvPosition;')
@@ -99,22 +105,25 @@ export function buildPlants(renderer, trees, scene, wind) {
       const v = .78 + ((t[5] * 13.7) % 1) * .42, au = k === 0 && ((t[5] * 31.1) % 1) > .8 ? .35 : 0; col.setRGB(Math.min(1.45, v * (1 + au)), v, v * (1 - au * .6)); if (k === 2 && t[0] > 27 && t[0] < 37 && t[1] > 0 && t[1] < 24 && (t[5] * 17.3) % 1 > .6) col.setRGB(1.5, .3, .42); /* red among the green on the east bank, fly2_040 */ far.setColorAt(i, col); base.push(col.clone());
     });
     far.frustumCulled = false; far.receiveShadow = false; far.renderOrder = 1; root.add(far);
-    const nl = new THREE.InstancedMesh(lg, lm, NEAR[k]), nw = new THREE.InstancedMesh(wg, bark, NEAR[k]); for (const n of [nl, nw]) { n.castShadow = n.receiveShadow = true; n.frustumCulled = false; n.count = 0; n.renderOrder = 1; root.add(n); } nl.setColorAt(0, col);
+    const nl = new THREE.InstancedMesh(lg, lm, NEAR[k]), nw = new THREE.InstancedMesh(wg, still(bark.clone(), edges[k]), NEAR[k]); for (const n of [nl, nw]) { n.castShadow = n.receiveShadow = true; n.frustumCulled = false; n.count = 0; n.renderOrder = 1; root.add(n); } nl.setColorAt(0, col);
+    nl.customDepthMaterial = still(new THREE.MeshDepthMaterial({ map: tex, alphaTest: .42 }), edges[k]); nw.customDepthMaterial = still(new THREE.MeshDepthMaterial(), edges[k]); // the shadow thins out with its tree
     near.push({ G, far, nl, nw, base, cur: [], n: NEAR[k], H: sp.H, w: sp.w, seen: 0, key: null });
   });
   // near trees: matrices are kept with the ones in view first, so the picture draws only those while the shadow map still gets all of them
-  const m4 = new THREE.Matrix4(), hid = new THREE.Color(0, 0, 2), last = V(1e9, 0, 0), fr = new THREE.Frustum(), pv = new THREE.Matrix4(), ball = new THREE.Sphere();
+  const m4 = new THREE.Matrix4(), last = V(1e9, 0, 0), fr = new THREE.Frustum(), pv = new THREE.Matrix4(), ball = new THREE.Sphere();
   for (const s of near) for (const n of [s.nl, s.nw]) { n.onBeforeShadow = () => { n.count = s.cur.length; }; n.onAfterShadow = () => { n.count = s.seen; }; }
+  const STEP = 3; root.userData.edges = edges; // for tests
   root.userData.update = (p, force, cam) => {
-    if (force || p.distanceTo(last) >= 6) {
+    eye.value.copy(p);
+    if (force || p.distanceTo(last) >= STEP) {
       last.copy(p);
       for (const s of near) {
-        s.cur.forEach(i => s.far.setColorAt(i, s.base[i]));
-        const d = []; for (let i = 0; i < s.G.length; i++) { const t = s.G[i], e = (t[0] - p.x) ** 2 + (t[1] + p.z) ** 2 + (t[2] - p.y) ** 2 * .3; if (e < 26000) d.push([e, i]); }
-        d.sort((a, b) => a[0] - b[0]); s.cur = d.slice(0, s.n).map(e => e[1]); s.cur.forEach(i => s.far.setColorAt(i, hid)); s.far.instanceColor.needsUpdate = true; s.key = null;
+        const d = []; for (let i = 0; i < s.G.length; i++) { const t = s.G[i], e = (t[0] - p.x) ** 2 + (t[1] + p.z) ** 2 + (t[2] - p.y) ** 2 * .3; if (e < EDGE * EDGE) d.push([e, i]); }
+        d.sort((a, b) => a[0] - b[0]); s.cur = d.slice(0, s.n).map(e => e[1]); s.key = null; s.edge = (d.length > s.n ? Math.sqrt(d[s.n][0]) : EDGE) - STEP; // every tree nearer than this has a mesh until the next sort
       }
     }
     if (cam) fr.setFromProjectionMatrix(pv.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    near.forEach((s, k) => { const u = edges[k]; u.value = force ? s.edge : Math.min(s.edge, u.value + (s.edge - u.value) * .06); }); // may grow slowly, must shrink at once
     for (const s of near) {
       const vis = [], rest = []; for (const i of s.cur) { const t = s.G[i], h = t[4] * 1.2; ball.center.set(t[0], t[2] + s.H * h * .5, -t[1]); ball.radius = Math.hypot(s.H * .5, s.w) * h; (!cam || fr.intersectsSphere(ball) ? vis : rest).push(i); }
       s.seen = s.nl.count = s.nw.count = vis.length; const key = vis.join(); if (key === s.key) continue; s.key = key;

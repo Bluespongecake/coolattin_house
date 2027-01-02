@@ -9,7 +9,7 @@ V=None
 # ---------------------------------------------------------------- dimensions
 MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.15,.155,.165),.7),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
- 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.24,.085,.06),.7),
+ 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'kerb':('st_granite',2.4,(.60,.58,.53),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.24,.085,.06),.7),
  'limewash':('st_cement',3.1,(1,.99,.94),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
@@ -57,12 +57,13 @@ def skip(kind,it):
     if kind=='element': return w in WING and (it['kind'] in('Portico','Cornice') or (it['kind']=='Trim' and w=='MainHouse'))
     return False
 _LF={}
-lite=lambda d:d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and math.dist(d['a'],d['b'])<1.9
+lite=lambda d:d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and math.dist(d['a'],d['b'])<1.9 and d['a'][1]>32 and not d.get('added')
+TRZ=1.28      # underside of the light over the yard doors, same pictures as MYZ in model.py
 def leaf(g,i,k,wd,ht):
     """Middle Yard outside doors: vertical boards; the narrower ones stop at a transom under a glazed light"""
     d=g['M']['doors'][i]
-    if d['wing']!='MiddleYard' or not d['ext']: return None
-    ht=2.34 if lite(d) else ht;q=(round(wd,2),round(ht,2))
+    if not d.get('plank') and (d['wing']!='MiddleYard' or not d['ext'] or d['a'][1]<32): return None
+    ht=TRZ-d['z0'] if lite(d) else ht;q=(round(wd,2),round(ht,2))
     if q not in _LF:
         b=g['B']();n=max(2,round(wd/.14));b.box((0,-.02,.012),(wd,0,0),(0,.04,0),(0,0,ht-.02),'paint');b.box((wd-.07,-.045,1.0),(.03,0,0),(0,.09,0),(0,0,.10),'iron')
         for j in range(1,n): b.box((wd*j/n-.004,-.0205,.02),(.008,0,0),(0,.041,0),(0,0,ht-.05),'stoned')
@@ -79,6 +80,7 @@ def lift(v,T):
         off+=L
 def extmat(w,f,c,n):
     """outside wall material: wing, floor, mid-point, outward normal"""
+    if w=='WestWing' and f==3 and c[0]>4.05: return 'ashlarw'      # over the link's flat roof: outdoors (owner, 2027-01-02)
     if 1.9<c[0]<11.2 and 23.9<c[1]<25.76 or (14.4<c[0]<17.7 and 21.8<c[1]<23.3): return 'plaster'      # link stairwell and back stair window: inside faces
     if w=='MainHouse':
         if f==1: return 'renderE' if c[0]>20 and c[1]<23.2 and n[1]>-.8 else 'cement'
@@ -402,6 +404,7 @@ def north_portico(g):
     for i in range(3): up(b,[(*T[i],zt),(*T[i+1],zt),(*Ti[i+1],zt),(*Ti[i],zt)],m);b.face([(*Ti[i],zb+.1),(*Ti[i+1],zb+.1),(*Ti[i+1],zt),(*Ti[i],zt)][::-1],m)
     fl=[(22.6,41.40),(22.27,41.64),(21.69,42.22),(21.30,42.60)]      # round the canted bay above: a plain rectangle came up through that room's floor
     b.prism([(22.6,cf-.1),(17.6+.1,cf-.1)]+[(40.2-x,y) for x,y in fl]+fl[::-1],[],zb+.10,zb+.12,'lead','lead','lead')
+    for s in(-1,1): X=lambda x:20.1+s*(x-20.1);slab(b,[(X(x),y) for x,y in ((22.78,41.1),(22.78,w),(21.3,w),(21.3,42.3))],3.15,zb+.13,'ashlar','lead')      # the wall's flat pieces beside the canted bay stopped .45 under the lead: a hole from both sides (owner, 2027-01-02)
     for x0,x1 in ((17.56,17.96),(18.35,18.73),(21.48,21.89),(22.29,22.74)): bx(b,x0,x1,cf-.02,cf+.05,zb,zt-.12,m);bx(b,x0-.03,x1+.03,cf,cf+.12,zt-.12,zt+.005,m)      # pedestals over the columns
     for y0,y1 in ((44.45,44.99),(w+.02,w+.42)):
         for X,s in ((c0,-1),(c1,1)): bx(b,X,X+s*.05,y0,y1,zb,zt-.12,m);bx(b,X,X+s*.12,y0-.03,y1+.03,zt-.12,zt+.005,m)
@@ -414,8 +417,9 @@ def north_portico(g):
         for i in range(k): lathe(cb,X,y0+(y1-y0)*(i+.5)/k,[(.060,-.72),(.060,-.695),(.035,-.68),(.05,-.64),(.068,-.58),(.060,-.52),(.036,-.44),(.030,-.38),(.048,-.355),(.036,-.335),(.055,-.31),(.06,-.28)],'stonew',14)
     # doorcase and door
     d0,d1,dz,tr,dt=q['door'];J=g['bld']('EastWing',1,'Walls')
-    for x0,x1 in ((18.70,d0),(d1,21.42)): bx(J,x0,x1,w-.42,w-.001,-.98,3.2,'ashlar')      # the plan leaves a 2.4 m gap here: jambs closed to the photographed width
-    bx(J,d0,d1,w-.42,w-.001,dt,3.2,'ashlar')
+    for x0,x1 in ((18.70,d0),(d1,21.42),(d0,d1)): bx(J,x0,x1,w-.42,w-.23,-.98 if x0!=d0 else dt,3.2,'plaster')      # plastered on the hall's side: no longer hidden by the pair of doors the owner took out, 2027-01-02
+    for x0,x1 in ((18.70,d0),(d1,21.42)): bx(J,x0,x1,w-.23,w-.001,-.98,3.2,'ashlar')      # the plan leaves a 2.4 m gap here: jambs closed to the photographed width
+    bx(J,d0,d1,w-.23,w-.001,dt,3.2,'ashlar')
     for x0,x1 in ((17.42,18.71),(21.41,22.78)): bx(J,x0,x1,w-.30,w-.002,-.98,3.2,'ashlar')       # flat wall each side; the plan shows the bay's canted walls here
     for x0,x1,s in ((d0-.24,d0,-1),(d1,d1+.24,1)):
         bx(b,x0,x1,w,w+.05,dz,dt+.24,m);xo=x0 if s<0 else x1;bx(b,xo-.035,xo+.035,w,w+.085,dz,dt+.24,m);bx(b,xo+(s*.12)-.10,xo+(s*.12)+.10,w,w+.075,dt-.22,dt+.26,m)      # eared architrave
@@ -471,7 +475,7 @@ def slab(b,P,z0,z1,m,mt=None):
     b.prism([list(p) for p in P],[],z0,z1,m,mt or m,mt or m)
 #   screen wall: pier corner and heights solved from North Entrance (+-6 cm) and North View; curve from the plan; arch proportions from the two 2026 web photographs (+-.2)
 SW_=dict(outer=[(12.15,39.78),(12.15,41.40),(7.23,41.40),(7.23,43.05),(7.08,44.53),(6.70,46.68),(6.34,48.10),(5.90,49.50),(5.22,51.20),(4.45,52.81),(3.71,54.12),(2.85,55.45),(1.94,56.63),(1.06,57.67),(-.38,59.15),(-2.11,60.63),(-3.89,61.90),(-4.95,62.55),(-5.50,62.63)],t=.62,ground=-1.75,string=1.55,top=2.19,gate=(-8.95,-6.15,.55,.65))
-CT=dict(top=.55,ground=-1.80,door=(-8.65,-7.70,.10))      # court wall north of the West Wing, North View +-.25
+CT=dict(top=.55,ground=-1.80,door=(-8.65,-7.70,.25))      # court wall north of the West Wing, North View +-.25
 def gates(ir,x0,x1,y,zg,top):
     """pair of plain iron gates with a ring frieze at the foot; top(x) gives the rail height"""
     cx=(x0+x1)/2;hw=(x1-x0)/2-.05;n=round(hw/.12)
@@ -506,10 +510,8 @@ def court(g):
     bld('WestWing',1,'Trim').face([(-9.65,30.40,1.80),(-9.65,23.02,1.80),(-9.65,23.02,3.05),(-9.65,30.40,3.05)],'ashlarw')      # over the yard corridor's lean-to roof the wall is outside again: stone, not plaster
     d0,d1,dz=CT['door'];gd,ct=CT['ground'],CT['top'];w=bld('WestWing',1,'Trim')
     for x0,x1,z_0 in ((-9.60,d0,gd-.5),(d1,-2.38,gd-.5),(d0,d1,dz)): bx(w,x0,x1,45.70,46.22,z_0,ct-.10,'ashlark')
-    bx(w,-9.60,-2.38,45.62,46.30,ct-.10,ct,'mossy');bx(w,d0-.1,d1+.1,45.68,46.26,dz,dz+.16,'stoned');bx(w,d0,d1,45.92,45.97,gd+.05,dz,'paint')
-    for i in range(1,7): x=d0+(d1-d0)*i/7;bx(w,x-.006,x+.006,45.97,45.974,gd+.05,dz,'iron')
-    for x0,x1 in ((-9.55,-8.0),): bx(w,x0+.25,x1-.05,41.49,41.52,gd,.90,'paint');bx(w,x0+.25,x1-.05,41.49,41.51,.95,1.92,'iron');[bx(w,x-.012,x+.012,41.51,41.535,.95,1.92,'paint') for x in np.linspace(x0+.3,x1-.1,8)]       # part-glazed north door with barred overlight, fixed: inside floor level not known
-    P=[(4.12,41.5),(4.12,44.06),(2.4,46.2),(-2.40,46.2),(-2.40,41.5)];sweep(w,P,[(.035,gd-.6),(.035,.0),(0,.03)],'ashlark')
+    bx(w,-9.60,-2.38,45.62,46.30,ct-.10,ct,'mossy');bx(w,d0-.1,d1+.1,45.68,46.26,dz,dz+.16,'stoned');bx(w,d0,d1,45.70,46.22,gd-.5,-1.62,'stoneg')      # the gate hangs here: model.py, WestWing-L1-extdoor-gate
+    P=[(4.12,41.5),(4.12,44.06),(2.4,46.2),(-2.40,46.2),(-2.40,42.60)];sweep(w,P,[(.035,gd-.6),(.035,.0),(0,.03)],'ashlark')
     slab(bld('SiteWalls',1,'Roof'),[(8.6,39.80),(11.6,39.80),(11.6,40.85),(8.6,40.85)],2.0,2.12,'ashlarw','mossy');bx(b,8.6,9.05,39.80,41.0,z0,2.0,'ashlarw')       # the pier is the end of a small roofed lobby, North View
     # wedge store behind the screen wall: outline North View +-.5, with two glazed ridges
     rf=bld('SiteWalls',1,'Roof');back=[(2.35,55.0),(1.0,56.75),(-.75,58.55),(-2.35,59.95)];fr=[(-3.2,58.5),(-1.9,57.4),(-1.1,56.2),(-.35,55.5),(.0,55.7),(1.35,54.2)];P=back+fr;slab(rf,P,gd-.4,1.55,'ashlarw','lead')
@@ -524,7 +526,7 @@ YPIPES=[(x,30.56 if -38.9<x<-17.1 else 30.26,1.5,6.0,'pipered') for x in(-38.75,
 YSTK=[(x,y,lx,ly,z,n) for x,p in((-13.30,(2,3,0,2)),(-42.68,(2,2,0,3))) for (y,lx,ly,z),n in zip(((63.5,1.25,.75,9.55),(53.6,1.25,.75,9.55),(47.4,2.0,.85,9.0),(41.3,1.3,.85,11.25)),p)]+[(-39.0,34.55,.85,1.3,11.25,2),(-17.0,34.55,.85,1.3,11.25,4)]       # x,y,size,cap z,pots; sizes EST from SW View
 YGATE=dict(x0=-31.80,x1=-27.40,pw=1.06,y=(63.17,63.80),wall=1.30,pier=1.45)       # C +-.3; wall line from the plan
 def yard(g):
-    M,bld=g['M'],g['bld'];OPS=M['windows']+M['doors'];wl=bld('MiddleYard',1,'Cladding');wu=bld('MiddleYard',2,'Cladding');tr=bld('MiddleYard',2,'Trim');t1=bld('MiddleYard',1,'Trim');rf=bld('MiddleYard','Roof','Roof');co=bld('MiddleYard','Roof','Cornice')
+    M,bld=g['M'],g['bld'];YL['set']=M['ground']['courts']['middle']+.03;OPS=M['windows']+M['doors'];wl=bld('MiddleYard',1,'Cladding');wu=bld('MiddleYard',2,'Cladding');tr=bld('MiddleYard',2,'Trim');t1=bld('MiddleYard',1,'Trim');rf=bld('MiddleYard','Roof','Roof');co=bld('MiddleYard','Roof','Cornice')
     def F(b,P,o,m):
         n=(V(P[1])-V(P[0])).cross(V(P[-1])-V(P[0]));b.face(P if n.dot(V(o))>0 else P[::-1],m)
     for name,(ax,s,pl,u0,u1,m) in YF.items():
@@ -532,7 +534,7 @@ def yard(g):
         for o in OPS:
             if abs(o['out'][1-i])<.7: continue
             d=(o['a'][1-i]+o['b'][1-i])/2;c=(o['a'][i]+o['b'][i])/2
-            if (abs(d-pl)<.75 or abs(d-pl)<1.1 and o['wing']=='MiddleYard') and u0<c<u1 and o['wing'] in('MiddleYard','OuterYard'): H.append((min(o['a'][i],o['b'][i]),max(o['a'][i],o['b'][i]),o['z0'],o['z1'],d,0,o))
+            if (abs(d-pl)<.75 or abs(d-pl)<1.1 and o['wing']=='MiddleYard') and u0<c<u1 and (o['wing'] in('MiddleYard','OuterYard') or o['name'].endswith('leanto')): H.append((min(o['a'][i],o['b'][i]),max(o['a'][i],o['b'][i]),o['z0'],o['z1'],d,0,o))
         H.sort(key=lambda h:abs(h[4]-pl));H=[h for n,h in enumerate(H) if not any(abs(h[0]+h[1]-k[0]-k[1])<1 and h[2]<k[3] and h[3]>k[2] for k in H[:n])]      # inner splays of the same opening
         for f,c,w_,a,e in YB:
             if f==name: H.append((c-w_/2,c+w_/2,a,e,pl-s*.09,1,None))
@@ -549,10 +551,10 @@ def yard(g):
             if bl: F(b,[pt(a,d,e),pt(c,d,e),pt(c,d,f),pt(a,d,f)],out,'yashlar')
             if e>-1.0: T=tr if e>3.2 else t1;T.box(V(pt(a-.09,min(pl,pl+s*.08),e-.15)),V(ue)*(c-a+.18),V(pt(0,.08+.0,0)),V((0,0,.15)),'stoneg')
     # cart bays: one granite lintel band, square granite piers between the openings (centres from the openings themselves)
-    y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.035,z0,z1,'stoneg')
+    y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.06,z0,z1,'stoneg')
     D=sorted((min(o['a'][0],o['b'][0]),max(o['a'][0],o['b'][0])) for o in M['doors'] if o['wing']=='MiddleYard' and o['ext'] and o['floor']==1 and o['out'][1]>.8 and 37<o['a'][1]<39)
-    for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.02,-1.75,z0,'stoneg')
-    bx(t1,-38.76,-17.18,y+.02,y+1.1,-1.35,YL['set']+.03,'stoneg')       # flagged strip along the bays
+    for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.04,-1.75,z0,'stoneg')
+    bx(t1,-38.76,-17.18,y+.02,y+1.1,YL['set']-.3,YL['set']+.03,'kerb')       # flagged strip along the bays
     # cornice round everything, gables, roofs
     P=[(-9.50,41.52),(-9.50,64.28),(-17.18,64.28),(-17.18,38.55),(-38.76,38.55),(-38.76,64.28),(-46.60,64.28),(-46.60,30.36),(-38.95,30.36),(-38.95,30.66),(-17.05,30.66),(-17.05,30.36),(-9.60,30.36)]
     h=YL['top']-YL['bed'];sweep(co,P,[(0,0),(.03,.02),(.05,.09),(.05,.17),(.13,.23),(.21,.31),(.22,.40),(.14,h)],'stoneg',base=YL['bed']);sweep(co,P,[(.14,h),(.13,h+.02),(-.2,h+.05)],'leadw',base=YL['bed'])
@@ -576,7 +578,7 @@ def yard(g):
         for i in range(n):
             t=(i+.5)/n;px,py=(x-lx/2+lx*t,y) if lx>ly else (x,y-ly/2+ly*t);lathe(b,px,py,[(.13,zc-.05),(.12,zc+.05),(.10,zc+.36),(.125,zc+.39),(.125,zc+.45),(.08,zc+.45)],'pot',14,True)
     for d in [d for d in M['doors'] if lite(d)]:      # frame, transom and light, two rows of four
-        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=2.36
+        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=TRZ-d['z0']
         for q in (0,W-.05): jb.box(p+u*q-o*.05,u*.05,o*.10,Z*h,'paint')
         for q,w_ in ((t,.08),(h-.05,.05)): jb.box(p-o*.05+Z*q,u*W,o*.10,Z*w_,'paint')
         for q in (.25,.5,.75): jb.box(p+u*(W*q-.011)-o*.02+Z*t,u*.022,o*.04,Z*(h-t),'paint')
@@ -587,18 +589,21 @@ def yard(g):
     ym=(y0+y1)/2;h=q['pw']/2
     for x in (q['x0']-h,q['x1']+h):
         bx(sw,x-h,x+h,ym-h,ym+h,gd-.7,q['pier']-.16,'yashlar');bx(sc_,x-h-.05,x+h+.05,ym-h-.05,ym+h+.05,q['pier']-.16,q['pier'],'stoneg');R=[(x-h,ym-h),(x+h,ym-h),(x+h,ym+h),(x-h,ym+h)]
-        for a,c in zip(R,R[1:]+R[:1]): up(sc_,[(*a,q['pier']),(*c,q['pier']),(x,ym,q['pier']+.22)],'stoneg')
+        for a,c in zip(R,R[1:]+R[:1]): up(sc_,[(*a,q['pier']),(*c,q['pier']),(x,ym,q['pier']+.07)],'stoneg')
     cx=(q['x0']+q['x1'])/2;gates(bld('SiteWalls',1,'Gates'),q['x0'],q['x1'],ym,gd+.07,lambda x:gd+1.35+.55*(abs(x-cx)/2.2)**2);bx(sc_,q['x0'],q['x1'],ym-.6,ym+.6,gd-.25,gd+.02,'stoneg')
     # setts in panels, granite kerb lines to the corners, drain
     pv=bld('SiteWalls',1,'Paving');z=gd;X0,X1,Y0,Y1=-38.76,-17.18,38.55,63.2;mx,my=-28.0,50.8
     for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z+.005),(*c,z+.005),(mx,my,z+.005)],'setts')
-    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.30,'stoneg',r=.004)
+    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.10,'kerb',r=.004)
     bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z+.007,'iron')
-    # garden door: fixed. It stands at lawn level, between the two floors, so nothing behind it can be placed
-    y=30.66;bx(t1,-28.52,-27.48,y-.03,y,1.66,3.22,'stoneg');bx(t1,-28.40,-27.60,y-.05,y-.03,1.70,3.12,'paint');bx(t1,-28.75,-27.25,y-.42,y,3.34,3.46,'stoneg')
-    for x in (-28.62,-27.50): t1.box((x,y,3.06),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
-    bx(sc_,-28.75,-27.25,26.2,30.66,1.45,1.62,'stoneg')
-    bx(t1,-9.50,-9.47,46.75,47.75,-1.75,.60,'iron');bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # dark doorway under a lintel beside the court wall, tour ext_westwing_court_yardrange (not opened: the plan draws no room door here)
+    # garden door on the stair's half landing: hood on two brackets, bridge over the sunken area up to the lawn (tour picture ext_yard_south_door_bridge, upper-floor plan)
+    y=30.66;d=next(d for d in M['doors'] if d['wing']=='MiddleYard' and d['ext'] and d['floor']==1 and d['a'][1]<32);zs,zh=d['z0'],d['z1'];cx=(d['a'][0]+d['b'][0])/2;w=abs(d['a'][0]-d['b'][0])/2
+    bx(t1,cx-w-.22,cx+w+.22,y-.42,y,zh+.14,zh+.26,'stoneg')
+    for x in (cx-w-.12,cx+w): t1.box((x,y,zh-.14),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
+    # tour picture: nearly level, far end about 2.7 m out at z 1.0 +-.15. ponytail: stops at the lawn, which stands 1.3 m too high there until land.py lowers the strip
+    yb=28.65;sc_.box((cx-w-.15,y,zs-.17),(2*w+.3,0,0),(0,yb-y,1.03-zs),(0,0,.16),'stoneg')
+    for x in (cx-w-.33,cx+w+.15): sc_.box((x,y,zs-.17),(.18,0,0),(0,yb-y,1.03-zs),(0,0,.62),'stoneg')
+    bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # lintel of the doorway beside the court wall, tour ext_westwing_court_yardrange; the way through is in model.py (NDY)
     # two-leaf sash count is joinery's; low recess frame of the outer west door comes from the opening itself
 def laundry(g):
     """outer yard, south range: coped gables standing above the lower roof at each step (OYS in model.py). fly2_047, fly2_067, tour "Stable yard"""
@@ -613,7 +618,7 @@ def laundry(g):
 def tunnel(g):
     """Vaulted, limewashed passage under the lawn from the yard corridor to the laundry house. Outline and the seven slits: plan (TUN in model.py). Heights, slits high in the
     north wall, channel along it, rail with a pipe along the south wall: photograph web_int_kitchen_windows_and_tunnel_2026. Inside faces only: earth lies round it."""
-    M=g['M'];q=M['tunnel'];b=g['bld']('SiteWalls',1,'Walls');vt=g['B'](True);z0,zs,ri=q['z'],q['spring'],q['rise'];s0,s1=zs-.25,zs+.40;W=.217;ye=26.1
+    M=g['M'];q=M['tunnel'];b=g['bld']('SiteWalls',1,'Walls');vt=g['B'](True);z0,zs,ri=q['z'],q['spring'],q['rise'];s0,s1=zs-.25,zs+.40;W=.217;ye=26.1;Y1=ye+.05;gl=g['bld']('SiteWalls',1,'Glass')
     # stations: each a line across the passage, from the outer side (south, then west) to the inner side (north, then east)
     X=sorted([q['xe'],q['x1']]+[x+d for x in q['slits'] for d in(-W,W)],reverse=True);S=[((x,q['y0']),(x,q['y1'])) for x in X]+[((q['x0'],q['y0']),(q['x1'],q['y1'])),((q['x0'],q['yn']),(q['x1'],q['yn']))]
     arc=lambda z:.5+.5*math.sqrt(max(0,1-((z-zs)/ri)**2))
@@ -625,20 +630,27 @@ def tunnel(g):
         slit=any(abs((S[k][0][0]+S[k+1][0][0])/2-x)<.01 for x in q['slits'])
         for i,(r,t) in enumerate(zip(R,R[1:])):
             if slit and s0<=r[1]<s1 and i<4:
-                for j,f in ((k,-1),(k+1,1)): F([P(j,r),P(j,t),(S[j][0][0],ye,t[1]),(S[j][0][0],ye,r[1])],(f,0,0),'limewash')
+                for j,f in ((k,-1),(k+1,1)): F([P(j,r),P(j,t),(S[j][0][0],Y1,t[1]),(S[j][0][0],Y1,r[1])],(f,0,0),'limewash')
                 continue
             vt.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],'limewash')
         if slit:
             a,c=S[k][0][0],S[k+1][0][0];n=(a+c)/2
-            F([(a,q['y1'],s0),(a,ye,s0),(c,ye,s0),(c,q['y1'],s0)],(0,0,1),'limewash');ya=P(k,R[4])[1];F([(a,ya,s1),(c,ya,s1),(c,ye,s1),(a,ye,s1)],(0,0,-1),'limewash');F([(a,ye,s0),(a,ye,s1),(c,ye,s1),(c,ye,s0)],(0,-1,0),'paint')
-            if 'bpy' in g:      # daylight: how it reaches the slits under the lawn is not known, so each gets a lamp in its mouth (bake.py removes everything called Lamp)
+            F([(a,q['y1'],s0),(a,Y1,s0),(c,Y1,s0),(c,q['y1'],s0)],(0,0,1),'limewash');ya=P(k,R[4])[1];F([(a,ya,s1),(c,ya,s1),(c,Y1,s1),(a,Y1,s1)],(0,0,-1),'limewash')
+            gy=ye-.05      # owner, 2027-01-02: real windows on the sunk strip outside: a fixed light of four panes in each
+            gl.face([(c,gy,s0),(a,gy,s0),(a,gy,s1),(c,gy,s1)],'glass');zm=(s0+s1)/2
+            for x0,x1,z_0,z_1 in ((a,a+.03,s0,s1),(c-.03,c,s0,s1),(a,c,s0,s0+.03),(a,c,s1-.03,s1),(n-.01,n+.01,s0,s1),(a,c,zm-.01,zm+.01)): bx(b,x0,x1,gy-.02,gy+.02,z_0,z_1,'paint')
+            bx(b,a-.08,c+.08,ye,Y1+.06,s0-.10,s0-.003,'stoneg');bx(b,a-.10,c+.10,Y1-.02,Y1+.02,s1+.003,s1+.20,'stoneg')
+            if 'bpy' in g:      # the strip outside is narrow and deep: a lamp in each window's mouth helps the bake's daylight (bake.py removes everything called Lamp)
                 l=g['bpy'].data.lights.new('slit','AREA');l.shape='RECTANGLE';l.size=.38;l.size_y=.55;l.energy=TUNW;o=g['bpy'].data.objects.new('Lamp slit',l);o.location=(n,ye-.25,(s0+s1)/2);o.rotation_euler=(math.pi/2,0,math.pi);g['sc'].collection.objects.link(o)
         for r,t,m in (((0,z0),(.88,z0),'concrete'),((.88,z0),(.88,z0-.09),'stoned'),((.88,z0-.09),(1,z0-.09),'stoned')): b.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],m)
     y=q['yn']-.03;d=next(d for d in M['doors'] if d['wing']=='OuterYard' and d['z0']<z0+.01);da,db=sorted((d['a'][0],d['b'][0]))      # end wall round the laundry house door
     for x0,x1,a,c in ((q['x0'],da,z0,d['z1']),(db,q['x1'],z0,d['z1']),(q['x0'],q['x1'],d['z1'],zs+ri)): b.face([(x0,y,a),(x1,y,a),(x1,y,c),(x0,y,c)],'limewash')
     # casing: keeps sun and sky from leaking in at the foot of the walls; stays under the turf (work/test_ground.py asks for lawn at 1.55 or more here)
-    X0,X1,XE,Y0,Y1,YN=q['x0']-.3,q['x1']+.0,q['xe'],q['y0']-.3,ye+.05,q['yn'];top=zs+ri+.08;C=[(XE,Y0),(XE,Y1),(X1+.03,Y1),(X1+.03,YN),(X0,YN),(X0,Y0)]
-    for p,r in list(zip(C,C[1:]+C[:1]))[1:3]+[(C[4],C[5]),(C[5],C[0])]: b.face([(*p,z0-.3),(*r,z0-.3),(*r,top),(*p,top)],'rubbleg')
+    X0,X1,XE,Y0,YN=q['x0']-.3,q['x1']+.0,q['xe'],q['y0']-.3,q['yn'];top=zs+ri+.08;C=[(XE,Y0),(XE,Y1),(X1+.03,Y1),(X1+.03,YN),(X0,YN),(X0,Y0)]
+    for p,r in list(zip(C,C[1:]+C[:1]))[2:3]+[(C[4],C[5]),(C[5],C[0])]: b.face([(*p,z0-.3),(*r,z0-.3),(*r,top),(*p,top)],'rubbleg')
+    U=[XE]+[x+d for x in sorted(q['slits'],reverse=True) for d in(W,-W)]+[X1+.03]      # the face towards the yard range, open at the windows
+    for i,(p,r) in enumerate(zip(U,U[1:])):
+        for lo,hi in ((z0-.3,s0),(s1,top)) if i%2 else ((z0-.3,top),): b.face([(p,Y1,lo),(r,Y1,lo),(r,Y1,hi),(p,Y1,hi)],'rubbleg')
     b.face([(X0,Y0,top),(XE,Y0,top),(XE,Y1,top),(X0,Y1,top)],'rubbleg');b.face([(X0,Y1,top),(X1+.03,Y1,top),(X1+.03,YN,top),(X0,YN,top)],'rubbleg')
     for r,t in zip(R,R[1:]):      # wall over the arch at the yard corridor's end
         if min(r[1],t[1])>zs-.01: (_,ya,za),(_,yb,zb)=P(0,r),P(0,t);b.face([(XE,yb,zb),(XE,ya,za),(XE,ya,top),(XE,yb,top)],'limewash')

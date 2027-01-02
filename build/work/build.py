@@ -103,7 +103,8 @@ class B:   # mesh builder with world-scale uv
         if smooth: me.shade_smooth()
         ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);ob.parent=par;ob.location=o;return ob
 # ---------- interior/exterior test against footprints
-FT={k:v for k,v in M['foot'].items() if k[:-1] in M['levels']}      # not the ground cut at the tunnel mouth
+FT={k:v for k,v in M['foot'].items() if k[:-1] in M['levels']}      # not the cuts in the ground (tunnel mouth, sunken area)
+CUT=[p['ext'] for k,v in M['foot'].items() if k[:-1] not in M['levels'] for p in v]
 def inside(r,x,y):
     c=False;j=len(r)-1
     for i in range(len(r)):
@@ -135,9 +136,10 @@ for e in M['elements']:
             ex=detail_stone.extmat(w,f,c,n)
             h=infoot(f,c[0]+n[0]*.14,c[1]+n[1]*.14)
             if h is None: return ex
+            if f==3 and (w=='WestWing' and c[0]>4.05 or w=='MainHouse' and n[1]>.8 and 3.4<c[0]<4.7 and c[1]>23.3): return ex      # both walls over the link's flat roof, and the joints in the first, are outdoors (owner, 2027-01-02)
             if h==w: return 'plaster'
             zt=M['levels'][h];zt=max(v[1] for v in zt.values());return ('plaster',zt,ex)
-        cap='ashlar' if w!='MainHouse' else 'cement'
+        cap='ashlar' if w=='SiteWalls' else 'plaster' if w=='MiddleYard' else 'ashlar' if w!='MainHouse' else 'cement'      # the yard range's wall tops show only indoors: ledges round the stairs, window boards (owner, 2027-01-02: they looked like marble)
         if w=='WestWing' and any(1.9<p[0]<4.2 and 23.5<p[1]<25.8 for p in e['ext']): cap='plaster'     # ledges beside the link stair
         fl='flags' if (f==1 or w=='OuterYard') else 'boards'
         if k=='Walls': b.prism(e['ext'],e['holes'],e['z0'],e['z1'],fm,cap,'plaster' if w!='OuterYard' and e['z0']>M['levels'][w][str(f)][0]+.1 else cap)   # lintel soffits are plastered
@@ -159,19 +161,19 @@ for s in M['stairs']:
     if SH_.skip('stair',s): continue
     b=bld(s['wing'],s['floor'],'Stairs');a,c=Vector((*s['a'],0)),Vector((*s['b'],0));d=c-a;n=s['n'];g=d/n;l=Vector((-d.y,d.x,0)).normalized()*s['width'];r=(s['z1']-s['z0'])/n
     for i in range(n):
-        o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
+        o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=s['z0']-.02 if n<7 else max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
         b.box((o.x,o.y,zb),g*1.02,l,(0,0,zt-zb),'stone')
     if s['wing']!='SiteWalls' and n>5 and 'top flight' not in s['name']:   # iron balustrade + mahogany rail, open side only where a well exists
-        for sd in ((1,-1) if 'ST02' in s['name'] else (1,)):
+        for sd in ((1,-1) if 'ST02' in s['name'] else (s.get('side',1),) if s.get('side',1) else ()):
             for i in range(n):
                 for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);baluster(b,s['name'],p,z,.88+r*(t-.5))
             p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'sh_mahog' if WOOD(s['name']) else 'iron')
 # guards round the open wells of the two service stairs (web_int_service_stair_2026.jpg, Link_L2L3_flight1_E.jpg; plan lines: survey/stairs_L1_L3.md 5.1, 5.3)
 for nm,w,f,z,x0,y0,x1,y1 in (('MH-ST03','MainHouse',2,3.5,15.53,18.38,15.53,21.52),('MH-ST03','MainHouse',2,3.5,15.53,21.52,16.46,21.52),('MH-ST03','MainHouse',2,3.5,15.53,18.38,16.16,18.38),('MH-ST03','MainHouse',3,8.5,15.52,18.58,17.44,18.58),
-                             ('MH-ST004','EastWing',2,5.95,4.92,25.02,8.38,25.02),('MH-ST004','EastWing',2,5.95,4.88,23.97,4.88,25.02)):
+                             ('MH-ST004','EastWing',2,5.95,4.92,25.02,8.38,25.02),('MH-ST004','EastWing',2,5.95,4.88,23.97,4.88,25.02),*(('MY',w_,f_,z_,*a_,*b_) for w_,f_,a_,b_,z_ in M['rails'])):
     b=bld(w,f,'Balustrade');p,q=Vector((x0,y0,z)),Vector((x1,y1,z));d=q-p;k=max(2,round(d.length/.15));u=Vector((-d.y,d.x,0)).normalized()*.06
     for i in range(k+1): baluster(b,nm,p+d*i/k,z,.90)
-    b.box(p-u/2+Vector((0,0,.90)),d,u,(0,0,.05),'sh_mahog')
+    b.box(p-u/2+Vector((0,0,.90)),d,u,(0,0,.05),'sh_mahog' if WOOD(nm) else 'iron')
 # ---------- gallery balustrade round the main stair well
 # ---------- roofs
 DC=M['dome']['c'];DR=M['dome']['r']
@@ -296,7 +298,7 @@ def leaf(wd,ht,m):
     ob=b.obj('leafmesh',None);me=ob.data;bpy.data.objects.remove(ob);leafmesh[k]=me;return me
 for i,d in enumerate(D):
     is_jib=(d['name']=='MainHouse-L2-cased-3')
-    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
+    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*(dep-.021 if d.get('jib') else min(dep*.5,.25));h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
     sk=skip('door',d);fb=B() if sk else bld(d['wing'],d['floor'],'Joinery');f=.05;m='doorext' if d['ext'] else 'door';hf=h   # skipped: the frame goes to a scrap builder, the leaves below still hang
     if d['fan']:
         hf=2.55;fb.box(p-o*.05+Vector((0,0,d['z0']+hf)),u*W,o*.1,(0,0,.09),'white');gb=B() if sk else bld(d['wing'],d['floor'],'Glass');gb.face([p+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z1'])),p+Vector((0,0,d['z1']))],'glass')
@@ -330,7 +332,7 @@ print('faces',cnt,'objects',len(bpy.data.objects))
 Lnd=json.load(open(OUT+'land.json'));gm=bpy.data.materials.new('Ground');gm.use_nodes=True;gi=gm.node_tree.nodes.new('ShaderNodeTexImage');gi.image=bpy.data.images.load(OUT+'ground.jpg');gm.node_tree.links.new(gi.outputs[0],gm.node_tree.nodes['Principled BSDF'].inputs['Base Color']);gm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1
 gr=empty('Grounds');c0=Lnd['cover']
 for nm in(('inner','detail','outer') if Lnd.get('detail') else ('inner','outer')):
-    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm in('inner','detail') and infoot(1,g['x0']+i*st,g['y0']+j*st) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
+    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm in('inner','detail') and (infoot(1,g['x0']+i*st,g['y0']+j*st) or any(inside(c,g['x0']+i*st,g['y0']+j*st) for c in CUT)) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
     F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1) if (nm=='detail'
          or nm=='inner' and not(Lnd.get('detail') and Lnd['detail']['x0']<=g['x0']+i*st<Lnd['detail']['x0']+(Lnd['detail']['n'][0]-1)*Lnd['detail']['step'] and Lnd['detail']['y0']<=g['y0']+j*st<Lnd['detail']['y0']+(Lnd['detail']['n'][1]-1)*Lnd['detail']['step'])
          or nm=='outer' and not(ix0<=g['x0']+i*st<ix1 and iy0<=g['y0']+j*st<iy1))]

@@ -1,4 +1,5 @@
 // Coollattin House explorer. Plan frame: x east along the south front, y north, z up (metres) -> three (x, z, -y).
+import { driveGLSL, gravelGLSL } from './gravel.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -17,6 +18,9 @@ const $ = id => document.getElementById(id), V = (x, y, z) => new THREE.Vector3(
 const Q = new URLSearchParams(location.search), A = 'assets/';
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('clt.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('clt.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
+// Out of doors the shadows follow you about: thin them out towards the rim of their square, or whole tree shadows pop in and out there. Indoors they
+// stay whole to the rim, or the sun would leak in through far walls; light() marks out of doors by an intensity a hair under 1.
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace('return mix( 1.0, shadow, shadowIntensity );', 'vec2 rim=abs(shadowCoord.xy-.5)*2.; return mix(1.,shadow,shadowIntensity<1.?shadowIntensity*(1.-smoothstep(.8,1.,max(rim.x,rim.y))):1.);');
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: Q.has('test') });
 renderer.domElement.addEventListener('webglcontextlost', () => { // the graphics chip ran out of memory or was reset
   const b = document.createElement('button'); b.textContent = 'The graphics chip stopped the 3D view. Close other heavy programs, then click here to reload.'; b.style.cssText = 'position:fixed;inset:40% 20% auto;z-index:99;padding:20px;font-size:16px'; b.onclick = () => location.reload(); document.exitPointerLock?.(); document.body.append(b);
@@ -24,6 +28,8 @@ renderer.domElement.addEventListener('webglcontextlost', () => { // the graphics
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.localClippingEnabled = true; document.body.prepend(renderer.domElement); const cv = renderer.domElement;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, .06, 9000); cam.rotation.order = 'YXZ'; scene.fog = new THREE.FogExp2(0xb9c8d6, .00016);
+// where two parts of the house share one plane they flickered through one another; the later in this list now always lies on top (a few steps of the depth buffer, no cost)
+const LAYERS = [/^(rubble|cement|y?ashlar)/, /^(plaster|ceiling|render|limewash)/, /^(j[weqp]_|boards)/, /^(stone[gd]|lead|kerb|cobble|slate)/, /^(flags|jb_|jcp_)/, /^(stone|limestone|j_slab|sh_ochre)/, /^(j_pal$|sh_)/, /^(j_|white|paint)/];
 const sun = new THREE.DirectionalLight(0xfff0dc, 3.6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.00025; sun.shadow.normalBias = .035; scene.add(sun, sun.target);
 const torch = new THREE.PointLight(0xffe2b8, 0, 14, 1.6); scene.add(torch);
 const wind = { value: 0 }, clip = new THREE.Plane(V(0, -1, 0), 1e4), clips = [clip];
@@ -48,22 +54,26 @@ function gridGeo(g, skip, dz) {
 }
 async function terrain(tex) {
   const T = async (f, srgb = 1, rep = 1) => { const t = await tex.loadAsync(A + f); if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
-  const [g, m1, m2, ft, gd, gn, sd, sn, fd, cd, cn] = await Promise.all([T('ground.jpg', 1, 0), T('mask.png', 0, 0), T('mask2.png', 0, 0), T('foot.png', 0, 0), T('leafy_grass_diff.jpg'), T('leafy_grass_nor_gl.jpg', 0), T('sandy_gravel_diff.jpg'), T('sandy_gravel_nor_gl.jpg', 0), T('forest_leaves_02_diff.jpg'), T('cobblestone_floor_08_diff.jpg'), T('cobblestone_floor_08_nor_gl.jpg', 0)]);
+  const [g, m1, m2, ft, gd, gn, sd, sn, fd, cd, cn, dm, vd, vn] = await Promise.all([T('ground.jpg', 1, 0), T('mask.png', 0, 0), T('mask2.png', 0, 0), T('foot.png', 0, 0), T('leafy_grass_diff.jpg'), T('leafy_grass_nor_gl.jpg', 0), T('sandy_gravel_diff.jpg'), T('sandy_gravel_nor_gl.jpg', 0), T('forest_leaves_02_diff.jpg'), T('cobblestone_floor_08_diff.jpg'), T('cobblestone_floor_08_nor_gl.jpg', 0), T('drive.png', 0, 0), T('gravel_floor_02_diff.jpg'), T('gravel_floor_02_nor_gl.jpg', 0)]);
   const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(ft.image, 0, 0, 1024, 1024); footPx = x.getImageData(0, 0, 1024, 1024);
-  const U = { gT: g, m1, m2, ft, gd, gn, sd, sn, fd, cd, cn }, I = L.inner, C = L.cover, w = I.n[0] - 1, m = new THREE.MeshStandardMaterial({ roughness: 1 });
+  dm.generateMipmaps = false; dm.minFilter = THREE.LinearFilter; const U = { gT: g, m1, m2, ft, gd, gn, sd, fd, cd, cn, dm, vd, vn }, I = L.inner, C = L.cover, w = I.n[0] - 1, m = new THREE.MeshStandardMaterial({ roughness: 1 });
   m.onBeforeCompile = s => {
     for (const k in U) s.uniforms[k] = { value: U[k] };
     s.vertexShader = 'varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;');
-    s.fragmentShader = `varying vec3 vW; uniform sampler2D ${Object.keys(U).join(',')}; vec3 dN; float dR;
+    s.fragmentShader = `varying vec3 vW; uniform sampler2D ${Object.keys(U).filter(k => !/^(dm|vd|vn)$/.test(k)).join(',')}; vec3 dN; float dR;\n${driveGLSL(L.drive)}${gravelGLSL}
       vec3 det(sampler2D t,vec2 p){ return texture2D(t,p).rgb/max(textureLod(t,p,10.).rgb,vec3(.02)); }\n` + s.fragmentShader
       .replace('#include <map_fragment>', `vec2 pl=vec2(vW.x,-vW.z), fu=(pl-vec2(${I.x0.toFixed(1)},${I.y0.toFixed(1)}))/${w.toFixed(1)};
         if(fu.x>0.&&fu.y>0.&&fu.x<1.&&fu.y<1.&&texture2D(ft,fu).r>.5) discard;
         vec2 cu=(pl-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)});
-        vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb,base=texture2D(gT,cu).rgb; float fd_=1.-smoothstep(30.,140.,distance(cameraPosition,vW));
+        vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; vec4 dv=drv(pl); vec2 cs=vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}), co=vec2(${C[0].toFixed(1)},${C[1].toFixed(1)});
+        bool by=dv.w>.5&&abs(dv.x)<1.4; vec2 pa=by?drvAway(pl,dv.x,1.4):pl; vec3 base=textureLod(gT,(pa-co)/cs,by?0.:log2(max(length(fwidth(cu))*4916.,1.))).rgb;
+        float lk=gEdge(pl,dv.z); if(dv.w>.5&&dv.x>0.&&abs(dv.z)<1.4){ vec2 cd=drvDir(pl,vec3(0.,0.,1.)); base=mix(textureLod(gT,(pa-cd*(1.4+dv.z)-co)/cs,0.).rgb,textureLod(gT,(pa+cd*(1.4-dv.z)-co)/cs,0.).rgb,lk); } /* lane and court gravel meet at a line */
+        float ge=dv.w>.5?gEdge(pl,dv.x):smoothstep(.34,.46,a.r+(gN(pl*2.3)-.5)*.16); ge*=1.-a.b; a.r=ge; float fd_=1.-smoothstep(30.,140.,distance(cameraPosition,vW));
         vec3 gr=mix(det(gd,pl*.45),det(gd,pl*.083+.3),.45),sa=det(sd,pl*.5)*.6+det(sd,pl*.11)*.4;
-        vec3 d=mix(gr,vec3(1.),b.r*.5); d=mix(d,mix(det(fd,pl*.4),det(fd,pl*.09),.4),a.g); d=mix(d,sa,max(a.r,b.g)); d=mix(d,det(cd,pl*.42),a.b); d=mix(d,vec3(1.),b.b);
-        diffuseColor.rgb=base*mix(vec3(1.),d,.85); 
-        float k=1.-max(a.r,a.b); dN=(texture2D(gn,pl*.45).xyz*2.-1.)*k*(1.-b.r*.55)*.7+(texture2D(sn,pl*.5).xyz*2.-1.)*a.r*.8+(texture2D(cn,pl*.42).xyz*2.-1.)*a.b; dN*=fd_*(1.-b.b); dR=mix(1.,.08,b.b);`)
+        vec3 d=mix(gr,vec3(1.),b.r*.5); d=mix(d,mix(det(fd,pl*.4),det(fd,pl*.09),.4),a.g); d=mix(d,sa,b.g); d=mix(d,det(cd,pl*.42),a.b); d=mix(d,vec3(1.),b.b);
+        diffuseColor.rgb=base*mix(vec3(1.),d,.85); vec3 gn_=vec3(0.);
+        if(ge>0.){ vec3 gc=gravel(pl,base,vec3(.10,.135,.022),dv.w>.5?dv.x:2.,dv.y,dv.w>.5?lk:0.,sd,gd,gn_); diffuseColor.rgb=mix(diffuseColor.rgb,gc,ge); }
+        float k=1.-max(a.r,a.b); dN=(texture2D(gn,pl*.45).xyz*2.-1.)*k*(1.-b.r*.55)*.7+vec3(gn_.xy,0.)*a.r*.9+(texture2D(cn,pl*.42).xyz*2.-1.)*a.b; dN*=fd_*(1.-b.b); dR=mix(1.,.08,b.b);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=dR;').replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(dN.x,0.,-dN.y,0.)).xyz);');
   };
   const add = (n, geo, mat) => { const o = new THREE.Mesh(geo, mat); o.name = n; o.receiveShadow = true; o.renderOrder = /^Terrain/.test(n) ? 2 : 0; scene.add(o); return o; }; // the ground is drawn after the house, so rooms do not pay for it
@@ -88,7 +98,7 @@ async function terrain(tex) {
   const solid = (n, list, mat) => { if (!list.length) return; const o = add(n, mergeGeometries(list), mat); o.castShadow = true; if (!/Pins|Flags/.test(n)) { const g = new THREE.BufferGeometry(); g.setAttribute('position', o.geometry.attributes.position.clone()); g.setIndex(o.geometry.index ? [...o.geometry.index.array] : [...Array(o.geometry.attributes.position.count).keys()]); W.add(g); } return o; };
   solid('GardenWalls', boxes, sm); solid('GardenCoping', caps, new THREE.MeshStandardMaterial({ color: 0x8f8a7d, roughness: 1 })); solid('EstateBuildings', wh, new THREE.MeshStandardMaterial({ color: 0xd8d3c6, roughness: .95 })); solid('EstateRoofs', rf, new THREE.MeshStandardMaterial({ color: 0x4b5058, roughness: .8, side: THREE.DoubleSide }));
   const pole = [], fl = []; for (const [x, y] of L.pins) { const z = groundZ(x, y), a = new THREE.CylinderGeometry(.015, .015, 2.2, 6), f = new THREE.PlaneGeometry(.5, .34); a.translate(x, z + 1.1, -y); f.translate(x + .26, z + 2, -y); pole.push(a); fl.push(f); W.addTrunk(x, -y, z, z + 2.2, .02); } solid('Pins', pole, new THREE.MeshStandardMaterial({ color: 0xf4f1e6 })); solid('Flags', fl, new THREE.MeshStandardMaterial({ color: 0xc3271d, side: THREE.DoubleSide }));
-  await estate.build({ scene, add, W, groundZ, wind, tex: U, ground: m, stone: sm, wallBox });
+  await estate.build({ L, scene, add, W, groundZ, wind, tex: U, ground: m, stone: sm, wallBox });
 }
 function grassBlades() { // blades wrap round the camera; height and cover are read from textures
   const DG = L.detail || L.inner;
@@ -97,11 +107,11 @@ function grassBlades() { // blades wrap round the camera; height and cover are r
   const g = L.inner, n = g.n[0], h = new THREE.DataTexture(new Float32Array(g.z), n, n, THREE.RedFormat, THREE.FloatType); h.minFilter = h.magFilter = THREE.NearestFilter; h.needsUpdate = true;
   const N = 46000, b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute([-.013, 0, 0, .013, 0, 0, .008, .55, 0, -.008, .55, 0, 0, 1, 0], 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(Array(5).fill([0, 1, 0]).flat(), 3)); b.setIndex([0, 1, 2, 0, 2, 3, 3, 2, 4]);
   const ig = new THREE.InstancedBufferGeometry().copy(b), r = new Float32Array(N * 4); for (let i = 0; i < r.length; i++) r[i] = Math.random(); ig.setAttribute('rn', new THREE.InstancedBufferAttribute(r, 4)); ig.instanceCount = N;
-  const cam2 = { value: V(0, 0, 0) }, tx = new THREE.TextureLoader(), m1 = tx.load(A + 'mask.png'), m2 = tx.load(A + 'mask2.png'), ft = tx.load(A + 'foot.png'), gT = tx.load(A + 'ground.jpg'); gT.colorSpace = THREE.SRGBColorSpace; const C = L.cover;
+  const cam2 = { value: V(0, 0, 0) }, tx = new THREE.TextureLoader(), m1 = tx.load(A + 'mask.png'), m2 = tx.load(A + 'mask2.png'), ft = tx.load(A + 'foot.png'), dm = tx.load(A + 'drive.png'), gT = tx.load(A + 'ground.jpg'); dm.generateMipmaps = false; dm.minFilter = THREE.LinearFilter; gT.colorSpace = THREE.SRGBColorSpace; const C = L.cover;
   const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .8 });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { hT: { value: h }, dT: { value: detailHeightTexture }, m1: { value: m1 }, m2: { value: m2 }, ft: { value: ft }, gT: { value: gT }, cp: cam2, uT: wind });
-    s.vertexShader = 'attribute vec4 rn; uniform sampler2D hT,dT,m1,m2,ft,gT; uniform vec3 cp; uniform float uT; varying vec3 gc;\n' + s.vertexShader.replace('#include <begin_vertex>', `
+    Object.assign(s.uniforms, { hT: { value: h }, dT: { value: detailHeightTexture }, m1: { value: m1 }, m2: { value: m2 }, ft: { value: ft }, gT: { value: gT }, dm: { value: dm }, cp: cam2, uT: wind });
+    s.vertexShader = 'attribute vec4 rn; uniform sampler2D hT,dT,m1,m2,ft,gT; uniform vec3 cp; uniform float uT; varying vec3 gc;\n' + driveGLSL(L.drive) + s.vertexShader.replace('#include <begin_vertex>', `
       const float S=22.; vec2 c=vec2(cp.x,-cp.z), q=c+mod(rn.xy*S-c,S)-S*.5, o=vec2(${g.x0.toFixed(1)},${g.y0.toFixed(1)}), u=q-o; float W=${(n - 1).toFixed(1)}; ivec2 i0=ivec2(clamp(u,vec2(0.),vec2(W-1.))); vec2 fr=clamp(u-vec2(i0),0.,1.);
       float z=mix(mix(texelFetch(hT,i0,0).r,texelFetch(hT,i0+ivec2(1,0),0).r,fr.x),mix(texelFetch(hT,i0+ivec2(0,1),0).r,texelFetch(hT,i0+ivec2(1,1),0).r,fr.x),fr.y);
        { vec2 du=(q-vec2(${DG.x0.toFixed(1)},${DG.y0.toFixed(1)}))/${DG.step.toFixed(3)};
@@ -111,19 +121,20 @@ function grassBlades() { // blades wrap round the camera; height and cover are r
            z=mix(mix(texelFetch(dT,di,0).r,texelFetch(dT,di+ivec2(1,0),0).r,df.x),mix(texelFetch(dT,di+ivec2(0,1),0).r,texelFetch(dT,di+ivec2(1,1),0).r,df.x),df.y);
          }
        }
-      vec2 cu=(q-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}); vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; float on=step(0.,u.x)*step(0.,u.y)*step(u.x,W)*step(u.y,W)*(1.-step(.5,texture2D(ft,u/W).r))*step(max(max(a.r,a.b),max(b.g,b.b)),.35)*step(rn.w,1.-a.g*.9);
+      vec2 cu=(q-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}); vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; vec4 dv=drv(q); if(dv.w>.5) a.r=step(-.03,dv.x); /* no blades on a road */ float on=step(0.,u.x)*step(0.,u.y)*step(u.x,W)*step(u.y,W)*(1.-step(.5,texture2D(ft,u/W).r))*step(max(max(a.r,a.b),max(b.g,b.b)),.35)*step(rn.w,1.-a.g*.9);
       float H=mix(.13,.045,b.r)*(.5+rn.z)*on*(1.-smoothstep(S*.33,S*.5,distance(q,c))); float an=rn.w*6.283; vec3 transformed=vec3(position.x*cos(an)*step(.001,H),position.y*H,position.x*sin(an)*step(.001,H)); float bd=position.y*position.y*H; transformed.xz+=vec2(cos(an*3.),sin(an*3.))*bd*.6+vec2(sin(uT*1.7+q.x*.7),cos(uT*1.3+q.y*.6))*bd*.12; transformed+=vec3(q.x,z,-q.y);
-      gc=texture2D(gT,cu).rgb*(.75+.65*position.y)*(.85+.3*rn.z);`);
+      vec2 pa=dv.w>.5&&dv.x<0.&&dv.x>-1.4?drvAway(q,dv.x,1.4):q; gc=texture2D(gT,(pa-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)})).rgb*(.75+.65*position.y)*(.85+.3*rn.z);`);
     s.fragmentShader = 'varying vec3 gc;\n' + s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.rgb=gc;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);');
   };
   const o = new THREE.Mesh(ig, m); o.name = 'Grass'; o.frustumCulled = false; o.renderOrder = 3; o.receiveShadow = true; scene.add(o); o.userData.cp = cam2.value; return o;
 }
 
 // ---------- house ----------
-const uFloor = { value: .014 }, uSky = { value: new THREE.Color(2.9, 2.75, 2.5) };
+const uFloor = { value: .014 }, uDark = { value: 1 }, uSky = { value: new THREE.Color(2.9, 2.75, 2.5) };
 function litMaterial(m) { // COLOR_0 holds sqrt(baked sky visibility + bounce): scale ambient light with it, never the paint colour
   const c = m.clone(); c.vertexColors = true; if (c.map) c.map.anisotropy = 4; c.clippingPlanes = clips; c.clipShadows = true; c.side = THREE.DoubleSide; c.shadowSide = THREE.DoubleSide; { const t = { boards: [2.1, 2.1, 2.1], lead: [.8, .8, .8], ashlar: [1.28, 1.29, 1.3], rubble: [1.5, 1.52, 1.55], rubbleg: [1.5, 1.52, 1.55] }[m.name]; if (t) { c.color.r *= t[0]; c.color.g *= t[1]; c.color.b *= t[2]; } } // tuned against the photographs
-  if (/glass/i.test(m.name)) { Object.assign(c, { color: new THREE.Color(0x1b2322), roughness: .03, metalness: 0, transparent: true, opacity: .3, transmission: 0, envMapIntensity: 1.5, depthWrite: false, vertexColors: false }); c.name = m.name; return c; }
+  if (/glass/i.test(m.name)) { Object.assign(c, { color: new THREE.Color(0x1b2322), roughness: .03, metalness: 0, transparent: true, opacity: .3, transmission: 0, envMapIntensity: 1.5, depthWrite: false, vertexColors: false }); c.name = m.name;
+    c.onBeforeCompile = s => { s.uniforms.uDark = uDark; s.fragmentShader = 'uniform float uDark;\n' + s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.a=mix(diffuseColor.a,.94,uDark*smoothstep(10.,32.,length(vViewPosition)));'); }; return c; } // by day a window seen from afar is a dark pane, not a view of the wallpaper
   c.onBeforeCompile = s => {
     s.uniforms.uFloor = uFloor; s.uniforms.uSky = uSky; 
     s.fragmentShader = 'uniform float uFloor; uniform vec3 uSky;\n' + s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
@@ -152,7 +163,7 @@ async function loadHouse(onP) {
   for (const [layer, gs] of solid) { W.add(mergeGeometries(gs), () => shown(layer), true); await pause(); }
   // the hinge is the leaf's local -X edge. It is measured from the geometry because gltf-transform's quantising moves every node's origin to the middle of its mesh
   for (const l of dl.values()) { const n = (l.n0 + l.n1) / 2; l.x = l.lo * l.ux - n * l.uz; l.z = l.lo * l.uz + n * l.ux; l.w = l.hi - l.lo; W.addDoor(l); const m = new THREE.Matrix4(), t = new THREE.Matrix4(); l.move = a => moveLeaf(l, m.makeTranslation(l.x, 0, l.z).multiply(t.makeRotationY(a)).multiply(t.makeTranslation(-l.x, 0, -l.z))); }
-  loadHouse.stats = merge(parts, m => { if (!mats.has(m)) mats.set(m, litMaterial(m)); return mats.get(m); });
+  loadHouse.stats = merge(parts, m => { if (!mats.has(m)) { const t = litMaterial(m), k = LAYERS.findIndex(r => r.test(m.name)); if (k > 0) { t.polygonOffset = true; t.polygonOffsetUnits = -k; } mats.set(m, t); } return mats.get(m); });
   for (const o of old) { o.removeFromParent(); o.geometry.dispose(); }
 }
 
@@ -206,8 +217,8 @@ function setSky(m) {
   shadowDirty = true;
 }
 function light() {
-  const hi = clamp(cam.position.y - groundZ(clamp(cam.position.x, -6000, 6000), clamp(-cam.position.z, -6000, 6000)), 0, 300), far = hi > 25 || (cmp && !room), c = far ? V(-30, 0, -30) : cam.position.clone(), S = far ? 125 : room ? 22 : 60;
-  if (c.distanceTo(lastS) > S * .15 || shadowDirty) { shadowAge = 0; lastS.copy(c); const t = 2 * S / 4096, q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), sunDir), v = c.clone().applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / t) * t; v.y = Math.round(v.y / t) * t; v.applyQuaternion(q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(sunDir, 260); const k = sun.shadow.camera; Object.assign(k, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 560 }); k.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
+  const hi = clamp(cam.position.y - groundZ(clamp(cam.position.x, -6000, 6000), clamp(-cam.position.z, -6000, 6000)), 0, 300), far = hi > 25 || (cmp && !room), c = far ? V(-30, 0, -30) : cam.position.clone(), S = far ? 125 : room ? 22 : 75;
+  if (c.distanceTo(lastS) > 3 || shadowDirty) { sun.shadow.intensity = far || room ? 1 : .999; shadowAge = 0; lastS.copy(c); const t = 2 * S / 4096, q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), sunDir), v = c.clone().applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / t) * t; v.y = Math.round(v.y / t) * t; v.applyQuaternion(q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(sunDir, 260); const k = sun.shadow.camera; Object.assign(k, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 560 }); k.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
   sun.intensity = 4.1 * sunK * Math.max(0, Math.sign(sunDir.y));
 }
 let ax = 0; const LOOK = 64, seen = new Float32Array(LOOK).fill(-1);
@@ -219,7 +230,7 @@ function adapt(dt) { // the eye adjusting to dark rooms: baked light round the c
 // ---------- rooms, plan map ----------
 const inPoly = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 const roomAt = (x, y, z) => R.rooms.find(r => z > r.z0 - .4 && z < r.z1 + .25 && inPoly(r.poly, x, y));
-const NAMES = { 'MH-L2010': 'Library', 'MH-L2011': 'Drawing Room', 'MH-L2009': 'Dining Room', 'MH-L2-u01': "Lady Juliet's Study", 'MH-ST02': 'Stair hall', 'MH-L2017': 'Billiards Room', 'MH-L2007': 'Dressing Room',
+const NAMES = { 'MH-L2010': 'Library', 'MH-L2011': 'Drawing Room', 'MH-L2009': 'Dining Room', 'MH-L2-u01': "Lady Juliet's Study", 'MH-ST02': 'Stair hall', 'MH-L2017': 'Billiards Room', 'MH-L2015': 'one room with MH-L2016', 'MH-L2007': 'Dressing Room',
   'MH-L3004': 'Master Bedroom', 'MH-L3015': "Lady Juliet's Bedroom", 'MH-L1008': "Servants' Hall", 'MH-L1-NE': "Butler's Pantry", 'MH-L1010': 'Beer Cellar', 'MH-L1011': 'Coal Cellar', 'MH-L1012': 'Linen Room', 'MH-L1014': 'Wine Cellar', 'MH-L1017': "Housekeeper's Room", 'MH-L1020': 'The Still Room',
   'EW-L1001': 'Main Hall', 'EW-L1002': 'Morning Room', 'EW-L2001': "Lady Fitzwilliam's Room", 'EW-L2005': 'Living Room', 'WW-L1023': 'Main Kitchen', ...Object.fromEntries([18, 19, 20, 21, 23, 24, 25].map(n => ['WW-L20' + n, 'Nursery'])) }, // the tour's own room names (tour_name in survey/rooms_*.json; the ones in small letters there are descriptions, not names). The floor plan's code is always the main label on the maps
   nameOf = r => r.name || NAMES[r.code] || '';
@@ -352,6 +363,7 @@ let last = performance.now(), frames = 0, fpsT = 0, fps = 0;
 function step(dt) {
   dt = clamp(dt, 0, .1); shadowAge += dt; if (!cmp && started) sim(dt); const p = cam.position;
   uFloor.value = !room && !cmp && (cutLvl || Object.values(groups).some(g => !g.visible)) ? .16 : .014; // opened-up building seen from outside: light the rooms, but not what stands in daylight already
+  { const d = room || uFloor.value > .1 ? 0 : 1; uDark.value += (d - uDark.value) * (1 - Math.exp(-5 * dt)); }
   for (const o of merge.indoor) { const b = o.geometry.boundingSphere; o.visible = uFloor.value > .1 || o.localToWorld(near.copy(b.center)).distanceTo(p) < b.radius + 25; }
   wind.value += dt; if (!cmp) setRoom(mode === 'orbit' ? undefined : roomAt(p.x, -p.z, p.y) ?? (room && inFoot(p.x, -p.z) && p.y > room.z0 && p.y < room.z1 + .3 ? room : undefined)); // a doorway still belongs to the room just left
   cam.updateMatrixWorld(); red?.update(); plants.userData.update(p, false, cam); grass.userData.cp.copy(p); const high = p.y - groundZ(clamp(p.x, L.cover[0], L.cover[2]), clamp(-p.z, L.cover[1], L.cover[3])); grass.visible = high < 14 && !(room && high > 3); torch.position.copy(p); light(); adapt(dt); torch.intensity = torch.on ? 16 / Math.max(1, renderer.toneMappingExposure) : 0; if (skyMesh) skyMesh.position.copy(p); if ((mapT += dt) > .12 && !cmp) { mapT = 0; map.small(); }
@@ -368,7 +380,9 @@ function loop(t) { requestAnimationFrame(loop); const ms = t - last; fpsT += ms;
 let grass;
 async function init() {
   const say = s => $('load').textContent = s; resize(); const tx = new THREE.TextureLoader(); [L, R] = await Promise.all(['land.json', 'rooms.json'].map(f => fetch(A + f).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json(); }))); estate.load(L); gImg = await new Promise((k, j) => { const i = new Image(); i.onload = () => k(i); i.onerror = j; i.src = A + 'ground.jpg'; });
-  await photoSky(); say('Laying out the grounds…'); await terrain(tx); say('Building the house…'); await loadHouse(p => say(p ? `Building the house… ${Math.min(99, p * 100 | 0)}%` : 'Building the house…')); say('Planting trees…'); await new Promise(r => setTimeout(r, 20)); plants = buildPlants(renderer, L.trees, scene, wind); for (const t of L.trees) { const h = t[4] * (.9 + t[5] * .25), [r, H] = [[.46, 6], [.34, 18], [1.1, 1.9], [.42, 11]][t[3]]; W.addTrunk(t[0], -t[1], t[2] - 1, t[2] + H * h, r * h); } { const f = L.far; bounds.splice(0, 4, f.x0 + 20, f.y0 + 20, f.x0 + (f.n[0] - 1) * f.step - 20, f.y0 + (f.n[1] - 1) * f.step - 20); } grass = grassBlades(); setSky('photo'); red = await redMarks({ url: A + 'unsure.json', scene, rooms: R.rooms, clips, $, store, goRoom, goPoint, inPoly, cast: W.cast, room: roomBy }); red.camera(cam); pics = await photos({ $, cam, begin: beginCmp, end: leaveCmp, resize }); map = makeMap({ $, rooms: R.rooms, cover: L.cover, north: L.north, img: gImg, inPoly, nameOf, wing: r => WN[r.wing], fill: r => UC[uses[r.code]], red, travel, closing: () => { document.exitPointerLock?.(); letGo(); }, me: () => { const x = cam.position.x, y = -cam.position.z, z = cam.position.y, near = !room && z > 15 ? 1 : z > 11 ? 3 : z > 5.2 ? 2 : 1; /* from the air: level 1, the one every wing has */ return { x, y, yaw: mode === 'orbit' ? Math.atan2(cam.position.x - orbit.target.x, cam.position.z - orbit.target.z) : yaw, room, near, floor: room ? room.floor : mode !== 'orbit' && inFoot(x, y) && z < 14 ? near : 'G' }; } }); W.onLost = p => { p.copy(W.stand(SPOTS[0][2][0], -SPOTS[0][2][1], 50) || SKY[0]); }; SPOTS.push(...estate.spots(groundZ)); estate.ui({ scene, $, store, L, groundZ, V }); map.layer({ label: 'Estate', draw: (c, s) => estate.map(c, s), view: () => estate.view(L) }); ui();
+  await photoSky(); say('Laying out the grounds…'); await terrain(tx); say('Building the house…'); await loadHouse(p => say(p ? `Building the house… ${Math.min(99, p * 100 | 0)}%` : 'Building the house…')); say('Planting trees…'); await new Promise(r => setTimeout(r, 20)); plants = buildPlants(renderer, L.trees, scene, wind); for (const t of L.trees) { const h = t[4] * (.9 + t[5] * .25), [r, H] = [[.46, 6], [.34, 18], [1.1, 1.9], [.42, 11]][t[3]]; W.addTrunk(t[0], -t[1], t[2] - 1, t[2] + H * h, r * h); } { const f = L.far; bounds.splice(0, 4, f.x0 + 20, f.y0 + 20, f.x0 + (f.n[0] - 1) * f.step - 20, f.y0 + (f.n[1] - 1) * f.step - 20); } grass = grassBlades(); setSky('photo'); red = await redMarks({ url: A + 'unsure.json', scene, rooms: R.rooms, clips, $, store, goRoom, goPoint, inPoly, cast: W.cast, room: roomBy }); red.camera(cam); pics = await photos({ $, cam, begin: beginCmp, end: leaveCmp, resize }); map = makeMap({ $, rooms: R.rooms, cover: L.cover, north: L.north, img: gImg, inPoly, nameOf, wing: r => WN[r.wing], fill: r => UC[uses[r.code]], red, travel, closing: () => { document.exitPointerLock?.(); letGo(); }, me: () => { const x = cam.position.x, y = -cam.position.z, z = cam.position.y, near = !room && z > 15 ? 1 : z > 11 ? 3 : z > 5.2 ? 2 : 1; /* from the air: level 1, the one every wing has */ return { x, y, yaw: mode === 'orbit' ? Math.atan2(cam.position.x - orbit.target.x, cam.position.z - orbit.target.z) : yaw, room, near, floor: room ? room.floor : mode !== 'orbit' && inFoot(x, y) && z < 14 ? near : 'G' }; } }); W.onLost = p => { p.copy(W.stand(SPOTS[0][2][0], -SPOTS[0][2][1], 50) || SKY[0]); }; SPOTS.push(...estate.spots(groundZ)); estate.ui({ scene, $, store, L, groundZ, V }); map.layer({ label: 'Estate', draw: (c, s) => estate.map(c, s), view: () => estate.view(L) }); if (R.added?.length) map.layer({ label: 'Added doors', draw: (c, s, { big, floor }) => { // on no floor plan, told by the owner: magenta, like work/mark_plan.py
+    for (const d of R.added) if (d.floor === floor) { const [x0, y0] = d.a, [x1, y1] = d.b, [u, v] = d.out, t = .8; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.lineTo(x1 - u * t, y1 - v * t); c.lineTo(x0 - u * t, y0 - v * t); c.closePath(); c.fillStyle = c.strokeStyle = '#d6008c'; c.lineWidth = Math.max(.15, 3 / s); c.fill(); c.stroke();
+      if (big && s > 9) { c.save(); c.translate((x0 + x1) / 2 + u * (.3 + 6 / s), (y0 + y1) / 2 + v * .5); c.scale(1 / s, -1 / s); c.font = '600 11px sans-serif'; c.textAlign = u < 0 ? 'right' : 'left'; c.lineWidth = 3; c.strokeStyle = '#fff'; c.strokeText('Added door', 0, 4); c.fillText('Added door', 0, 4); c.restore(); } } } }); ui();
   setMode('orbit'); orbitHome(); say(`${R.rooms.length} rooms, five wings, and the estate around them.`); $('go').hidden = false;
   const go = i => { started = true; $('start')?.remove(); letGo(); for (const k of ['panel', 'map', 'help']) $(k).hidden = false; spot(i); }; $('goW').onclick = () => go(0); $('goF').onclick = () => go(10);
   window.app = { map, travel, go, spot, goRoom, pics, startCmp, setSky, setCut, look: (p, t) => look(P(...p), P(...t)), setMode, step, sim, keys, cam, renderer, scene, groups, doors: W.doors, render: () => renderer.render(scene, cam), W, BODY, orbit, red, goPoint, stats: loadHouse.stats, ghosts: merge.ghosts, cutY: () => W.cut, quality: () => quality, adaptive, torch, tint, pins: () => mk.children.length, lines: () => ml.children.length, locked: () => document.pointerLockElement === cv, marks: () => marks, R: () => R, groundZ, inFoot, roomAt, mode: () => mode, view: () => ({ yaw, pitch }), info: () => ({ fps: Math.round(fps), p: cam.position.toArray().map(v => +v.toFixed(2)), room: room?.code, amb: +amb.toFixed(3), exp: +renderer.toneMappingExposure.toFixed(2), tris: renderer.info.render.triangles, calls: renderer.info.render.calls }), floorAt: (x, y, z) => W.floor(x, -y, z), solar, turn: (a, b) => { yaw = a; pitch = b; } };

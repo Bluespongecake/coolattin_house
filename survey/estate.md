@@ -9,6 +9,8 @@ Drawn by build/work/estate.py from build/geo/{osm,parcels}.json; shown by build/
 | Coolboy Stream, River Derry, bridges | OpenStreetMap | Course good. Width, depth and bridge shapes are estimates; levels from 30 m-class heights, made to fall downstream |
 | L3216, L7227, R749, golf club drive (asphalt) | OpenStreetMap; surface from street pictures and the aerial | Course good, widths estimated |
 | Front drive (gravel) and front gate at (-817, -440) | OpenStreetMap, bend by the fairway retraced from the aerial; gate from street pictures of August 2026 | Gate placed to about 1 m; its sizes are estimates |
+| Lanes round the house (`LANES` in land.py), 2 Jan 2027: the round drive goes on south-west through the wood to the front drive at (-220, 1); link past the turning place; way to the walled garden's gate | z19 aerial where the gravel shows, OpenStreetMap way 146734649 under the trees | +-1 m in the open, +-5 m under trees. That the link by the turning place carries gravel all along is read from two worn tracks |
+| Tar path along the walled garden's south wall, carried on up its east wall to the gate | none | A guess, so that it meets something |
 | Walled garden: walls, west arch (-549, 5.2), east gate (-440.3, 6.4), paths, plants | Wall lines from OpenStreetMap; arch and gates from the owner's photograph; plants and paths from the golf club's film seen from above | Positions good. Heights and widths estimated from the photograph; low planting under the walls and brick on the east wall's inside are a guess |
 | Open view, garden gate to west front | the owner's photograph and request | `walkestate.mjs` fails if a wall, the ground or a tree crown reaches the line, either way |
 

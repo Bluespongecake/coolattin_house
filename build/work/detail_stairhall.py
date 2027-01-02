@@ -13,8 +13,8 @@ RAIL=.935                               # rail top above gallery floor [cam], [B
 PITCH=.317                              # one bar + one ring panel [B] .33, W2/W3 have 4 panels in 1.27
 ARCH=dict(hw=.637,T=2.255,ro=.808,pil=(.642,.807),plinth=(.612,.826),cap=(.610,.839),ph=.21)   # opening half width, springing above L3, outer radius [cam],[arch]; [B] springing 2.28, crown 3.03, outer width 1.64
 #        wall centre depth-behind-face kind   hub  lunette-through   evidence
-ARCHES=[('W',9.41,.71,'open','ring',True),   # W1 doorway to the west corridor [B][web]
-        ('W',11.86,.71,'balcony','solid',True),('W',14.34,.71,'balcony','ring',True),   # W2 (owner's detail photo), W3 [B][web_int_family_gallery]
+ARCHES=[('W',9.41,.725,'open','ring',True),   # W1 doorway to the west corridor [B][web]
+        ('W',11.86,.725,'balcony','solid',True),('W',14.34,.71,'balcony','ring',True),   # W2 (owner's detail photo), W3 [B][web_int_family_gallery]
         ('S',7.35,.38,'door','ring',True),('S',9.95,.38,'blind','solid',True),('S',12.58,.38,'open','solid',True),   # S1; S2 owner's example; S3
         ('E',9.51,.33,'blind','ring',False),('E',11.83,.34,'open','ring',True),('E',14.23,.33,'blind','ring',False),   # E3, E2, E1 of survey B
         ('N',7.32,.40,'blind','ring',False),('N',9.95,.40,'blind','solid',False),('N',12.66,.83,'open','solid',True)]   # N1, N2 seen in img/L3_gallery_N_wall.jpg; N3 leaf deep in the passage
@@ -49,9 +49,10 @@ ARCHES=[(w,place(w,c,k),d,k,*q) for w,c,d,k,*q in ARCHES]
 ROOFWELL=5.20                           # above L3: lead flat round the dome, so that the cove fits under it [est]; ridge is 15.15
 FASCIA=.30                              # gallery edge [cam], [B] .28
 #  L2 openings: wall, centre, half width, head, far face, leaf plane; [scan] positions, heads scaled from dining_room_entrance_detail.jpeg
+#  far faces: flush with the rooms' walls beside them, or a line ran up the wall by each door (owner, 2027-01-02)
 #  centres and widths: SURVEY/rooms_L2.json (Survey A, model frame); not moved by fit()
 DOORS2=[('W',11.55,.500,2.00,5.29,5.94,'case'),   # study: under flight 2, so lower than the rest (img/L2_hall_W_study_door_stair.jpg) [est] head
-        ('E',11.55,.55,2.30,14.40,14.27,'case'),('S',12.15,.55,2.30,7.32,7.36,'case'),('N',7.10,.475,2.15,15.78,15.72,'case'),('N',12.75,.525,2.36,15.76,15.60,'tymp')]
+        ('E',11.55,.55,2.30,14.369,14.27,'case'),('S',12.15,.55,2.30,7.3575,7.36,'case'),('N',7.10,.475,2.15,15.752,15.72,'case'),('N',12.75,.525,2.36,15.76,15.60,'tymp')]
 FIRE=('N',9.90,.52,1.02,.38)           # chimneypiece opening [scan]; Joinery draws the chimneypiece
 # ============================================================ common
 WALLN={'W':(1,0),'E':(-1,0),'S':(0,1),'N':(0,-1)}
@@ -161,7 +162,7 @@ def roof_hole(i):                                              # holes in the fl
     if i==0: return [(x0-e,y0-e),(x1+e,y0-e),(x1+e,y1+e),(x0-e,y1+e)]
     return [(DOME[0]+2.0*math.cos(2*math.pi*k/64),DOME[1]+2.0*math.sin(2*math.pi*k/64)) for k in range(64)]
 ORN={'sh_guil':.16,'sh_hfrieze':.34,'sh_leaf':.045,'sh_dent':.036,'sh_flute':.05}      # pattern period along the run; the height always fills the band
-MTS=dict(sh_yellow2=('sh_yellow2',2.4,(1,1,1),.9),sh_yellow3=('sh_yellow3',1.6,(1,1,1),.9),sh_hex=('sh_hex',1,(1,1,1),.62),sh_boards=('sh_boards',2.4,(1,1,1),.8),sh_cove=(None,1,(.48,.49,.52),.95),sh_step=('sh_step',1.6,(1,1,1),.75),sh_soffit=('sh_step',1.6,(.86,.84,.85),.9),
+MTS=dict(sh_yellow2=('j_wash',2.6,(1,.81,.36),.9),sh_yellow3=('j_wash',2.6,(1,.81,.36),.9),sh_hex=('sh_hex',1,(1,1,1),.62),sh_boards=('sh_boards',2.4,(1,1,1),.8),sh_cove=(None,1,(.50,.49,.465),.95),sh_step=('sh_step',1.6,(1,1,1),.75),sh_soffit=('sh_step',1.6,(.86,.84,.85),.9),
  sh_ochre=('sh_ochre',2.6,(1,1,1),.95),sh_guil=('sh_guil',1,(1,1,1),.6),sh_hfrieze=('sh_hfrieze',1,(1,1,1),.6),sh_leaf=('sh_leaf',1,(1,1,1),.6),sh_dent=('sh_dent',1,(1,1,1),.6),sh_flute=('sh_flute',1,(1,1,1),.6),sh_pil=('sh_pil',1,(1,1,1),.55),sh_capleaf=('sh_capleaf',1,(1,1,1),.6),sh_dfrieze=('sh_dfrieze',1,(1,1,1),.6),
  sh_white=(None,1,(.83,.82,.78),.5),sh_black=(None,1,(.03,.03,.033),.45),sh_mahog=(None,1,(.062,.021,.011),.26),sh_dark=(None,1,(.05,.045,.04),.9),sh_brass=(None,1,(.45,.33,.12),.35),sh_sienna=(None,1,(.62,.52,.33),.3),sh_soot=(None,1,(.012,.011,.010),.9))
 WH='sh_white'
@@ -282,6 +283,7 @@ def fans(b,V,zones,drop=None,cuts=()):                                 # replace
             for j in range(3):
                 P=[q for i,q in enumerate([a[j],a[j+1],c[j+1],c[j]])];P=[q for i,q in enumerate(P) if math.dist(q,P[i-1])>1e-5]
                 if len(P)>2: cell(O,S,N,mat,P)
+STUDY='8d6c4f'                          # the Study's floor colour, rooms_L2.json
 def finishes(g,V):                                             # recolour the generic walls and floors of the hall
     bs=g['bs']
     for f in(2,3):
@@ -291,11 +293,14 @@ def finishes(g,V):                                             # recolour the ge
             off=0;TH=thresholds(f)
             for i,q in enumerate(b.f):
                 o0=off;off+=len(q);p=[V(b.v[j]) for j in q];c=sum(p,V((0,0,0)))/len(p)
+                if k=='FloorSlab':                             # a floor cell notched round a doorway has its middle by area, not by corners: the hall's flags lay out over the Billiards Room's boards (owner, 2027-01-02)
+                    t=[(.5*((u-p[0]).cross(v-p[0])).z,(p[0]+u+v)/3) for u,v in zip(p[1:],p[2:])];A=sum(a for a,_ in t);c=sum((m*a for a,m in t),V((0,0,0)))/A if abs(A)>1e-6 else c
                 if not inhall(c.x,c.y,.004) and not(k=='FloorSlab' and (any(a<c.x<e and d<c.y<h for a,d,e,h in TH) or b.ms[b.m[i]]=='boards' and inhall(c.x,c.y,1.1))): continue      # with the sills, and the odd corners there that belong to no room
                 n=(p[1]-p[0]).cross(p[2]-p[0])
                 if n.length<1e-9: continue
                 n.normalize()
                 if abs(n.z)<.1 and inhall(c.x+n.x*.02,c.y+n.y*.02): m='sh_yellow2' if f==2 else 'sh_yellow3';K=MTS[m][1];t=V((-n.y,n.x,0));uv=[(e.dot(t)/K,e.z/K) for e in p]
+                elif n.z>.9 and f==2 and c.x<HALL[0]: m='jb_'+STUDY;assert m in g['MT'],'joinery finishes first';uv=[(e.y/2.4,e.x/2.4) for e in p]      # Study doorway: its boards run through to the flags
                 elif n.z>.9 and f==2 and c.x>HALL[2]: m='sh_boards';uv=[(e.x/2.4,e.y/2.4) for e in p]                          # dining room doorway [img/L2_hall_E_wall.jpg]
                 elif n.z>.9 and f==2: m='sh_hex';uv=[((e.x-9.9)/4.736,(e.y-11.8)/4.44) for e in p]
                 elif n.z>.9 and c.x<XE and c.y>YN-.02: m='sh_step';uv=[(e.x/1.6,e.y/1.6) for e in p]
@@ -303,7 +308,9 @@ def finishes(g,V):                                             # recolour the ge
                 else: continue
                 if m not in b.ms: b.ms.append(m)
                 b.m[i]=b.ms.index(m);b.uv[o0:off]=uv
-    F3=g['M']['levels']['MainHouse']['3'][0];T,ro=ARCH['T'],ARCH['ro'];ZN=[]
+    F3=g['M']['levels']['MainHouse']['3'][0];x0,y0,x1,y1=(HALL[0]-.003,HALL[1]-.003,HALL[2]+.003,HALL[3]+.003);b=bs[('MainHouse',2,'Walls')]
+    for P,Q in(((x0,y1),(x0,y0)),((x1,y0),(x1,y1)),((x0,y0),(x1,y0)),((x1,y1),(x0,y1))): b._f([V((*c,F3+z)) for c,z in((Q,-.04),(P,-.04),(P,.04),(Q,.04))],'sh_yellow3',[(0,0),(1,0),(1,.03),(0,.03)])      # behind the joint of the two storeys, where specks of dark showed through
+    T,ro=ARCH['T'],ARCH['ro'];ZN=[]
     for w,c,*_ in ARCHES:
         n=V((*WALLN[w],0));sg=sum(V((0,0,1)).cross(n));k=1 if w in'WE' else 0;lo,hi=sorted((sg*(HALL[k]-c),sg*(HALL[k+2]-c)));ZN.append((V((*face_xy(w,c),F3+T)),n,max(lo,-ro-.03),min(hi,ro+.03),ro+.25,ro,'sh_yellow3'))
     def plane(w,f,cs,zl): n=V((*WALLN[w],0));sg=sum(V((0,0,1)).cross(n));p=V((*face_xy(w,0),0));return n*p.dot(n)+V((0,0,g['M']['levels']['MainHouse'][str(f)][0])),n,[sg*c for c in cs],zl
@@ -354,7 +361,7 @@ def arches(g,K,nb):
         if kind=='blind':
             for i in range(2):
                 for j in range(5):
-                    s0,s1=-hw+hw*i,-hw+hw*(i+1);za,zd=Tz*j/5,Tz*(j+1)/5;ob._f([L(s0,za,-BLIND),L(s1,za,-BLIND),L(s1,zd,-BLIND),L(s0,zd,-BLIND)],'sh_yellow3',[(u/1.6,v/1.6) for u,v in((s0,za),(s1,za),(s1,zd),(s0,zd))])
+                    s0,s1=-hw+hw*i,-hw+hw*(i+1);za,zd=Tz*j/5,Tz*(j+1)/5;ob._f([L(s0,za,-BLIND),L(s1,za,-BLIND),L(s1,zd,-BLIND),L(s0,zd,-BLIND)],'sh_yellow3',[(u/2.6,v/2.6) for u,v in((s0,za),(s1,za),(s1,zd),(s0,zd))])
             ob._f([L(-hw,Tz,-.02),L(-hw,Tz,-BLIND),L(hw,Tz,-BLIND),L(hw,Tz,-.02)],WH)
             if not over: ob.run([plan(-hw,-BLIND),plan(hw,-BLIND)],SKIRT3,F3,WH)
         else:
@@ -499,6 +506,7 @@ def lower(g,K,nb):                                             # principal floor
         rw=([(.12,.70),(.80,1.45),(1.55,head-.12)] if head>2.1 else [(.12,.62),(.72,1.25),(1.35,head-.12)]) if big else []
         for e in(-1,1): hj.pan((lambda a,b,c_:L(-(W2-c_),b,-a)) if e<0 else (lambda a,b,c_:L(W2-c_,b,-(D-a))),0,0,D,head,[(.09,D-.09)] if big else [],rw,WH)
         hj.pan(lambda a,b,c_:L(-a,head-.003-c_,-b),-h,0,h,D,[(-h+.1,-.05),(.05,h-.1)] if big else [],[(.09,D-.09)] if big else [],WH)
+        for a_,b_,z_,y_ in((-h-.06,-W2,0,head+.06),(W2,h+.06,0,head+.06),(-h,h,head-.003,head+.06)): hj._f([L(b_,z_,-D-.002),L(a_,z_,-D-.002),L(a_,y_,-D-.002),L(b_,y_,-D-.002)],WH)      # the far edge of the lining, out to the room's architrave: a strip of the hall's yellow wall showed between
         if k=='case':                                           # two-fascia architrave, fret frieze, cornice [dining_room_entrance_detail.jpeg]
             ap=[(-.004,-.01),(-.004,.018),(.006,.024),(.062,.024),(.066,.032),(.076,.034),(.132,.036),(.138,.046),(.160,.058),(.175,.058),(.175,-.01)]
             hj.loft([[L(sg*(h+w_),(z_+w_) if zf else 0,d) for w_,d in ap] for sg,zf,z_ in((-1,0,0),(-1,1,head),(1,1,head),(1,0,0))],WH)
