@@ -81,7 +81,6 @@ def lift(v,T):
 def extmat(w,f,c,n):
     """outside wall material: wing, floor, mid-point, outward normal"""
     if w=='WestWing' and f==3 and c[0]>4.05: return 'ashlarw'      # over the link's flat roof: outdoors (owner, 2027-01-02)
-    if f==1 and 18.6<c[0]<21.5 and 41.9<c[1]<42.3: return 'plaster'      # inside the north entrance, between the two pairs of doors: no longer hidden by the pair the owner took out, 2027-01-02
     if 1.9<c[0]<11.2 and 23.9<c[1]<25.76 or (14.4<c[0]<17.7 and 21.8<c[1]<23.3): return 'plaster'      # link stairwell and back stair window: inside faces
     if w=='MainHouse':
         if f==1: return 'renderE' if c[0]>20 and c[1]<23.2 and n[1]>-.8 else 'cement'
@@ -418,8 +417,9 @@ def north_portico(g):
         for i in range(k): lathe(cb,X,y0+(y1-y0)*(i+.5)/k,[(.060,-.72),(.060,-.695),(.035,-.68),(.05,-.64),(.068,-.58),(.060,-.52),(.036,-.44),(.030,-.38),(.048,-.355),(.036,-.335),(.055,-.31),(.06,-.28)],'stonew',14)
     # doorcase and door
     d0,d1,dz,tr,dt=q['door'];J=g['bld']('EastWing',1,'Walls')
-    for x0,x1 in ((18.70,d0),(d1,21.42)): bx(J,x0,x1,w-.42,w-.001,-.98,3.2,'ashlar')      # the plan leaves a 2.4 m gap here: jambs closed to the photographed width
-    bx(J,d0,d1,w-.42,w-.001,dt,3.2,'ashlar')
+    for x0,x1 in ((18.70,d0),(d1,21.42),(d0,d1)): bx(J,x0,x1,w-.42,w-.39,-.98 if x0!=d0 else dt,3.2,'plaster')      # plastered on the hall's side: no longer hidden by the pair of doors the owner took out, 2027-01-02
+    for x0,x1 in ((18.70,d0),(d1,21.42)): bx(J,x0,x1,w-.39,w-.001,-.98,3.2,'ashlar')      # the plan leaves a 2.4 m gap here: jambs closed to the photographed width
+    bx(J,d0,d1,w-.39,w-.001,dt,3.2,'ashlar')
     for x0,x1 in ((17.42,18.71),(21.41,22.78)): bx(J,x0,x1,w-.30,w-.002,-.98,3.2,'ashlar')       # flat wall each side; the plan shows the bay's canted walls here
     for x0,x1,s in ((d0-.24,d0,-1),(d1,d1+.24,1)):
         bx(b,x0,x1,w,w+.05,dz,dt+.24,m);xo=x0 if s<0 else x1;bx(b,xo-.035,xo+.035,w,w+.085,dz,dt+.24,m);bx(b,xo+(s*.12)-.10,xo+(s*.12)+.10,w,w+.075,dt-.22,dt+.26,m)      # eared architrave
