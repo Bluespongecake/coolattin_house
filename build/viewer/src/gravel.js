@@ -1,9 +1,10 @@
 // The gravel drives, one look for the painted ground near the house (main.js) and the strips further out (estate.js).
 // drive.png (work/estate.py), box metres x0,y0,x1,y1 in land.json "drive": R = metres inside the gravel's edge (128 = the edge, 40 a metre), G = metres from the
-// middle of the lane (100 a metre), B = how far it is a lane with two wheel tracks (courts and forecourt: 0). Distances stay straight between texels, so the edge is sharp close up.
+// middle of the lane (100 a metre), B = metres outside the courts and the forecourt (128 = their edge, 40 a metre): wheel tracks and middle grass stop there. Distances stay straight between texels, so the edge is sharp close up.
 export const driveGLSL = b => `uniform sampler2D dm;
-  vec4 drv(vec2 p){ vec2 u=(p-vec2(${b[0].toFixed(2)},${b[1].toFixed(2)}))/vec2(${(b[2] - b[0]).toFixed(2)},${(b[3] - b[1]).toFixed(2)}); if(u.x<.002||u.y<.002||u.x>.998||u.y>.998) return vec4(-9.,9.,0.,0.); vec3 t=textureLod(dm,u,0.).rgb*255.; return vec4((t.r-128.)/40.,t.g/100.,t.b/255.,1.); }
-  vec2 drvAway(vec2 p,float d,float w){ vec2 g=vec2(drv(p+vec2(.3,0.)).x-drv(p-vec2(.3,0.)).x,drv(p+vec2(0.,.3)).x-drv(p-vec2(0.,.3)).x); float l=length(g); return l<.05?p:p+g/l*((d>0.?max(d,w):min(d,-w))-d); }\n`; // the spot w metres clear of the edge, on the same side: the land-cover picture is blurred across it
+  vec4 drv(vec2 p){ vec2 u=(p-vec2(${b[0].toFixed(2)},${b[1].toFixed(2)}))/vec2(${(b[2] - b[0]).toFixed(2)},${(b[3] - b[1]).toFixed(2)}); if(u.x<.002||u.y<.002||u.x>.998||u.y>.998) return vec4(-9.,9.,-9.,0.); vec3 t=textureLod(dm,u,0.).rgb*255.; return vec4((t.r-128.)/40.,t.g/100.,(t.b-128.)/40.,1.); }
+  vec2 drvDir(vec2 p,vec3 k){ vec2 g=vec2(dot(k,drv(p+vec2(.3,0.)).xyz-drv(p-vec2(.3,0.)).xyz),dot(k,drv(p+vec2(0.,.3)).xyz-drv(p-vec2(0.,.3)).xyz)); float l=length(g); return l<.05?vec2(0.):g/l; } // the way a distance grows; k picks the channel
+  vec2 drvAway(vec2 p,float d,float w){ return p+drvDir(p,vec3(1.,0.,0.))*((d>0.?max(d,w):min(d,-w))-d); }\n`; // the spot w metres clear of the edge, on the same side: the land-cover picture is blurred across it
 export const gravelGLSL = `uniform sampler2D vd,vn;
   float gH(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5); } float gN(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(gH(i),gH(i+vec2(1,0)),f.x),mix(gH(i+vec2(0,1)),gH(i+1.),f.x),f.y); }
   vec3 gD(sampler2D t,vec2 p){ return texture2D(t,p).rgb/max(textureLod(t,p,10.).rgb,vec3(.02)); }

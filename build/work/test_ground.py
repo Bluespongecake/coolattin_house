@@ -59,4 +59,5 @@ for x,y,X1,Y1,h in((-58,4,-58,-1,2.2),(-40,4,-40,-1,1.5),(-25,4,-25,-1,.9),(-61,
     if at(X1,Y1)-at(x,y)<h: bad.append(('the west lawn is not sunk at',x,y,float(at(x,y)),float(at(X1,Y1))))
 v=z[(X>-55)&(X<-14)&(Y>3)&(Y<19)]
 if np.ptp(v)>.1: bad.append(('the west lawn is not level',float(v.min()),float(v.max())))
+import estate_checks;bad+=estate_checks.faults()      # roads: every end meets something, no step along or across, no crown over the gravel
 print(*bad,sep='\n');print('ground ok' if not bad else f'{len(bad)} faults');sys.exit(bool(bad))

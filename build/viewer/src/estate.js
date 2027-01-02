@@ -49,7 +49,7 @@ export const estate = {
         else { c=vec3(.088,.088,.086)*mix(vec3(1.),dt(q*1.3),.38)*(.85+.32*big)*(1.+.16*exp(-pow((abs(abs(vS.x)-vK.x*.5)-.72)/.28,2.))); c=mix(c,vec3(.052),smoothstep(.72,.78,ns(q*.31+9.))*.5)*(1.+(h1(floor(q*60.))-.5)*.35*(1.-smoothstep(5.,25.,distance(cameraPosition,vQ)))); diffuseColor.a=smoothstep(0.,.2,e-n*.12); }
         diffuseColor.rgb=c;`).replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(rN.x*.9,0.,-rN.y*.9,0.)).xyz);');
     };
-    const rs = D.roads.map(r => { const h = r.w / 2, g = r.kind === 'gravel' ? 1 : 0; return strip(r.pts, [-h, -h * .5, 0, h * .5, h], (x, y, o) => top(x, y) + .07 + (g ? 0 : .04 * (1 - Math.abs(o) / h)), [h, g]); });
+    const rs = D.roads.map(r => { const h = r.w / 2, g = r.kind === 'gravel' ? 1 : 0; return strip(r.pts.slice(0, r.n) /* the front drive stops at the gravel mouth outside its gate */, [-h, -h * .5, 0, h * .5, h], (x, y, o) => top(x, y) + .07 + (g ? 0 : .04 * (1 - Math.abs(o) / h)), [h, g]); });
     { const a = D.apron, s = new THREE.ShapeGeometry(new THREE.Shape(a.map(p => new THREE.Vector2(...p)))), p = s.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setXYZ(i, x, groundZ(x, y) + .06, -y); } s.deleteAttribute('uv'); s.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(p.count * 2).fill(3), 2)); s.setAttribute('kd', new THREE.Float32BufferAttribute(Array.from({ length: p.count }, () => [9, 1]).flat(), 2)); s.computeVertexNormals(); rs.unshift(s); }
     const roads = add('Roads', mergeGeometries(rs), rm); roads.renderOrder = 3;
     // ---------- things that stand up. box(length, height, thickness) centred on x, y with its foot at z, turned to run along (ux, uy)
