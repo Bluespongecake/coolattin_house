@@ -103,7 +103,7 @@ class B:   # mesh builder with world-scale uv
         if smooth: me.shade_smooth()
         ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);ob.parent=par;ob.location=o;return ob
 # ---------- interior/exterior test against footprints
-FT={k:v for k,v in M['foot'].items()}
+FT={k:v for k,v in M['foot'].items() if k[:-1] in M['levels']}      # not the ground cut at the tunnel mouth
 def inside(r,x,y):
     c=False;j=len(r)-1
     for i in range(len(r)):

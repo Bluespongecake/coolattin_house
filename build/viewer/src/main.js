@@ -34,7 +34,9 @@ const inInner = (x, y) => { const g = L.inner; return x > g.x0 && y > g.y0 && x 
 const inDetail = (x, y) => { const g=L.detail; return !!g && x>=g.x0 && y>=g.y0 && x<=g.x0+(g.n[0]-1)*g.step && y<=g.y0+(g.n[1]-1)*g.step; };
 const groundZ = (x, y) => inDetail(x, y) ? grid(L.detail, x, y) : inInner(x, y) ? grid(L.inner, x, y) : x > L.cover[0] && x < L.cover[2] && y > L.cover[1] && y < L.cover[3] ? grid(L.outer, x, y) : grid(L.far, x, y);
 const inFoot = (x, y) => { const g = L.inner, w = g.n[0] - 1; if (!inInner(x, y)) return false; return footPx.data[4 * ((Math.min(1023, (1 - (y - g.y0) / w) * 1024) | 0) * 1024 + ((x - g.x0) / w * 1024 | 0))] > 127; };
-const W = makeWorld({ groundZ, inFoot, bounds, indoors: (x, y, z) => [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].some(([a, b]) => roomAt(x + a, y + b, z + .3)) });
+// Inside a room's outline and height, or in the doorway between two of them. Lets a room lie under the lawn.
+const inRoom = (x, y, z) => { const at = (a, b) => R.rooms.some(r => z > r.z0 - .1 && z < r.z1 && inPoly(r.poly, a, b)); return at(x, y) || [[.6, 0], [0, .6], [.42, .42], [.42, -.42]].some(([a, b]) => at(x + a, y + b) && at(x - a, y - b)); };
+const W = makeWorld({ groundZ, inFoot, inRoom, bounds, indoors: (x, y, z) => [[0, 0], [.6, 0], [-.6, 0], [0, .6], [0, -.6], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]].some(([a, b]) => roomAt(x + a, y + b, z + .3)) });
 function gridGeo(g, skip, dz) {
   const [nx, ny] = g.n, p = new Float32Array(nx * ny * 3), I = [];
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = g.x0 + i * g.step, y = g.y0 + j * g.step; p.set([x, g.z[j * nx + i] + (dz ? dz(x, y) : 0), -y], 3 * (j * nx + i)); }

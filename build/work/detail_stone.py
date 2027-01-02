@@ -10,6 +10,7 @@ V=None
 MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.50,.52,.53),.6),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
  'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.36,.13,.09),.6),
+ 'limewash':('st_cement',3.1,(1,.99,.94),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
 BRK=(5.38,18.50,.20)                     # south breakfront: x0,x1 BA; projection EST (C .3 by eye, architect's plan .28)
@@ -250,7 +251,7 @@ def _build(g):
     ed=(V((*ew['ai'],0))-ea).length;ewid=(ec-ea).length
     tb=bld('EastWing',1,'Trim')
     tb.box(ea-eo*.22+V((0,0,ew['z0']-.35)),eu*ewid,eo*.46,V((0,0,.358)),'stoneg')   # outer stone sill, just under the bottom of the leaves, covering the floorboards
-    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g);laundry(g)
+    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g);laundry(g);tunnel(g)
     ex=[p[0] for p in aE];ey=[p[1] for p in aE]
     for x,y,z0,z1,m in PIPES+YPIPES:
         if x>MHX and ey[0]<y<ey[-1]: x=float(np.interp(y,ey[:len(ey)//2+1],ex[:len(ex)//2+1]) if y<ey[len(ey)//2] else np.interp(y,ey[len(ey)//2:],ex[len(ex)//2:]))+.09      # pipes at the bow junctions follow the curve
@@ -527,10 +528,11 @@ def yard(g):
         for f,c,w_,a,e in YB:
             if f==name: H.append((c-w_/2,c+w_/2,a,e,pl-s*.09,1,None))
         for lo,hi,b in ((-1.75,3.30,wl),(3.30,YL['bed']+.02,wu)):
-            U=sorted({u0,u1,*([-12.62] if name=='SgE' else []),*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*([1.85] if name=='SgE' and lo<1.85 else []),*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
+            U=sorted({u0,u1,*([-12.62] if name=='SgE' else [37.2,43.64] if name=='Wout' else []),*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*([1.85] if name=='SgE' and lo<1.85 else [3.7] if name=='Wout' and hi>3.7 else []),*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
             for a,c in zip(U,U[1:]):
                 for e,f in zip(Z,Z[1:]):
                     if name=='SgE' and b is wl and a>-12.7 and f<1.9: continue      # the yard corridor runs on through here to the kitchen passage, up to its low roof
+                    if name=='Wout' and 37.2<(a+c)/2<43.64 and f<3.75: continue      # the laundry house stands against it
                     if not any(h[0]<(a+c)/2<h[1] and h[2]<(e+f)/2<h[3] for h in H): F(b,[pt(a,pl,e),pt(c,pl,e),pt(c,pl,f),pt(a,pl,f)],out,m)
         for a,c,e,f,d,bl,o in H:
             b=wu if e>3.2 else wl;e=max(e,-1.75)
@@ -599,6 +601,40 @@ def laundry(g):
         for (ya,za),(yb,zb) in zip(P,P[1:]+P[:1]): b.face([(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)][::-1],'rubbleg')
         for ya in (y0,y1):      # coping slabs on both slopes
             s=1 if ya<ym else -1;b.box((x0-.06,ya-s*.12,zs+T-.1-.12*k),(x1-x0+.12,0,0),(0,ym-ya+s*.12,(ym-ya+s*.12)*s*k),(0,0,.12),'mossy')
+def tunnel(g):
+    """Vaulted, limewashed passage under the lawn from the yard corridor to the laundry house. Outline and the seven slits: plan (TUN in model.py). Heights, slits high in the
+    north wall, channel along it, rail with a pipe along the south wall: photograph web_int_kitchen_windows_and_tunnel_2026. Inside faces only: earth lies round it."""
+    M=g['M'];q=M['tunnel'];b=g['bld']('SiteWalls',1,'Walls');vt=g['B'](True);z0,zs,ri=q['z'],q['spring'],q['rise'];s0,s1=zs-.25,zs+.40;W=.217;ye=26.1
+    # stations: each a line across the passage, from the outer side (south, then west) to the inner side (north, then east)
+    X=sorted([q['xe'],q['x1']]+[x+d for x in q['slits'] for d in(-W,W)],reverse=True);S=[((x,q['y0']),(x,q['y1'])) for x in X]+[((q['x0'],q['y0']),(q['x1'],q['y1'])),((q['x0'],q['yn']),(q['x1'],q['yn']))]
+    arc=lambda z:.5+.5*math.sqrt(max(0,1-((z-zs)/ri)**2))
+    R=[(1,z0-.09),(1,s0),(1,zs),(arc(zs+.2),zs+.2),(arc(s1),s1)]+[(.5+.5*math.cos(t),zs+ri*math.sin(t)) for t in [math.asin(.40/ri)+(math.pi-math.asin(.40/ri))*i/12 for i in range(1,12)]]+[(0,zs),(0,z0)]
+    P=lambda k,r:(S[k][0][0]+(S[k][1][0]-S[k][0][0])*r[0],S[k][0][1]+(S[k][1][1]-S[k][0][1])*r[0],r[1])
+    def F(P,o,m):
+        n=(V(P[1])-V(P[0])).cross(V(P[2])-V(P[0]));vt.face(P if n.dot(V(o))>0 else P[::-1],m)
+    for k in range(len(S)-1):
+        slit=any(abs((S[k][0][0]+S[k+1][0][0])/2-x)<.01 for x in q['slits'])
+        for i,(r,t) in enumerate(zip(R,R[1:])):
+            if slit and s0<=r[1]<s1 and i<4:
+                for j,f in ((k,-1),(k+1,1)): F([P(j,r),P(j,t),(S[j][0][0],ye,t[1]),(S[j][0][0],ye,r[1])],(f,0,0),'limewash')
+                continue
+            vt.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],'limewash')
+        if slit:
+            a,c=S[k][0][0],S[k+1][0][0];n=(a+c)/2
+            F([(a,q['y1'],s0),(a,ye,s0),(c,ye,s0),(c,q['y1'],s0)],(0,0,1),'limewash');ya=P(k,R[4])[1];F([(a,ya,s1),(c,ya,s1),(c,ye,s1),(a,ye,s1)],(0,0,-1),'limewash');F([(a,ye,s0),(a,ye,s1),(c,ye,s1),(c,ye,s0)],(0,-1,0),'paint')
+            if 'bpy' in g:      # daylight: how it reaches the slits under the lawn is not known, so each gets a lamp in its mouth (bake.py removes everything called Lamp)
+                l=g['bpy'].data.lights.new('slit','AREA');l.shape='RECTANGLE';l.size=.38;l.size_y=.55;l.energy=TUNW;o=g['bpy'].data.objects.new('Lamp slit',l);o.location=(n,ye-.25,(s0+s1)/2);o.rotation_euler=(math.pi/2,0,math.pi);g['sc'].collection.objects.link(o)
+        for r,t,m in (((0,z0),(.88,z0),'concrete'),((.88,z0),(.88,z0-.09),'stoned'),((.88,z0-.09),(1,z0-.09),'stoned')): b.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],m)
+    y=q['yn']-.03;d=next(d for d in M['doors'] if d['wing']=='OuterYard' and d['z0']<z0+.01);da,db=sorted((d['a'][0],d['b'][0]))      # end wall round the laundry house door
+    for x0,x1,a,c in ((q['x0'],da,z0,d['z1']),(db,q['x1'],z0,d['z1']),(q['x0'],q['x1'],d['z1'],zs+ri)): b.face([(x0,y,a),(x1,y,a),(x1,y,c),(x0,y,c)],'limewash')
+    # casing: keeps sun and sky from leaking in at the foot of the walls; stays under the turf (work/test_ground.py asks for lawn at 1.55 or more here)
+    X0,X1,XE,Y0,Y1,YN=q['x0']-.3,q['x1']+.0,q['xe'],q['y0']-.3,ye+.05,q['yn'];top=zs+ri+.08;C=[(XE,Y0),(XE,Y1),(X1+.03,Y1),(X1+.03,YN),(X0,YN),(X0,Y0)]
+    for p,r in list(zip(C,C[1:]+C[:1]))[1:3]+[(C[4],C[5]),(C[5],C[0])]: b.face([(*p,z0-.3),(*r,z0-.3),(*r,top),(*p,top)],'rubbleg')
+    b.face([(X0,Y0,top),(XE,Y0,top),(XE,Y1,top),(X0,Y1,top)],'rubbleg');b.face([(X0,Y1,top),(X1+.03,Y1,top),(X1+.03,YN,top),(X0,YN,top)],'rubbleg')
+    for r,t in zip(R,R[1:]):      # wall over the arch at the yard corridor's end
+        if min(r[1],t[1])>zs-.01: (_,ya,za),(_,yb,zb)=P(0,r),P(0,t);b.face([(XE,yb,zb),(XE,ya,za),(XE,ya,top),(XE,yb,top)],'limewash')
+    bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.035,zs-.10,zs+.04,'doorbd');bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.07,zs+.04,zs+.09,'iron');smooth(vt,'SiteWalls_L1_Vault',g['node']('SiteWalls',1))
+TUNW=6
 def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')
