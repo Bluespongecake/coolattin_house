@@ -227,7 +227,7 @@ function adapt(dt) { // the eye adjusting to dark rooms: baked light round the c
 // ---------- rooms, plan map ----------
 const inPoly = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 const roomAt = (x, y, z) => R.rooms.find(r => z > r.z0 - .4 && z < r.z1 + .25 && inPoly(r.poly, x, y));
-const NAMES = { 'MH-L2010': 'Library', 'MH-L2011': 'Drawing Room', 'MH-L2009': 'Dining Room', 'MH-L2-u01': "Lady Juliet's Study", 'MH-ST02': 'Stair hall', 'MH-L2017': 'Billiards Room', 'MH-L2007': 'Dressing Room',
+const NAMES = { 'MH-L2010': 'Library', 'MH-L2011': 'Drawing Room', 'MH-L2009': 'Dining Room', 'MH-L2-u01': "Lady Juliet's Study", 'MH-ST02': 'Stair hall', 'MH-L2017': 'Billiards Room', 'MH-L2015': 'one room with MH-L2016', 'MH-L2007': 'Dressing Room',
   'MH-L3004': 'Master Bedroom', 'MH-L3015': "Lady Juliet's Bedroom", 'MH-L1008': "Servants' Hall", 'MH-L1-NE': "Butler's Pantry", 'MH-L1010': 'Beer Cellar', 'MH-L1011': 'Coal Cellar', 'MH-L1012': 'Linen Room', 'MH-L1014': 'Wine Cellar', 'MH-L1017': "Housekeeper's Room", 'MH-L1020': 'The Still Room',
   'EW-L1001': 'Main Hall', 'EW-L1002': 'Morning Room', 'EW-L2001': "Lady Fitzwilliam's Room", 'EW-L2005': 'Living Room', 'WW-L1023': 'Main Kitchen', ...Object.fromEntries([18, 19, 20, 21, 23, 24, 25].map(n => ['WW-L20' + n, 'Nursery'])) }, // the tour's own room names (tour_name in survey/rooms_*.json; the ones in small letters there are descriptions, not names). The floor plan's code is always the main label on the maps
   nameOf = r => r.name || NAMES[r.code] || '';
