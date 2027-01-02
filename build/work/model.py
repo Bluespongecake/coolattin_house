@@ -223,7 +223,7 @@ from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_op
 _XFORMS = align_wing_floors(FOOT, WALL, PL, reg, LV)
 LOWON.append(1)
 apply_stair_xforms(ST, HOLES, EL, _XFORMS, ring, hol)
-_REF_OPS = {}
+_REF_OPS = {};BOWC={}
 for w in LV:
     for i in FLOOR_ORDER[w]:
         if i not in LV[w]: continue
@@ -254,6 +254,9 @@ for w in LV:
                 wl = wl.union(unary_union(_old_ext).intersection(fo)).buffer(0)
             _refs = (_REF_OPS.get((w, 2), []) + _REF_OPS.get((w, 1), [])) if (w == 'WestWing' and i == 3) else _REF_OPS.get((w, REF_FLOOR[w]), [])
             ops = snap_exterior_openings(w, i, ops, _refs, fo, ends)
+        if w=='MainHouse':
+            from bows import bow
+            wl,ops,_raw_rooms,_c=bow(i,wl,fo,ops,_raw_rooms);BOWC.update(_c)
         if w=='EastWing' and i==1:
             # Narrow the octagonal bay's door: as wide as the sash windows on either side (owner photo).
             for _j,_o in enumerate(ops):
@@ -292,7 +295,7 @@ for w in LV:
             for o in ops:
                 x0=min(p[0] for p in o['quad'])
                 if o['kind']=='window' and 'splay_of' not in o and -9.6<x0<-9.1 and o['out'][0]<-.9: o['quad']=[[{2:-9.48,3:-9.62}[i] if p[0]<x0+.05 else p[0],p[1]] for p in o['quad']]
-        q_=[cut_quad(o, ends) for o in ops]
+        q_=[o['cut'] if 'cut' in o else cut_quad(o, ends) for o in ops if o['kind']!='skip']
         wl=wl.difference(unary_union(q_)) if q_ else wl
         wl=wl.intersection(wl.buffer(-.012).buffer(.03,join_style=2))      # drop the 1-2 cm sheets left along the wing seams: their inner faces looked reversed
         low=(i==1 and w=='WestWing')
@@ -300,12 +303,15 @@ for w in LV:
             nb=box(2.36,-.3,3.74,.17);add(w,i,'Walls',wl.intersection(nb),z0,z0+.75);add(w,i,'Walls',wl.intersection(nb),z0+3.0,zt);wl=wl.difference(nb)
         add(w,i,'Walls',wl,z0,zt)
         for n,o in enumerate(ops):
-            k=o['kind'];q=Polygon(o['quad']).buffer(0);q_=snap(q,wl,.015);q=q_ if q_.is_valid and not q_.is_empty else q;e=ends(o);g=q      # corners set to the wall's own: the piece over an opening stood 4 mm back and drew a dark line up the wall
+            k=o['kind']
+            if k=='skip': continue
+            q=o.get('poly') or Polygon(o['quad']).buffer(0);q_=snap(q,wl,.015);q=q_ if q_.is_valid and not q_.is_empty else q;e=ends(o);g=q      # corners set to the wall's own: the piece over an opening stood 4 mm back and drew a dark line up the wall
             nm=f'{w}-L{i}-{k}-{n}'
             wdt=float(np.hypot(*(e['B0']-e['A0'])))
             if k=='blind': add(w,i,'Walls',q,z0,zt);continue
             if k=='gap': k='window' if o['w']<1.9 and i>1 else 'gap'
             if k=='gap': add(w,i,'Walls',q,z0+2.3,zt);continue
+            if k=='fire' and 'poly' in o: _x,_y,_r=BOWC['MH-L2-u01'];add(w,i,'Walls',box(.40,8.2,2.28,8.50).intersection(Point(_x,_y).buffer(_r+.02)),z0+1.05,z0+1.31)      # the chimneypiece is straight and the wall is not: solid behind its shelf
             if k=='fire': add(w,i,'Walls',q,z0+1.05,zt);back=Polygon([e['A0'],e['B0'],e['B0']+(e['B1']-e['B0'])*.5,e['A0']+(e['A1']-e['A0'])*.5]).buffer(0);add(w,i,'Walls',back,z0,z0+1.05);continue
             if k=='intwindow' and o['w']>1.2 and w=='EastWing': k='cased'
             if k=='window' and w=='EastWing' and i==1 and o['w']>1.9: continue      # north doorway, built by detail_stone
@@ -674,7 +680,7 @@ _h=HOLES[('MiddleYard',1)].intersection(box(-12.7,36.5,-9.4,38.7));_low=unary_un
 for p in polys(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['wing']=='MiddleYard' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]).intersection(_h.buffer(.4,join_style=2)).difference(_low.buffer(.001))): add('MiddleYard',1,'Walls',p,LG,0)
 # rounding can fold a corner onto its neighbour: split such outlines at the fold
 EL[:]=[x for e in EL for x in ([e] if Polygon(e['ext'],e['holes']).is_valid else [dict(e,ext=ring(p),holes=hol(p)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0))])]
-json.dump(dict(core=[q for p in polys(_core) for q in [ring(p)]+hol(p)],elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,tunnel=TUN,ground=dict(courts=dict(inner=-.10,middle=-.10,outer=-.10),lawn=2.2,buried=[ring(_tp.buffer(.3,join_style=2).intersection(box(-60,20,-12.24,37.2)).union(box(TUN['x0'],37,TUN['x1'],37.55)))]),intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)}|{'SiteWalls1':[dict(ext=ring(box(-12.355,23.75,-12.2,25.07)),holes=[])]},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
+json.dump(dict(bows=BOWC,core=[q for p in polys(_core) for q in [ring(p)]+hol(p)],elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,tunnel=TUN,ground=dict(courts=dict(inner=-.10,middle=-.10,outer=-.10),lawn=2.2,buried=[ring(_tp.buffer(.3,join_style=2).intersection(box(-60,20,-12.24,37.2)).union(box(TUN['x0'],37,TUN['x1'],37.55)))]),intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)}|{'SiteWalls1':[dict(ext=ring(box(-12.355,23.75,-12.2,25.07)),holes=[])]},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
 import collections;print(len(EL),'solids',len(WINS),'windows',len(DOORS),'doors',len(ROOMS),'rooms');print({k:round(sum(r['area'] for r in ROOMS if r['wing']==k)) for k in LV});print('EW x',ex0,exm,ex1,'N',eyn,eyN,'MY',yb,xW1,xE0,yr,'OY',s,w_,n1,n2)
 
 #STONE

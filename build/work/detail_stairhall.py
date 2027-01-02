@@ -161,7 +161,7 @@ def roof_hole(i):                                              # holes in the fl
     if i==0: return [(x0-e,y0-e),(x1+e,y0-e),(x1+e,y1+e),(x0-e,y1+e)]
     return [(DOME[0]+2.0*math.cos(2*math.pi*k/64),DOME[1]+2.0*math.sin(2*math.pi*k/64)) for k in range(64)]
 ORN={'sh_guil':.16,'sh_hfrieze':.34,'sh_leaf':.045,'sh_dent':.036,'sh_flute':.05}      # pattern period along the run; the height always fills the band
-MTS=dict(sh_yellow2=('sh_yellow2',2.4,(1,1,1),.9),sh_yellow3=('sh_yellow3',1.6,(1,1,1),.9),sh_hex=('sh_hex',1,(1,1,1),.62),sh_boards=('sh_boards',2.4,(1,1,1),.8),sh_cove=(None,1,(.48,.49,.52),.95),sh_step=('sh_step',1.6,(1,1,1),.75),sh_soffit=('sh_step',1.6,(.86,.84,.85),.9),
+MTS=dict(sh_yellow2=('j_wash',2.6,(1,.81,.36),.9),sh_yellow3=('j_wash',2.6,(1,.81,.36),.9),sh_hex=('sh_hex',1,(1,1,1),.62),sh_boards=('sh_boards',2.4,(1,1,1),.8),sh_cove=(None,1,(.48,.49,.52),.95),sh_step=('sh_step',1.6,(1,1,1),.75),sh_soffit=('sh_step',1.6,(.86,.84,.85),.9),
  sh_ochre=('sh_ochre',2.6,(1,1,1),.95),sh_guil=('sh_guil',1,(1,1,1),.6),sh_hfrieze=('sh_hfrieze',1,(1,1,1),.6),sh_leaf=('sh_leaf',1,(1,1,1),.6),sh_dent=('sh_dent',1,(1,1,1),.6),sh_flute=('sh_flute',1,(1,1,1),.6),sh_pil=('sh_pil',1,(1,1,1),.55),sh_capleaf=('sh_capleaf',1,(1,1,1),.6),sh_dfrieze=('sh_dfrieze',1,(1,1,1),.6),
  sh_white=(None,1,(.83,.82,.78),.5),sh_black=(None,1,(.03,.03,.033),.45),sh_mahog=(None,1,(.062,.021,.011),.26),sh_dark=(None,1,(.05,.045,.04),.9),sh_brass=(None,1,(.45,.33,.12),.35),sh_sienna=(None,1,(.62,.52,.33),.3),sh_soot=(None,1,(.012,.011,.010),.9))
 WH='sh_white'
@@ -282,6 +282,7 @@ def fans(b,V,zones,drop=None,cuts=()):                                 # replace
             for j in range(3):
                 P=[q for i,q in enumerate([a[j],a[j+1],c[j+1],c[j]])];P=[q for i,q in enumerate(P) if math.dist(q,P[i-1])>1e-5]
                 if len(P)>2: cell(O,S,N,mat,P)
+STUDY='8d6c4f'                          # the Study's floor colour, rooms_L2.json
 def finishes(g,V):                                             # recolour the generic walls and floors of the hall
     bs=g['bs']
     for f in(2,3):
@@ -296,6 +297,7 @@ def finishes(g,V):                                             # recolour the ge
                 if n.length<1e-9: continue
                 n.normalize()
                 if abs(n.z)<.1 and inhall(c.x+n.x*.02,c.y+n.y*.02): m='sh_yellow2' if f==2 else 'sh_yellow3';K=MTS[m][1];t=V((-n.y,n.x,0));uv=[(e.dot(t)/K,e.z/K) for e in p]
+                elif n.z>.9 and f==2 and c.x<HALL[0]: m='jb_'+STUDY;assert m in g['MT'],'joinery finishes first';uv=[(e.y/2.4,e.x/2.4) for e in p]      # Study doorway: its boards run through to the flags
                 elif n.z>.9 and f==2 and c.x>HALL[2]: m='sh_boards';uv=[(e.x/2.4,e.y/2.4) for e in p]                          # dining room doorway [img/L2_hall_E_wall.jpg]
                 elif n.z>.9 and f==2: m='sh_hex';uv=[((e.x-9.9)/4.736,(e.y-11.8)/4.44) for e in p]
                 elif n.z>.9 and c.x<XE and c.y>YN-.02: m='sh_step';uv=[(e.x/1.6,e.y/1.6) for e in p]
@@ -303,7 +305,9 @@ def finishes(g,V):                                             # recolour the ge
                 else: continue
                 if m not in b.ms: b.ms.append(m)
                 b.m[i]=b.ms.index(m);b.uv[o0:off]=uv
-    F3=g['M']['levels']['MainHouse']['3'][0];T,ro=ARCH['T'],ARCH['ro'];ZN=[]
+    F3=g['M']['levels']['MainHouse']['3'][0];x0,y0,x1,y1=(HALL[0]-.003,HALL[1]-.003,HALL[2]+.003,HALL[3]+.003);b=bs[('MainHouse',2,'Walls')]
+    for P,Q in(((x0,y1),(x0,y0)),((x1,y0),(x1,y1)),((x0,y0),(x1,y0)),((x1,y1),(x0,y1))): b._f([V((*c,F3+z)) for c,z in((Q,-.04),(P,-.04),(P,.04),(Q,.04))],'sh_yellow3',[(0,0),(1,0),(1,.03),(0,.03)])      # behind the joint of the two storeys, where specks of dark showed through
+    T,ro=ARCH['T'],ARCH['ro'];ZN=[]
     for w,c,*_ in ARCHES:
         n=V((*WALLN[w],0));sg=sum(V((0,0,1)).cross(n));k=1 if w in'WE' else 0;lo,hi=sorted((sg*(HALL[k]-c),sg*(HALL[k+2]-c)));ZN.append((V((*face_xy(w,c),F3+T)),n,max(lo,-ro-.03),min(hi,ro+.03),ro+.25,ro,'sh_yellow3'))
     def plane(w,f,cs,zl): n=V((*WALLN[w],0));sg=sum(V((0,0,1)).cross(n));p=V((*face_xy(w,0),0));return n*p.dot(n)+V((0,0,g['M']['levels']['MainHouse'][str(f)][0])),n,[sg*c for c in cs],zl
@@ -354,7 +358,7 @@ def arches(g,K,nb):
         if kind=='blind':
             for i in range(2):
                 for j in range(5):
-                    s0,s1=-hw+hw*i,-hw+hw*(i+1);za,zd=Tz*j/5,Tz*(j+1)/5;ob._f([L(s0,za,-BLIND),L(s1,za,-BLIND),L(s1,zd,-BLIND),L(s0,zd,-BLIND)],'sh_yellow3',[(u/1.6,v/1.6) for u,v in((s0,za),(s1,za),(s1,zd),(s0,zd))])
+                    s0,s1=-hw+hw*i,-hw+hw*(i+1);za,zd=Tz*j/5,Tz*(j+1)/5;ob._f([L(s0,za,-BLIND),L(s1,za,-BLIND),L(s1,zd,-BLIND),L(s0,zd,-BLIND)],'sh_yellow3',[(u/2.6,v/2.6) for u,v in((s0,za),(s1,za),(s1,zd),(s0,zd))])
             ob._f([L(-hw,Tz,-.02),L(-hw,Tz,-BLIND),L(hw,Tz,-BLIND),L(hw,Tz,-.02)],WH)
             if not over: ob.run([plan(-hw,-BLIND),plan(hw,-BLIND)],SKIRT3,F3,WH)
         else:
