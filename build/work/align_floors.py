@@ -189,10 +189,8 @@ def align_wing_floors(FOOT, WALL, PL, reg, LV, tol_plumb=0.35):
     Mutates FOOT[i] and WALL[i] in place, and returns per-(wing, floor) transforms so ops/rooms
     in each wing are transformed consistently without disturbing neighboring wings.
     """
-    # Build whole-floor filled footprints (including OuterYard L2 reconstructed from WALL[2])
-    oy2_rg = reg(2)['OuterYard']
-    oy2_fo = unary_union([Polygon(p.exterior) for p in _polys(
-        WALL[2].intersection(oy2_rg).buffer(.8, join_style=2).buffer(-.8, join_style=2)) if p.area > 8])
+    # Build whole-floor filled footprints
+    oy2_fo = max(_polys(FOOT[2].intersection(reg(2)['OuterYard'])), key=lambda p: p.area)      # the plan's own outline: rebuilding it from the walls lost the yard house's west end
     FW = {i: _fill_small_holes(FOOT[i]) for i in (1, 2, 3)}
     FW[2] = unary_union([FW[2], oy2_fo])
 
