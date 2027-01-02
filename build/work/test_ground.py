@@ -51,4 +51,12 @@ for w in M['levels']:
     if not lows: continue
     hi=shapely.union_all([p for p,h in q if h==main]);m=shapely.contains_xy(hi.buffer(-.5),X,Y)&(shapely.distance(shapely.points(X,Y),shapely.union_all(lows))>3)
     if (z[m]<main-.6).mean()>.02: bad.append((w,'ground dug down for one low room',z[m].min(),main))
+# south of the forecourt: level gravel, a steep bank at its edge, two grass steps with flatter ground between
+p=[at(11,-22.3-d) for d in (-3,0,1.75,5.5,8.5,12.5,15.5)];q=np.diff(p)
+if abs(q[0])>.05 or min(q[1]/1.75,q[3]/3,q[5]/3)<.18 or max(q[2]/3.75,q[4]/4)>.06: bad.append(('the grass steps south of the forecourt are gone',[round(float(v),2) for v in p]))
+# the west lawn lies in a cutting: level floor, a bank up to the rim, deepest at the west end
+for x,y,X1,Y1,h in((-58,4,-58,-1,2.2),(-40,4,-40,-1,1.5),(-25,4,-25,-1,.9),(-61,8,-67,8,1.5),(-59,16,-64.5,17.5,1.2)):
+    if at(X1,Y1)-at(x,y)<h: bad.append(('the west lawn is not sunk at',x,y,float(at(x,y)),float(at(X1,Y1))))
+v=z[(X>-55)&(X<-14)&(Y>3)&(Y<19)]
+if np.ptp(v)>.1: bad.append(('the west lawn is not level',float(v.min()),float(v.max())))
 print(*bad,sep='\n');print('ground ok' if not bad else f'{len(bad)} faults');sys.exit(bool(bad))

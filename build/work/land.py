@@ -22,9 +22,28 @@ def fill(m,pts,v,holes=()): cv2.fillPoly(m,[P(pts)]+[P(h) for h in holes],v,line
 q19=lambda pts:list(zip(*px2h([a for a,_ in pts],[b for _,b in pts],252674,171375,19)))
 DRIVE=q19([(1030,1055),(1060,1120),(1090,1170),(1130,1198),(1190,1190),(1230,1160),(1290,1150),(1325,1110),(1345,1050),(1352,960),(1365,900),(1385,850),(1370,800),(1330,765),(1290,745),(1250,700),(1180,660),(1060,610),(950,580),(800,530),(650,515),(650,530),(800,548),(950,600),(1060,630),(1170,670),(1215,710),(1225,790),(1260,820),(1310,850),(1345,905),(1340,960),(1335,1040),(1310,1095),(1270,1130),(1235,1115),(1090,1060)])
 LANES=[(q19(ln),w) for ln,w in (([(1032,1060),(930,1045),(830,1020),(760,990),(690,945),(620,885),(560,830),(500,760),(440,680),(390,590),(365,500),(290,460)],3.4),([(655,522),(560,500),(430,470),(290,460)],3.2))]
-FORE=[(-5,0),(25.5,0),(27,-8),(20,-16),(8,-19),(-3,-13)];GATEWAY=[(-90,54.75),(-98.5,54.75),(-104,54.5),(-111,57.5),(-114,63),(-105,65),(-98.5,59.25),(-90,59.25)]      # GATEWAY: the yard's gravel runs out through the west gateway to the drive, fly2_069_plan_yards
+# the forecourt's round edge, traced from the rectified z19 aerial, +-.5
+def _curve(p,n=8):
+    p=np.array([2*np.array(p[0])-p[1],*p,2*np.array(p[-1])-p[-2]],float);t=np.linspace(0,1,n,endpoint=False)[:,None]
+    return [tuple(q) for a,b,c_,d in zip(p,p[1:],p[2:],p[3:]) for q in .5*(2*b+(c_-a)*t+(2*a-5*b+4*c_-d)*t*t+(3*b-a-3*c_+d)*t**3)]+[tuple(p[-2])]
+FORE=[(-5,0),(25.5,0),(30,-3)]+_curve([(30,-8.7),(27,-10.5),(25,-13.5),(22,-17),(19,-19.5),(15,-21.6),(11,-22.3),(7,-22),(3,-20.3),(0,-17.7),(-3,-14),(-6,-10.5),(-10,-8.8)])+[(-11,-4)]
+GATEWAY=[(-90,54.75),(-98.5,54.75),(-104,54.5),(-111,57.5),(-114,63),(-105,65),(-98.5,59.25),(-90,59.25)]      # GATEWAY: the yard's gravel runs out through the west gateway to the drive, fly2_069_plan_yards
 COURTS=[FORE,[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],GATEWAY,[(5,40.5),(12,40.5),(12,39.6),(25,39.6),(28,47),(26,53),(4,56)],[(-9.6,41.5),(4.2,41.5),(11.5,41.2),(8,52),(0,60),(-9.6,64)],[(-30,64),(-25,64),(-24,72),(-31,72)],[(-7,5),(.5,5),(.5,23.3),(-7.4,23.3)]]
 WAYW={'path':1.6,'footway':1.6,'track':3,'service':3.4}
+# --- the hill south of the forecourt: a steep bank at the gravel, then two grass steps, all following the round edge. Distances from fly2_069_plan_view_whole.jpg
+# and the z19 aerial, +-1; heights by eye from SOUTH_VIEW.jpg, ext_grounds_front_southeast.jpg and the owner's window photo, +-.25
+STEP_D=[0,1.6,5.5,8.3,12.5,15.3];STEP_H=[0,.45,.55,1.25,1.35,2.05]
+def terraces(x,y):
+    """distance from the gravel, height over it, how much the steps count here (they run out at both ends and into the open hill), 1 on a bank and 0 on the flat"""
+    import shapely
+    d=shapely.distance(shapely.points(x,y),Polygon(FORE));a=(np.degrees(np.arctan2(y+9,x-11))+90+180)%360-180      # from due south, east positive
+    sm=lambda t:(lambda t:t*t*(3-2*t))(np.clip(t,0,1));w=sm((74-a)/22)*sm((a+84)/22)*(1-sm((d-STEP_D[-1])/12))
+    i=np.clip(np.searchsorted(STEP_D,d,side='right')-1,0,4);t=np.clip((d-np.take(STEP_D,i))/np.take(np.diff(STEP_D),i),0,1);on=i%2==0
+    h=np.take(STEP_H,i)+np.take(np.diff(STEP_H),i)*np.where(on,.5*t+.5*sm(t),t)      # a little rounding at foot and crest
+    return d,h,w,np.where((d>0)&(d<STEP_D[-1])&on,w,0.)
+RIM_X,RIM_Z=[-71,-62,-55,-40,-28,-15,-8],[5.25,5.15,4.8,4.2,3.75,3.15,2.87]
+RIM=[(-66,-1,5.2),(-66.5,5,4.7),(-66.5,9,4.1),(-66,13,3.8),(-63,20,3.9),(-60,25,3.5),(-58,29,2.5)]
+LAWN=[(-9,3),(-59,3),(-61.5,4),(-62.5,6),(-62.5,11),(-61,14),(-56.5,20),(-9,20)]
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
 STRIP=1.0      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard; model.py has the same STRIP
@@ -141,11 +160,13 @@ def finalise_terrain(M,z,gx,gy):
 
     allbounds=allb.bounds
     fx0=max(gx[0],math.floor(allbounds[0]-4));fx1=min(gx[-1],math.ceil(allbounds[2]+4))
-    fy0=max(gy[0],math.floor(allbounds[1]-4));fy1=min(gy[-1],math.ceil(allbounds[3]+4))
+    fy0=max(gy[0],math.floor(allbounds[1]-4));fx1=max(fx1,48);fy0=min(fy0,-52)      # the fine grid also carries the grass steps
+    fy1=min(gy[-1],math.ceil(allbounds[3]+4))
     step=.25
     fx=np.arange(fx0,fx1+step/2,step);fy=np.arange(fy0,fy1+step/2,step)
     FX,FY=np.meshgrid(fx,fy)
     FZ=MC(z,[FY-gy[0],FX-gx[0]],order=1,mode='nearest')
+    hill=(FY<0)&(FX>-35);d,h,w,_=terraces(FX[hill],FY[hill]);FZ[hill]+=w*(np.interp(FY[hill],[-15,-3,.5],[2.72,2.86,2.88])+h-FZ[hill])
     fine=apply(FX,FY,FZ,step)
     coarse=z.copy()
     i0=int(round(fx0-gx[0]));i1=int(round(fx1-gx[0]))
@@ -156,7 +177,7 @@ def finalise_terrain(M,z,gx,gy):
 
 
 if __name__=='__main__':
-    M=json.load(open(C+'work/model.json'));osm=json.load(open(C+'geo/osm.json'))['elements']
+    import shapely;M=json.load(open(C+'work/model.json'));osm=json.load(open(C+'geo/osm.json'))['elements']
     H=lambda g:list(zip(*ll2h([q['lon'] for q in g],[q['lat'] for q in g])))
     L={k:np.zeros((N,N),np.uint8) for k in 'fairway green tee bunker water wood gravel cobble lawn field path walled'.split()}
     walls=[];pins=[];rows=[];blds=[]
@@ -190,7 +211,7 @@ if __name__=='__main__':
     for p in COURTS: fill(L['gravel'],p,255)
     fill(L['cobble'],[(-39.1,38.2),(-16.8,38.2),(-16.8,64.3),(-39.1,64.3)],255);
     fill(L['cobble'],[(4,26.5),(11.4,26.5),(11.4,41.0),(4,41.0)],255)
-    fill(L['lawn'],[(-60,-1),(-14,-1),(-14,19.6),(-50,19.6),(-62,14)],255)   # mown lawn, off the aerial
+    fill(L['lawn'],[(max(x,-13),y) for x,y in LAWN],255)   # mown lawn, off the aerial
     # --- heights
     rng=np.random.default_rng(1)
     zg=dem('geo/dem14.png',7894,5354,14,*np.meshgrid([0.],[0.]))[0,0]
@@ -216,6 +237,12 @@ if __name__=='__main__':
     def lawn(x,y,g=ground_of(M)[1]): h=np.interp(y,[31,37],[g,g-.8]);return h-(h+.1)*np.clip((-55.6-x)/3,0,1)*np.clip((y-30)/4.5,0,1)
     setp([(-62,20),(-46,20),(-46,37),(-62,37)],lawn)   # SW View.jpeg, solved: lawn about 2.2 at the west gable, 1.4 at the laundry house, just under the sills
     setp([(-8,68),(10,60),(16,64),(-6,74)],-1.4)
+    # The west lawn is cut into the ground: level floor, steep bank up to a rim on the drive side, round the west end and dying out at the north-west.
+    # Rim heights: SW View.jpeg with its camera solved (24 windows, 3 px) at x -71, y -3.6, z 6.8, where the feet of the shrubs on the rim meet its line; +-.4. Floor outline: z19 aerial
+    for i in np.argwhere((XX>-66)&(XX<-9)&(YY>-4)&(YY<33)&(XX+.45*np.clip(YY-10,0,99)<-46)): fix[tuple(i)]=np.nan      # the plain pins at the west end make way
+    setp(LAWN,2.35);setp([(-54,24),(-46,21),(-46,37),(-62,37),(-62,33),(-56,32)],lawn)
+    setp([(-72,-8),(-8,-8),(-8,0),(-66,0),(-72,-2)],lambda x,y:np.interp(x,RIM_X,RIM_Z))
+    rim=LineString([p[:2] for p in RIM]);u=[rim.project(Point(p[:2])) for p in RIM];pt=shapely.points(XX,YY);m=shapely.distance(pt,rim)<1.1;fix[m]=np.interp(shapely.line_locate_point(rim,pt[m]),u,[p[2] for p in RIM])
     core=~np.isnan(fix);d=EDT(~core);edge=np.clip((d-6)/34,0,1);edge=edge*edge*(3-2*edge);z=np.where(core,fix,Z);idx=EDT(~core,return_indices=True)[1];near=fix[idx[0],idx[1]]
     z=np.where(core,fix,near*(1-edge)+Z*edge)
     for k in range(500):       # relax everything that is not pinned; far field pinned to the DEM
@@ -269,8 +296,8 @@ if __name__=='__main__':
         for i in range(n): p=l.interpolate(rng.random(),normalized=True);x,y=p.x+rng.normal()*w,p.y+rng.normal()*w;out.append([round(x,1),round(y,1),round(float(hz(np.array([x]),np.array([y]))[0]),2),2,round(rng.uniform(a,b),2),round(rng.random(),2)])
     bank([(29.5,3),(33,8),(33.5,14),(31,21)],1.6,52,.55,.95);bank(q([(1255,715),(1330,760),(1400,860),(1480,930),(1560,970)]),2.6,85);bank([(-42,69),(-55,67.5),(-75,67)],.9,24);bank([(-10,69),(-17,68)],.8,8)
     # south-west lawn. SW View.jpeg with its camera solved gives places and heights; the aerial gives the lines
-    bank([(-62.5,1.6),(-59,.6)],.7,9,.75,.95)      # rhododendrons along the drive side, big at the west end
-    for i in range(34): x,y=-57.5+i*1.25+rng.normal()*.15,.3+rng.normal()*.2;out.append([round(x,1),round(y,1),round(float(hz(np.array([x]),np.array([y]))[0]),2),2,round(rng.uniform(.42,.68)-.004*i,2),round(rng.random(),2)])
+    bank([(-64,.9),(-58,.6)],.4,9,.34,.46)      # rhododendrons along the drive side, big at the west end
+    for i in range(34): x,y=-57.5+i*1.25+rng.normal()*.15,.3+rng.normal()*.2;out.append([round(x,1),round(y,1),round(float(hz(np.array([x]),np.array([y]))[0]),2),2,round(rng.uniform(.3,.46)-.002*i,2),round(rng.random(),2)])
     for x,y,sz in((-45.2,22,.5),(-39.3,22.1,.4),(-37.6,22.1,.38),(-34.5,22.2,.45),(-33,22,.42),(-26.4,22.4,.6),(-24.4,22.4,.45)): out.append([x,y,round(float(hz(np.array([x]),np.array([y]))[0]),2),2,sz,round(rng.random(),2)])
     bank([(-22,22.3),(-13.5,21.8)],.12,12,.42,.5);bank([(-10.3,17.5),(-9.6,5)],.2,11,.38,.5)      # clipped hedge under the West Wing and the west front
     for a,b in((-45.5,-29.6),(-26.4,-14.5)): bank([(a,24.7),(b,24.7)],.08,round((b-a)/.42),.2,.3)      # cut hedge along the range with a gap at the garden door, web_ext_yard_south_front_2021
@@ -298,6 +325,7 @@ if __name__=='__main__':
         global col
         mm=m(k)*a;col=col*(1-mm)+(np.array(rgb)+(mod if np.ndim(mod) else 0))*mm
     lay('field',(.44,.47,.23));treeM=cv2.resize(tree.astype(np.float32),(N,N));treeM=np.maximum(G(treeM,3),G(L['wood']/255.,2)*.9)[...,None];col=col*(1-treeM)+np.array([.15,.125,.07])*treeM*(1+.12*n2[...,None])
+    hill=(wy<0)&(wy>-55)&(wx>-35)&(wx<50);L['bank']=np.zeros((N,N),np.uint8);L['bank'][hill]=terraces(wx[hill],wy[hill])[3]*255;lay('bank',(.50,.48,.16),.85,n2[...,None]*.03)      # longer, drier grass on the steep parts
     st=(np.sign(np.sin((wx*.8+wy*.6)*2*np.pi/14))*.5)[...,None];lay('walled',(.40,.43,.2));lay('fairway',(.31,.44,.14),1,st*.022+n1[...,None]*.012);lay('tee',(.38,.47,.21),1,np.sign(np.sin(wx*3))[...,None]*.012);lay('green',(.41,.52,.25),1,np.sign(np.sin((wx-wy)*2.2))[...,None]*.012)
     lay('lawn',(.42,.45,.16),1,n2[...,None]*.02+np.sign(np.sin(wy*2.6))[...,None]*.012);lay('path',(.44,.42,.38),.95);lay('gravel',(.60,.52,.40),1,n2[...,None]*.02);lay('lane',(.50,.49,.445),1,n2[...,None]*.02);fore=np.zeros((N,N),np.uint8);fill(fore,FORE,255);L['fore']=fore;lay('fore',(.60,.52,.40),1,n2[...,None]*.02);lay('cobble',(.42,.41,.37))
     L['yard']=np.zeros((N,N),np.uint8);fill(L['yard'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255);fill(L['yard'],GATEWAY,255);lay('yard',(.37,.33,.27),1,n2[...,None]*.035)      # Outer Yard: worn grey-brown gravel, ext_stableyard_E.jpg
