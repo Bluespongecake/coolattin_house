@@ -335,36 +335,6 @@
   "evidence": "partial",
   "source": null
  },
- "MH-L2016": {
-  "wall": {
-   "colour": "#cfcabc",
-   "tex": null,
-   "tile_m": null,
-   "per_wall": {}
-  },
-  "floor": {
-   "colour": "#77787a",
-   "finish": "vinyl, grey stone pattern",
-   "board_dir": null
-  },
-  "ceiling": {
-   "colour": "#e8e5dc"
-  },
-  "dado": null,
-  "skirting": {
-   "h": 0.24,
-   "colour": "#e9e6dc"
-  },
-  "woodwork": "#e9e6dc",
-  "cornice": {
-   "style": "plain"
-  },
-  "evidence": "partial",
-  "source": [
-   "L2_wc_cubicle",
-   "L2_wc_from_store"
-  ]
- },
  "MH-L2015": {
   "wall": {
    "colour": "#a59c8d",
@@ -393,30 +363,6 @@
   "source": [
    "L2_corridor_looking_N"
   ]
- },
- "MH-L2-u03": {
-  "wall": {
-   "colour": "#cfcbc0",
-   "tex": null,
-   "tile_m": null,
-   "per_wall": {}
-  },
-  "floor": {
-   "colour": "#8d7b66",
-   "finish": null,
-   "board_dir": null
-  },
-  "ceiling": {
-   "colour": "#e4e1d8"
-  },
-  "dado": null,
-  "skirting": {
-   "h": 0.15
-  },
-  "woodwork": "#dedad0",
-  "cornice": null,
-  "evidence": "none",
-  "source": null
  },
  "MH-L2-u04": {
   "wall": {
@@ -2462,30 +2408,6 @@
    "plan2_WWL2.png"
   ]
  },
- "MY-L2010": {
-  "wall": {
-   "colour": "#cfcbc0",
-   "tex": null,
-   "tile_m": null,
-   "per_wall": {}
-  },
-  "floor": {
-   "colour": "#8d7b66",
-   "finish": null,
-   "board_dir": null
-  },
-  "ceiling": {
-   "colour": "#e4e1d8"
-  },
-  "dado": null,
-  "skirting": {
-   "h": 0.15
-  },
-  "woodwork": "#dedad0",
-  "cornice": null,
-  "evidence": "none",
-  "source": null
- },
  "WW-L2025": {
   "wall": {
    "colour": "#d3cdbd",
@@ -2677,6 +2599,30 @@
   "source": [
    "plan2_WWL2.png"
   ]
+ },
+ "WW-L2-u03": {
+  "wall": {
+   "colour": "#cfcbc0",
+   "tex": null,
+   "tile_m": null,
+   "per_wall": {}
+  },
+  "floor": {
+   "colour": "#8d7b66",
+   "finish": null,
+   "board_dir": null
+  },
+  "ceiling": {
+   "colour": "#e4e1d8"
+  },
+  "dado": null,
+  "skirting": {
+   "h": 0.15
+  },
+  "woodwork": "#dedad0",
+  "cornice": null,
+  "evidence": "none",
+  "source": null
  },
  "WW-L3-u01": {
   "wall": {
