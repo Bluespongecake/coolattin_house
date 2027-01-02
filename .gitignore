@@ -16,3 +16,4 @@ __pycache__/
 .DS_Store
 tex/
 app.min.js
+build/geo/satw.png
