@@ -18,6 +18,9 @@ const $ = id => document.getElementById(id), V = (x, y, z) => new THREE.Vector3(
 const Q = new URLSearchParams(location.search), A = 'assets/';
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('clt.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('clt.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
+// Out of doors the shadows follow you about: thin them out towards the rim of their square, or whole tree shadows pop in and out there. Indoors they
+// stay whole to the rim, or the sun would leak in through far walls; light() marks out of doors by an intensity a hair under 1.
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace('return mix( 1.0, shadow, shadowIntensity );', 'vec2 rim=abs(shadowCoord.xy-.5)*2.; return mix(1.,shadow,shadowIntensity<1.?shadowIntensity*(1.-smoothstep(.8,1.,max(rim.x,rim.y))):1.);');
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: Q.has('test') });
 renderer.domElement.addEventListener('webglcontextlost', () => { // the graphics chip ran out of memory or was reset
   const b = document.createElement('button'); b.textContent = 'The graphics chip stopped the 3D view. Close other heavy programs, then click here to reload.'; b.style.cssText = 'position:fixed;inset:40% 20% auto;z-index:99;padding:20px;font-size:16px'; b.onclick = () => location.reload(); document.exitPointerLock?.(); document.body.append(b);
@@ -124,10 +127,11 @@ function grassBlades() { // blades wrap round the camera; height and cover are r
 }
 
 // ---------- house ----------
-const uFloor = { value: .014 }, uSky = { value: new THREE.Color(2.9, 2.75, 2.5) };
+const uFloor = { value: .014 }, uDark = { value: 1 }, uSky = { value: new THREE.Color(2.9, 2.75, 2.5) };
 function litMaterial(m) { // COLOR_0 holds sqrt(baked sky visibility + bounce): scale ambient light with it, never the paint colour
   const c = m.clone(); c.vertexColors = true; if (c.map) c.map.anisotropy = 4; c.clippingPlanes = clips; c.clipShadows = true; c.side = THREE.DoubleSide; c.shadowSide = THREE.DoubleSide; { const t = { boards: [2.1, 2.1, 2.1], lead: [.8, .8, .8], ashlar: [1.28, 1.29, 1.3], rubble: [1.5, 1.52, 1.55], rubbleg: [1.5, 1.52, 1.55] }[m.name]; if (t) { c.color.r *= t[0]; c.color.g *= t[1]; c.color.b *= t[2]; } } // tuned against the photographs
-  if (/glass/i.test(m.name)) { Object.assign(c, { color: new THREE.Color(0x1b2322), roughness: .03, metalness: 0, transparent: true, opacity: .3, transmission: 0, envMapIntensity: 1.5, depthWrite: false, vertexColors: false }); c.name = m.name; return c; }
+  if (/glass/i.test(m.name)) { Object.assign(c, { color: new THREE.Color(0x1b2322), roughness: .03, metalness: 0, transparent: true, opacity: .3, transmission: 0, envMapIntensity: 1.5, depthWrite: false, vertexColors: false }); c.name = m.name;
+    c.onBeforeCompile = s => { s.uniforms.uDark = uDark; s.fragmentShader = 'uniform float uDark;\n' + s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.a=mix(diffuseColor.a,.94,uDark*smoothstep(10.,32.,length(vViewPosition)));'); }; return c; } // by day a window seen from afar is a dark pane, not a view of the wallpaper
   c.onBeforeCompile = s => {
     s.uniforms.uFloor = uFloor; s.uniforms.uSky = uSky; 
     s.fragmentShader = 'uniform float uFloor; uniform vec3 uSky;\n' + s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
@@ -210,8 +214,8 @@ function setSky(m) {
   shadowDirty = true;
 }
 function light() {
-  const hi = clamp(cam.position.y - groundZ(clamp(cam.position.x, -6000, 6000), clamp(-cam.position.z, -6000, 6000)), 0, 300), far = hi > 25 || (cmp && !room), c = far ? V(-30, 0, -30) : cam.position.clone(), S = far ? 125 : room ? 22 : 60;
-  if (c.distanceTo(lastS) > S * .15 || shadowDirty) { shadowAge = 0; lastS.copy(c); const t = 2 * S / 4096, q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), sunDir), v = c.clone().applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / t) * t; v.y = Math.round(v.y / t) * t; v.applyQuaternion(q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(sunDir, 260); const k = sun.shadow.camera; Object.assign(k, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 560 }); k.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
+  const hi = clamp(cam.position.y - groundZ(clamp(cam.position.x, -6000, 6000), clamp(-cam.position.z, -6000, 6000)), 0, 300), far = hi > 25 || (cmp && !room), c = far ? V(-30, 0, -30) : cam.position.clone(), S = far ? 125 : room ? 22 : 75;
+  if (c.distanceTo(lastS) > 3 || shadowDirty) { sun.shadow.intensity = far || room ? 1 : .999; shadowAge = 0; lastS.copy(c); const t = 2 * S / 4096, q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), sunDir), v = c.clone().applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / t) * t; v.y = Math.round(v.y / t) * t; v.applyQuaternion(q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(sunDir, 260); const k = sun.shadow.camera; Object.assign(k, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 560 }); k.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
   sun.intensity = 4.1 * sunK * Math.max(0, Math.sign(sunDir.y));
 }
 let ax = 0; const LOOK = 64, seen = new Float32Array(LOOK).fill(-1);
@@ -356,6 +360,7 @@ let last = performance.now(), frames = 0, fpsT = 0, fps = 0;
 function step(dt) {
   dt = clamp(dt, 0, .1); shadowAge += dt; if (!cmp && started) sim(dt); const p = cam.position;
   uFloor.value = !room && !cmp && (cutLvl || Object.values(groups).some(g => !g.visible)) ? .16 : .014; // opened-up building seen from outside: light the rooms, but not what stands in daylight already
+  { const d = room || uFloor.value > .1 ? 0 : 1; uDark.value += (d - uDark.value) * (1 - Math.exp(-5 * dt)); }
   for (const o of merge.indoor) { const b = o.geometry.boundingSphere; o.visible = uFloor.value > .1 || o.localToWorld(near.copy(b.center)).distanceTo(p) < b.radius + 25; }
   wind.value += dt; if (!cmp) setRoom(mode === 'orbit' ? undefined : roomAt(p.x, -p.z, p.y) ?? (room && inFoot(p.x, -p.z) && p.y > room.z0 && p.y < room.z1 + .3 ? room : undefined)); // a doorway still belongs to the room just left
   cam.updateMatrixWorld(); red?.update(); plants.userData.update(p, false, cam); grass.userData.cp.copy(p); const high = p.y - groundZ(clamp(p.x, L.cover[0], L.cover[2]), clamp(-p.z, L.cover[1], L.cover[3])); grass.visible = high < 14 && !(room && high > 3); torch.position.copy(p); light(); adapt(dt); torch.intensity = torch.on ? 16 / Math.max(1, renderer.toneMappingExposure) : 0; if (skyMesh) skyMesh.position.copy(p); if ((mapT += dt) > .12 && !cmp) { mapT = 0; map.small(); }
