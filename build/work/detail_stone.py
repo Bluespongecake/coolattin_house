@@ -81,7 +81,7 @@ def lift(v,T):
 def extmat(w,f,c,n):
     """outside wall material: wing, floor, mid-point, outward normal"""
     if w=='WestWing' and f==3 and c[0]>4.05: return 'ashlarw'      # over the link's flat roof: outdoors (owner, 2027-01-02)
-    if f==1 and 18.8<c[0]<21.3 and 41.9<c[1]<42.2: return 'plaster'      # inside the north entrance, between the two pairs of doors: no longer hidden by the pair the owner took out, 2027-01-02
+    if f==1 and 18.6<c[0]<21.5 and 41.9<c[1]<42.3: return 'plaster'      # inside the north entrance, between the two pairs of doors: no longer hidden by the pair the owner took out, 2027-01-02
     if 1.9<c[0]<11.2 and 23.9<c[1]<25.76 or (14.4<c[0]<17.7 and 21.8<c[1]<23.3): return 'plaster'      # link stairwell and back stair window: inside faces
     if w=='MainHouse':
         if f==1: return 'renderE' if c[0]>20 and c[1]<23.2 and n[1]>-.8 else 'cement'

@@ -537,6 +537,9 @@ OPQ[('MiddleYard',2)]=OPQ[('MiddleYard',2)].union(box(-10.345,33.995,-9.60,34.87
 # owner, 2027-01-02: the gap over the lean-to's roof, where its low passage meets the yard corridor, is a window: it looks south over the lead roof into the open air
 _q=box(-11.90,30.40,-10.15,30.62).difference(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['wing']=='WestWing' and e['floor']==1 and e['z0']<2.5<e['z1']]));_v=box(-11.60,30.3,-10.45,30.7)
 for g_,a_,b_ in((_q,YT,2.02),(_q.difference(_v),2.02,3.06),(_q,3.06,3.3)): add('WestWing',1,'Walls',g_,a_,b_)
+for e in [e for e in EL if e['wing']=='MiddleYard' and e['floor']==2 and e['kind']=='FloorSlab']:      # the slab above hangs .2 lower than this ceiling: kept off the head of the window
+    g=Polygon(e['ext'],e['holes']).buffer(0);_c=box(-12.28,30.3,-9.62,31.0)
+    if g.intersects(_c): EL.remove(e);EL.extend(dict(e,ext=ring(p),holes=hol(p)) for p in polys(g.difference(_c)))
 WINS.append(dict(wing='WestWing',floor=1,name='WestWing-L1-window-leanto',a=[-10.45,30.40],b=[-11.60,30.40],ai=[-10.45,30.62],bi=[-11.60,30.62],out=[0.,-1.],z0=2.02,z1=3.06,arch=False,ext=True))
 # owner, 2027-01-02, with a photograph: the door from the nursery corridor to the yard range is a jib door, flush with the corridor wall and finished like it
 next(d for d in DOORS if d['wing']=='WestWing' and d['floor']==2 and np.hypot(d['bi'][0]+3.28,d['bi'][1]-34.87)<.15)['jib']=True
