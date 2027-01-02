@@ -256,12 +256,16 @@ if __name__=='__main__':
         for i in range(n): p=l.interpolate(rng.random(),normalized=True);x,y=p.x+rng.normal()*w,p.y+rng.normal()*w;out.append([round(x,1),round(y,1),round(float(hz(np.array([x]),np.array([y]))[0]),2),2,round(rng.uniform(.75,1.35),2),round(rng.random(),2)])
     bank([(31,3),(32.5,10),(32,17),(30.5,21)],1.1,30);bank(q([(1255,715),(1330,760),(1400,860),(1480,930),(1560,970)]),2.6,85);bank([(-42,69),(-55,67.5),(-75,67)],.9,24);bank([(-10,69),(-17,68)],.8,8);bank([(-47,2),(-30,1.6),(-10,2)],.35,34)
     bank([(-55,28),(-60,20)],2,14)
+    # the owner's open view, walled garden gate to the west front: no crown nearer than about 7.5 m to the line, edge left uneven; shrubs stay, they are lower than the line
+    def off(x,y): u=np.clip((x+590)/587,0,1);return np.abs(y-(4.8+6.3*u))-7.5-1.6*(1+np.sin(x*.071+(y>8)*2))-.8*(1+np.sin(x*.19+(y>8)))+99*((x<-590)|(x>-3))
     for p in rows:
         l=LineString(p);n=int(l.length/8)
         for i in range(n): u=l.interpolate((i+.5)/n,normalized=True);
         for i in range(n):
             u=l.interpolate((i+.5)/n,normalized=True)
             if X0<u.x<X1 and Y0<u.y<Y1: out.append([round(u.x,1),round(u.y,1),round(float(hz(np.array([u.x]),np.array([u.y]))[0]),2),0,round(rng.uniform(.6,.9),2),round(rng.random(),2)])
+    n0=len(out);out=[t for t in out if -551<t[0]<-439 or t[3]==2 or off(t[0],t[1])>[7.6,5,2.4,5.2][t[3]]*t[4]*.9];print('opened for the view:',n0-len(out),'plants')
+    ride=off(TX,TY)<3;tree&=~ride;L['wood'][cv2.resize(np.uint8(ride),(N,N),interpolation=cv2.INTER_NEAREST)>0]=0
     print('total plants',len(out),'near',sum(math.hypot(t[0],t[1]-20)<200 for t in out))
     # --- land-cover colour + control masks
     nz=lambda s,sd:(lambda a:a/a.std())(cv2.resize(G(np.random.default_rng(sd).standard_normal((1024,1024)),s),(N,N),interpolation=cv2.INTER_CUBIC))

@@ -17,3 +17,5 @@ __pycache__/
 tex/
 app.min.js
 build/geo/satw.png
+build/viewer/assets/brick.jpg
+build/viewer/assets/granite.jpg

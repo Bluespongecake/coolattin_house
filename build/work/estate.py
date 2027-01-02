@@ -44,6 +44,10 @@ dr=np.min([np.hypot(XX-x,YY-y) for r in RV for x,y,_ in r['pts'][::2]],0)
 GATE=dict(c=[-816.75,-439.75],w=4.0,h=1.28,t=[.1,.995],fence=[[[-820.15,-439.85],[-825.9,-443.2],[-834.8,-448.9],[-841,-451.6]],[[-813.1,-440.3],[-811.45,-447.2],[-801.9,-450.2],[-789.9,-450.8]]]) # triangulated from two panoramas, +-1 m
 CLUB=[[[16,-526],[24,-528.6],[29.5,-528],[32.5,-522.5]],[[39.6,-523.5],[42,-531],[50,-537],[64,-542],[80,-547.2]]] # low stone walls at the club entrance, off the aerial
 DEF=[('L3216','tar',5.5,[325017748,1379418902,325023254]),('L7227','tar',6.,[32866867]),('R749','tar',6.,[142611212]),('','tar',4.5,[142611277]),('','tar',4.2,[1363853674]),('','tar',3.4,[325017742,563734461,563734460]),('Golf club drive','tar',3.6,[146734099]),('Front drive','gravel',3.2,[146734101])]
+# ---------- walled garden: plan from the mapped walls, openings and paths from the golf film and the owner's photo; level coping (photo: 4.8 m at the arch, 3.4 m at the gate, ground rises 1.5 m between)
+ARCH=[-549.1,5.22];EG=[-440.32,6.38];SD=-496.;sy=lambda x:-43.28+(x+548.39)*1.45/108.09
+WG=dict(top=8.42,arch=ARCH,gate=EG,walls=[dict(p=[[-549.13,7.0],[-550.35,50.51],[-499.45,50.87]]),dict(p=[[-492.03,49.52],[-440.1,49.68],[-440.31,8.5]]),dict(p=[[-440.32,4.26],[-440.3,-41.83],[SD+.65,sy(SD+.65)]]),dict(p=[[SD-.65,sy(SD-.65)],[-548.39,-43.28],[-549.07,3.44]]),dict(p=[[SD+.65,sy(SD+.65)],[SD-.65,sy(SD-.65)]],over=2.15),dict(p=[[-548.51,72.31],[-492.91,72.44]],h=3.2)])
+WP=[('gravel',3.,[(-438.6,6.4),(-300,7.9),(-200,8.9),(-124,9.8)]),('tar',3.6,[(-553.4,-47.5),(-553.3,5),(-552.4,52),(-552,69),(-550,75),(-545,80)]),('tar',3.4,[(-553.4,-47),(-533,-46.6),(-496,-48),(-470,-49),(-443,-48.5),(-434,-44)]),('tar',4.4,[(-549.9,5.2),(-564,5)]),('gravel',2.6,[(-563,5),(-592,4.2)]),('gravel',1.7,[(-550.5,5.2),(-545.5,5.4),(-541.8,8.5),(-541,17),(-541.5,25)]),('gravel',2.,[(-495.6,36),(-495.7,50),(-494,60)]),('tar',1.4,[(-496,-47),(-496,-41.5),(-491,-35)])]
 def join(ids):
     p=H(ids[0])
     for i in ids[1:]: q=H(i);p=np.vstack([p,q[1:]]) if np.hypot(*(p[-1]-q[0]))<3 else np.vstack([p,q[::-1][1:]]) if np.hypot(*(p[-1]-q[-1]))<3 else np.vstack([p[::-1],q[1:]])
@@ -55,6 +59,7 @@ for name,kind,w,ids in DEF:
     if name=='Front drive':      # the bend by the fairway is retraced from the aerial: the mapped line is up to 5 m off there
         OLD=p[(p[:,0]<-200)&(p[:,0]>-330)];p=np.vstack([p[p[:,0]>-200],[(-216.8,-14.3),(-231,-20.9),(-240.9,-31.6),(-245,-45),(-247.3,-57.5),(-252.5,-75.4),(-259.6,-88.4),(-268.6,-103),(-277.5,-115),(-286.4,-125),(-304.3,-137.9),(-322.1,-148.6)],p[p[:,0]<-340]]);p=p[p[:,0]<-104]      # nearer the house the drive is the stone agent's painted gravel
     RD.append(dict(name=name,kind=kind,w=w,pts=samp(clip(chaikin(p,2)),2.5)))
+RD+=[dict(name='',kind=k,w=w,pts=samp(LineString(chaikin(p,2)),2.5)) for k,w,p in WP]
 BR=[]   # any mapped way that crosses the water: [x0,y0,x1,y1,width]
 for i,e in sorted(osm.items(),key=lambda q:'bridge' not in q[1].get('tags',{})):
     t=e.get('tags',{})
@@ -98,12 +103,17 @@ for r in RD:
     else: grv|=line(r['pts'],r['w']+.3);verge|=line(r['pts'],r['w']+2.)
 apron=[(-829,-456.5),(-824,-451),(-819.2,-441),(-814.6,-441),(-810,-450),(-803,-455.5)];cv2.fillPoly(grv,[P(apron)],255,cv2.LINE_AA,shift=4)   # gravel mouth between road and gate, from the panorama
 for r in RV: wet|=line(r['pts'],2*r['hw']+7)
-ol=line(OLD,6);tint(ol,(.36,.42,.15),1.5);tint(verge,(.36,.40,.16),2);tint(wet,(.25,.24,.13),4);tint(grv,(.55,.50,.42));tint(tar,(.30,.30,.30))
+ol=line(OLD,6)|line([(-545.8,5.3),(-520,6.3)],3);tint(ol,(.36,.42,.15),1.5);tint(verge,(.36,.40,.16),2);tint(wet,(.25,.24,.13),4);tint(grv,(.55,.50,.42));tint(tar,(.30,.30,.30))
 N2=2048*N//4096;q=lambda a:cv2.resize(a,(N2,N2),interpolation=cv2.INTER_AREA);A2,B2=AY//2,AX//2
 def ext(oldm,ch): o=np.dstack([q(c) for c in ch]);o[A2:A2+2048,B2:B2+2048]=oldm;return o
 tk=np.uint8(255*np.clip(tm[...,0],0,1)*.78);tk[~new]=0
 a=ext(m1,[np.uint8(trk*.8),tk,np.zeros((N,N),np.uint8)]).astype(int);a[...,0]=np.where(q(ol)>60,0,a[...,0]);hard=q(np.maximum(grv,np.uint8(tar*.62)));a[...,0]=np.maximum(np.where(q(tar)>90,0,a[...,0]),hard);a[...,1]=np.where(np.maximum(q(verge),q(wet))>90,a[...,1]//4,a[...,1]);b=ext(m2,[np.maximum(np.maximum(fairs['fairway'],fairs['green']),fairs['tee']),fairs['bunker'],fairs['water']])
 O=C+'viewer/assets/';Image.fromarray(np.uint8(np.clip(big,0,1)*255)).save(O+'ground.jpg',quality=88);Image.fromarray(np.uint8(a)).save(O+'mask.png');Image.fromarray(b).save(O+'mask2.png')
+r_=np.random.default_rng(4);bk=np.full((512,512,3),(134,122,108),np.float32)   # brick, 1.8 m square, 24 courses
+for j in range(24):
+    for i in range(9): x=int((i-.5*(j%2))*512/8);c_=np.float32((136,80,62))*r_.uniform(.72,1.18)+r_.normal(0,5,3);bk[int(j*512/24)+2:int((j+1)*512/24)-1,max(x+2,0):max(x+62,0)]=c_
+bk*=1+.1*G(r_.standard_normal((512,512)),1.2,mode='wrap')[...,None]*3;Image.fromarray(np.uint8(np.clip(bk,0,255))).save(O+'brick.jpg',quality=86)
+gn=lambda s:(lambda a:a/a.std())(G(r_.standard_normal((512,512)),s,mode='wrap'));gr=np.float32((150,144,131))*(1+.07*gn(1)+.10*gn(14))[...,None];li=np.clip((gn(9)+.4*gn(3)-1.35)*3,0,1)[...,None];Image.fromarray(np.uint8(np.clip(gr*(1-li)+np.float32((205,203,194))*li,0,255))).save(O+'granite.jpg',quality=86)
 # ---------- plants: keep land.py's, clear them off roads, drive, water and gate; add the new woods and road hedges
 rng=np.random.default_rng(5);keep=[]
 clr=unary_union([LineString(r['pts']).buffer(r['w']/2+(1.6 if r['kind']=='tar' else 1.3)) for r in RD]+[LineString(r['pts'][:,:2]).buffer(r['hw']+3.6) for r in RV]+[Point(GATE['c']).buffer(6)]+[LineString([b[:2],b[2:4]]).buffer(b[4]/2+1.5) for b in BR]);import shapely;from shapely.geometry import Polygon;clr=unary_union([clr,Polygon(apron).buffer(1.5)]);shapely.prepare(clr)
@@ -124,6 +134,12 @@ for r in RD:       # hedge line both sides of the L3216, seen at the gate, 100 m
 for k,(p,sg) in enumerate(zip(GATE['fence'],(1,-1))):   # laurel behind the timber fence, conifer and maples inside the gate, as pictured
     for q in samp(LineString(p).offset_curve(-3.1 if k==0 else 3.1),1.9): add.append([round(q[0],1),round(q[1],1),0,2,round(rng.uniform(.95,1.2),2),round(rng.random(),2)])
 for x,y,k,z in((-810.6,-432,1,.62),(-806,-438,0,.8),(-824.5,-433,0,.95),(-828.5,-439,0,.85)): add.append([x,y,0,k,z,.4])
+gx=lambda px,py:(-549+(1440-px)*.1135,5.2+(py-625)*.1135)   # garden plants read off the film frame seen straight down
+GP=[(1060,960,0,.85),(1195,955,0,.85),(1220,290,0,.45),(1300,340,0,.4),(1330,440,0,.42),(1240,535,0,.36),(1275,450,0,.38),(1320,270,0,.36),(1200,235,0,.4),(1005,295,0,.42),(1262,575,2,1.2),(1340,520,2,1.5),(1350,360,2,1.4),(1230,370,2,1.4),(1360,250,2,1.2),(1290,560,2,1.1),(1100,245,2,.6),(535,440,0,.42),(530,668,2,.75),(540,722,2,.4),(665,855,0,.2),(1310,720,2,.7),(530,905,2,.8),(575,925,2,.7),(1600,662,2,1.15),(1590,545,2,1.2),(1535,460,2,.9),(1610,300,2,1.5),(1500,980,2,.9),(300,715,2,.8),(295,830,2,.8),(325,345,2,.8),(215,250,0,.4),(210,300,2,1.4),(110,345,0,.7),(130,205,0,.6),(410,105,2,.9)]+[(880-i*62,1075,0,.5+.04*(i%3)) for i in range(5)]
+wr=np.random.default_rng(8)
+for a,b,k,z in GP: add.append([*(round(v,1) for v in gx(a,b)),0,k,z,round(wr.random(),2)])
+for x0,y0,x1,y1,n in((-441.9,14,-441.6,48,12),(-441.8,-40,-441.8,-2,10),(-486,47.9,-446,48,12),(-549,12,-549.8,44,8),(-540,-41.6,-502,-41,8)):   # low planting under the walls: placing is a guess
+    for i in range(n): q=(i+wr.uniform(.1,.9))/n;add.append([round(x0+(x1-x0)*q,1),round(y0+(y1-y0)*q,1),0,2,round(wr.uniform(.28,.5),2),round(wr.random(),2)])
 print('new trees',nt,'hedge plants',len(add)-nt)
 I_=L['inner'];inn=lambda x,y:I_['x0']<x<I_['x0']+I_['n'][0]-1 and I_['y0']<y<I_['y0']+I_['n'][1]-1
 rz=[];ST=[(r,shapely.STRtree([Point(p[:2]) for p in r['pts']])) for r in RV]
@@ -137,6 +153,7 @@ assert PC[HOUSE].contains(Point(12,12))
 def lines(g): g=linemerge(g) if g.geom_type!='LineString' else g;return [np.round(samp(l,max(2.,min(4.,l.length/2))),1).tolist() for l in getattr(g,'geoms',[g]) if l.length>1.5]
 hb=PC[HOUSE].boundary;ob=unary_union([PC[i].boundary for i in OTH]).difference(hb.buffer(1.2));print('house title',round(PC[HOUSE].area/4046.86,2),'acres; others',round(unary_union([PC[i] for i in OTH]).area/4046.86,2))
 js=lambda p,n=2:np.round(p,n).tolist()
+L['walls']=[]
 L.update(cover=[round(float(v),3) for v in(X0,Y0,X1,Y1)],outer=dict(x0=float(ox[0]),y0=float(oy[0]),n=[len(ox),len(oy)],step=5,z=np.round(OZ,2).ravel().tolist()),trees=rz,
- estate=dict(rivers=[dict(name=r['name'],hw=r['hw'],pts=js(r['pts'])) for r in RV],roads=[dict(name=r['name'],kind=r['kind'],w=r['w'],pts=js(r['pts'])) for r in RD],bridges=js(np.array(BR)),gate=GATE,club=CLUB,apron=apron,house=lines(hb),others=lines(ob)))
+ estate=dict(rivers=[dict(name=r['name'],hw=r['hw'],pts=js(r['pts'])) for r in RV],roads=[dict(name=r['name'],kind=r['kind'],w=r['w'],pts=js(r['pts'])) for r in RD],bridges=js(np.array(BR)),gate=GATE,club=CLUB,garden=WG,apron=apron,house=lines(hb),others=lines(ob)))
 json.dump(L,open(O+'land.json','w'),separators=(',',':'));print('cover',L['cover'],'plants',len(rz))
