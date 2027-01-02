@@ -104,7 +104,7 @@ tar=np.zeros((N,N),np.uint8);grv=np.zeros((N,N),np.uint8);verge=np.zeros((N,N),n
 for r in RD:
     if r['kind']=='tar': tar|=line(r['pts'],r['w']+.2);verge|=line(r['pts'],r['w']+3.4)
     else:
-        for g in getattr(LineString(r['pts']).difference(box(*DB)),'geoms',[LineString(r['pts']).difference(box(*DB))]):      # inside the box land.py has painted it
+        for g in getattr(LineString(r['pts']).difference(box(*DB).buffer(6)),'geoms',[LineString(r['pts']).difference(box(*DB).buffer(6))]):      # inside the box land.py has painted it
             if not g.is_empty: grv|=line(np.array(g.coords),r['w']-.9);verge|=line(np.array(g.coords),r['w']+2.)
 apron=[(-829,-456.5),(-824,-451),(-819.2,-441),(-814.6,-441),(-810,-450),(-803,-455.5)];cv2.fillPoly(grv,[P(apron)],255,cv2.LINE_AA,shift=4)   # gravel mouth between road and gate, from the panorama
 for r in RV: wet|=line(r['pts'],2*r['hw']+7)
