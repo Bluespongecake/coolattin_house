@@ -20,8 +20,15 @@ def patch_model(G):
     from shapely.geometry import box,Polygon,Point
     from shapely.ops import unary_union
     from detail_stairhall import put
+    from align_floors import apply_similarity
+    import numpy as np
     EL,WINS,ST,ROOMS,LV,polys,ring,hol=[G[k] for k in('EL','WINS','ST','ROOMS','LV','polys','ring','hol')]
     F,g0=LV['EastWing'][2][0],LV['EastWing'][1][0];zt=LV['EastWing'][2][1]-G['SL'];zb=F-G['SL']+.005;w='EastWing';W=lambda R,a,b:put(EL,w,2,'Walls',R,a,b,name='EW-ST001 wall')
+    _xf2=G.get('_XFORMS',{}).get(('EastWing',2),(1.0,np.eye(2),np.zeros(2)))
+    _box0=box
+    def box(x0,y0,x1,y1): return apply_similarity(_box0(x0,y0,x1,y1), _xf2)
+    def _pt(x,y):
+        s,R,t=_xf2; q=s*(R@np.array([x,y],float))+t; return float(q[0]),float(q[1])
     open_=box(PW,P0,PE,PN).union(box(PW,PS,PX,PN));yN=39.76
     zone=unary_union([box(11.28,26.3,PE,yN),box(PW,PS,PX,yN),box(14.60,35.66,16.56,PS+.05),box(PW,25.9,PE,26.3)]);floorhole=box(XW-.02,YF3-(NF[2]-1)*G2,XE+.02,YN_+.02).union(box(XE,YS_-.02,PX+.11,YN_+.02))
     near=box(11.2,25.8,17.7,40);out=[]
@@ -74,8 +81,9 @@ def patch_model(G):
     for R,a,b in arch_boxes(xr(25.90,P0),c,r,S,F,zt): W(R,a,b)
     ctr=lambda d:((d['a'][0]+d['b'][0])/2,(d['a'][1]+d['b'][1])/2)
     for d in WINS:
-        if d['wing']==w and d['floor']==2 and d['ext'] and any(math.hypot(ctr(d)[0]-x,ctr(d)[1]-y)<.3 for x,y in [(11.28,y) for y in WINY]+[(x,39.76) for x in WINX]): d['ew']=True
+        if d['wing']==w and d['floor']==2 and d['ext'] and any(math.hypot(ctr(d)[0]-x,ctr(d)[1]-y)<.3 for x,y in [_pt(11.28,y) for y in WINY]+[_pt(x,39.76) for x in WINX]): d['ew']=True
     WINS[:]=[d for d in WINS if not(d['wing']==w and d['floor']==2 and not d.get('ew') and not d['ext'] and box(11.2,26.3,14.7,39.8).contains(Point(ctr(d))))]
+    box=_box0
     n=sum(NF);r=(F-g0)/n;xl=XF1-(NF[0]-1)*G1;y2=YF2-(NF[1]-1)*G2;y3=YF3-(NF[2]-1)*G2             # lower walls stop under the stair
     cap=[(box(xl+G1*(NF[0]-2-i),YS_-.03,xl+G1*(NF[0]-1-i),YN_+.03),g0) for i in range(NF[0]-1)]+[(box(PW,YF2,xl,YN_+.03),g0+NF[0]*r)]+[(box(PW,YF2-G2*(i+1),PE,YF2-G2*i),g0+r*(NF[0]+i+1)) for i in range(NF[1]-1)]+[(box(PW,YF3,PE,y2),g0+r*(NF[0]+NF[1]))]+[(box(PW,YF3-G2*(i+1),PE,YF3-G2*i),g0+r*(NF[0]+NF[1]+i+1)) for i in range(NF[2]-1)]
     jam=unary_union([box(16.62,30,20,36.25),box(16.62,38.47,20,50)]);cap=[(q.difference(jam),t) for q,t in cap]      # the hall wall beside the first steps stays
@@ -91,7 +99,7 @@ def patch_model(G):
     EL[:]=out;ST[:]=[s for s in ST if not s['name'].startswith('EW-ST001')];fl=lambda a,b,wd,i,k,nm:ST.append(dict(wing=w,floor=1,a=a,b=b,width=wd,z0=g0+i*r,z1=g0+(i+k)*r,n=k,name='EW-ST001 '+nm,style='stone'))
     m=(XW+XE)/2;fl([XF1,(YS_+YN_)/2],[XF1-NF[0]*G1,(YS_+YN_)/2],YN_-YS_,0,NF[0],'flight 1');fl([m,YF2],[m,YF2-NF[1]*G2],XE-XW,NF[0],NF[1],'flight 2');fl([m,YF3],[m,YF3-NF[2]*G2],XE-XW,NF[0]+NF[1],NF[2],'flight 3')     # the last step is the landing
     ROOMS[:]=[rm for rm in ROOMS if not(rm['wing']==w and rm['floor']==1 and Polygon(rm['poly']).buffer(0).contains(Point(14.43,37.41)))]     # not a room: the ground under flight 1
-    ROOMS[:]=[rm for rm in ROOMS if not(rm['wing']==w and rm['floor']==2 and box(XE,PS,PX,PN).buffer(.1).contains(Polygon(rm['poly']).centroid) and Polygon(rm['poly']).area<8)]
+    ROOMS[:]=[rm for rm in ROOMS if not(rm['wing']==w and rm['floor']==2 and apply_similarity(_box0(XE,PS,PX,PN), _xf2).buffer(.1).contains(Polygon(rm['poly']).centroid) and Polygon(rm['poly']).area<8)]
     G['landing'](w,1,box(XW,YF2,XF1-(NF[0]-1)*G1,YN_),g0+NF[0]*r,'EW-ST001 landing 1');G['landing'](w,1,box(XW,YF3,XE,YF2-(NF[1]-1)*G2),g0+(NF[0]+NF[1])*r,'EW-ST001 landing 2')
 def build(g,K,nb):
     from detail_stairhall import NOSE,ORN,WH,MTS,handrail
@@ -114,7 +122,7 @@ def build(g,K,nb):
      +[(V((0,PN,F)),V((0,-1,0)),[q for c in WINX for q in(c-RN-.22,c+RN+.22)]+[14.06,14.50],[LEDGE+.2,SPR,FRZ-.004]),(V((BACK,0,F)),V((1,0,0)),[q for c in WINY for q in(c-RA+.01,c+RA-.01)],[LEDGE+.02,SPR]),(V((0,39.03,F)),V((0,-1,0)),[q for c in WINX for q in(c-RN+.01,c+RN-.01)],[LEDGE+.02,SPR])])
     jm=g['bs'].get((E,2,'Mouldings_nocollide'))                # joinery's corridor skirting hides both its ends behind the responds and bakes black: drawn again below, in short lengths
     if jm: fans(jm,V,[],lambda c,n:14.45<c.x<14.66 and 26.2<c.y<PS and c.z<F+.4)
-    st=nb(1,'NorthStair',E);tr=nb(2,'StairTrim_nocollide',E);wf=nb(2,'StairWindows_nocollide',E);wg=nb(2,'StairGlass_nocollide',E);bc=nb(2,'StairBalustrade_col',E);SM='sh_step'
+    st=nb(1,'NorthStair',E);tr=nb(2,'StairTrim_nocollide',E);cl=nb(2,'Ceiling_nocollide',E);wf=nb(2,'StairWindows_nocollide',E);wg=nb(2,'StairGlass_nocollide',E);bc=nb(2,'StairBalustrade_col',E);SM='sh_step'
     n=sum(NF);r=(F-g0)/n;X=V((1,0,0));Y=V((0,1,0));xl=XF1-(NF[0]-1)*G1;y2=YF2-(NF[1]-1)*G2;y3=YF3-(NF[2]-1)*G2
     def tread(o,G_,W,wd,t,go,z0=None):                          # walls on both sides, plastered raking soffit
         c=lambda a,b,z:o+G_*a+W*b+Z*z;s=G_.cross(W).z<0;f=lambda *p:st._f(p if s else p[::-1],SM);k=3
@@ -181,6 +189,7 @@ def build(g,K,nb):
     for c in SIDE: arch(c,-X,RA,lambda _,c=c:V((PE,c,0)),depth=.64);arch(c,X,RA,lambda _,c=c:V((14.55,c,0)),depth=.02,base=F)
     for c in WINX: arch(c,-Y,RN,lambda _,c=c:V((c,PN,0)),depth=.17)
     arch(15.59,Y,RC-.0,lambda _:V((15.59,PS,0)),depth=.66);arch(13.0,Y,.80,lambda _:V((13.0,P0,0)),depth=.31,base=F)
+    arch(15.59,-Y,RC,lambda _:V((15.59,35.66,0)),depth=.02,base=F);arch(13.0,-Y,.80,lambda _:V((13.0,25.90,0)),depth=.02,base=F)      # the same two arches from the corridors: a bare stepped edge showed
     def tall(x,y,n_,base=L,hw=.215):
         S_=Z.cross(n_);P=lambda s,d:tuple((V((x,y,0))+S_*s+n_*d).xy);U=[P(-hw,-.03),P(-hw,.062),P(hw,.062),P(hw,-.03)];zt=F+FRZ
         tr.run(U,[(0,.22),(0,(zt-base-.24)/2),(0,zt-base-.24)],base,OC);tr.run(U,[(.034,0),(.034,.15),(.02,.17),(.014,.19),(0,.22)],base,WH);tr.run(U,[(0,-.24),(.010,-.232),(.010,-.215),(0,-.208),(0,-.12),(.014,-.11),(.036,-.06),(.050,-.04),(.050,0),(-.1,0)],zt,WH)
@@ -198,7 +207,7 @@ def build(g,K,nb):
             for s in(-.075,-.02,.035): tr.box(p+d*s+q*.012+Z*(z+.14),d*.04,q*.022,Z*(h-.375),WH)
             tr.box(p-d*.085+q*.016+Z*(z+.095),d*.17,q*.022,Z*.020,WH)
     zc=ct-.04;y_=[P0+.02]+mid(WINY)+[PN]
-    pan=lambda x0,y0,x1,y1,m:tr.pan(lambda a,b,c:V((x0+x1-a,b,zc-c)),x0,y0,x1,y1,[(x0+m[0],x1-m[1])],[(y0+m[2],y1-m[3])],'sh_cove',.036,.07)
+    pan=lambda x0,y0,x1,y1,m:cl.pan(lambda a,b,c:V((x0+x1-a,b,zc-c)),x0,y0,x1,y1,[(x0+m[0],x1-m[1])],[(y0+m[2],y1-m[3])],'sh_cove',.036,.07)
     for i in range(4): pan(PW,y_[i],PE,y_[i+1],(.30,.30,.32 if i==0 else .20,.34 if i==3 else .20))
     pan(PE,PS,PX,PN,(.24,.34,.32,.34))
     # ---------- vase balusters [web_int_eastwing_stair2.jpg]

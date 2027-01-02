@@ -103,7 +103,7 @@ class B:   # mesh builder with world-scale uv
         if smooth: me.shade_smooth()
         ob=bpy.data.objects.new(name,me);sc.collection.objects.link(ob);ob.parent=par;ob.location=o;return ob
 # ---------- interior/exterior test against footprints
-FT={k:v for k,v in M['foot'].items()}
+FT={k:v for k,v in M['foot'].items() if k[:-1] in M['levels']}      # not the ground cut at the tunnel mouth
 def inside(r,x,y):
     c=False;j=len(r)-1
     for i in range(len(r)):
@@ -150,17 +150,28 @@ for e in M['elements']:
 for c in M['cylinders']:
   if not skip('cylinder',c): bld(c['wing'],2 if c['mat']=='white' else 'Portico','Columns').cyl(c['x'],c['y'],c['r'],c['r1'],c['z0'],c['z1'],c['mat'])
 # ---------- stairs
+MT.setdefault('sh_mahog',SH_.MTS['sh_mahog']);WOOD=lambda nm:nm.startswith(('MH-ST03','MH-ST004'))      # white wooden balusters under a mahogany rail; the rest iron
+def baluster(b,nm,p,z,h):
+    if nm.startswith('MH-ST03'):                          # turned: square foot and head, a vase between
+        for z0,z1,r0,r1 in ((0,.16,.021,.021),(.16,.30,.013,.024),(.30,h-.14,.024,.012),(h-.14,h,.021,.021)): b.cyl(p.x,p.y,r0,r1,z+z0,z+z1,'white',4 if r0==r1 else 8,False)
+    else: e=.014 if WOOD(nm) else .009;b.box((p.x-e,p.y-e,z),(2*e,0,0),(0,2*e,0),(0,0,h),'white' if WOOD(nm) else 'iron')
 for s in M['stairs']:
     if SH_.skip('stair',s): continue
     b=bld(s['wing'],s['floor'],'Stairs');a,c=Vector((*s['a'],0)),Vector((*s['b'],0));d=c-a;n=s['n'];g=d/n;l=Vector((-d.y,d.x,0)).normalized()*s['width'];r=(s['z1']-s['z0'])/n
     for i in range(n):
         o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
         b.box((o.x,o.y,zb),g*1.02,l,(0,0,zt-zb),'stone')
-    if s['wing']!='SiteWalls' and n>5:   # iron balustrade + mahogany rail, open side only where a well exists
+    if s['wing']!='SiteWalls' and n>5 and 'top flight' not in s['name']:   # iron balustrade + mahogany rail, open side only where a well exists
         for sd in ((1,-1) if 'ST02' in s['name'] else (1,)):
             for i in range(n):
-                for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);b.box((p.x-.009,p.y-.009,z),(.018,0,0),(0,.018,0),(0,0,.88+r*(t-.5)),'iron')
-            p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'iron')
+                for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);baluster(b,s['name'],p,z,.88+r*(t-.5))
+            p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'sh_mahog' if WOOD(s['name']) else 'iron')
+# guards round the open wells of the two service stairs (web_int_service_stair_2026.jpg, Link_L2L3_flight1_E.jpg; plan lines: survey/stairs_L1_L3.md 5.1, 5.3)
+for nm,w,f,z,x0,y0,x1,y1 in (('MH-ST03','MainHouse',2,3.5,15.53,18.38,15.53,21.52),('MH-ST03','MainHouse',2,3.5,15.53,21.52,16.46,21.52),('MH-ST03','MainHouse',2,3.5,15.53,18.38,16.16,18.38),('MH-ST03','MainHouse',3,8.5,15.52,18.58,17.44,18.58),
+                             ('MH-ST004','EastWing',2,5.95,4.92,25.02,8.38,25.02),('MH-ST004','EastWing',2,5.95,4.88,23.97,4.88,25.02)):
+    b=bld(w,f,'Balustrade');p,q=Vector((x0,y0,z)),Vector((x1,y1,z));d=q-p;k=max(2,round(d.length/.15));u=Vector((-d.y,d.x,0)).normalized()*.06
+    for i in range(k+1): baluster(b,nm,p+d*i/k,z,.90)
+    b.box(p-u/2+Vector((0,0,.90)),d,u,(0,0,.05),'sh_mahog')
 # ---------- gallery balustrade round the main stair well
 # ---------- roofs
 DC=M['dome']['c'];DR=M['dome']['r']
@@ -194,7 +205,7 @@ for r in [r for r in M['roofs'] if not skip('roof',r)]:
                     if ((q[1]-q[0]).cross(q[2]-q[0]).z>0)!=(i>0): q=q[::-1]
                     b.face(q,'lead' if i else 'ceiling')
             else: b.face(P,'lead' if i else 'limestone')
-        else: b.face(P,mm)
+        else: b.face(P,detail_stone.extmat(r['wing'],1,P[0],(0,1)) if r['wing']=='OuterYard' and abs((P[1]-P[0]).cross(P[2]-P[0]).normalized().z)<.01 else mm)      # gable ends are walls
     if mm=='slate' and 'pediment' not in r['name']:   # lead rolls on hips and ridges
         ed={}
         for fc in r['f'][1:]:
@@ -298,7 +309,7 @@ for i,d in enumerate(D):
             fb.box(base-u*.16+Vector((0,0,d['z0']+h)),u*(W+.32),oo*.045,(0,0,.14),'white')
     n=2 if d['dbl'] else 1;lw=1.045 if is_jib else (W-2*f)/n
     for k in range(n):
-        lh=2.25 if is_jib else hf-(0 if d['fan'] else f);me=next((q for q in (x.leaf(globals(),i,k,lw,lh) for x in DM if hasattr(x,'leaf')) if q),None) or leaf(lw,lh,m);ob=bpy.data.objects.new(f"Door|{d['wing']}|{d['floor']}|{i}|{k}|{'ext' if d['ext'] else 'int'}",me);sc.collection.objects.link(ob);ob.parent=par
+        lh=2.25 if is_jib else hf-(0 if d['fan'] else f);lh=next((x.ew_bay_levels(d)[0] for x in DM if hasattr(x,'ew_bay_levels') and x.ew_bay_door(d)),lh);me=next((q for q in (x.leaf(globals(),i,k,lw,lh) for x in DM if hasattr(x,'leaf')) if q),None) or leaf(lw,lh,m);ob=bpy.data.objects.new(f"Door|{d['wing']}|{d['floor']}|{i}|{k}|{'ext' if d['ext'] else 'int'}",me);sc.collection.objects.link(ob);ob.parent=par
         hp=Vector((15.880,7.355,d['z0'])) if is_jib else p+u*(f if k==0 else W-f)+Vector((0,0,d['z0']));x=Vector((-1,0,0)) if is_jib else (u if k==0 else -u);zz=Vector((0,0,1));y=zz.cross(x);ob.matrix_local=Matrix(((x.x,y.x,0,hp.x),(x.y,y.y,0,hp.y),(0,0,1,hp.z),(0,0,0,1)))
 # ---------- gallery rail
 b=bld('MainHouse',3,'Balustrade')
@@ -318,9 +329,11 @@ print('faces',cnt,'objects',len(bpy.data.objects))
 # ---------- grounds (inner patch in the .blend; the viewer builds its own from the same data)
 Lnd=json.load(open(OUT+'land.json'));gm=bpy.data.materials.new('Ground');gm.use_nodes=True;gi=gm.node_tree.nodes.new('ShaderNodeTexImage');gi.image=bpy.data.images.load(OUT+'ground.jpg');gm.node_tree.links.new(gi.outputs[0],gm.node_tree.nodes['Principled BSDF'].inputs['Base Color']);gm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=1
 gr=empty('Grounds');c0=Lnd['cover']
-for nm in('inner','outer'):
-    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm=='inner' and infoot(1,g['x0']+i*st,g['y0']+j*st) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
-    F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1) if nm=='inner' or not(ix0<=g['x0']+i*st<ix1 and iy0<=g['y0']+j*st<iy1)]
+for nm in(('inner','detail','outer') if Lnd.get('detail') else ('inner','outer')):
+    g=Lnd[nm];nx,ny=g['n'];st=g['step'];V=[(g['x0']+i*st,g['y0']+j*st,-3.2 if nm in('inner','detail') and infoot(1,g['x0']+i*st,g['y0']+j*st) else g['z'][j*nx+i]) for j in range(ny) for i in range(nx)];I=Lnd['inner'];ix0,iy0,ix1,iy1=I['x0'],I['y0'],I['x0']+I['n'][0]-1,I['y0']+I['n'][1]-1
+    F=[(j*nx+i,j*nx+i+1,(j+1)*nx+i+1,(j+1)*nx+i) for j in range(ny-1) for i in range(nx-1) if (nm=='detail'
+         or nm=='inner' and not(Lnd.get('detail') and Lnd['detail']['x0']<=g['x0']+i*st<Lnd['detail']['x0']+(Lnd['detail']['n'][0]-1)*Lnd['detail']['step'] and Lnd['detail']['y0']<=g['y0']+j*st<Lnd['detail']['y0']+(Lnd['detail']['n'][1]-1)*Lnd['detail']['step'])
+         or nm=='outer' and not(ix0<=g['x0']+i*st<ix1 and iy0<=g['y0']+j*st<iy1))]
     fo_=[]
     me=bpy.data.meshes.new('Terrain_'+nm);me.from_pydata(V,[],F);uv=me.uv_layers.new();uv.data.foreach_set('uv',[c for l in me.loops for c in((V[l.vertex_index][0]-c0[0])/(c0[2]-c0[0]),(V[l.vertex_index][1]-c0[1])/(c0[3]-c0[1]))]);me.materials.append(gm);me.shade_smooth();o=bpy.data.objects.new('Terrain_'+nm,me);sc.collection.objects.link(o);o.parent=gr
 bpy.ops.wm.save_as_mainfile(filepath=OUT+'house.blend',compress=True)

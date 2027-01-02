@@ -74,11 +74,14 @@ def boards(src,wm,lm,across,name):                 # wm: metres across the board
     save(name+'_diff',255*np.clip(o*(np.clip(v,40,255)/205)[...,None]**.6/255,0,1)**.68);shutil.copy(T+'j_boards_nor_gl.jpg',T+name+'_nor_gl.jpg')
 v=BV
 boards('L2_floor_library_pine_boards_tile.jpg',.68,.55,True,'j_bd_library');boards('L2_floor_dining_red_boards_tile.jpg',.55,1.15,True,'j_bd_dining');boards('L2_floor_drawing_dark_boards_tile.jpg',.5,2.3,False,'j_bd_drawing');boards('L2_floor_billiards_orange_boards_tile.jpg',.95,1.05,False,'j_bd_billiards')
-# bare plaster of the corridor, 1.8 m tile: patches of the .45 x 1.23 m sample, feathered together
-i=cv2.imread(SV+'tex/L2_wall_corridor_bare_plaster_tile.jpg').astype(np.float32);i=cv2.resize(i,(256,700));i=i-cv2.GaussianBlur(i,(0,0),70)+i.reshape(-1,3).mean(0);A_=np.zeros((n,n,3),np.float32);W_=np.full((n,n,1),1e-3,np.float32);P=224;f=np.minimum(np.arange(P)+1,np.arange(P)[::-1]+1)/(P/2);f=(np.outer(f,f)**1.5)[...,None].astype(np.float32)
+# bare plaster of the corridor, 1.8 m tile: patches of the .45 x 1.23 m sample, feathered together; the nail hole is painted out and the patches turned, or the wall reads as knotty pine
+i=cv2.imread(SV+'tex/L2_wall_corridor_bare_plaster_tile.jpg').astype(np.float32);i=cv2.resize(i,(256,700));h_=np.zeros(i.shape[:2],np.uint8);cv2.ellipse(h_,(69,196),(14,32),0,0,360,255,-1);i=cv2.inpaint(i.astype(np.uint8),h_,9,cv2.INPAINT_TELEA).astype(np.float32);i=i-cv2.GaussianBlur(i,(0,0),70)+i.reshape(-1,3).mean(0);A_=np.zeros((n,n,3),np.float32);W_=np.full((n,n,1),1e-3,np.float32);P=224;f=np.minimum(np.arange(P)+1,np.arange(P)[::-1]+1)/(P/2);f=(np.outer(f,f)**1.5)[...,None].astype(np.float32)
 for y in range(0,n,96):
-    for x in range(0,n,96): a_,b_=rs.randint(0,700-P),rs.randint(0,256-P);p=i[a_:a_+P,b_:b_+P][:,::rs.choice([1,-1])];Y=(np.arange(P)+y)%n;X=(np.arange(P)+x)%n;A_[np.ix_(Y,X)]+=p*f;W_[np.ix_(Y,X)]+=f
+    for x in range(0,n,96): a_,b_=rs.randint(0,700-P),rs.randint(0,256-P);p=np.rot90(i[a_:a_+P,b_:b_+P][:,::rs.choice([1,-1])],rs.randint(4));Y=(np.arange(P)+y)%n;X=(np.arange(P)+x)%n;A_[np.ix_(Y,X)]+=p*f;W_[np.ix_(Y,X)]+=f
 save('j_bareplaster_diff',255*np.clip(A_/W_/255,0,1)**.68)
+# limewashed rubble of the Beer Cellar (L1010_beer_cellar_E.jpg): the rubble's own relief under limewash, worn through at the dark joints
+if os.path.exists(T+'st_rubble_diff.jpg'):      # one of the stone tiles, which are made apart: without it the cellar walls stay plain
+    i=cv2.resize(cv2.imread(T+'st_rubble_diff.jpg'),(1024,1024)).astype(np.float32).mean(2);i=i/(cv2.GaussianBlur(i,(0,0),90)+1);i=np.clip((i-np.percentile(i,3))/(np.percentile(i,45)-np.percentile(i,3)),0,1)[...,None];save('j_limerubble_diff',np.float32([72,84,92])*(1-i)+np.float32([178,196,204])*i)
 # cornice friezes off the scans, light taken out
 for s_,o_,m_ in(('L2_cornice_library','j_libfrieze',208),('L2_cornice_drawing_W_bay','j_drawfrieze',208)): i=cv2.imread(SV+'tex/'+s_+'.jpg');h_=i.shape[0];i=i[int(h_*.05):int(h_*.8)];g=cv2.resize(flat(i,14,m_),(1024,112),interpolation=cv2.INTER_CUBIC);save(o_+'_diff',g3(g*.95,g*.98,g))
 print('ok')

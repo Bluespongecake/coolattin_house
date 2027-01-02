@@ -96,7 +96,7 @@ export function buildPlants(renderer, trees, scene, wind) {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0, 1, 0), col = new THREE.Color(), base = [];
     G.forEach((t, i) => {
       const h = t[4] * (k === 1 ? 1.05 : k === 0 ? 1 : 1); m4.compose(V(t[0], t[2] - .05, -t[1]), q.setFromAxisAngle(up, t[5] * 6.28), V(h * (.9 + t[5] * .25), h * (.88 + ((t[5] * 7.3) % 1) * .3), h * (.9 + t[5] * .25))); far.setMatrixAt(i, m4);
-      const v = .78 + ((t[5] * 13.7) % 1) * .42, au = k === 0 && ((t[5] * 31.1) % 1) > .8 ? .35 : 0; col.setRGB(Math.min(1.45, v * (1 + au)), v, v * (1 - au * .6)); far.setColorAt(i, col); base.push(col.clone());
+      const v = .78 + ((t[5] * 13.7) % 1) * .42, au = k === 0 && ((t[5] * 31.1) % 1) > .8 ? .35 : 0; col.setRGB(Math.min(1.45, v * (1 + au)), v, v * (1 - au * .6)); if (k === 2 && t[0] > 27 && t[0] < 37 && t[1] > 0 && t[1] < 24 && (t[5] * 17.3) % 1 > .6) col.setRGB(1.5, .3, .42); /* red among the green on the east bank, fly2_040 */ far.setColorAt(i, col); base.push(col.clone());
     });
     far.frustumCulled = false; far.receiveShadow = false; far.renderOrder = 1; root.add(far);
     const nl = new THREE.InstancedMesh(lg, lm, NEAR[k]), nw = new THREE.InstancedMesh(wg, bark, NEAR[k]); for (const n of [nl, nw]) { n.castShadow = n.receiveShadow = true; n.frustumCulled = false; n.count = 0; n.renderOrder = 1; root.add(n); } nl.setColorAt(0, col);

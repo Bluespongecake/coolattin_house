@@ -103,7 +103,7 @@ def patch_model(G):
         band=Hb.buffer(.12,join_style=2).difference(Hb)
         add('MainHouse',f,'Walls',band.difference(unary_union([box(*zrect(w,c-h-ZM[f],c+h+ZM[f],0,d)) for w,c,h,d,_ in op[f]])),z0,zt[f])
         for w,c,h,d,cuts in op[f]:
-            br=sorted({0,d}|{min(x,d) for _,_,_,a,b in cuts for x in(a,b)});n=16
+            br=sorted({0,d}|{min(x,d) for _,_,_,a,b in cuts for x in(a,b)});n=40
             xs=sorted({c-h-ZM[f],c+h+ZM[f]}|{c+s*u for _,u,_,_,_ in cuts for s in(1,-1)}|({c+u*math.cos(math.pi*i/n) for t,u,_,_,_ in cuts if t=='arch' for i in range(1,n)}))
             for d0,d1 in zip(br,br[1:]):
                 for a,b in zip(xs,xs[1:]):
@@ -112,6 +112,9 @@ def patch_model(G):
                     top=max([z0]+[q[1] for q in cut]);R=box(*zrect(w,a,b,d0,d1))
                     if cut and all(q[0]=='arch' for q in cut): put(EL,'MainHouse',f,'Walls',R,z0,z0+cut[0][2])     # blind panel below an open lunette
                     put(EL,'MainHouse',f,'Walls',R,top,zt[f])
+    for w,c,d,k,*_ in ARCHES:
+        if w=='E' and k=='blind':                         # drawn borrowed light, now a shallow niche in the bedroom behind: close its back, and give it a level head instead of the arch's stepped one
+            add('MainHouse',3,'Walls',box(*zrect(w,c-.75,c+.75,d-.01,d+.04)),F3,zt[3]);add('MainHouse',3,'Walls',box(*zrect(w,c-.38,c+.38,d+.03,14.107-HALL[2])),F3+2.55,zt[3])
     zc=F3+CO+.02;add('MainHouse',3,'Walls',Hb.buffer(.3,join_style=2).difference(Hb),LV['MainHouse'][3][1],zc,name='MH-ST02 upstand')
     # records
     def kill(d):
@@ -158,7 +161,7 @@ def roof_hole(i):                                              # holes in the fl
     if i==0: return [(x0-e,y0-e),(x1+e,y0-e),(x1+e,y1+e),(x0-e,y1+e)]
     return [(DOME[0]+2.0*math.cos(2*math.pi*k/64),DOME[1]+2.0*math.sin(2*math.pi*k/64)) for k in range(64)]
 ORN={'sh_guil':.16,'sh_hfrieze':.34,'sh_leaf':.045,'sh_dent':.036,'sh_flute':.05}      # pattern period along the run; the height always fills the band
-MTS=dict(sh_yellow2=('sh_yellow2',2.4,(1,1,1),.9),sh_yellow3=('sh_yellow3',1.6,(1,1,1),.9),sh_hex=('sh_hex',1,(1,1,1),.62),sh_boards=('sh_boards',2.4,(1,1,1),.8),sh_cove=('sh_cove',3.2,(1,1,1),.95),sh_step=('sh_step',1.6,(1,1,1),.75),sh_soffit=('sh_step',1.6,(.86,.84,.85),.9),
+MTS=dict(sh_yellow2=('sh_yellow2',2.4,(1,1,1),.9),sh_yellow3=('sh_yellow3',1.6,(1,1,1),.9),sh_hex=('sh_hex',1,(1,1,1),.62),sh_boards=('sh_boards',2.4,(1,1,1),.8),sh_cove=(None,1,(.48,.49,.52),.95),sh_step=('sh_step',1.6,(1,1,1),.75),sh_soffit=('sh_step',1.6,(.86,.84,.85),.9),
  sh_ochre=('sh_ochre',2.6,(1,1,1),.95),sh_guil=('sh_guil',1,(1,1,1),.6),sh_hfrieze=('sh_hfrieze',1,(1,1,1),.6),sh_leaf=('sh_leaf',1,(1,1,1),.6),sh_dent=('sh_dent',1,(1,1,1),.6),sh_flute=('sh_flute',1,(1,1,1),.6),sh_pil=('sh_pil',1,(1,1,1),.55),sh_capleaf=('sh_capleaf',1,(1,1,1),.6),sh_dfrieze=('sh_dfrieze',1,(1,1,1),.6),
  sh_white=(None,1,(.83,.82,.78),.5),sh_black=(None,1,(.03,.03,.033),.45),sh_mahog=(None,1,(.062,.021,.011),.26),sh_dark=(None,1,(.05,.045,.04),.9),sh_brass=(None,1,(.45,.33,.12),.35),sh_sienna=(None,1,(.62,.52,.33),.3),sh_soot=(None,1,(.012,.011,.010),.9))
 WH='sh_white'
@@ -357,8 +360,8 @@ def arches(g,K,nb):
         else:
             big=dep>.3;ob.pan(lambda a,b,c:L(-a,Tz-c,-b),-hw,.0,hw,dep,[(-hw+.10,hw-.10)] if big else [],[(.09,dep-.09)] if big else [],WH)
             if kind!='door':                                    # plain band round the far side hides the stepped wall edge
-                ob.loft([[rad(r,t,-dep-.015) for r in(.628,.74)] for t in arc],WH)
-                for e in(-1,1): ob.box(L(e*.628,0,-dep-.015),S*(e*.112),n*.02,Z*T,WH)
+                ob.loft([[rad(r,t,-dep-.015) for r in(.628,.80)] for t in arc],WH)
+                for e in(-1,1): ob.box(L(e*.628,0,-dep-.015),S*(e*.172),n*.02,Z*T,WH)
         if kind=='balcony':                                     # rail between the pilasters, 4 panels [B]
             d=-.10;zr=RAIL+.02;handrail(ba,[tuple(L(s,zr,d)) for s in(-hw,0,hw)],V,Z);bc.box(L(-hw,0,d-.01),S*(2*hw),n*.02,Z,WH)
             for i in range(4): panel(ba,L(-hw+2*hw*(i+.5)/4,.02,d),zr-.068,S)
@@ -375,7 +378,7 @@ def upper(g,K,nb):                                             # entablature, co
         a,b_=V((*ptsH[i],0)),V((*ptsH[(i+1)%4],0));d=(b_-a);Lw=d.length;d/=Lw;r=d.cross(Z);k=round((Lw-.5)/.34)
         for j in range(k+1): p=a+d*(.25+(Lw-.5)*j/k)+Z*(F3+FR+h-.168);co.box(p-d*.05+r*.046,d*.10,r*.135,Z*.045,WH)
         for j in range(int(Lw/.34)): p=a+d*((j+.25)*.34)+Z*(F3+FR+.058);co.box(p-d*.06+r*.014,d*.12,r*.012,Z*.013,WH)
-    cv=nb(3,'HallCove_nocollide');e=PROJ-.01;bx=(x0+e,y0+e,x1-e,y1-e);B_=COVE_TOP-CO;cx,cy=DOME;RR=R0+.03
+    cv=nb(3,'Ceiling_nocollide');e=PROJ-.01;bx=(x0+e,y0+e,x1-e,y1-e);B_=COVE_TOP-CO;cx,cy=DOME;RR=R0+.03
     def zc(x,y):                                                # quarter ellipse off every wall, groins softened towards the top
         f=lambda d:B_*math.sqrt(max(0,1-(1-min(max(d,0),COVE_A)/COVE_A)**2));a,b_=f(min(x-bx[0],bx[2]-x)),f(min(y-bx[1],bx[3]-y));k=.10*min(1,min(a,b_)/.25)
         if k<1e-6: return CO+min(a,b_)

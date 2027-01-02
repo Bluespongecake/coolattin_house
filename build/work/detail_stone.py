@@ -7,9 +7,10 @@ import math,os
 import numpy as np
 V=None
 # ---------------------------------------------------------------- dimensions
-MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.50,.52,.53),.6),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
+MT={'render':('st_render',4.6,(1,1,1),.95),'rubbleg':('st_rubble',4.2,(1,1,1),.95),'yashlar':('st_yard',4.2,(1,1,1),.92),'setts':('st_setts',3.0,(1,1,1),.95),'mossy':('st_ashlarw',4.2,(.62,.66,.50),.95),'leadw':(None,1,(.15,.155,.165),.7),'renderE':('st_renderE',4.6,(1,1,1),.95),'cement':('st_cement',4.6,(1,1,1),.95),'plinth':('st_cement',4.6,(1,1,1),.95),'stack':('st_cement',3.1,(.72,.70,.66),.95),
  'ashlar':('st_ashlar',4.2,(1,1,1),.9),'ashlark':('st_ashlark',4.2,(1,1,1),.92),'ashlarw':('st_ashlarw',4.2,(1,1,1),.9),'granite':('st_ashlar',4.2,(.9,.9,.88),.9),'slate':('st_slate',3.6,(1,1,1),.75),
- 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.36,.13,.09),.6),
+ 'stonew':('st_granite',2.4,(1,1,1),.85),'stoneg':('st_granite',2.4,(.95,.95,.93),.85),'stoned':('st_granite',2.4,(.40,.39,.36),.9),'crest':('st_crest',1,(1,1,1),.9),'pipe':(None,1,(.74,.75,.75),.5),'pipered':(None,1,(.24,.085,.06),.7),
+ 'limewash':('st_cement',3.1,(1,.99,.94),.95),'concrete':('st_cement',3.1,(.95,.93,.9),.95),
  'pot':(None,1,(.70,.55,.40),.85),'potiron':(None,1,(.10,.10,.10),.7),'doorbd':(None,1,(.80,.80,.77),.6),'paint':(None,1,(.87,.87,.86),.4)}
 MHX,MHY=23.82,23.64                      # PLAN
 BRK=(5.38,18.50,.20)                     # south breakfront: x0,x1 BA; projection EST (C .3 by eye, architect's plan .28)
@@ -87,7 +88,8 @@ def extmat(w,f,c,n):
     if w=='EastWing': return 'ashlark' if f==1 and n[1]>.7 and c[1]>39 and c[0]<16.6 else 'ashlar'
     if w=='MiddleYard': return 'yashlar'
     if w=='WestWing': return 'ashlarw'
-    return 'rubble' if w=='OuterYard' else 'ashlar'
+    if w=='OuterYard': return 'cement' if c[1]>58.5 and c[0]>-79.8 else 'rubbleg'      # yard house is cement rendered, the ranges are pale coursed granite (tour "Stable yard")
+    return 'ashlar'
 _ST=None
 def stain(P,N):
     """per-corner darkening, sampled from the owner's photographs (stain_ext.npz); 1 where no photo shows the wall"""
@@ -125,8 +127,20 @@ def sweep(b,path,prof,m,closed=False,base=0):
             for a,c in zip(r,r[1:]):
                 o=(*path[i],a[2]);e=(*path[i],c[2]);q=[o,a,c,e];q=[p for k,p in enumerate(q) if k==0 or math.dist(p,q[k-1])>1e-4]
                 if len(q)>2: b._f(q[::-1] if s>0 else q,m)
+CORE_=[]      # outlines (rings, holes included) of the ground that lies well inside the building on the principal floor
+def _in(x,y): return sum((a[1]>y)!=(b[1]>y) and x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0] for r in CORE_ for a,b in zip(r,r[1:]+r[:1]))%2==1
 def cutpath(path,ops,z0,z1,mg=.1):
-    """drop the stretches of a path that an opening interrupts between z0 and z1"""
+    """drop the stretches of a path that run inside the building (where another wing joins on), or that an opening interrupts between z0 and z1"""
+    runs=[[]]
+    for a,b in zip(path,path[1:]):
+        n=max(1,math.ceil(math.dist(a,b)/.05));P=[(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n) for k in range(n+1)]
+        for k in range(n):
+            if _in((P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2): runs+=[[]] if runs[-1] else []
+            elif not runs[-1]: runs[-1]=[P[k],P[k+1]]
+            elif k: runs[-1][-1]=P[k+1]
+            else: runs[-1].append(P[1])
+    return [q for l in runs if l for q in _cutpath(l,ops,z0,z1,mg)]
+def _cutpath(path,ops,z0,z1,mg):
     out=[];cur=[path[0]]
     for a,b in zip(path,path[1:]):
         l=math.dist(a,b);u=((b[0]-a[0])/l,(b[1]-a[1])/l);iv=[]
@@ -204,7 +218,7 @@ def build(g):
 SMOOTH=[0]
 def _build(g):
     global V
-    V=g['Vector'];M,bld=g['M'],g['bld'];OP=[dict(a=k['a'],b=k['b'],z0=k['z0'],z1=k['z1'],wing=k['wing'],floor=k['floor']) for k in M['windows']+M['doors'] if k['ext']]
+    V=g['Vector'];M,bld=g['M'],g['bld'];CORE_[:]=M['core'];OP=[dict(a=k['a'],b=k['b'],z0=k['z0'],z1=k['z1'],wing=k['wing'],floor=k['floor']) for k in M['windows']+M['doors'] if k['ext']]
     def arc(side):       # best circle through the plan's bow points
         R=[p for f in M['foot']['MainHouse3'] for p in f['ext'] if (p[0]>24.1 if side>0 else p[0]<-.3) and p[1]<17];A=np.array([[2*x,2*y,1] for x,y in R]);c=np.linalg.lstsq(A,np.array([x*x+y*y for x,y in R]),rcond=None)[0];r=math.sqrt(c[2]+c[0]**2+c[1]**2);X=MHX if side>0 else 0;dy=math.sqrt(r*r-(X-c[0])**2);a=math.atan2(dy,(X-c[0]))
         k=18;return [(c[0]+r*math.cos(t),c[1]+r*math.sin(t)) for t in ([-a+2*a*i/k for i in range(k+1)] if side>0 else [a+(2*math.pi-2*a)*i/k for i in range(k+1)])]
@@ -218,6 +232,8 @@ def _build(g):
     fo=[dict(o,a=(o['a'][0],-pj),b=(o['b'][0],-pj)) if o in so else o for o in mho]
     for prof,z in (([(0,0),(.07,.02),(.07,.10),(.02,.15),(0,.15)],MH['str1'][0]),([(0,0),(.05,.0),(.05,.24),(0,.28)],MH['str2'][0])):
         for p in cutpath(low,fo,z,z+.13): sweep(b,p,prof,'stoneg',base=z)
+    for path,m in (([(MHX,0)]+aE+[(MHX,MHY)],'renderE'),(aW+[(0,0)],'cement')):      # wall between the strings: the walls' own corners sit behind the lower string, so the bake made this band black
+        for p in cutpath(path,fo,3.6,3.96): sweep(b,p,[(.012,3.595),(.012,3.965)],m)
     for p in cutpath([(MHX,3.0)]+aE+[(MHX,21.5)],mho,.6,.8,.0)+cutpath([(0,21.9)]+aW+[(0,1.6)],mho,.6,.8,.0): sweep(b,p,[(0,0),(.07,.01),(.08,.13),(0,.17)],'stoneg',base=MH['sill1'][0])
     c=bld('MainHouse','Roof','Cornice');sweep(c,MHR,P_MH,'stoneg',True,MH['bed']);sweep(c,MHR,P_MHL,'lead',True,MH['bed'])
     for path,m in ((front,'render'),([(MHX,0)]+aE+[(MHX,MHY)],'renderE'),([(MHX,MHY),(0,MHY)]+aW+[(0,0)],'cement')): sweep(c,path,[(.012,-.62),(.012,0)],m,base=MH['bed'])      # wall between the L3 ceiling and the cornice
@@ -231,7 +247,13 @@ def _build(g):
     for z in (4.06,3.2):
         for p in cutpath(WWR,wwo,z-.05,z+.1): sweep(b,p,led,'stoneg',base=z)
     c=bld('WestWing','Roof','Cornice');sweep(c,WWR,P_WW,'stoneg',base=WWBED);sweep(c,WWR,[(.33,.24),(.40,.26),(.41,.36),(.34,.38)],'lead',base=WWBED);mods(c,WWR,False,WWBED,(.29,.12,.12,.09,.10),'stoneg')
-    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);yard(g)
+    # East bay glazed door: stone threshold across the reveal, level with the floor (P web_ext_eastwing_2026.jpg)
+    ew=next(d for d in M['doors'] if d['wing']=='EastWing' and d['floor']==1 and d['ext'] and math.dist(((d['a'][0]+d['b'][0])/2,(d['a'][1]+d['b'][1])/2),(25.91,28.591))<.3)
+    ea,ec=V((*ew['a'],0)),V((*ew['b'],0));eu=(ec-ea).normalized();eo=V((*ew['out'],0)).normalized()
+    ed=(V((*ew['ai'],0))-ea).length;ewid=(ec-ea).length
+    tb=bld('EastWing',1,'Trim')
+    tb.box(ea-eo*.22+V((0,0,ew['z0']-.35)),eu*ewid,eo*.46,V((0,0,.358)),'stoneg')   # outer stone sill, just under the bottom of the leaves, covering the floorboards
+    surrounds(g);roofs(g,MHR,aE,aW);stacks(g);pediment(g);north_portico(g);south_porch(g);plaque(g);garden_door(g);court(g);terrace(g);gsteps(g);yard(g);laundry(g);tunnel(g)
     ex=[p[0] for p in aE];ey=[p[1] for p in aE]
     for x,y,z0,z1,m in PIPES+YPIPES:
         if x>MHX and ey[0]<y<ey[-1]: x=float(np.interp(y,ey[:len(ey)//2+1],ex[:len(ex)//2+1]) if y<ey[len(ey)//2] else np.interp(y,ey[len(ey)//2:],ex[len(ex)//2:]))+.09      # pipes at the bow junctions follow the curve
@@ -244,6 +266,10 @@ def surrounds(g):
         a,c=V((*k['a'],0)),V((*k['b'],0));u=c-a;W=u.length;u/=W;o=V((*k['out'],0));o=(o-u*o.dot(u)).normalized();f=k['floor'];mh=k['wing']=='MainHouse';b=bld(k['wing'],f,'Trim');mid=(a+c)/2;south=mh and abs(k['a'][1])<.1 and abs(k['out'][1])>.8
         if south: off=BRK[2] if BRK[0]<k['a'][0]<BRK[1] else .036;a=a+o*off;c=c+o*off  # S1 fix: all south flank lintels sit proud of y=-0.036 render skin
         z0,z1=V((0,0,k['z0'])),k['z1'];s='stonew' if south else 'stoneg';dep=(V((*k['ai'],0))-V((*k['a'],0))).length;ins=min(.13,dep*.4)       # only the south lintels are painted white
+        if f==1 and (mh and mid[0]<.5 or k['wing']=='WestWing' and (abs(mid[1]-23.1)<.3 or abs(mid[1]-41.5)<.3) or k['wing']=='EastWing' and abs(mid[1]-26.25)<.1):      # white bars: fly1_001 (west side, West Wing south), tour ext_westwing_court_wall (north court), ext_court_between_wings_link_north_wall_4k (link)
+            n=round(W/.14);h=k['z1']-k['z0']
+            for i in range(1,n): b.box(a+u*(W*i/n-.011)+o*.015+z0,u*.022,o*.022,V((0,0,h)),'paint')
+            for t in (.25,.75): b.box(a+o*.012+z0+V((0,0,h*t)),u*W,o*.028,V((0,0,.035)),'paint')
         if mh and k['a'][1]>23.3: continue        # yard side: plain openings in the cement, no surround
         if not(mh and f==1): b.box(a-u*.09-o*ins+z0-V((0,0,.16)),u*(W+.18),o*(ins+.10),V((0,0,.16)),'stoneg' if not k['arch'] else 'stoned')     # sill, BA: 16 cm deep
         if mh:      # splayed lintel, BA: 38 cm deep, 13 cm splay each side
@@ -360,6 +386,7 @@ def north_portico(g):
         z=q['ped'];sweep(b,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],[(.05,z),(.05,z+.10),(.03,z+.14),(.0,z+.18),(0,2.36),(.02,2.37),(.02,2.40),(0,2.41),(0,2.50),(.06,2.60),(.07,2.61),(.07,q['soff'])],m,True)
     for x0,x1 in ((17.60,18.02),(22.32,22.74)): pil(x0,x1,w-.02,w+.36)
     for x0,x1 in ((18.36,18.84),(21.45,21.93)): pil(x0,x1,w-.05,w+.07)
+    for x0,x1 in ((18.05,18.33),(18.85,18.955),(21.96,22.29)): bx(b,x0,x1,w-.01,w+.03,q['ped'],2.55,m)      # wall in the slits beside the pilasters: its own corners are hidden, so it baked black
     e0,e1,ef=q['ent'];z0=q['soff'];f0,f1=q['frz'];c0z,c1z=q['cor'];ring=[(e1,w),(e1,ef),(e0,ef),(e0,w)]        # runs so that outside is on its right
     sweep(b,ring,[(0,z0),(0,z0+.13),(.012,z0+.13),(.012,f0-.05),(.04,f0-.05),(.04,f0),(0,f0),(0,f1),(.05,f1+.01),(.09,c0z-.01),(.36,c0z),(.37,c0z+.07),(.43,c1z-.05),(.43,c1z),(.06,c1z+.05)],m)
     d=.46;zs=z0+.16;bx(b,e0,e1,ef-d,ef,z0,z0+.02,m);bx(b,e0,e0+d,w,ef-d,z0,z0+.02,m);bx(b,e1-d,e1,w,ef-d,z0,z0+.02,m)        # beams over the columns, then the plain soffit between
@@ -373,7 +400,8 @@ def north_portico(g):
     for y in (cy,w+.25): trig(V((e1,y,0)),V((0,1,0)),V((1,0,0)));trig(V((e0,y,0)),V((0,1,0)),V((-1,0,0)))
     c0,c1,cf=17.60,22.70,45.04;zb,zt=c1z,q['blk'];rg=[(c1,w),(c1,cf),(c0,cf),(c0,w)];sweep(b,rg,[(0,zb),(0,zt-.14),(.02,zt-.13),(.06,zt-.09),(.06,zt-.01),(.0,zt)],m);T=rg;Ti=offs(rg,-.30,False)      # blocking course as a parapet round a lead flat
     for i in range(3): up(b,[(*T[i],zt),(*T[i+1],zt),(*Ti[i+1],zt),(*Ti[i],zt)],m);b.face([(*Ti[i],zb+.1),(*Ti[i+1],zb+.1),(*Ti[i+1],zt),(*Ti[i],zt)][::-1],m)
-    up(b,[(c0+.1,w-1.3,zb+.12),(c1-.1,w-1.3,zb+.12),(c1-.1,cf-.1,zb+.12),(c0+.1,cf-.1,zb+.12)],'lead')
+    fl=[(22.6,41.40),(22.27,41.64),(21.69,42.22),(21.30,42.60)]      # round the canted bay above: a plain rectangle came up through that room's floor
+    b.prism([(22.6,cf-.1),(17.6+.1,cf-.1)]+[(40.2-x,y) for x,y in fl]+fl[::-1],[],zb+.10,zb+.12,'lead','lead','lead')
     for x0,x1 in ((17.56,17.96),(18.35,18.73),(21.48,21.89),(22.29,22.74)): bx(b,x0,x1,cf-.02,cf+.05,zb,zt-.12,m);bx(b,x0-.03,x1+.03,cf,cf+.12,zt-.12,zt+.005,m)      # pedestals over the columns
     for y0,y1 in ((44.45,44.99),(w+.02,w+.42)):
         for X,s in ((c0,-1),(c1,1)): bx(b,X,X+s*.05,y0,y1,zb,zt-.12,m);bx(b,X,X+s*.12,y0-.03,y1+.03,zt-.12,zt+.005,m)
@@ -459,7 +487,7 @@ def court(g):
     bld=g['bld'];q=SW_;b=bld('SiteWalls',1,'Walls');c=bld('SiteWalls',1,'Coping');z0,zs,zt=q['ground']-.6,q['string'],q['top'];O=q['outer']
     prof=[(.05,z0),(.05,q['ground']+.28),(0,q['ground']+.32),(0,zs)];top=[(0,zs),(.05,zs+.02),(.07,zs+.07),(.13,zs+.12),(.13,zs+.17),(.02,zs+.20)];cap=[(.02,zs+.20),(.02,zt-.13),(.07,zt-.12),(.07,zt-.02),(.03,zt)]
     I=offs(O,-q['t'],False);I[0]=(12.15-q['t'],39.78);k=3;sweep(b,O[:k],prof,'ashlark');sweep(b,O[k-1:],prof,'ashlarw');sweep(c,O,top,'stoneg');sweep(c,O,cap,'mossy')
-    for i in range(len(O)-1): b.face([(*I[i+1],z0),(*I[i],z0),(*I[i],zt),(*I[i+1],zt)],'rubble');up(c,[(*offs(O,.03,False)[i],zt),(*offs(O,.03,False)[i+1],zt),(*I[i+1],zt+.03),(*I[i],zt+.03)],'mossy')
+    for i in range(len(O)-1): b.face([(*I[i+1],z0),(*I[i],z0),(*I[i],zt),(*I[i+1],zt)],'ashlarw');up(c,[(*offs(O,.03,False)[i],zt),(*offs(O,.03,False)[i+1],zt),(*I[i+1],zt+.03),(*I[i],zt+.03)],'mossy')
     xa,xb,sp,rs=q['gate'];yo,yi=62.63,62.63-q['t'];K=16;A=[(xa+(xb-xa)*(1-math.cos(math.pi*i/K))/2,sp+rs*math.sin(math.pi*i/K)) for i in range(K+1)];xl=-9.62      # gateway: elliptical arch between pilasters
     for yy,s in ((yo,-1),(yi,1)):
         f=lambda P:b.face([(x,yy,z) for x,z in (P if s>0 else P[::-1])],'ashlarw')
@@ -475,19 +503,20 @@ def court(g):
     for X in (xa+.10,xb-.10): lathe(c,X,yo+.05,[(.20,z0),(.19,q['ground']+.35),(.13,q['ground']+.52),(.05,q['ground']+.58)],'stoneg',12,True)
     cx=(xa+xb)/2;gates(bld('SiteWalls',1,'Gates'),xa,xb,yi+.2,q['ground']+.06,lambda x:max(sp+.02,sp+rs*math.sqrt(max(0,1-((x-cx)/1.4)**2))-.10))
     # court wall and plank door
+    bld('WestWing',1,'Trim').face([(-9.65,30.40,1.80),(-9.65,23.02,1.80),(-9.65,23.02,3.05),(-9.65,30.40,3.05)],'ashlarw')      # over the yard corridor's lean-to roof the wall is outside again: stone, not plaster
     d0,d1,dz=CT['door'];gd,ct=CT['ground'],CT['top'];w=bld('WestWing',1,'Trim')
     for x0,x1,z_0 in ((-9.60,d0,gd-.5),(d1,-2.38,gd-.5),(d0,d1,dz)): bx(w,x0,x1,45.70,46.22,z_0,ct-.10,'ashlark')
     bx(w,-9.60,-2.38,45.62,46.30,ct-.10,ct,'mossy');bx(w,d0-.1,d1+.1,45.68,46.26,dz,dz+.16,'stoned');bx(w,d0,d1,45.92,45.97,gd+.05,dz,'paint')
     for i in range(1,7): x=d0+(d1-d0)*i/7;bx(w,x-.006,x+.006,45.97,45.974,gd+.05,dz,'iron')
     for x0,x1 in ((-9.55,-8.0),): bx(w,x0+.25,x1-.05,41.49,41.52,gd,.90,'paint');bx(w,x0+.25,x1-.05,41.49,41.51,.95,1.92,'iron');[bx(w,x-.012,x+.012,41.51,41.535,.95,1.92,'paint') for x in np.linspace(x0+.3,x1-.1,8)]       # part-glazed north door with barred overlight, fixed: inside floor level not known
     P=[(4.12,41.5),(4.12,44.06),(2.4,46.2),(-2.40,46.2),(-2.40,41.5)];sweep(w,P,[(.035,gd-.6),(.035,.0),(0,.03)],'ashlark')
-    slab(bld('SiteWalls',1,'Roof'),[(8.6,39.80),(11.6,39.80),(11.6,40.85),(8.6,40.85)],2.0,2.12,'rubble','mossy');bx(b,8.6,9.05,39.80,41.0,z0,2.0,'rubble')       # the pier is the end of a small roofed lobby, North View
+    slab(bld('SiteWalls',1,'Roof'),[(8.6,39.80),(11.6,39.80),(11.6,40.85),(8.6,40.85)],2.0,2.12,'ashlarw','mossy');bx(b,8.6,9.05,39.80,41.0,z0,2.0,'ashlarw')       # the pier is the end of a small roofed lobby, North View
     # wedge store behind the screen wall: outline North View +-.5, with two glazed ridges
-    rf=bld('SiteWalls',1,'Roof');back=[(2.35,55.0),(1.0,56.75),(-.75,58.55),(-2.35,59.95)];fr=[(-3.2,58.5),(-1.9,57.4),(-1.1,56.2),(-.35,55.5),(.0,55.7),(1.35,54.2)];P=back+fr;slab(rf,P,gd-.4,1.55,'rubble','lead')
+    rf=bld('SiteWalls',1,'Roof');back=[(2.35,55.0),(1.0,56.75),(-.75,58.55),(-2.35,59.95)];fr=[(-3.2,58.5),(-1.9,57.4),(-1.1,56.2),(-.35,55.5),(.0,55.7),(1.35,54.2)];P=back+fr;slab(rf,P,gd-.4,1.55,'ashlarw','lead')
     fr2=[back[-1]]+fr+[back[0]];sweep(rf,fr2[::-1] if False else fr2,[(0,1.5),(0,1.78),(-.28,1.78),(-.28,1.5)],'stoneg')
     for x,y in ((-1.35,58.05),(-.35,57.1)): lathe(rf,x,y,[(.55,1.55),(.55,1.75),(.02,2.05)],'glass' if False else 'leadw',4)
 # ---------------------------------------------------------------- Middle Yard. C = Survey C (solved owner photo, +-7 cm in the yard; E = by eye); PLAN for wall planes
-YL=dict(set=-1.10,band=(2.37,2.67),bed=6.0,top=6.43,ridge=8.10,sill=(3.90,5.30),wall=1.30)
+YL=dict(set=-.10,band=(2.37,2.67),bed=6.0,top=6.43,ridge=8.10,sill=(3.90,5.30),wall=1.30)
 YF=dict(Sin=('y',1,38.55,-38.76,-17.18,'yashlar'),Ein=('x',-1,-17.18,38.55,64.28,'yashlar'),Win=('x',1,-38.76,38.55,64.28,'yashlar'),Smid=('y',-1,30.66,-38.95,-17.05,'yashlar'),SgW=('y',-1,30.36,-46.60,-38.95,'yashlar'),SgE=('y',-1,30.36,-17.05,-9.60,'yashlar'),
  Eout=('x',1,-9.50,41.52,64.28,'rubbleg'),Wout=('x',-1,-46.60,30.36,64.28,'rubbleg'),NgE=('y',1,64.28,-17.18,-9.50,'yashlar'),NgW=('y',1,64.28,-46.60,-38.76,'yashlar'))      # facing axis, sign, plane, from, to, stone
 YB=[('Sin',-23.10,1.09,*YL['sill']),('Sin',-32.80,1.09,*YL['sill']),('Ein',58.6,1.09,*YL['sill']),('Win',58.5,1.09,*YL['sill']),('NgE',-11.45,1.15,.2,2.1),('NgE',-15.05,1.15,.2,2.1),('Wout',33.0,1.1,*YL['sill'])]       # blind panels, C
@@ -508,10 +537,12 @@ def yard(g):
         for f,c,w_,a,e in YB:
             if f==name: H.append((c-w_/2,c+w_/2,a,e,pl-s*.09,1,None))
         for lo,hi,b in ((-1.75,3.30,wl),(3.30,YL['bed']+.02,wu)):
-            U=sorted({u0,u1,*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
+            U=sorted({u0,u1,*([-12.62] if name=='SgE' else [37.2,43.64] if name=='Wout' else [52.3] if name=='Eout' else []),*[h[j] for h in H for j in(0,1) if u0<h[j]<u1]});Z=sorted({lo,hi,*([1.85] if name=='SgE' and lo<1.85 else [3.7] if name=='Wout' and hi>3.7 else []),*[h[j] for h in H for j in(2,3) if lo<h[j]<hi]})
             for a,c in zip(U,U[1:]):
                 for e,f in zip(Z,Z[1:]):
-                    if not any(h[0]<(a+c)/2<h[1] and h[2]<(e+f)/2<h[3] for h in H): F(b,[pt(a,pl,e),pt(c,pl,e),pt(c,pl,f),pt(a,pl,f)],out,m)
+                    if name=='SgE' and b is wl and a>-12.7 and f<1.9: continue      # the yard corridor runs on through here to the kitchen passage, up to its low roof
+                    if name=='Wout' and 37.2<(a+c)/2<43.64 and f<3.75: continue      # the laundry house stands against it
+                    if not any(h[0]<(a+c)/2<h[1] and h[2]<(e+f)/2<h[3] for h in H): F(b,[pt(a,pl,e),pt(c,pl,e),pt(c,pl,f),pt(a,pl,f)],out,'yashlar' if name=='Eout' and (b is wu or a<52.2) else m)       # Eout: ashlar above and along the south part, slaty rubble below in the north part (tour ext_westwing_court_yardrange, ext_north_arch_yardrange)
         for a,c,e,f,d,bl,o in H:
             b=wu if e>3.2 else wl;e=max(e,-1.75)
             for P,n in (([pt(a,pl,e),pt(a,pl,f),pt(a,d,f),pt(a,d,e)],ue),([pt(c,pl,e),pt(c,pl,f),pt(c,d,f),pt(c,d,e)],[-q for q in ue]),([pt(a,pl,f),pt(c,pl,f),pt(c,d,f),pt(a,d,f)],(0,0,-1)),([pt(a,pl,e),pt(c,pl,e),pt(c,d,e),pt(a,d,e)],(0,0,1))): F(b,P,n,'stoneg')
@@ -560,19 +591,71 @@ def yard(g):
     cx=(q['x0']+q['x1'])/2;gates(bld('SiteWalls',1,'Gates'),q['x0'],q['x1'],ym,gd+.07,lambda x:gd+1.35+.55*(abs(x-cx)/2.2)**2);bx(sc_,q['x0'],q['x1'],ym-.6,ym+.6,gd-.25,gd+.02,'stoneg')
     # setts in panels, granite kerb lines to the corners, drain
     pv=bld('SiteWalls',1,'Paving');z=gd;X0,X1,Y0,Y1=-38.76,-17.18,38.55,63.2;mx,my=-28.0,50.8
-    for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z),(*c,z),(mx,my,z-.05)],'setts')
-    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.02),(mx,my,z-.03),.30,'stoneg',r=.004)
-    bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z-.02,'iron')
+    for a,c in (((X0,Y0),(X1,Y0)),((X1,Y0),(X1,Y1)),((X1,Y1),(X0,Y1)),((X0,Y1),(X0,Y0))): pv.face([(*a,z+.005),(*c,z+.005),(mx,my,z+.005)],'setts')
+    for p in ((X0,Y0),(X1,Y0),(X1,Y1),(X0,Y1)): roll(pv,(*p,z+.01),(mx,my,z+.01),.30,'stoneg',r=.004)
+    bx(pv,mx-.3,mx+.3,my-.3,my+.3,z-.07,z+.007,'iron')
     # garden door: fixed. It stands at lawn level, between the two floors, so nothing behind it can be placed
     y=30.66;bx(t1,-28.52,-27.48,y-.03,y,1.66,3.22,'stoneg');bx(t1,-28.40,-27.60,y-.05,y-.03,1.70,3.12,'paint');bx(t1,-28.75,-27.25,y-.42,y,3.34,3.46,'stoneg')
     for x in (-28.62,-27.50): t1.box((x,y,3.06),(.12,0,0),(0,-.28,.26),(0,0,.09),'stoneg')
     bx(sc_,-28.75,-27.25,26.2,30.66,1.45,1.62,'stoneg')
-    bx(t1,-9.50,-9.46,46.75,47.75,-1.75,.75,'paint')        # doorway in the range beside the court wall, tour (door leaf EST)
+    bx(t1,-9.50,-9.47,46.75,47.75,-1.75,.60,'iron');bx(t1,-9.50,-9.44,46.55,47.95,.60,.90,'stoneg')        # dark doorway under a lintel beside the court wall, tour ext_westwing_court_yardrange (not opened: the plan draws no room door here)
     # two-leaf sash count is joinery's; low recess frame of the outer west door comes from the opening itself
+def laundry(g):
+    """outer yard, south range: coped gables standing above the lower roof at each step (OYS in model.py). fly2_047, fly2_067, tour "Stable yard"""
+    M=g['M'];R={r['name'][-1]:r['v'] for r in M['roofs'] if r['name'].startswith('South range roof')};b=g['bld']('OuterYard','Roof','Gables');T=.30
+    for x0,x1 in ((-73.98,-73.12),(-56.83,-55.96)):       # past the .2 overhang of the high roof, so its edge stays inside the gable
+        v=R['C'];y0,y1,ze=v[0][1]+.17,v[2][1]-.17,v[0][2];ym,zr=v[4][1],v[4][2];k=(zr-ze)/(ym-v[0][1]);zs=ze+.17*k;P=[(y0,4.0 if x0>-60 else 3.2),(y1,4.0 if x0>-60 else 3.2),(y1,zs+T-.1),(ym,zr+T-.1),(y0,zs+T-.1)]
+        P[0]=(y0,P[0][1]-.6);P[1]=(y1,P[1][1]-.6)
+        b.face([(x1,y,z) for y,z in P],'rubbleg');b.face([(x0,y,z) for y,z in P[::-1]],'rubbleg')
+        for (ya,za),(yb,zb) in zip(P,P[1:]+P[:1]): b.face([(x0,ya,za),(x1,ya,za),(x1,yb,zb),(x0,yb,zb)][::-1],'rubbleg')
+        for ya in (y0,y1):      # coping slabs on both slopes
+            s=1 if ya<ym else -1;b.box((x0-.03,ya-s*.05,zs+T-.1-.05*k),(x1-x0+.06,0,0),(0,ym-ya+s*.05,(ym-ya+s*.05)*s*k),(0,0,.08),'mossy')
+def tunnel(g):
+    """Vaulted, limewashed passage under the lawn from the yard corridor to the laundry house. Outline and the seven slits: plan (TUN in model.py). Heights, slits high in the
+    north wall, channel along it, rail with a pipe along the south wall: photograph web_int_kitchen_windows_and_tunnel_2026. Inside faces only: earth lies round it."""
+    M=g['M'];q=M['tunnel'];b=g['bld']('SiteWalls',1,'Walls');vt=g['B'](True);z0,zs,ri=q['z'],q['spring'],q['rise'];s0,s1=zs-.25,zs+.40;W=.217;ye=26.1
+    # stations: each a line across the passage, from the outer side (south, then west) to the inner side (north, then east)
+    X=sorted([q['xe'],q['x1']]+[x+d for x in q['slits'] for d in(-W,W)],reverse=True);S=[((x,q['y0']),(x,q['y1'])) for x in X]+[((q['x0'],q['y0']),(q['x1'],q['y1'])),((q['x0'],q['yn']),(q['x1'],q['yn']))]
+    arc=lambda z:.5+.5*math.sqrt(max(0,1-((z-zs)/ri)**2))
+    R=[(1,z0-.09),(1,s0),(1,zs),(arc(zs+.2),zs+.2),(arc(s1),s1)]+[(.5+.5*math.cos(t),zs+ri*math.sin(t)) for t in [math.asin(.40/ri)+(math.pi-math.asin(.40/ri))*i/12 for i in range(1,12)]]+[(0,zs),(0,z0)]
+    P=lambda k,r:(S[k][0][0]+(S[k][1][0]-S[k][0][0])*r[0],S[k][0][1]+(S[k][1][1]-S[k][0][1])*r[0],r[1])
+    def F(P,o,m):
+        n=(V(P[1])-V(P[0])).cross(V(P[2])-V(P[0]));vt.face(P if n.dot(V(o))>0 else P[::-1],m)
+    for k in range(len(S)-1):
+        slit=any(abs((S[k][0][0]+S[k+1][0][0])/2-x)<.01 for x in q['slits'])
+        for i,(r,t) in enumerate(zip(R,R[1:])):
+            if slit and s0<=r[1]<s1 and i<4:
+                for j,f in ((k,-1),(k+1,1)): F([P(j,r),P(j,t),(S[j][0][0],ye,t[1]),(S[j][0][0],ye,r[1])],(f,0,0),'limewash')
+                continue
+            vt.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],'limewash')
+        if slit:
+            a,c=S[k][0][0],S[k+1][0][0];n=(a+c)/2
+            F([(a,q['y1'],s0),(a,ye,s0),(c,ye,s0),(c,q['y1'],s0)],(0,0,1),'limewash');ya=P(k,R[4])[1];F([(a,ya,s1),(c,ya,s1),(c,ye,s1),(a,ye,s1)],(0,0,-1),'limewash');F([(a,ye,s0),(a,ye,s1),(c,ye,s1),(c,ye,s0)],(0,-1,0),'paint')
+            if 'bpy' in g:      # daylight: how it reaches the slits under the lawn is not known, so each gets a lamp in its mouth (bake.py removes everything called Lamp)
+                l=g['bpy'].data.lights.new('slit','AREA');l.shape='RECTANGLE';l.size=.38;l.size_y=.55;l.energy=TUNW;o=g['bpy'].data.objects.new('Lamp slit',l);o.location=(n,ye-.25,(s0+s1)/2);o.rotation_euler=(math.pi/2,0,math.pi);g['sc'].collection.objects.link(o)
+        for r,t,m in (((0,z0),(.88,z0),'concrete'),((.88,z0),(.88,z0-.09),'stoned'),((.88,z0-.09),(1,z0-.09),'stoned')): b.face([P(k,r),P(k,t),P(k+1,t),P(k+1,r)],m)
+    y=q['yn']-.03;d=next(d for d in M['doors'] if d['wing']=='OuterYard' and d['z0']<z0+.01);da,db=sorted((d['a'][0],d['b'][0]))      # end wall round the laundry house door
+    for x0,x1,a,c in ((q['x0'],da,z0,d['z1']),(db,q['x1'],z0,d['z1']),(q['x0'],q['x1'],d['z1'],zs+ri)): b.face([(x0,y,a),(x1,y,a),(x1,y,c),(x0,y,c)],'limewash')
+    # casing: keeps sun and sky from leaking in at the foot of the walls; stays under the turf (work/test_ground.py asks for lawn at 1.55 or more here)
+    X0,X1,XE,Y0,Y1,YN=q['x0']-.3,q['x1']+.0,q['xe'],q['y0']-.3,ye+.05,q['yn'];top=zs+ri+.08;C=[(XE,Y0),(XE,Y1),(X1+.03,Y1),(X1+.03,YN),(X0,YN),(X0,Y0)]
+    for p,r in list(zip(C,C[1:]+C[:1]))[1:3]+[(C[4],C[5]),(C[5],C[0])]: b.face([(*p,z0-.3),(*r,z0-.3),(*r,top),(*p,top)],'rubbleg')
+    b.face([(X0,Y0,top),(XE,Y0,top),(XE,Y1,top),(X0,Y1,top)],'rubbleg');b.face([(X0,Y1,top),(X1+.03,Y1,top),(X1+.03,YN,top),(X0,YN,top)],'rubbleg')
+    for r,t in zip(R,R[1:]):      # wall over the arch at the yard corridor's end
+        if min(r[1],t[1])>zs-.01: (_,ya,za),(_,yb,zb)=P(0,r),P(0,t);b.face([(XE,yb,zb),(XE,ya,za),(XE,ya,top),(XE,yb,top)],'limewash')
+    bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.035,zs-.10,zs+.04,'doorbd');bx(b,q['x0'],q['xe'],q['y0'],q['y0']+.07,zs+.04,zs+.09,'iron');smooth(vt,'SiteWalls_L1_Vault',g['node']('SiteWalls',1))
+TUNW=6
 def terrace(g):
     """ashlar walls running out from both ends of the south front; tops solved from the drone frame, +-.1"""
     b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping')
-    for x0,x1,y0,y1 in ((-8.6,-.02,.18,.64),(MHX+.02,31.5,0,.45)): bx(b,x0,x1,y0,y1,-.8,3.86,'ashlarw');bx(c,x0-.05,x1+.05 if x1>1 else x1,y0-.07,y1+.07,3.86,3.99,'mossy')
+    for x0,x1,y0,y1 in ((-8.6,-.02,.18,.64),(MHX+.02,31.5,0,.45)): bx(b,x0,x1,y0,y1,-.8,3.86,'mossy');bx(c,x0-.05,x1+.05 if x1>1 else x1,y0-.07,y1+.07,3.86,3.99,'mossy')
+def gsteps(g):
+    """garden steps beside the West Wing's south wall: line, wall and two piers from both plans. Under shrubs in fly1_001, where nothing stands above z 1.7 +-.3 at the east end: heights EST, kept low"""
+    s=next(s for s in g['M']['stairs'] if s['name']=='West Wing garden steps');b=g['bld']('SiteWalls',1,'Walls');c=g['bld']('SiteWalls',1,'Coping');(x0,y),(x1,_)=s['a'],s['b'];ys=y-s['width']/2;yn=y+s['width']/2;z0,z1=s['z0'],s['z1'];D=(x1-x0,0,z1-z0)
+    b.box((x0,ys-.32,z0+.2),D,(0,.32,0),(0,0,.22),'rubbleg');c.box((x0,ys-.36,z0+.42),D,(0,.40,0),(0,0,.09),'stoneg')
+    for q in (ys-.32,yn-.05): b.face([(x0,q+.02,z0-.6),(x1,q+.02,z0-.6),(x1,q+.02,z1+.2),(x0,q+.02,z0+.2)][::1 if q>y else -1],'rubbleg')      # closed below the treads
+    bx(b,x1-.5,x1,ys-.32,yn,z0-.6,z1,'stoneg')      # top landing, down to the ground
+    bx(g['bld']('SiteWalls',1,'Paving'),x0-.6,-.1,ys-.1,yn+.05,z0-1.1,z0+.01,'stoneg')      # flags along the wall between these steps and the garden door's: fly1_001
+    for a,z in ((x0+.02,z0+.75),(x1-.5,z1+.45)): bx(b,a,a+.5,ys-.55,ys-.05,z0-.6,z,'stoneg');bx(c,a-.05,a+.55,ys-.6,ys,z,z+.1,'stoneg')
 def collision(g):
     """simple stand-ins for walking into: boxes for columns, ramps for steps. Written only with STONE_COL=1, because today's viewer would draw them:
     it must first hide *_col, collide with *_col, and stop colliding with the detailed *_Portico objects."""
@@ -586,5 +669,5 @@ def smooth(b,name,par):
     import bmesh
     SMOOTH[0]+=sum(len(f)-2 for f in b.f);o=b.obj(name,par);bm=bmesh.new();bm.from_mesh(o.data);bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-4);bm.to_mesh(o.data);bm.free();o.data.shade_smooth();o.data.set_sharp_from_angle(angle=math.radians(38));return o
 if __name__=='__main__':      # self-check without Blender
-    p=[(0,0),(10,0),(10,5)];assert [len(s) for s in cutpath(p,[dict(a=(4,0),b=(5,0),z0=0,z1=2)],1,1.1)]==[2,3]
+    p=[(0,0),(10,0),(10,5)];assert [len(s) for s in cutpath(p,[dict(a=(4,0),b=(5,0),z0=0,z1=2)],1,1.1)]==[2,3];CORE_[:]=[[(3,-1),(7,-1),(7,2),(3,2)]];q=cutpath(p,[],1,1.1);CORE_[:]=[];assert [round(l[0][0],2) for l in q]==[0,7] and [len(l) for l in q]==[2,3],q
     assert offs([(0,0),(1,0),(1,1),(0,1)],1,True)[0]==(-1,-1);assert len(clip([(0,0,0),(2,0,0),(2,2,0),(0,2,0)],0,1,1))==4;print('ok')
