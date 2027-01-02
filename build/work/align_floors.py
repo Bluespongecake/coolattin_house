@@ -364,9 +364,12 @@ def snap_exterior_openings(w, i, ops, ref_ops, fo_u, ends_fn, tol_along=0.60, to
                 w_new = w_uo  # keep arched stair-hall window width
             elif k == 'window' and lo['kind'] == 'window' and abs(w_uo - lo['w']) <= 0.35:
                 w_new = lo['w']
-            elif k == 'window' and lo['kind'] == 'extdoor' and w == 'EastWing' and lo['c'][0] > 24.5:
-                # East Wing octagonal bay centre window above glazed French doors: photo shows plumb jambs
-                w_new = lo['w']
+            elif k == 'window' and lo['kind'] == 'extdoor' and w == 'EastWing' and i == 2 and np.hypot(lo['c'][0] - 25.91, lo['c'][1] - 28.591) < .3:
+                # East Wing octagonal bay centre window: normal sash width, averaged from the sash windows beside the door
+                bay = [r['w'] for r in ref_ops if r['kind'] == 'window' and 0 < np.hypot(*(np.asarray(r['c']) - lo['c'])) < 4
+                       and np.asarray(r['c'])[0] > 24.5]
+                if bay:
+                    w_new = float(np.mean(bay))
 
             # Snap outer face centre to plumbed fo_u boundary along out_new from lo['c']
             p_out = _snap_outer_face(lo['c'], out_new, fo_b, max_shift=0.45)

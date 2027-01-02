@@ -298,7 +298,7 @@ for i,d in enumerate(D):
             fb.box(base-u*.16+Vector((0,0,d['z0']+h)),u*(W+.32),oo*.045,(0,0,.14),'white')
     n=2 if d['dbl'] else 1;lw=1.045 if is_jib else (W-2*f)/n
     for k in range(n):
-        lh=2.25 if is_jib else hf-(0 if d['fan'] else f);me=next((q for q in (x.leaf(globals(),i,k,lw,lh) for x in DM if hasattr(x,'leaf')) if q),None) or leaf(lw,lh,m);ob=bpy.data.objects.new(f"Door|{d['wing']}|{d['floor']}|{i}|{k}|{'ext' if d['ext'] else 'int'}",me);sc.collection.objects.link(ob);ob.parent=par
+        lh=2.25 if is_jib else hf-(0 if d['fan'] else f);lh=next((x.ew_bay_levels(d)[0] for x in DM if hasattr(x,'ew_bay_levels') and x.ew_bay_door(d)),lh);me=next((q for q in (x.leaf(globals(),i,k,lw,lh) for x in DM if hasattr(x,'leaf')) if q),None) or leaf(lw,lh,m);ob=bpy.data.objects.new(f"Door|{d['wing']}|{d['floor']}|{i}|{k}|{'ext' if d['ext'] else 'int'}",me);sc.collection.objects.link(ob);ob.parent=par
         hp=Vector((15.880,7.355,d['z0'])) if is_jib else p+u*(f if k==0 else W-f)+Vector((0,0,d['z0']));x=Vector((-1,0,0)) if is_jib else (u if k==0 else -u);zz=Vector((0,0,1));y=zz.cross(x);ob.matrix_local=Matrix(((x.x,y.x,0,hp.x),(x.y,y.y,0,hp.y),(0,0,1,hp.z),(0,0,0,1)))
 # ---------- gallery rail
 b=bld('MainHouse',3,'Balustrade')

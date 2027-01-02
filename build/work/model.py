@@ -184,6 +184,29 @@ for w in LV:
                 wl = wl.union(unary_union(_old_ext).intersection(fo)).buffer(0)
             _refs = (_REF_OPS.get((w, 2), []) + _REF_OPS.get((w, 1), [])) if (w == 'WestWing' and i == 3) else _REF_OPS.get((w, REF_FLOOR[w]), [])
             ops = snap_exterior_openings(w, i, ops, _refs, fo, ends)
+        if w=='EastWing' and i==1:
+            # Narrow the octagonal bay's door: as wide as the sash windows on either side (owner photo).
+            for _j,_o in enumerate(ops):
+                if _o['kind']!='extdoor': continue
+                _e=ends(_o);_c=(_e['A0']+_e['B0'])/2
+                if np.hypot(_c[0]-25.91,_c[1]-28.591)>=.3: continue
+                _nb=[]                                      # outermost outline of each of the two neighbouring sash windows
+                for _side in (-1,1):
+                    _cand=[]
+                    for _n in ops:
+                        if _n['kind']=='window':
+                            _ne=ends(_n);_nc=(_ne['A0']+_ne['B0'])/2
+                            if 0<np.hypot(*(_nc-_c))<4 and (_nc[1]-_c[1])*_side>0:
+                                _cand.append((float(_nc[0]),float(np.hypot(*(_ne['B0']-_ne['A0'])))))
+                    if _cand: _nb.append(max(_cand)[1])
+                assert len(_nb)==2,_nb
+                _nw=sum(_nb)/2
+                _u=(_e['B0']-_e['A0'])/np.hypot(*(_e['B0']-_e['A0']))
+                _ci=(_e['A1']+_e['B1'])/2
+                ops[_j]=dict(_o,quad=[(_c-_u*_nw/2).tolist(),(_c+_u*_nw/2).tolist(),(_ci+_u*_nw/2).tolist(),(_ci-_u*_nw/2).tolist()],w=_nw,c=((_c+_ci)/2).tolist())
+                # The traced ground-floor wall already omits the old, wider doorway: fill it back before cutting the new one.
+                wl=wl.union(Polygon([_e['A0']-_u*.005,_e['B0']+_u*.005,_e['B1']+_u*.005,_e['A1']-_u*.005]).buffer(0)).buffer(0)
+                _ew_new_door_quad=ops[_j]['quad']
         _cur_refs = []
         for _o in ops:
             if _o['kind'] in ('window', 'extdoor'):
@@ -428,6 +451,7 @@ xb=colm[0][0];ya,yb_=sorted((colm[0][1],colm[1][1]));add('MainHouse',2,'Joinery'
 # dome drum + skirtings and ceiling cornices
 dc=P(3,540,795);dr=Point(dc);add('MainHouse','Roof','Dome',dr.buffer(2.42,32).difference(dr.buffer(2.3,32)),12.1,13.25,'white')
 dq={i:unary_union([Polygon(o['quad']).buffer(.13,join_style=2) for o in PL[i]['ops'] if o['kind'] in('door','extdoor','cased','fire') or (o['kind']=='intwindow')]) for i in PL}
+dq[1]=unary_union([Polygon(_ew_new_door_quad if o['kind']=='extdoor' and np.hypot(o['c'][0]-25.566,o['c'][1]-28.591)<.1 else o['quad']).buffer(.13,join_style=2) for o in PL[1]['ops'] if o['kind'] in('door','extdoor','cased','fire') or (o['kind']=='intwindow')])
 for r in ROOMS:
     if r['wing'] in('OuterYard',) or (r['wing']=='MiddleYard' and r['floor']==1): continue
     p=Polygon(r['poly'],r['holes']).buffer(0).buffer(-.01);i=r['floor'];hh=.24 if r['wing']=='MainHouse' and i==2 else .16

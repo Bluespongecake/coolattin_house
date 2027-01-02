@@ -298,6 +298,11 @@ def doorcase(b,f,w,h,aw,m,kind):
 # ---------- door leaves (build.py places and hinges them)
 LEAF={}
 def ew_bay_door(d): return d.get('wing')=='EastWing' and d.get('floor')==1 and bool(d.get('ext')) and math.dist(((d['a'][0]+d['b'][0])/2,(d['a'][1]+d['b'][1])/2),(25.91,28.591))<.3   # formerly EastWing-L1-extdoor-25; numbering shifts on rebuild
+# P owner photo EW_bay_door_photo.png: 244 px from threshold to head; doors 154 px, transom rail 7 px, overlight 83 px.
+def ew_bay_levels(d):
+    # top of the hinged leaves, top of the fixed transom rail, above the threshold
+    h=d['z1']-d['z0']
+    return h*154/244,h*161/244
 def leaf(g,i,k,wd,ht):
     """mesh for leaf k of door i: hinge at x=0, thickness across y, origin on the floor. Cached: equal doors share one mesh. None = not ours"""
     load();d=g['M']['doors'][i]
@@ -310,35 +315,26 @@ def leaf(g,i,k,wd,ht):
     is_lib_jib=(d.get('name')=='MainHouse-L2-cased-3')
     style='lib_jib' if is_lib_jib else 'ew_glazed' if ew_bay_door(d) else 'glazed' if d['fan'] else 'ext' if d['ext'] else 'six' if ht>1.9 and any(not r['spec'].get('plain') for r in rs) else 'plain'
     if style=='ew_glazed': cols=('#f3f1ea','#f3f1ea')
-    key=(round(wd,2),round(ht,2),style,cols)
+    key=(round(wd,2),round(ht,2),style,cols)+((k,) if style=='ew_glazed' else ())
     if key in LEAF: return LEAF[key]
     b=g['B']();t=.021;ma,mb=paint(cols[0],.4),paint(cols[1],.4);y0=.012;h=ht-.018;x0,x1=.002,wd-.0005;w=x1-x0
     fa=F((x0,t,y0),(1,0,0),(0,1,0));fb=F((x0,-t,y0),(1,0,0),(0,-1,0))
     st=min(.115,w*.16);cc=[(st/w,.5-.045/w*1.0),(.5+.045/w,1-st/w)] if w>.56 else [(st/w,1-st/w)]
-    if style=='ew_glazed':                          # P ext_east_eastwing_bay_door.jpg, web_ext_eastwing_2026.jpg: two columns, four upper and four lower panes, one panel below; no fanlight
-        st=.09;gx0,gx1=.09,w-.09
-        base=d['z0']+y0
-        win=next(a for a in g['M']['windows'] if a['wing']=='EastWing' and a['floor']==1 and a['ext'] and math.dist(a['a'],(25.406,26.444))<.3)
-        S=SASH;wh=win['z1']-win['z0']
-        mid=win['z0']+.04+(wh-S['frame']-.04)/2
-        lower=(win['z0']+.04+S['bottom'],mid+S['meet']/2-S['meet'])
-        upper=(mid-S['meet']/2+S['meet'],win['z1']-S['frame']-S['top'])
-        # Door glazing extends slightly below the neighbouring window sills.
-        lo0=-.17-base;lo1=mid-.035-base;up0=mid+.035-base;up1=h-.09
+    if style=='ew_glazed':                          # P owner photo and web_int_eastwing_bay_frenchdoor_and_walledgarden_gate_2026.jpg: two by two panes over one raised panel
+        st=.068;gx0,gx1=st,w-st
+        H=d['z1']-d['z0'];S=SASH
+        lo0=H*59/244-y0;lo1=h-H*5/244
         for f,m in((fa,ma),(fb,mb)):
             panels(b,f,0,0,w,lo0,[(st/w,1-st/w)],[(.23,.88)],m,raised=True,shade=(dim(m,.55),dim(m,.78),dim(m,.93)))
-            rect(b,f,0,lo1,w,up0,0,m);rect(b,f,0,up1,w,h,0,m)
+            rect(b,f,0,lo1,w,h,0,m)
             rect(b,f,0,lo0,gx0,lo1,0,m);rect(b,f,gx1,lo0,w,lo1,0,m)
-            rect(b,f,0,up0,gx0,up1,0,m);rect(b,f,gx1,up0,w,up1,0,m)
             bar=S['bar']/2
-            for gy0,gy1,(a0,a1) in ((lo0,lo1,lower),(up0,up1,upper)):
-                for (a,c_,nn) in(((gx0,gy0),(gx0,gy1),V((1,0,0))),((gx1,gy0),(gx1,gy1),V((-1,0,0))),((gx0,gy0),(gx1,gy0),Z),((gx0,gy1),(gx1,gy1),-Z)):
-                    q(b,[f(*a,0),f(*c_,0),f(*c_,-t),f(*a,-t)],nn,m)
-                sx=(gx0+gx1)/2
-                bx(b,f,sx-bar,gy0,sx+bar,gy1,-t,-.004,m,False,'lr')
-                sy=(a0+a1)/2-base
-                bx(b,f,gx0,sy-bar,gx1,sy+bar,-t,-.004,m,False,'tb')
-        rect(b,fa,gx0,lo0,gx1,lo1,-t,'glass');rect(b,fa,gx0,up0,gx1,up1,-t,'glass')
+            for (a,c_,nn) in(((gx0,lo0),(gx0,lo1),V((1,0,0))),((gx1,lo0),(gx1,lo1),V((-1,0,0))),((gx0,lo0),(gx1,lo0),Z),((gx0,lo1),(gx1,lo1),-Z)):
+                q(b,[f(*a,0),f(*c_,0),f(*c_,-t),f(*a,-t)],nn,m)
+            sx=(gx0+gx1)/2;sy=(lo0+lo1)/2
+            bx(b,f,sx-bar,lo0,sx+bar,lo1,-t,-.004,m,False,'lr')
+            bx(b,f,gx0,sy-bar,gx1,sy+bar,-t,-.004,m,False,'tb')
+        rect(b,fa,gx0,lo0,gx1,lo1,-t,'glass')
     elif style=='glazed':                             # P L2_drawing_S_wall_front_door.jpg: two panes by three over one panel
         y=.24;gx0,gx1,gy0,gy1=st,w-st,h*.29,h-st
         for f,m in((fa,ma),(fb,mb)):
@@ -371,9 +367,9 @@ def leaf(g,i,k,wd,ht):
         for f,m in((fa,ma),(fb,mb)): panels(b,f,0,0,w,h,cc,rw,m,raised=style!='plain',shade=(dim(m,.55),dim(m,.78),dim(m,.93)))   # leaves carry one flat ambient value in the viewer, so the mouldings get their shadow in paint
     if style!='lib_jib':
         for p,r,nn,m in(((x0,y0),(x0,y0+h),(-1,0,0),ma),((x1,y0),(x1,y0+h),(1,0,0),ma),((x0,y0),(x1,y0),(0,0,-1),ma),((x0,y0+h),(x1,y0+h),(0,0,1),ma)): q(b,[(p[0],-t,p[1]),(r[0],-t,r[1]),(r[0],t,r[1]),(p[0],t,p[1])],V(nn),m)
-    for s in((1,-1) if style=='ew_glazed' else ()):
-        f=F((wd-.045,s*t,1.40),(1,0,0),(0,s,0))
-        bx(b,f,-.016,-.11,.016,.11,0,.012,'j_knob',False,'lrtb')   # dark vertical latch beside the meeting rail
+    for s in((1,-1) if style=='ew_glazed' and k==0 else ()):
+        f=F((wd-.034,s*t,h-.14),(1,0,0),(0,s,0))
+        bx(b,f,-.015,-.12,.015,.12,0,.012,'j_knob',False,'lrtb')   # dark vertical latch at the head of the meeting stiles
         bx(b,f,-.025,.02,.025,.055,.012,.025,'j_knob',False,'lrtb')
     for s in(() if style=='ew_glazed' else (-1,) if style=='lib_jib' else (1,-1)):  # J4 fix: knob only on Dining Room face (local -Y)
         f=F((wd-.065,s*t,1.0),(1,0,0),(0,s,0));kc='j_knob';lathe(b,f(0,0,0),f.n,[(.024,0),(.024,.004),(.009,.006),(.009,.03),(.022,.036),(.027,.047),(.022,.058),(0,.062)],kc,8)
@@ -398,7 +394,23 @@ def frame(z,d,bw,bg):
     m=paint('#f3f1ea',.4) if ew_bay_door(d) else wood(r);f=F(p+Z*d['z0'],u,o);e=.05;hf=2.55 if d['fan'] else h
     for s0,s1 in((0,e),(W-e,W)): bx(bw,f,s0,0,s1,h,-.055,.055,m,True,'lr')
     bx(bw,f,e,h-e,W-e,h,-.055,.055,m,True,'b')
-    if d['fan']:
+    if ew_bay_door(d):
+        # Fixed transom rail and fixed eight-pane overlight; only the two leaves below it open.
+        dh,oh=ew_bay_levels(d);S=SASH;st=.03;cw=.068
+        bx(bw,f,e,dh,W-e,oh,-.065,.065,m,True,'lrtb')
+        y0,y1=oh,h-e
+        bx(bw,f,e,y0,e+st,y1,-.025,.025,m,True,'lr')
+        bx(bw,f,W-e-st,y0,W-e,y1,-.025,.025,m,True,'lr')
+        bx(bw,f,W/2-cw,y0,W/2+cw,y1,-.03,.03,m,True,'lr')
+        for gx0,gx1 in ((e+st,W/2-cw),(W/2+cw,W-e-st)):
+            bx(bw,f,gx0,y1-.02,gx1,y1,-.025,.025,m,True,'b')
+            gy1=y1-.02;bar=S['bar']/2
+            sx=(gx0+gx1)/2;sy=(y0+gy1)/2
+            bx(bw,f,sx-bar,y0,sx+bar,gy1,-.018,.018,m,True,'lr')
+            bx(bw,f,gx0,sy-bar,gx1,sy+bar,-.018,.018,m,True,'tb')
+            rect(bg,f,gx0,y0,gx1,gy1,0,'glass')
+        for s0,s1 in((e,e+.014),(W-e-.014,W-e)): bx(bw,f,s0,0,s1,dh,-.05,-.026,m,False,'lr')
+    elif d['fan']:
         bx(bw,f,e,hf,W-e,hf+.09,-.06,.06,m,True,'tb');y0=hf+.09;R=(W-2*e)/2;H=h-e-y0;ry=min(R,H-.02);fan(bw,bg,f,W/2,y0,R,ry,8,.2,m,h-e)
     else:
         for s0,s1 in((e,e+.014),(W-e-.014,W-e)): bx(bw,f,s0,0,s1,h-e,-.05,-.026,m,False,'lr')
