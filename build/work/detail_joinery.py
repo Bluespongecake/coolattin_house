@@ -215,9 +215,9 @@ def embrasure(z,it,kind,bw,bf,lined=True):
             if long_:
                 e=.02
                 if sill>.25: panels(bw,f,0,0,L,sill,[(.14,.86)],[(.22,.86)],m,.012)
-                rect(bw,f,0,sill,L,hgt,.004,'j_shadow');lo=sill+.012;mid=(lo+hgt)/2
+                rect(bw,f,0,sill,L,hgt,.004,dim(m,.5));lo=sill+.004;mid=(lo+hgt)/2
                 for s0,s1,rw in((lo,mid-.003,SHUT_ROWS[:3]),(mid+.003,hgt-.015,SHUT_ROWS[3:])):
-                    k0,k1=(0,.5) if rw is SHUT_ROWS[:3] or rw[0][0]<.5 else (.5,1);panels(bw,f,.012,s0,L-.012,s1,[(.13,.87)],[((x-k0)/.5,(y-k0)/.5) for x,y in rw],m,.026,edge=.024)
+                    k0,k1=(0,.5) if rw is SHUT_ROWS[:3] or rw[0][0]<.5 else (.5,1);panels(bw,f,.003,s0,L-.003,s1,[(.13,.87)],[((x-k0)/.5,(y-k0)/.5) for x,y in rw],m,.026,edge=.024)
                 lathe(bw,f(L*.5,lo+(hgt-lo)*.36,.026),n,[(.007,0),(.007,.014),(.014,.02),(.012,.03),(0,.033)],'j_knob',6)
             else: rect(bw,f,0,0,L,hgt,.008,m)
         else:
@@ -248,7 +248,7 @@ def embrasure(z,it,kind,bw,bf,lined=True):
             if ok:
                 dp=(ca-a).dot(-o)-dd;ww=(cb-ca).length;fs=F(ca-n*.03+Z*zf,(cb-ca).normalized(),n);sh=.44
                 bx(bf,fs,.0,.41,ww,sh+.01,-dp+.03,.05,m);rect(bf,fs,0,0,ww,.41,0,m)
-                for q0,q1 in((.06,.48),(.52,.94)): bx(bf,fs,ww*q0,.09,ww*q1,.35,0,.012,m);rect(bf,fs,ww*q0+.03,.12,ww*q1-.03,.32,.013,'j_grille')
+                for q0,q1 in((.06,.48),(.52,.94)): bx(bf,fs,ww*q0,.09,ww*q1,.35,0,.012,m);rect(bf,fs,ww*q0+.03,.12,ww*q1-.03,.32,.017,'j_grille')
         else: bx(bw,F(ca+Z*z0,(cb-ca).normalized(),n),-.05,-.035,(cb-ca).length+.05,.0,-.02,.05,m)
     # architraves
     for ca,cb,n,r in C:

@@ -62,7 +62,7 @@ def reg(i):
     r['WestWing']=unary_union([box(-9.62,22.7,0,48),box(0,23.64,4.12,48)]).difference(r['MainHouse'])
     if i==1 and LOWON: r['WestWing']=r['WestWing'].union(LOW)
     r['EastWing']=unary_union([box(4.12,23.64,28,28),box(11.2,23.64,28,50)])
-    r['MiddleYard']=box(-46.45,31.0 if i==1 else 30.4,-9.62,65).difference(box(xgW,62.6,xgE,65)).difference(LOW if i==1 and LOWON else Polygon())
+    r['MiddleYard']=box(-46.45,30.4,-9.62,65).difference(box(xgW,62.6,xgE,65)).difference(LOW if i==1 and LOWON else Polygon())
     r['OuterYard']=unary_union([box(-98.5,36.9,-46.45,58),box(-98.5,58,-64.18,65)])
     return r
 xgW,xgE=-38.9,-17.0
@@ -138,6 +138,7 @@ for _i,_y in((1,23.60),(2,23.95),(3,23.62)): FOOT[_i]=FOOT[_i].union(box(-9.50,2
 _at(3,16.44,14.26)[0]['kind']='blind'                                    # closet MH-L3001B: a 1.4 m door drawn against the bathroom's solid wall
 for x_ in(10.07,13.16,16.52): _at(3,x_,23.476)[0]['z']=(9.95,11.50)       # north windows of the top floor: short ones, 1.5 m (ext_court_between_wings_link_north_wall_4k.jpg, scaled by the 2.76 m windows under them; rooms_L3.json: "high window")
 _at(3,15.06,10.69)[0].update(z=(10.80,11.48),arch=True)                  # L3-u03_passage_E.jpg: a half-round fanlight high in the wall, not a sash
+for o_ in _at(1,20.093,41.94): o_['kind']='cased'      # owner, 2027-01-02: two pairs of doors at the entrance, the white outer one and the glazed inner one; the plan's pair between them goes, its opening stays
 next(o for o in _at(1,22.715,32.873) if o['kind']=='door')['kind']='cased'      # EWL1001_E.jpg: the splay of the narrow east window, not a door in front of it
 PL[2]['ops'].remove(next(o for o in _at(2,14.134,21.855) if o['w']>1.5))        # corridor to back stair: one .95 m door on the scan (rooms_L2.json); this was its surround, read as a second, wider pair
 _low=box(-12.62,22.9,-8.9,31.05);FOOT[1]=FOOT[1].union(unary_union([WALL[1],_yg,_kg]+[Polygon(o['quad']).buffer(.01) for o in PL[1]['ops'] if _low.contains(Point(o['c']))]).intersection(_low).buffer(.05,join_style=2).buffer(-.05,join_style=2))
@@ -210,6 +211,34 @@ def ends(o):
     A=Q[np.argsort(t)[:2]];B=Q[np.argsort(t)[-2:]]
     f=lambda J:sorted(J,key=lambda p:-((p-c)@out))
     A=f(A);B=f(B);return dict(A0=A[0],A1=A[1],B0=B[0],B1=B[1],outv=out)
+def straight(g,edge,m=.04):      # a jog under 4 cm in the middle of a wall is a slip of the drawing: it showed as a line from floor to cornice (owner, 2027-01-02). The shorter length is moved into line with the longer; never at edge, the house's outline and the wing seams
+    def one(R):
+        P=[np.array(p) for p in R.coords[:-1]];k=0
+        while k<len(P) and len(P)>4:
+            p,a,b,n=(P[(k+j)%len(P)] for j in range(4));d1,d2=a-p,n-b;l1,l2=np.hypot(*d1),np.hypot(*d2);k+=1
+            if not 1e-4<np.hypot(*(b-a))<m or min(l1,l2)<.01 or d1@d2<.99*l1*l2 or edge.distance(Point(a))<.08: continue
+            u=(d1/l1 if l1>l2 else d2/l2);w=(b-a)-u*((b-a)@u);i=(k-1)%len(P);far=(i if l1<l2 else (i+3)%len(P))
+            if edge.distance(Point(P[far]))<.08: continue
+            P[far]=P[far]+(w if l1<l2 else -w);P=[q for j,q in enumerate(P) if j not in((i+1)%len(P),(i+2)%len(P))];k=max(0,k-4)
+        return P
+    o=[]
+    for q in getattr(g,'geoms',[g]):
+        if q.geom_type!='Polygon' or q.is_empty: continue
+        t=Polygon(one(q.exterior),[one(h) for h in q.interiors]);o.append(t if t.is_valid and abs(t.area-q.area)<.05*q.area else q)
+    return unary_union(o)
+assert abs(straight(Polygon([(0,0),(2,0),(2,.03),(3,.03),(3,1),(0,1)]),Point(9,9)).area-3)<1e-6
+def flush(q,e,wl,splay=False,lim=.3):      # the wall over and under an opening is as thick as the wall beside it: the drawn outline often stops short of the face or runs past it, which left slots, and boxes standing proud (owner, 2027-01-02)
+    J=[]
+    for a,b in(('A','B'),('B','A')):
+        p0,p1=e[a+'0'],e[a+'1'];L=np.hypot(*(p1-p0))
+        if L<.05: return q
+        d=(p1-p0)/L;s=p0-e[b+'0'];s=s/(np.hypot(*s)+1e-9)*.02;g=LineString([p0+s-d*.6,p1+s+d*.6]).intersection(wl)
+        t=[sorted(((np.array(c)-p0-s)@d) for c in l.coords) for l in getattr(g,'geoms',[g]) if l.geom_type=='LineString' and l.length>.015];t=[x for x in t if x[0]<L-.02 and x[-1]>.02]
+        J.append((p0,d,L,min(x[0] for x in t) if t else None,max(x[-1] for x in t) if t else None))
+    o=[[0. if splay and not z else None if t is None or abs(t-z)>lim else t-z for t,z in((j[3],0),(j[4],j[2]))] for j in J]       # how far each face is off, at each jamb; None: a corner or another opening there; a splay starts at its frame
+    r=[[o[k][f] if o[k][f] is not None else o[1-k][f] if o[1-k][f] is not None else 0. for f in(0,1)] for k in(0,1)]
+    g=Polygon([J[0][0]+J[0][1]*r[0][0],J[1][0]+J[1][1]*r[1][0],J[1][0]+J[1][1]*(J[1][2]+r[1][1]),J[0][0]+J[0][1]*(J[0][2]+r[0][1])])
+    return g if g.is_valid and g.area>.3*q.area else q
 from align_floors import REF_FLOOR, FLOOR_ORDER, align_wing_floors, transform_ops_and_rooms, snap_exterior_openings, cut_quad, dedupe_refs, mark_splays, apply_stair_xforms, apply_similarity
 _XFORMS = align_wing_floors(FOOT, WALL, PL, reg, LV)
 LOWON.append(1)
@@ -247,7 +276,7 @@ for w in LV:
         ops = [dict(o, kind='window') if (o['kind']=='gap' and o['w']<1.9 and i>1) else o for o in ops]
         ops = mark_splays(ops)
         if i != REF_FLOOR[w]:
-            _old_ext = [Polygon(o['quad']).buffer(0.02, join_style=2) for o in ops if o['kind'] in ('window', 'extdoor')]
+            _old_ext = [Polygon([e_[c]+(e_[c]-e_[d])/np.hypot(*(e_[c]-e_[d]))*.02 for c,d in(('A0','B0'),('B0','A0'),('B1','A1'),('A1','B1'))]).buffer(0) for o in ops if o['kind'] in ('window', 'extdoor') for e_ in [ends(o)]]      # wider by 2 cm along the wall only: across it, that left ears on the face
             if _old_ext:
                 wl = wl.union(unary_union(_old_ext).intersection(fo)).buffer(0)
             _refs = (_REF_OPS.get((w, 2), []) + _REF_OPS.get((w, 1), [])) if (w == 'WestWing' and i == 3) else _REF_OPS.get((w, REF_FLOOR[w]), [])
@@ -296,6 +325,8 @@ for w in LV:
         q_=[o['cut'] if 'cut' in o else cut_quad(o, ends) for o in ops if o['kind']!='skip']
         wl=wl.difference(unary_union(q_)) if q_ else wl
         wl=wl.intersection(wl.buffer(-.012).buffer(.03,join_style=2))      # drop the 1-2 cm sheets left along the wing seams: their inner faces looked reversed
+        wl=straight(wl,unary_union([fo.boundary,rg.boundary]))
+        if w=='EastWing' and i==2: wl=wl.difference(Polygon([(19.0,41.403),(19.11,41.513),(19.2,41.513),(19.2,41.403)]))      # a 2 cm tooth in the corner of Lady Fitzwilliam's bay
         low=(i==1 and w=='WestWing')
         if w=='MainHouse' and i==3:
             nb=box(2.36,-.3,3.74,.17);add(w,i,'Walls',wl.intersection(nb),z0,z0+.75);add(w,i,'Walls',wl.intersection(nb),z0+3.0,zt);wl=wl.difference(nb)
@@ -303,7 +334,7 @@ for w in LV:
         for n,o in enumerate(ops):
             k=o['kind']
             if k=='skip': continue
-            q=o.get('poly') or Polygon(o['quad']).buffer(0);q_=snap(q,wl,.015);q=q_ if q_.is_valid and not q_.is_empty else q;e=ends(o);g=q      # corners set to the wall's own: the piece over an opening stood 4 mm back and drew a dark line up the wall
+            e=ends(o);q=o.get('poly') or flush(Polygon(o['quad']).buffer(0),e,wl,'splay_of' in o);q_=snap(q,wl,.015);g=q=q_ if q_.is_valid and not q_.is_empty else q      # corners set to the wall's own: the piece over an opening stood 4 mm back and drew a dark line up the wall
             nm=f'{w}-L{i}-{k}-{n}'
             wdt=float(np.hypot(*(e['B0']-e['A0'])))
             if k=='blind': add(w,i,'Walls',q,z0,zt);continue
@@ -702,6 +733,15 @@ for v in WINS:
         for lo,hi in((zb,v['z0']),(v['z1'],zt_)):            # solid wall below the sill and above the head, as deep as the wall beside it
             for p in polys(full.difference(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['z0']<(lo+hi)/2<e['z1']]).buffer(.0005,join_style=2))): add(v['wing'],v['floor'],'Walls',p.buffer(.0005,join_style=2),lo,hi)
         print('cleared behind',v['name'],round(min(t),2))
+# slots under 3 cm between a wall and the piece over or under an opening beside it are faults of the drawing: closed, from the higher of their two heads up, and up to the lower of two sills
+for (w,i) in sorted({(e['wing'],e['floor']) for e in EL if e['kind']=='Walls' and e['wing'] in LV}):
+    zf,zt=LV[w][i][0],LV[w][i][1]-sl(w,i);A_=[(e['z0'],e['z1'],Polygon(e['ext'],e['holes']).buffer(0)) for e in EL if e['kind']=='Walls' and (e['wing'],e['floor'])==(w,i)]
+    for up_ in(1,0):
+        L_=[q_ for q_ in A_ if abs(q_[up_]-(zt if up_ else zf))<.01];S_=unary_union([q_[2] for q_ in L_]);g_=S_.buffer(.015,join_style=2).buffer(-.015,join_style=2).difference(S_.buffer(1e-4))
+        for p in getattr(g_,'geoms',[g_]):
+            if p.geom_type!='Polygon' or p.area<4e-5 or p.area/p.length<4e-4: continue
+            p=p.buffer(2e-4,join_style=2);t=[q_[1-up_] for q_ in L_ if q_[2].distance(p)<.001]
+            if len(ring(p))>2 and t and (up_ or min(t)<zt-.01): EL.append(dict(wing=w,floor=i,kind='Walls',ext=ring(p),holes=[],z0=max(t) if up_ else zf,z1=round(zt if up_ else min(t),4),mat=None,name='closed slot'))
 # the walls beside the yard steps go down to the corridor's floor, not only to the yard's
 _h=HOLES.get(('MiddleYard',1),Polygon()).intersection(box(-12.7,36.5,-9.4,38.7));_low=unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['z0']<-.5])
 for p in polys(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['wing']=='MiddleYard' and e['floor']==1 and e['kind']=='Walls' and abs(e['z0']-YD)<1e-6]).intersection(_h.buffer(.4,join_style=2)).difference(_low.buffer(.001))): add('MiddleYard',1,'Walls',p,LG,YD)

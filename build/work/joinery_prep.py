@@ -51,10 +51,13 @@ def zone(kind,i,it):
     zc=max(v[1] for k,v in M['levels'][it['wing']].items() if int(k)==it['floor'])-(.54 if (it['wing'],it['floor'])==('MainHouse',2) else .34);zm=it['z0']+min(1.1,(it['z1']-it['z0'])*.45)
     q=Polygon([it['a'],it['b'],it['bi'],it['ai']]).buffer(0);c=q.centroid;b=c.buffer(2.2)
     Z=solid(zc).intersection(b).difference(solid(zm).buffer(.003)).buffer(.04,join_style=2).buffer(-.04,join_style=2)
+    oth=[Polygon([o['a'],o['b'],o['bi'],o['ai']]).buffer(.005,join_style=2) for k in('windows','doors') for o in M[k] if o is not it and o['floor']==it['floor'] and min(o['z1'],it['z1'])>max(o['z0'],it['z0'])]+([z['P'].buffer(.005) for z in ZN if z['kind']=='window' and z['floor']==it['floor']] if kind!='window' else [])
+    Z=Z.difference(unary_union([p for p in oth if p.centroid.distance(c)>.6 and p.intersection(q).area<.3*q.area]).difference(q))      # two openings that touch stay two: a door's lining ran on through the window beside it, its panelled soffit across the glass (owner, 2027-01-02)
     g=[p for p in polys(Z.buffer(-.01).buffer(.01,join_style=2)) if p.intersects(q.buffer(-.02))]
     if not g: return
     g=max(g,key=lambda p:p.intersection(q).area).simplify(.004)
     if g.area>6: return
+    if kind=='cased' and any(z['floor']==it['floor'] and min(z['z1'],it['z1'])>max(z['z0'],it['z0']) and z['P'].intersection(g).area>.7*g.area for z in ZN): return      # drawn twice on the plan
     con=[];L=g.exterior
     for r in RM:
         if not(r['z0']-.3<=zm<=r['z1']+.3) or r['P'].distance(g)>.06: continue

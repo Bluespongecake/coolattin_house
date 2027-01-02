@@ -47,11 +47,40 @@ for c_ in(cm,cl):
 # weld: average coincident, coplanar corners so light is smooth across the tiling
 key=np.concatenate([np.round(CO*50),np.round(NR*8)],1).astype(np.int64);u,inv=np.unique(key,axis=0,return_inverse=True);inv=inv.ravel();n=np.bincount(inv);v[:,:3]=np.stack([np.bincount(inv,v[:,c])/n for c in range(3)],1)[inv];print('weld',len(u));print('mean',v.mean(0),'pct',np.percentile(v[:,1],[1,10,50,90,99]))
 np.save(S+'work/bake.npy',v.astype(np.float16));bpy.data.objects.remove(px)
+# ---------- one light for each wall face, floor and ceiling
+def broad(P,A,L,Q,s=1.5):                                   # area-weighted gaussian average of L (at P) seen from Q
+    return np.concatenate([(lambda w:w@L/w.sum(1)[:,None])(np.exp(-((q[:,None]-P[None])**2).sum(2)/(2*s*s))*A) for q in np.array_split(Q,max(1,len(Q)//400))])
+assert np.allclose(broad(np.array([[0,0,0],[1,0,0.]]),np.ones(2),np.ones((2,3)),np.array([[.5,0,0.]])),1)
+_a=np.zeros((len(ls),3));_c=CO-CO[ls][lp];_n=np.roll(_c,-1,0);_n[ls+lt-1]=0;np.add.at(_a,lp,np.cross(_c,_n));AR=(np.linalg.norm(_a,axis=1)/2/lt)[lp]      # each corner's share of its face
+def within(R,p):                                         # points of p inside ring R
+    x,y=p.T;c=np.zeros(len(p),bool)
+    for (xa,ya),(xb,yb) in zip(R,R[1:]+R[:1]): c^=((ya>y)!=(yb>y))&(x<(xb-xa)*(y-ya)/((yb-ya) or 1e-9)+xa)
+    return c
+assert list(within([[0,0],[2,0],[2,1],[0,1]],np.array([[1,.5],[3,.5]])))==[True,False]
+# A wall is cut at its openings into separate pieces, a floor at every corner, and each little piece was lit for itself: panels over doors, wedges in ceilings and blotches on
+# floors (owner, 2027-01-02). The light of every flat plastered, boarded or moulded surface is now one smooth function of the place on it: an area-weighted average, room by room
+nm=np.array([x.name for x in um]);ZF=mi;FN=NR[ls];FC=np.stack([np.add.reduceat(CO[:,c],ls)/lt for c in range(3)],1);on=np.repeat([o.name.split('.')[0].endswith(('Mouldings_nocollide','_Joinery')) for o in T],[len(o.data.polygons) for o in T])
+pl_=np.array([x.startswith(('jw_','je_','jc','jb_','j_cp','plaster','ceiling','boards','flags')) for x in nm])[ZF];rm=np.full(len(ls),-1)
+J_=[(r['ring'],r['z0'],r['z1']) for r in json.load(open(S+'work/joinery.json'))['rooms']];J_+=[(r['poly'],r['z0'],r['z1']) for r in M['rooms'] if r['wing'] not in('MainHouse','EastWing','WestWing')]
+for sh in [0,*range(1,13)]+[(x*k,y*k) for k in(.15,.4) for x in(-1,0,1) for y in(-1,0,1) if x or y]:      # by its middle, else by a corner, else (the floor of a doorway) the nearest room
+    q=FC[:,:2]+FN[:,:2]*.1+np.array(sh) if isinstance(sh,tuple) or not sh else FC[:,:2]*.2+CO[ls+(sh-1)%lt][:,:2]*.8+FN[:,:2]*.1
+    for i,(R,a,b) in enumerate(J_):
+        x,y=np.array(R).T;k=np.flatnonzero((pl_|on)&(rm<0)&(q[:,0]>x.min())&(q[:,0]<x.max())&(q[:,1]>y.min())&(q[:,1]<y.max())&(FC[:,2]>a-.1)&(FC[:,2]<b+.1));k=k[within(R,q[k])] if len(k) else k;rm[k]=i
+raw=v[:,:3].copy();sm=0;ob_=np.repeat(np.arange(len(T)),[len(o.data.polygons) for o in T]);rm=np.where(rm<0,-1-ob_,rm);up=np.round(FN[:,2])
+def smooth(F_,key,s,t=(1,1,1)):                                       # averaged over places near one another (s metres) that face the same way (within some 12 degrees): no grid or grouping of planes, so no seams
+    global sm
+    _,g=np.unique(key,axis=0,return_inverse=True);g=g.ravel();od=np.argsort(g,kind='stable');F_=F_[od];g=g[od]
+    for f in np.split(F_,np.flatnonzero(np.diff(g))+1):
+        w_=np.concatenate([np.arange(a,a+b) for a,b in zip(ls[f],lt[f])]);Y=NR[w_]*t;X=np.hstack([CO[w_]/s,Y/.2]);_,k_=np.unique(np.round(np.hstack([CO[w_],Y])/.12),axis=0,return_inverse=True);k_=k_.ravel()
+        A_=AR[w_]*(1e-6+(raw[w_].max(1)>2e-3))+1e-12;a_=np.bincount(k_,A_);av=lambda x:np.stack([np.bincount(k_,A_*x[:,c]) for c in range(x.shape[1])],1)/a_[:,None]      # a corner buried in another wall says nothing about the light
+        u_,i_=np.unique(np.round(X,2),axis=0,return_inverse=True);v[w_,:3]=broad(av(X),a_,av(raw[w_]),u_,1.)[i_.ravel()];sm+=len(w_)
+k=np.flatnonzero(pl_&~on);smooth(k,np.column_stack([rm[k],up[k]]),.45)
+k=np.flatnonzero(on&(rm>=0));smooth(k,np.column_stack([rm[k],up[k],np.round(FC[k,2]*50)]),2.,(0,0,1));print('one light per surface',sm,'corners',round(time.time()-t0))
 off=0;jp=[];jc=[]
 import sys;sys.path.insert(0,S+'work');import detail_stone;detail_stone.lift(v,T);v[:,:3]*=detail_stone.stain(CO,NR)        # broad weathering of the real walls, from the owner's photographs
 # flat-coloured surfaces (joinery_rooms.FLAT and the stair hall's cove): one even, neutral light for each room, so that no baked shading shows on them
 import sys;sys.path.insert(0,S+'work');from joinery_rooms import FLAT
-nm=np.array([x.name for x in um]);ql=np.repeat(mi,lt);RC=np.array([(*r['c'],r['z0'],r['z1']) for r in M['rooms'] if r['code'] in FLAT])
+ql=np.repeat(mi,lt);RC=np.array([(*r['c'],r['z0'],r['z1']) for r in M['rooms'] if r['code'] in FLAT])
 LT={}
 def even(w_,t): v[w_,:3]=LT[t]=np.sort(v[w_,:3].mean(1))[len(w_)*3//4:].mean();print('flat',t,len(w_),'corners, light',round(float(v[w_[0],0]),3))      # mean of the brightest quarter, so that the paint keeps its stated colour
 CZ=np.repeat(np.add.reduceat(CO[:,2],ls)/lt,lt)      # height of each face's middle: its corners can lie on a floor line, between two rooms
@@ -60,21 +89,12 @@ for g in np.unique(g_): even(s_[g_==g],[r['code'] for r in M['rooms'] if r['code
 s_=np.flatnonzero(np.char.startswith(nm,'sh_cove')[ql])
 # the stair hall's yellow walls: light was read at the corners of many uneven cells and streaked above the arches and under the cornice. A broad average along each wall
 # keeps the fall of the daylight (bright under the dome, dim under the flights) and drops the streaks
-def broad(P,A,L,Q,s=1.5):                                   # area-weighted gaussian average of L (at P) seen from Q
-    return np.concatenate([(lambda w:w@L/w.sum(1)[:,None])(np.exp(-((q[:,None]-P[None])**2).sum(2)/(2*s*s))*A) for q in np.array_split(Q,max(1,len(Q)//400))])
-assert np.allclose(broad(np.array([[0,0,0],[1,0,0.]]),np.ones(2),np.ones((2,3)),np.array([[.5,0,0.]])),1)
-_a=np.zeros((len(ls),3));_c=CO-CO[ls][lp];_n=np.roll(_c,-1,0);_n[ls+lt-1]=0;np.add.at(_a,lp,np.cross(_c,_n));AR=(np.linalg.norm(_a,axis=1)/2/lt)[lp]      # each corner's share of its face
 y_=np.flatnonzero(np.char.startswith(nm,'sh_yellow')[ql]);_,g_=np.unique(np.round(NR[y_,:2]),axis=0,return_inverse=True);g_=g_.ravel()
 for g in np.unique(g_):
     w_=y_[g_==g];_,k_=np.unique(np.round(CO[w_]/.3),axis=0,return_inverse=True);k_=k_.ravel();a_=np.bincount(k_,AR[w_])+1e-9;av=lambda x:np.stack([np.bincount(k_,AR[w_]*x[:,c]) for c in range(3)],1)/a_[:,None]
     u_,i_=np.unique(np.round(CO[w_],2),axis=0,return_inverse=True);v[w_,:3]=broad(av(CO[w_]),a_,av(v[w_,:3]),u_)[i_.ravel()];print('hall wall',len(w_),'corners, light',v[w_,1].min().round(3),v[w_,1].max().round(3))
 # their skirtings, rails and cornices: a bow is many short lengths, each baked for itself, so light and dark lengths alternated. One light along the room for each height and tilt of the moulding
 import json
-def within(R,p):                                         # points of p inside ring R
-    x,y=p.T;c=np.zeros(len(p),bool)
-    for (xa,ya),(xb,yb) in zip(R,R[1:]+R[:1]): c^=((ya>y)!=(yb>y))&(x<(xb-xa)*(y-ya)/((yb-ya) or 1e-9)+xa)
-    return c
-assert list(within([[0,0],[2,0],[2,1],[0,1]],np.array([[1,.5],[3,.5]])))==[True,False]
 mo=np.repeat([o.name.split('.')[0].endswith(('Mouldings_nocollide','JoineryLinings_nocollide')) for o in T],[len(o.data.loops) for o in T]);CX=np.stack([np.repeat(np.add.reduceat(CO[:,k],ls)/lt,lt) for k in(0,1)],1)
 for r in json.load(open(S+'work/joinery.json'))['rooms']:
     if r['code'] not in FLAT: continue
@@ -84,8 +104,12 @@ for r in json.load(open(S+'work/joinery.json'))['rooms']:
     if r['code'] in M['bows']:                               # upright trim round the openings of a bow: the faces turned aside a shade darker, so that its profile reads
         x,y,_=M['bows'][r['code']];d=np.stack([x-CO[w_,0],y-CO[w_,1]],1);d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9;up=np.abs(NR[w_,2])<.3;v[w_[up],:3]*=(.70+.30*np.abs((NR[w_,:2]*d).sum(1)))[up,None]
     print('mouldings',r['code'],len(w_))      # neutral, as bright as the walls and never under .72 of them: the profile still reads, the soot along the ceiling does not
-for t,w_ in(('hall cove',s_[CO[s_,1]<25]),('north stair panels',s_[CO[s_,1]>=25])):
-    if len(w_): even(w_,t)
+if len(w_:=s_[CO[s_,1]>=25]): even(w_,'north stair panels')
+# the cove round the dome: one flat light made it a white sheet like the sky (owner, 2027-01-02). In his photographs (Stairwell, family level) it is lightest just over the cornice, where it faces the
+# dome, and darkens as it turns over to the flat; the groins show because neighbouring sides differ. Baked light, averaged between places near one another that face the same way, with that fall added
+w_=s_[CO[s_,1]<25];Q_=np.hstack([CO[w_]/.7,NR[w_]/.35]);u_,i_=np.unique(np.round(Q_,2),axis=0,return_inverse=True);i_=i_.ravel();a_=np.bincount(i_,AR[w_])+1e-9
+l_=broad(u_,a_,np.repeat((np.bincount(i_,AR[w_]*raw[w_].mean(1))/a_)[:,None],3,1),u_,1.)[i_,0];l_/=np.sort(l_)[len(l_)*3//4:].mean();h_=np.hypot(*NR[w_,:2].T);print('cove: baked',l_.min().round(2),l_.max().round(2),'turn',h_.min().round(2),h_.max().round(2))
+v[w_,:3]=(np.sort(raw[w_].mean(1))[len(w_)*3//4:].mean()*np.clip(l_,.5,1.3)*(.62+.38*h_))[:,None]
 for o in T:
     m=o.data;L=len(m.loops);c=v[off:off+L].copy();off+=L
     if 'Joinery' in o.name: k_=np.empty(len(m.polygons),np.int32);m.polygons.foreach_get('loop_total',k_);n_=np.empty(len(m.polygons)*3,np.float32);m.polygons.foreach_get('normal',n_);up_=np.repeat(np.abs(n_[2::3])<.1,k_);vi=np.empty(L,np.int32);m.loops.foreach_get('vertex_index',vi);p=np.empty(len(m.vertices)*3,np.float32);m.vertices.foreach_get('co',p);jp.append(p.reshape(-1,3)[vi][up_]);jc.append(c[up_])

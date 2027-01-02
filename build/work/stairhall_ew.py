@@ -70,9 +70,9 @@ def patch_model(G):
     W(box(lo,39.03,PX,yN),L,zt);W(box(l2,PN,PX,39.03),L,zt)
     # east side: parapet and arches; the arch from the corridor over flight 1; the arch at the south end
     for c in SIDE:
-        W(box(PE,c-RA-.06,14.55,c+RA+.06),F,L)
-        for s in(-1,1): W(box(PE,min(c+s*RA,c+s*(RA+.06)),14.55,max(c+s*RA,c+s*(RA+.06))),L,zt)
-        for R,a,b in arch_boxes(yr(PE,14.55),c,RA,S,L,zt): W(R,a,b)
+        W(box(PE,c-RA-.06,14.524,c+RA+.06),F,L)
+        for s in(-1,1): W(box(PE,min(c+s*RA,c+s*(RA+.06)),14.524,max(c+s*RA,c+s*(RA+.06))),L,zt)
+        for R,a,b in arch_boxes(yr(PE,14.524),c,RA,S,L,zt): W(R,a,b)
     W(box(XE+.02,YE,PE,YS_-.02),zb,L);c=15.59;W(box(14.60,35.66,16.60,PS),F,L)
     for a_,b_ in((14.60,c-RC),(c+RC,16.60)): W(box(a_,35.66,b_,PS),L,zt)
     for R,a,b in arch_boxes(xr(35.66,PS),c,RC,S,L,zt): W(R,a,b)
@@ -116,7 +116,7 @@ def build(g,K,nb):
         b.m[i]=b.ms.index(OC);k=MTS[OC][1];b.uv[o0:off]=[(e.x/k,e.y/k) for e in p] if abs(n.z)>.7 else [((e.x*-n.y+e.y*n.x)/k,e.z/k) for e in p]
     from detail_stairhall import fans
     zt=ct;zn=lambda O,n,lo,hi,ro,m=OC:(V((*O,S)),V((*n,0)),max(lo,-ro-.03),min(hi,ro+.03),min(ro+.25,zt-S),ro,m)
-    fans(b,V,[zn((PW,c),(1,0),26.2-c,PN-c,RA+RING) for c in WINY]+[zn((PE,c),(-1,0),c-PS,c-P0,RA+RING) for c in SIDE]+[zn((14.55,c),(1,0),-9,9,RA+RING,'plaster') for c in SIDE]
+    fans(b,V,[zn((PW,c),(1,0),26.2-c,PN-c,RA+RING) for c in WINY]+[zn((PE,c),(-1,0),c-PS,c-P0,RA+RING) for c in SIDE]+[zn((14.524,c),(1,0),-9,9,RA+RING,'plaster') for c in SIDE]
      +[zn((c,PN),(0,-1),PW-c,PX-c,RN+RING) for c in WINX]+[zn((BACK,c),(1,0),-9,9,WIN['ri']+.075) for c in WINY]+[zn((c,39.03),(0,-1),-9,9,.565+.075) for c in WINX]+[zn((15.59,PS),(0,1),15.59-PX,15.59-PE,RC+RING),zn((13.0,P0),(0,1),13.0-PE,13.0-PW,.80+RING)],None,
      [(V((x,0,F)),V((n,0,0)),[n*q for c in cs for q in(c-RA-.22,c+RA+.22,c-RA-RING-.03,c+RA+RING+.03)]+[n*(q+e*.22) for q in ms for e in(-1,1)],[LEDGE+.2,SPR,min(SPR+RA+RING+.25,zt-F),FRZ-.004]) for x,n,cs,ms in((PW,1,WINY,[(a+c)/2 for a,c in zip(WINY,WINY[1:])]+[26.45]),(PE,-1,SIDE,[(a+c)/2 for a,c in zip(SIDE,SIDE[1:])]+[35.94,26.45]))]
      +[(V((0,PN,F)),V((0,-1,0)),[q for c in WINX for q in(c-RN-.22,c+RN+.22)]+[14.06,14.50],[LEDGE+.2,SPR,FRZ-.004]),(V((BACK,0,F)),V((1,0,0)),[q for c in WINY for q in(c-RA+.01,c+RA-.01)],[LEDGE+.02,SPR]),(V((0,39.03,F)),V((0,-1,0)),[q for c in WINX for q in(c-RN+.01,c+RN-.01)],[LEDGE+.02,SPR])])
@@ -186,14 +186,14 @@ def build(g,K,nb):
             U=[pl(s-hw,-.03),pl(s-hw,.062),pl(s+hw,.062),pl(s+hw,-.03)];zt=F+FRZ;tr.run(U,[(0,.22),(0,zt-base-.24)],base,OC);tr.run(U,[(.034,0),(.034,.15),(.02,.17),(.014,.19),(0,.22)],base,WH);tr.run(U,[(0,-.24),(.010,-.232),(.010,-.215),(0,-.208),(0,-.12),(.014,-.11),(.036,-.06),(.050,-.04),(.050,0),(-.1,0)],zt,WH)
     mid=lambda A:[(a+b)/2 for a,b in zip(A,A[1:])]
     for i,c in enumerate(WINY): arch(c,X,RA,lambda _,c=c:V((PW,c,0)),depth=PW-BACK)
-    for c in SIDE: arch(c,-X,RA,lambda _,c=c:V((PE,c,0)),depth=.64);arch(c,X,RA,lambda _,c=c:V((14.55,c,0)),depth=.02,base=F)
+    for c in SIDE: arch(c,-X,RA,lambda _,c=c:V((PE,c,0)),depth=.64);arch(c,X,RA,lambda _,c=c:V((14.524,c,0)),depth=.02,base=F)
     for c in WINX: arch(c,-Y,RN,lambda _,c=c:V((c,PN,0)),depth=.17)
     arch(15.59,Y,RC-.0,lambda _:V((15.59,PS,0)),depth=.66);arch(13.0,Y,.80,lambda _:V((13.0,P0,0)),depth=.31,base=F)
     arch(15.59,-Y,RC,lambda _:V((15.59,35.66,0)),depth=.02,base=F);arch(13.0,-Y,.80,lambda _:V((13.0,25.90,0)),depth=.02,base=F)      # the same two arches from the corridors: a bare stepped edge showed
     def tall(x,y,n_,base=L,hw=.215):
         S_=Z.cross(n_);P=lambda s,d:tuple((V((x,y,0))+S_*s+n_*d).xy);U=[P(-hw,-.03),P(-hw,.062),P(hw,.062),P(hw,-.03)];zt=F+FRZ
         tr.run(U,[(0,.22),(0,(zt-base-.24)/2),(0,zt-base-.24)],base,OC);tr.run(U,[(.034,0),(.034,.15),(.02,.17),(.014,.19),(0,.22)],base,WH);tr.run(U,[(0,-.24),(.010,-.232),(.010,-.215),(0,-.208),(0,-.12),(.014,-.11),(.036,-.06),(.050,-.04),(.050,0),(-.1,0)],zt,WH)
-    for y in mid(SIDE): q=(SIDE[1]-SIDE[0])/2-RA-.215;tr.run([(14.55,y+q-.004),(14.55,y+q*.5),(14.55,y),(14.55,y-q*.5),(14.55,y-q+.004)],[(.020,0),(.020,.155),(.028,.160),(.024,.180),(.010,.205),(0,.21)],F,WH)
+    for y in mid(SIDE): q=(SIDE[1]-SIDE[0])/2-RA-.215;tr.run([(14.524,y+q-.004),(14.524,y+q*.5),(14.524,y),(14.524,y-q*.5),(14.524,y-q+.004)],[(.020,0),(.020,.155),(.028,.160),(.024,.180),(.010,.205),(0,.21)],F,WH)
     for y in mid(WINY): tall(PW,y,X)
     for y in mid(SIDE): tall(PE,y,-X)
     tall(PE,35.94,-X);tall(PE,26.45,-X);tall(PW,26.45,X);tall(14.28,PN,-Y)
