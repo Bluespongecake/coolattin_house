@@ -66,16 +66,20 @@ for sh in [0,*range(1,13)]+[(x*k,y*k) for k in(.15,.4) for x in(-1,0,1) for y in
     q=FC[:,:2]+FN[:,:2]*.1+np.array(sh) if isinstance(sh,tuple) or not sh else FC[:,:2]*.2+CO[ls+(sh-1)%lt][:,:2]*.8+FN[:,:2]*.1
     for i,(R,a,b) in enumerate(J_):
         x,y=np.array(R).T;k=np.flatnonzero((pl_|on)&(rm<0)&(q[:,0]>x.min())&(q[:,0]<x.max())&(q[:,1]>y.min())&(q[:,1]<y.max())&(FC[:,2]>a-.1)&(FC[:,2]<b+.1));k=k[within(R,q[k])] if len(k) else k;rm[k]=i
-raw=v[:,:3].copy();sm=0;ob_=np.repeat(np.arange(len(T)),[len(o.data.polygons) for o in T]);rm=np.where(rm<0,-1-ob_,rm);up=np.round(FN[:,2])
+raw=v[:,:3].copy();sm=0;ob_=np.repeat(np.arange(len(T)),[len(o.data.polygons) for o in T]);rm=np.where(rm<0,-1-ob_,rm);up=np.round(NR[:,2]);rl=np.full(len(CO),-1)
+lf=FC[lp];q=CO[:,:2]+NR[:,:2]*.1+(lf-CO)[:,:2]*np.minimum(1,.03/(np.linalg.norm(lf-CO,axis=1)+1e-9))[:,None]                   # and corner by corner: a floor cell lies across a doorway in two rooms, and took the light of one
+for i,(R,a,b) in enumerate(J_):
+    x,y=np.array(R).T;k=np.flatnonzero(pl_[lp]&(rl<0)&(q[:,0]>x.min())&(q[:,0]<x.max())&(q[:,1]>y.min())&(q[:,1]<y.max())&(CO[:,2]>a-.1)&(CO[:,2]<b+.1));k=k[within(R,q[k])] if len(k) else k;rl[k]=i
+rl=np.where(rl<0,rm[lp],rl)
 def smooth(F_,key,s,t=(1,1,1)):                                       # averaged over places near one another (s metres) that face the same way (within some 12 degrees): no grid or grouping of planes, so no seams
     global sm
     _,g=np.unique(key,axis=0,return_inverse=True);g=g.ravel();od=np.argsort(g,kind='stable');F_=F_[od];g=g[od]
-    for f in np.split(F_,np.flatnonzero(np.diff(g))+1):
-        w_=np.concatenate([np.arange(a,a+b) for a,b in zip(ls[f],lt[f])]);Y=NR[w_]*t;X=np.hstack([CO[w_]/s,Y/.2]);_,k_=np.unique(np.round(np.hstack([CO[w_],Y])/.12),axis=0,return_inverse=True);k_=k_.ravel()
+    for w_ in np.split(F_,np.flatnonzero(np.diff(g))+1):
+        Y=NR[w_]*t;X=np.hstack([CO[w_]/s,Y/.2]);_,k_=np.unique(np.round(np.hstack([CO[w_],Y])/.12),axis=0,return_inverse=True);k_=k_.ravel()
         A_=AR[w_]*(1e-6+(raw[w_].max(1)>2e-3))+1e-12;a_=np.bincount(k_,A_);av=lambda x:np.stack([np.bincount(k_,A_*x[:,c]) for c in range(x.shape[1])],1)/a_[:,None]      # a corner buried in another wall says nothing about the light
         u_,i_=np.unique(np.round(X,2),axis=0,return_inverse=True);v[w_,:3]=broad(av(X),a_,av(raw[w_]),u_,1.)[i_.ravel()];sm+=len(w_)
-k=np.flatnonzero(pl_&~on);smooth(k,np.column_stack([rm[k],up[k]]),.45)
-k=np.flatnonzero(on&(rm>=0));smooth(k,np.column_stack([rm[k],up[k],np.round(FC[k,2]*50)]),2.,(0,0,1));print('one light per surface',sm,'corners',round(time.time()-t0))
+k=np.flatnonzero((pl_&~on)[lp]);smooth(k,np.column_stack([rl[k],up[k]]),.45)
+k=np.flatnonzero((on&(rm>=0))[lp]);smooth(k,np.column_stack([rm[lp][k],up[k],np.round(FC[lp][k,2]*50)]),2.,(0,0,1));print('one light per surface',sm,'corners',round(time.time()-t0))
 off=0;jp=[];jc=[]
 import sys;sys.path.insert(0,S+'work');import detail_stone;detail_stone.lift(v,T);v[:,:3]*=detail_stone.stain(CO,NR)        # broad weathering of the real walls, from the owner's photographs
 # flat-coloured surfaces (joinery_rooms.FLAT and the stair hall's cove): one even, neutral light for each room, so that no baked shading shows on them

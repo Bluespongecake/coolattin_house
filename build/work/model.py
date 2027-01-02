@@ -154,7 +154,7 @@ for _i,_y in((1,23.60),(2,23.95),(3,23.62)): FOOT[_i]=FOOT[_i].union(box(-9.50,2
 _at(3,16.44,14.26)[0]['kind']='blind'                                    # closet MH-L3001B: a 1.4 m door drawn against the bathroom's solid wall
 for x_ in(10.07,13.16,16.52): _at(3,x_,23.476)[0]['z']=(9.95,11.50)       # north windows of the top floor: short ones, 1.5 m (ext_court_between_wings_link_north_wall_4k.jpg, scaled by the 2.76 m windows under them; rooms_L3.json: "high window")
 _at(3,15.06,10.69)[0].update(z=(10.80,11.48),arch=True)                  # L3-u03_passage_E.jpg: a half-round fanlight high in the wall, not a sash
-for o_ in _at(1,20.093,41.94): o_['kind']='cased'      # owner, 2027-01-02: two pairs of doors at the entrance, the white outer one and the glazed inner one; the plan's pair between them goes, its opening stays
+for o_ in _at(1,20.093,41.94): o_['kind']='gap'      # owner, 2027-01-02: two pairs of doors at the entrance, the white outer one and the glazed inner one; the plan's pair between them goes, its opening stays
 next(o for o in _at(1,22.715,32.873) if o['kind']=='door')['kind']='cased'      # EWL1001_E.jpg: the splay of the narrow east window, not a door in front of it
 PL[2]['ops'].remove(next(o for o in _at(2,14.134,21.855) if o['w']>1.5))        # corridor to back stair: one .95 m door on the scan (rooms_L2.json); this was its surround, read as a second, wider pair
 _low=box(-12.62,22.9,-8.9,31.05);FOOT[1]=FOOT[1].union(unary_union([WALL[1],_yg,_kg]+[Polygon(o['quad']).buffer(.01) for o in PL[1]['ops'] if _low.contains(Point(o['c']))]).intersection(_low).buffer(.05,join_style=2).buffer(-.05,join_style=2))

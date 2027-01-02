@@ -1,6 +1,5 @@
 """Wall faces over openings: in every room the wall at ceiling level must run straight past each opening.
   step: a jog of .4 to 25 cm in the face, within 6 cm of an opening's jamb    slit: an open gap under 3 cm wide there
-Usage: build/venv/bin/python survey/check_wall_faces.py [model.json] [-v]. Exit 1 when any is left that is not in KNOWN."""
 import json,math,sys,os,collections
 from shapely.geometry import Polygon,Point,box,LineString
 from shapely.ops import unary_union

@@ -21,7 +21,11 @@ if len(A)==4:
     x=np.array(A[:3],float);i=np.flatnonzero(np.linalg.norm(P-x,axis=1)<float(A[3]))
     for l in sorted({(*P[j].round(3).tolist(),*N[j].round(2).tolist(),round(float(C[j]),3),str(M[j])) for j in i}): print(l)
     sys.exit()
-i,j=cKDTree(P).query_pairs(.03,output_type='ndarray').T;k=((N[i]*N[j]).sum(1)>.98)&(np.abs(((P[i]-P[j])*N[i]).sum(1))<.01)&(M[i]==M[j])&(np.minimum(C[i],C[j])>.003);i,j=i[k],j[k];d=np.abs(C[i]-C[j])/(np.maximum(C[i],C[j])+.02);k=d>.12
+import shapely                                               # only what stands open in a room, and both corners in the same one: a joint at a door sill or inside a wall is no fault
+Q=P+N*.05;RM=np.full(len(P),-1)
+for n_,r in enumerate(json.load(open(H+'/../build/work/model.json'))['rooms']):
+    k=(P[:,2]>r['z0']-.05)&(P[:,2]<r['z1']+.05)&(RM<0);k=np.flatnonzero(k);RM[k[shapely.contains_xy(shapely.Polygon(r['poly'],r['holes']).buffer(-.03),Q[k,0],Q[k,1])]]=n_
+i,j=cKDTree(P).query_pairs(.03,output_type='ndarray').T;k=((N[i]*N[j]).sum(1)>.98)&(np.abs(((P[i]-P[j])*N[i]).sum(1))<.01)&(M[i]==M[j])&(np.minimum(C[i],C[j])>.003)&(RM[i]==RM[j])&(RM[i]>=0);i,j=i[k],j[k];d=np.abs(C[i]-C[j])/(np.maximum(C[i],C[j])+.02);k=d>.12
 S=collections.Counter();W={}
 for a,e in zip(i[k],d[k]):
     up='floor' if N[a,2]>.9 else 'ceiling' if N[a,2]<-.9 else 'wall';q=(up,*np.floor(P[a]).astype(int).tolist())

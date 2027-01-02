@@ -29,7 +29,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.localClippingEnabled = true; document.body.prepend(renderer.domElement); const cv = renderer.domElement;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, .06, 9000); cam.rotation.order = 'YXZ'; scene.fog = new THREE.FogExp2(0xb9c8d6, .00016);
 // where two parts of the house share one plane they flickered through one another; the later in this list now always lies on top (a few steps of the depth buffer, no cost)
-const LAYERS = [/^(rubble|cement|y?ashlar)/, /^(plaster|ceiling|render)/, /^(j[weq]_|boards)/, /^(stone[gd]|lead|kerb|cobble|slate)/, /^(flags|jb_|jcp_)/, /^(stone|limestone|j_slab|sh_ochre)/, /^(j_pal$|sh_)/, /^(j_|white|paint)/];
+const LAYERS = [/^(rubble|cement|y?ashlar)/, /^(plaster|ceiling|render|limewash)/, /^(j[weqp]_|boards)/, /^(stone[gd]|lead|kerb|cobble|slate)/, /^(flags|jb_|jcp_)/, /^(stone|limestone|j_slab|sh_ochre)/, /^(j_pal$|sh_)/, /^(j_|white|paint)/];
 const sun = new THREE.DirectionalLight(0xfff0dc, 3.6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.00025; sun.shadow.normalBias = .035; scene.add(sun, sun.target);
 const torch = new THREE.PointLight(0xffe2b8, 0, 14, 1.6); scene.add(torch);
 const wind = { value: 0 }, clip = new THREE.Plane(V(0, -1, 0), 1e4), clips = [clip];
