@@ -78,6 +78,7 @@ def grade_roads(z,gx,gy,fix,middle):
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
 STRIP=1.0      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard; model.py has the same STRIP
+SLITS=0.       # owner, 2027-01-02: the tunnel's small windows look out on this strip, so it lies .3 under their sills (depth inferred); only the way from the garden door crosses it at STRIP
 def ground_of(M):
     """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; without the key: courts -.10 as before, and the photographed lawn at 2.2 (a new default, not the old terrain)."""
     g=M.get('ground') or {};return {k:float(g.get('courts',{}).get(k,-.10)) for k in('inner','middle','outer')},float(g.get('lawn',2.2)),[Polygon(r) for r in g.get('buried',[])]
@@ -157,6 +158,7 @@ def finalise_terrain(M,z,gx,gy):
                 out[south]=src[south]
         keep=mask(over)&~inside;out[keep]=src[keep]
         sunk=mask(box(-45.9,28.95,-17.4,31))&~inside;out[sunk]=np.minimum(out[sunk],-.2)      # narrow sunken strip between the retaining wall (y 28.7 to 29.2) and the south range's lower windows
+        sunk=mask(unary_union([box(-46.3,25.95,-29.15,28.8),box(-26.8,25.95,-17.45,28.8)]));out[sunk]=SLITS;sunk=mask(box(-17.45,25.95,-12.6,31))&~inside;out[sunk]=np.minimum(out[sunk],-1.2)      # before the tunnel's windows; the last of them opens on the paved place
 
         # Carry each flat court across its enclosing wall, up to the cells protecting the rooms.
         cellx=x[:-1,:-1];celly=y[:-1,:-1]
@@ -255,7 +257,7 @@ if __name__=='__main__':
         m=np.zeros(Z.shape,np.uint8);cv2.fillPoly(m,[np.int32([[round(x-gx[0]),round(y-gy[0])] for x,y in poly])],1);m=m>0;fix[m]=(f(XX,YY) if callable(f) else f)[m] if callable(f) else f
     setp([(-4,-15),(31,-15),(31,0.5),(-4,0.5)],lambda x,y:np.interp(y,[-15,-3,0.5],[2.72,2.86,2.88]))  # S2 fix: grade south driveway flush to front wall & steps (2.88)
     setp([(0,1.5),(24,1.5),(24,23),(0,23)],1.0);setp([(24,1),(30,1),(30,25),(28,42),(24,42)],lambda x,y:np.interp(y,[0,10,24,28,36,42],[1.0,.8,-.35,-.75,-1.35,-1.72]))  # EW-2: grade east flank down to -0.75 at extdoor-25 & stop MH pin at y=23
-    setp([(11,23),(24,23),(24,40),(11,40)],-1.2);setp([(11.8,39.8),(29,39.8),(28,52),(11.8,52)],-1.72);setp([(4.0,41.0),(12.5,41.0),(12.5,52),(4.0,52)],-1.72);setp([(4,26),(11.3,26),(11.3,40.0),(4,40.0)],-.12)  # EW-1 (S5): flat inner yard (-0.12) & flat north forecourt (-1.72) up to screen wall
+    setp([(11,23),(24,23),(24,40),(11,40)],-1.2);setp([(11.8,39.8),(29,39.8),(28,52),(11.8,52)],-1.72);setp([(4.0,41.0),(12.5,41.0),(12.5,52),(4.0,52)],-1.72);setp([(4,26),(11.3,26),(11.3,40.0),(4,40.0)],-1.72)  # EW-1 (S5): flat inner yard (one level with the north court, owner 2027-01-02) & flat north forecourt (-1.72) up to screen wall
     setp([(-10,41.5),(4.2,41.5),(4.2,52),(-10,52)],-1.72);setp([(-10,52),(6,52),(4,58),(-9,64)],lambda x,y:np.interp(y,[52,64],[-1.72,-1.15]));setp([(-9,23),(4,23),(4,41.3),(-9,41.3)],-.3)  # WW-1 (S4): stop WW pin at y=41.3 & grade WW north court flat to -1.72
     setp([(-5,4),(0,4),(0,23),(-5,23)],0.)   # fly1_001: flat gravel floor under the barred windows; level read off the garden door's steps, +-.25
     setp([(-47,4),(-9,4),(-9,23),(-46,23)],2.35);setp([(-46,30),(-10,30),(-10,38),(-46,38)],-.3)

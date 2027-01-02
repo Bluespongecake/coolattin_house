@@ -324,7 +324,7 @@ def ew_bay_levels(d):
 def leaf(g,i,k,wd,ht):
     """mesh for leaf k of door i: hinge at x=0, thickness across y, origin on the floor. Cached: equal doors share one mesh. None = not ours"""
     load();d=g['M']['doors'][i]
-    if d['wing'] not in WINGS: return None
+    if d['wing'] not in WINGS or d.get('plank'): return None
     global MT,G;G=g;MT=g['MT'];fixed();z=next((z for z in J['zones'] if z['kind']=='door' and z['i']==i),None);u=V((d['b'][0]-d['a'][0],d['b'][1]-d['a'][1],0)).normalized();col={};rs=[]
     for c in(z or {}).get('con',[]):
         r=ROOM.get((c['wing'],z['floor'],c['room']))
