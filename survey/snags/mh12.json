@@ -1,32 +1,5 @@
 [
  {
-  "id": "L2-01",
-  "area": "MH-L2011",
-  "at": [
-   12.1,
-   7.4,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "Drawing Room side of the door to the stair hall has no doorcase or architrave. Bare yellow and orange edges of wall stand open down both sides and up to the cornice, the wall over the door is a separate strip, and the skirting stops short",
-  "should": "A white doorcase with a carved frieze and cornice stands round this door; red wall and white skirting run right up to it",
-  "evidence": "SURVEY/img/L2_drawing_N_wall_E_bay.jpg",
-  "real": "A white doorcase with a carved frieze and cornice stands round this door; red wall and white skirting run right up to it",
-  "from": [
-   11.2,
-   4.5,
-   5.1
-  ],
-  "to": [
-   12.1,
-   7.4,
-   5.0
-  ],
-  "same_as": "J3",
-  "picture": "snags/mh12_L2-01.jpg"
- },
- {
   "id": "L2-02",
   "area": "MH-L2011",
   "at": [
@@ -309,33 +282,6 @@
   ]
  },
  {
-  "id": "L2-20",
-  "area": "MH-L2009",
-  "at": [
-   14.3,
-   11.5,
-   5.2
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "Dining Room side of the hall door has no doorcase. A bare strip of wall stands proud over it, yellow edges show down both sides, and the dado rail and skirting stop short",
-  "should": "A white doorcase with a cornice head; dado rail and skirting run up to it; one six-panel leaf",
-  "evidence": "SURVEY/img/L2_dining_W_wall.jpg",
-  "real": "A white doorcase with a cornice head; dado rail and skirting run up to it; one six-panel leaf",
-  "from": [
-   18.6,
-   11.5,
-   5.1
-  ],
-  "to": [
-   14.3,
-   11.5,
-   5.2
-  ],
-  "same_as": "J3",
-  "picture": "snags/mh12_L2-20.jpg"
- },
- {
   "id": "L2-21",
   "area": "MH-L2009",
   "at": [
@@ -414,32 +360,6 @@
   "picture": "snags/mh12_L2-23.jpg"
  },
  {
-  "id": "L2-24",
-  "area": "MH-L2009",
-  "at": [
-   26.5,
-   10.2,
-   4.8
-  ],
-  "kind": "wall",
-  "severity": 2,
-  "what": "The curved end is made of flat strips, each a different shade, and dado rail and skirting break into blocks",
-  "should": "A smooth curve in one colour",
-  "evidence": "SURVEY/img/L2_dining_E_apse.jpg, SURVEY/img/L2_dining_E_apse_near.jpg",
-  "real": "A smooth curve in one colour",
-  "from": [
-   21.0,
-   11.5,
-   5.1
-  ],
-  "to": [
-   26.5,
-   10.2,
-   4.8
-  ],
-  "picture": "snags/mh12_L2-24.jpg"
- },
- {
   "id": "L2-25",
   "area": "MH-L2009",
   "at": [
@@ -489,32 +409,6 @@
    8.0,
    5.1
   ]
- },
- {
-  "id": "L2-30",
-  "area": "MH-L2-u01",
-  "at": [
-   1.2,
-   15.2,
-   5.0
-  ],
-  "kind": "wall",
-  "severity": 1,
-  "what": "The round Study is built of flat strips, each a different brown, like hanging curtains; red dado and skirting break up too",
-  "should": "A smooth round wall in one peach colour above a smooth red dado",
-  "evidence": "SURVEY/img/L2_study_N.jpg, SURVEY/img/L2_study_E.jpg",
-  "real": "A smooth round wall in one peach colour above a smooth red dado",
-  "from": [
-   1.5,
-   11.5,
-   5.1
-  ],
-  "to": [
-   1.2,
-   15.2,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-30.jpg"
  },
  {
   "id": "L2-31",
@@ -595,32 +489,6 @@
   "picture": "snags/mh12_L2-33.jpg"
  },
  {
-  "id": "L2-34",
-  "area": "MH-L2-u01",
-  "at": [
-   1.25,
-   15.1,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 2,
-  "what": "Study door to the Billiards Room: a raw orange strip of wall shows inside the frame beside the leaf",
-  "should": "White panelled linings fill the reveal",
-  "evidence": "SURVEY/img/L2_study_N.jpg",
-  "real": "White panelled linings fill the reveal",
-  "from": [
-   1.3,
-   13.3,
-   5.05
-  ],
-  "to": [
-   1.25,
-   15.1,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-34.jpg"
- },
- {
   "id": "L2-35",
   "area": "MH-L2-u01",
   "at": [
@@ -646,32 +514,6 @@
   ],
   "same_as": "J1",
   "picture": "snags/mh12_L2-35.jpg"
- },
- {
-  "id": "L2-36",
-  "area": "MH-L2-u01",
-  "at": [
-   4.2,
-   11.6,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 2,
-  "what": "Back of the Study door, seen from the lobby: cross-rails are dark grey and the panels white",
-  "should": "A six-panel door in one off-white paint",
-  "evidence": "SURVEY/img/L2_study_E.jpg",
-  "real": "A six-panel door in one off-white paint",
-  "from": [
-   5.6,
-   11.6,
-   5.1
-  ],
-  "to": [
-   4.2,
-   11.6,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-36.jpg"
  },
  {
   "id": "L2-40",
@@ -726,32 +568,6 @@
   "picture": "snags/mh12_L2-41.jpg"
  },
  {
-  "id": "L2-42",
-  "area": "MH-ST02",
-  "at": [
-   12.1,
-   7.7,
-   3.6
-  ],
-  "kind": "floor",
-  "severity": 2,
-  "what": "A dark square of other flooring lies in the doorway to the Drawing Room",
-  "should": "The hall flags run into the doorway and meet the boards at the door",
-  "evidence": "SURVEY/img/L2_hall_S_drawing_door_flight1.jpg, SURVEY/img/L2_drawing_N_wall_E_bay.jpg",
-  "real": "The hall flags run into the doorway and meet the boards at the door",
-  "from": [
-   12.2,
-   10.8,
-   5.1
-  ],
-  "to": [
-   12.1,
-   7.7,
-   3.6
-  ],
-  "picture": "snags/mh12_L2-42.jpg"
- },
- {
   "id": "L2-43",
   "area": "MH-ST02",
   "at": [
@@ -802,32 +618,6 @@
    7.0
   ],
   "picture": "snags/mh12_L2-44.jpg"
- },
- {
-  "id": "L2-50",
-  "area": "MH-L2-u02",
-  "at": [
-   11.8,
-   22.0,
-   4.6
-  ],
-  "kind": "truth",
-  "severity": 1,
-  "what": "Corridor walls look like knotty pine boards",
-  "should": "Bare plaster, brown and grey, blotched and stained; no wood",
-  "evidence": "SURVEY/img/L2_corridor_W_wall.jpg, SURVEY/img/L2_corridor_looking_N.jpg, SURVEY/img/L2_corridor_looking_S.jpg",
-  "real": "Bare plaster, brown and grey, blotched and stained; no wood",
-  "from": [
-   13.4,
-   20.0,
-   5.1
-  ],
-  "to": [
-   11.8,
-   22.0,
-   4.6
-  ],
-  "picture": "snags/mh12_L2-50.jpg"
  },
  {
   "id": "L2-51",
@@ -934,136 +724,6 @@
   "picture": "snags/mh12_L2-54.jpg"
  },
  {
-  "id": "L2-55",
-  "area": "MH-L2-u02",
-  "at": [
-   12.9,
-   23.2,
-   6.6
-  ],
-  "kind": "joinery",
-  "severity": 2,
-  "what": "The arch at the north end has a saw-toothed edge",
-  "should": "A smooth white moulded round arch, with a door leaf in it",
-  "evidence": "SURVEY/img/L2_corridor_looking_N.jpg",
-  "real": "A smooth white moulded round arch, with a door leaf in it",
-  "from": [
-   12.9,
-   21.2,
-   5.2
-  ],
-  "to": [
-   12.9,
-   23.3,
-   6.4
-  ],
-  "picture": "snags/mh12_L2-55.jpg"
- },
- {
-  "id": "L2-60",
-  "area": "MH-L2-u04",
-  "at": [
-   16.4,
-   20.4,
-   3.4
-  ],
-  "kind": "floor",
-  "severity": 1,
-  "what": "Back stair at this floor: the floor stops at an open hole with no rail along it",
-  "should": "A balustrade with a dark handrail curves round the open well",
-  "evidence": "SURVEY/img/BS_L2_well_down.jpg, SURVEY/img/L2_backstair_lobby_N.jpg",
-  "real": "A balustrade with a dark handrail curves round the open well",
-  "from": [
-   15.0,
-   18.6,
-   5.1
-  ],
-  "to": [
-   16.4,
-   20.4,
-   3.4
-  ],
-  "picture": "snags/mh12_L2-60.jpg"
- },
- {
-  "id": "L2-61",
-  "area": "MH-L2-u04",
-  "at": [
-   16.5,
-   18.5,
-   4.8
-  ],
-  "kind": "truth",
-  "severity": 1,
-  "what": "Back stair has thin black iron bars and a straight black rail",
-  "should": "Painted turned balusters, two to a tread, a dark timber handrail with curved turns, shaped tread ends",
-  "evidence": "SURVEY/img/BS_L1_foot_E.jpg, SURVEY/img/L2_backstair_lobby_N.jpg, SURVEY/img/BS_L2_N.jpg",
-  "real": "Painted turned balusters, two to a tread, a dark timber handrail with curved turns, shaped tread ends",
-  "from": [
-   14.9,
-   21.9,
-   5.1
-  ],
-  "to": [
-   16.5,
-   18.5,
-   4.8
-  ],
-  "picture": "snags/mh12_L2-61.jpg"
- },
- {
-  "id": "L2-62",
-  "area": "MH-L2-u04",
-  "at": [
-   15.8,
-   20.2,
-   12.0
-  ],
-  "kind": "roof",
-  "severity": 1,
-  "what": "Looking up the back stair you see the underside of roof slates and rough outside stone on the upper walls",
-  "should": "Plastered and painted walls and a closed ceiling",
-  "evidence": "SURVEY/img/BS_flight_to_L3_S.jpg, SURVEY/img/BS_L2_E.jpg",
-  "real": "Plastered and painted walls and a closed ceiling",
-  "from": [
-   15.8,
-   19.5,
-   6.0
-  ],
-  "to": [
-   15.8,
-   20.2,
-   12.0
-  ],
-  "picture": "snags/mh12_L2-62.jpg"
- },
- {
-  "id": "L2-63",
-  "area": "MH-L2-u04",
-  "at": [
-   15.0,
-   21.8,
-   3.5
-  ],
-  "kind": "truth",
-  "severity": 2,
-  "what": "New timber boards",
-  "should": "Worn stone flags",
-  "evidence": "SURVEY/img/BS_L2_E.jpg, SURVEY/img/BS_L2_well_down.jpg",
-  "real": "Worn stone flags",
-  "from": [
-   14.95,
-   19.2,
-   5.1
-  ],
-  "to": [
-   15.0,
-   21.8,
-   3.5
-  ],
-  "picture": "snags/mh12_L2-63.jpg"
- },
- {
   "id": "L2-64",
   "area": "MH-L2-u04",
   "at": [
@@ -1140,59 +800,6 @@
    5.5
   ],
   "picture": "snags/mh12_L2-66.jpg"
- },
- {
-  "id": "L2-70",
-  "area": "MH-L2017",
-  "at": [
-   4.5,
-   22.6,
-   5.4
-  ],
-  "kind": "light",
-  "severity": 1,
-  "what": "A bright yellow patch glows in the middle of the Billiards Room north wall, with nothing to cause it",
-  "should": "Even pale green wall, with a dark damp stain in the middle",
-  "evidence": "SURVEY/img/L2_billiards_N_wall.jpg",
-  "real": "Even pale green wall, with a dark damp stain in the middle",
-  "from": [
-   3.5,
-   18.5,
-   5.1
-  ],
-  "to": [
-   4.5,
-   22.6,
-   5.4
-  ],
-  "picture": "snags/mh12_L2-70.jpg"
- },
- {
-  "id": "L2-71",
-  "area": "MH-L2017",
-  "at": [
-   7.8,
-   15.7,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "Doorway to the hall has no frame on this side: raw yellow edges, a strip of wall over it standing apart, dado rail and skirting stopping short",
-  "should": "A white frame and panelled linings; dado rail and skirting run up to it",
-  "evidence": "SURVEY/img/L2_billiards_S_wall.jpg, SURVEY/img/L2_billiards_E_wall.jpg",
-  "real": "A white frame and panelled linings; dado rail and skirting run up to it",
-  "from": [
-   4.2,
-   18.2,
-   5.1
-  ],
-  "to": [
-   7.8,
-   15.7,
-   5.0
-  ],
-  "same_as": "J3",
-  "picture": "snags/mh12_L2-71.jpg"
  },
  {
   "id": "L2-72",
@@ -1272,32 +879,6 @@
   ],
   "same_as": "J1",
   "picture": "snags/mh12_L2-74.jpg"
- },
- {
-  "id": "L2-80",
-  "area": "MH-L2007",
-  "at": [
-   21.4,
-   22.6,
-   5.3
-  ],
-  "kind": "light",
-  "severity": 1,
-  "what": "Black smudges spread over the white wall above the chimneypiece, beside and over the north door, like soot from a fire",
-  "should": "Clean white striped paper, evenly lit",
-  "evidence": "SURVEY/img/L2_dressing_N.jpg",
-  "real": "Clean white striped paper, evenly lit",
-  "from": [
-   20.4,
-   19.2,
-   5.1
-  ],
-  "to": [
-   21.4,
-   22.6,
-   5.3
-  ],
-  "picture": "snags/mh12_L2-80.jpg"
  },
  {
   "id": "L2-81",
@@ -1403,32 +984,6 @@
   "picture": "snags/mh12_L2-84.jpg"
  },
  {
-  "id": "L2-90",
-  "area": "MH-L2015",
-  "at": [
-   11.0,
-   15.8,
-   4.9
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "A dark grey door at the south end leads nowhere: it stands against the back of the hall chimney and breaks into flickering squares",
-  "should": "No door here: the hall chimneypiece is on this wall",
-  "evidence": "SURVEY/img/L2_hall_N_wall.jpg, rooms_L2.json (MH-L2015)",
-  "real": "No door here: the hall chimneypiece is on this wall",
-  "from": [
-   11.0,
-   17.9,
-   5.0
-  ],
-  "to": [
-   11.0,
-   15.8,
-   4.9
-  ],
-  "picture": "snags/mh12_L2-90.jpg"
- },
- {
   "id": "L2-91",
   "area": "MH-L2015",
   "at": [
@@ -1455,59 +1010,6 @@
   "picture": "snags/mh12_L2-91.jpg"
  },
  {
-  "id": "L2-92",
-  "area": "MH-L2016",
-  "at": [
-   10.0,
-   23.2,
-   4.85
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "A flat dark grey sheet fills the doorway in the north wall of the WCs",
-  "should": "A boarded back wall painted beige; no door or window",
-  "evidence": "SURVEY/img/L2_wc_cubicle.jpg, rooms_L2.json (MH-L2016)",
-  "real": "A boarded back wall painted beige; no door or window",
-  "from": [
-   10.1,
-   21.4,
-   5.0
-  ],
-  "to": [
-   10.0,
-   23.2,
-   4.85
-  ],
-  "same_as": "J3",
-  "picture": "snags/mh12_L2-92.jpg"
- },
- {
-  "id": "L2-93",
-  "area": "MH-L2016",
-  "at": [
-   9.4,
-   21.2,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 2,
-  "what": "Two cubicle doors side by side with a black slot between their frames, and dark grey cross-rails on one",
-  "should": "Plain flush doors in thin white frames, with solid wall between",
-  "evidence": "SURVEY/img/L2_wc_from_store.jpg",
-  "real": "Plain flush doors in thin white frames, with solid wall between",
-  "from": [
-   10.4,
-   22.6,
-   5.1
-  ],
-  "to": [
-   9.4,
-   21.2,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-93.jpg"
- },
- {
   "id": "L2-94",
   "area": "MH-L2014",
   "at": [
@@ -1532,58 +1034,6 @@
    5.8
   ],
   "picture": "snags/mh12_L2-94.jpg"
- },
- {
-  "id": "L2-95",
-  "area": "MH-L2013",
-  "at": [
-   5.0,
-   10.6,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 2,
-  "what": "Closet door seen from inside: dark grey cross-rails, white panels",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   4.6,
-   9.3,
-   5.1
-  ],
-  "to": [
-   5.0,
-   10.6,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-95.jpg"
- },
- {
-  "id": "L2-96",
-  "area": "MH-L2014",
-  "at": [
-   5.0,
-   12.4,
-   5.0
-  ],
-  "kind": "door",
-  "severity": 2,
-  "what": "South door seen from inside: dark grey cross-rails, white panels",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   4.7,
-   13.7,
-   5.1
-  ],
-  "to": [
-   5.0,
-   12.4,
-   5.0
-  ],
-  "picture": "snags/mh12_L2-96.jpg"
  },
  {
   "id": "W2-53",
@@ -1717,113 +1167,6 @@
   "picture": "snags/mh12_W2-21b.jpg"
  },
  {
-  "id": "L1-01",
-  "area": "MH-L1008",
-  "at": [
-   14.9,
-   8.6,
-   1.3
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "South-west corner of the Servants Hall: the opening is filled by a blank panelled sheet with no handle, and the frame stands crooked against the curved wall",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   17.0,
-   11.5,
-   1.6
-  ],
-  "to": [
-   14.9,
-   8.6,
-   1.3
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-01.jpg"
- },
- {
-  "id": "L1-02",
-  "area": "MH-L1009",
-  "at": [
-   21.1,
-   1.0,
-   1.2
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "A wide panelled box like a giant blind doorway takes up most of the south wall",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   21.1,
-   5.5,
-   1.6
-  ],
-  "to": [
-   21.1,
-   1.0,
-   1.2
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-02.jpg"
- },
- {
-  "id": "L1-03",
-  "area": "MH-L1017",
-  "at": [
-   5.5,
-   10.2,
-   1.4
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "A second framed doorway beside the real one is filled with a blank panelled sheet",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   3.2,
-   11.4,
-   1.6
-  ],
-  "to": [
-   5.5,
-   10.2,
-   1.4
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-03.jpg"
- },
- {
-  "id": "L1-04",
-  "area": "MH-L1007",
-  "at": [
-   17.4,
-   16.4,
-   1.4
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "Internal window by the back stair is solid black from the lobby; from the stair you see pale slats and shutter panels behind its panes",
-  "should": "A 4 by 3 pane window on to the yellow lobby",
-  "evidence": "SURVEY/img/BS_L1_foot_E.jpg, SURVEY/img/BS_L1_from_above_S.jpg",
-  "real": "A 4 by 3 pane window on to the yellow lobby",
-  "from": [
-   14.0,
-   16.4,
-   1.6
-  ],
-  "to": [
-   17.4,
-   16.4,
-   1.4
-  ],
-  "picture": "snags/mh12_L1-04.jpg"
- },
- {
   "id": "L1-05",
   "area": "MH-L1021",
   "at": [
@@ -1850,32 +1193,6 @@
   "picture": "snags/mh12_L1-05.jpg"
  },
  {
-  "id": "L1-06",
-  "area": "MH-L1007B",
-  "at": [
-   17.0,
-   21.6,
-   3.4
-  ],
-  "kind": "roof",
-  "severity": 1,
-  "what": "No ceiling: you look up at the stair steps, a hole and roof slates",
-  "should": "A closed closet under the stair",
-  "evidence": "rooms_L1.json (MH-L1007B)",
-  "real": "A closed closet under the stair",
-  "from": [
-   16.2,
-   21.3,
-   1.4
-  ],
-  "to": [
-   17.0,
-   21.6,
-   3.4
-  ],
-  "picture": "snags/mh12_L1-06.jpg"
- },
- {
   "id": "L1-07",
   "area": "MH-L1007B",
   "at": [
@@ -1900,32 +1217,6 @@
    1.6
   ],
   "picture": "snags/mh12_L1-07.jpg"
- },
- {
-  "id": "L1-08",
-  "area": "MH-L1010",
-  "at": [
-   13.8,
-   7.2,
-   1.4
-  ],
-  "kind": "truth",
-  "severity": 1,
-  "what": "A square cream room with white skirting and a flat ceiling",
-  "should": "A cellar: limewashed rubble and brick walls, a barrel vault, large dark slabs, an iron hoist, and an open stone stair down in the north-west corner",
-  "evidence": "SURVEY/img/L1010_beer_cellar_E.jpg, SURVEY/img/L1010_steps_down_to_subcellar_S.jpg, floors_map.md",
-  "real": "A cellar: limewashed rubble and brick walls, a barrel vault, large dark slabs, an iron hoist, and an open stone stair down in the north-west corner",
-  "from": [
-   16.5,
-   4.5,
-   1.6
-  ],
-  "to": [
-   13.8,
-   7.2,
-   1.4
-  ],
-  "picture": "snags/mh12_L1-08.jpg"
  },
  {
   "id": "L1-09",
@@ -2006,244 +1297,6 @@
   "picture": "snags/mh12_L1-12.jpg"
  },
  {
-  "id": "L1-13",
-  "area": "MH-L1007",
-  "at": [
-   16.9,
-   21.9,
-   3.6
-  ],
-  "kind": "stair",
-  "severity": 1,
-  "what": "Back stair, lower flight: a moulded beam crosses the stair at chest height part way up",
-  "should": "A clear flight up to the principal floor",
-  "evidence": "SURVEY/img/BS_L1_flight2_N.jpg",
-  "real": "A clear flight up to the principal floor",
-  "from": [
-   16.98,
-   18.4,
-   3.2
-  ],
-  "to": [
-   16.9,
-   21.9,
-   3.6
-  ],
-  "picture": "snags/mh12_L1-13.jpg"
- },
- {
-  "id": "L1-14",
-  "area": "MH-L1008",
-  "at": [
-   14.6,
-   14.4,
-   1.3
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "North-west corner of the Servants Hall: a second blank panelled sheet in a doubled, broken frame",
-  "should": "open",
-  "evidence": "open: to be checked in the tour",
-  "real": "open",
-  "from": [
-   17.0,
-   11.5,
-   1.6
-  ],
-  "to": [
-   14.6,
-   14.4,
-   1.3
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-14.jpg"
- },
- {
-  "id": "L1-15",
-  "area": "MH-L1008",
-  "at": [
-   22.7,
-   15.0,
-   1.2
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "North-east door of the Servants Hall is a recess closed by a blank panelled sheet",
-  "should": "A real door, 0.84 m wide, to the Butler's Pantry",
-  "evidence": "rooms_L1.json (MH-L1008), /Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_east.png",
-  "real": "A real door, 0.84 m wide, to the Butler's Pantry",
-  "from": [
-   21.5,
-   12.4,
-   1.6
-  ],
-  "to": [
-   22.7,
-   15.0,
-   1.2
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-15.jpg"
- },
- {
-  "id": "L1-16",
-  "area": "MH-L1007",
-  "at": [
-   22.5,
-   21.5,
-   1.4
-  ],
-  "kind": "truth",
-  "severity": 1,
-  "what": "The Butler's Pantry, the room in the north-east corner of this floor, is missing: its space is part of the yellow corridor and stair hall",
-  "should": "A separate room of about 5 by 6.7 m, with its own window on the east wall and doors on the south and west",
-  "evidence": "/Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_east.png, rooms_L1.json (NE room)",
-  "real": "A separate room of about 5 by 6.7 m, with its own window on the east wall and doors on the south and west",
-  "from": [
-   18.5,
-   17.5,
-   1.6
-  ],
-  "to": [
-   22.5,
-   21.5,
-   1.4
-  ],
-  "picture": "snags/mh12_L1-16.jpg"
- },
- {
-  "id": "L1-17",
-  "area": "MH-L1008",
-  "at": [
-   25.1,
-   8.5,
-   1.7
-  ],
-  "kind": "window",
-  "severity": 1,
-  "what": "South-east bow window of the Servants Hall is walled up outside: inside you see grey wall through the panes, outside only a frame edge and a lintel show on the render",
-  "should": "A whole sash window, open to daylight, like the other two",
-  "evidence": "/Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_east.png",
-  "real": "A whole sash window, open to daylight, like the other two",
-  "from": [
-   27.6,
-   6.2,
-   2.2
-  ],
-  "to": [
-   25.1,
-   8.5,
-   1.7
-  ],
-  "picture": "snags/mh12_L1-17.jpg"
- },
- {
-  "id": "L1-18",
-  "area": "MH-L1008",
-  "at": [
-   14.6,
-   11.8,
-   1.8
-  ],
-  "kind": "wall",
-  "severity": 2,
-  "what": "The west end is made of flat strips, each a different shade, and cornice and skirting break into lumps",
-  "should": "A smooth oval wall",
-  "evidence": "/Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_east.png",
-  "real": "A smooth oval wall",
-  "from": [
-   21.0,
-   11.5,
-   1.6
-  ],
-  "to": [
-   14.6,
-   11.8,
-   1.8
-  ],
-  "picture": "snags/mh12_L1-18.jpg"
- },
- {
-  "id": "L1-19",
-  "area": "MH-L1007",
-  "at": [
-   13.0,
-   23.5,
-   1.2
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "North end of the corridor is closed by a blank panelled sheet, with a bright white line across the floor",
-  "should": "An opening with five stone steps down between splayed walls to the East Wing",
-  "evidence": "SURVEY/img/MHL1_steps_to_EWL1.jpg",
-  "real": "An opening with five stone steps down between splayed walls to the East Wing",
-  "from": [
-   13.0,
-   20.8,
-   1.6
-  ],
-  "to": [
-   13.0,
-   23.5,
-   1.2
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-19.jpg"
- },
- {
-  "id": "L1-20",
-  "area": "MH-L1007",
-  "at": [
-   12.1,
-   7.7,
-   1.3
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "South end of the corridor: the door frame is filled by a big grey panelled sheet with no handle; the real leaf is further in",
-  "should": "A deep doorway you look into, with the door in its frame",
-  "evidence": "rooms_L1.json (MH-L1007), /Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_west.png",
-  "real": "A deep doorway you look into, with the door in its frame",
-  "from": [
-   12.6,
-   10.4,
-   1.6
-  ],
-  "to": [
-   12.1,
-   7.7,
-   1.3
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-20.jpg"
- },
- {
-  "id": "L1-21",
-  "area": "MH-L1020",
-  "at": [
-   7.2,
-   16.4,
-   1.4
-  ],
-  "kind": "walking",
-  "severity": 1,
-  "what": "You cannot walk through the door between the Still Room and the closet beside it: a piece of wall stands across half the doorway. A slit of light stands open down the side of that piece of wall, and the cornice above it is a broken lump",
-  "should": "A clear doorway",
-  "evidence": "/Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_west.png",
-  "real": "A clear doorway",
-  "from": [
-   5.0,
-   19.0,
-   1.6
-  ],
-  "to": [
-   7.2,
-   16.4,
-   1.4
-  ],
-  "picture": "snags/mh12_L1-21.jpg"
- },
- {
   "id": "L1-22",
   "area": "MH-L1011",
   "at": [
@@ -2294,33 +1347,6 @@
    1.2
   ],
   "picture": "snags/mh12_L1-23.jpg"
- },
- {
-  "id": "L1-24",
-  "area": "MH-L1012",
-  "at": [
-   4.6,
-   8.2,
-   1.3
-  ],
-  "kind": "door",
-  "severity": 1,
-  "what": "Doorway to the Housekeeper's Room is filled by a flat teal panelled sheet with no handle, and its frame runs into the side wall",
-  "should": "A clear doorway with a frame both sides",
-  "evidence": "/Users/maxmccormack/Library/Mobile Documents/com~apple~CloudDocs/Projects/2023 B House/L&H/model/source/survey/img/plan2_L1_west.png",
-  "real": "A clear doorway with a frame both sides",
-  "from": [
-   2.7,
-   4.6,
-   1.6
-  ],
-  "to": [
-   4.6,
-   8.2,
-   1.3
-  ],
-  "same_as": "J1",
-  "picture": "snags/mh12_L1-24.jpg"
  },
  {
   "id": "L1-25",
@@ -2608,33 +1634,6 @@
    6.2
   ],
   "picture": "snags/mh12_L2-75.jpg"
- },
- {
-  "id": "L2-67",
-  "area": "MH-L2-u04",
-  "at": [
-   15.05,
-   17.5,
-   8.9
-  ],
-  "kind": "light",
-  "severity": 2,
-  "what": "The top of the back stair is almost black, with rough outside stone on the wall",
-  "should": "A plastered landing lit by daylight",
-  "evidence": "SURVEY/img/BS_flight_to_L3_S.jpg",
-  "real": "A plastered landing lit by daylight",
-  "from": [
-   15.05,
-   18.9,
-   9.8
-  ],
-  "to": [
-   15.05,
-   17.5,
-   8.9
-  ],
-  "same_as": "L2-62",
-  "picture": "snags/mh12_L2-67.jpg"
  },
  {
   "id": "L1-29",
