@@ -15,5 +15,6 @@ for f in ('A','B','C','stone','stairhall','D','joinery'):
         st=e.get('status','none');why=e.get('why','')
         if EV.get(e['code']) in('seen','partial') and st!='partial' and 'whole' not in e['what']: why={'plan_only':'On the plan only. ','none':'No evidence. '}.get(st,'')+why;st='partial'     # a doubt about one item must not turn a photographed room red
         out.append(dict(code=e['code'],floor=fl,what=e['what'],where=w if isinstance(w,list) and len(w)==3 else None,status=st,why=why,src=f))
+out+=[dict(code=c,floor=1,what='Number of steps outside the door: three assumed',where=w,status='partial',why='The door and the level of the yard are confirmed by the owner; the steps are not.',src='owner') for c,w in (('Inner yard, east door',[10.8,27.73,-1.3]),('Inner yard, west door',[-2.84,42.08,-1.3]),('Inner yard, north door of the West Wing',[-8.38,41.94,-1.3]))]      # owner, 2027-01-02
 json.dump(out,open(H+'/../viewer/assets/unsure.json','w'),ensure_ascii=False)
 print(len(out),collections.Counter(e['status'] for e in out),'rooms with nothing seen:',sorted({e['code'] for e in out if e['status']!='partial' and e['code'] in R}))

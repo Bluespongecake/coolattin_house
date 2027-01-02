@@ -44,7 +44,7 @@ def _courts():
     """gravel courts, each with its real edge: a lane stops at it, and one that passes a court's mouth goes on along it (owner, 2027-01-02)"""
     D=Polygon(np.vstack([chaikin(DRIVE[:21]),chaikin(DRIVE[21:])])).buffer(0);way=unary_union([D]+[LineString(chaikin(p)).buffer(w/2) for p,w in LANES])
     fore=Polygon(FORE).buffer(0).union(D.intersection(box(-12.5,-30,31,.5)))
-    north=unary_union([D.intersection(box(-10.5,41.5,60,80)),*[Polygon(p) for p in ([(5,40.5),(12,40.5),(12,39.6),(25,39.6),(28,47),(26,53),(4,56)],[(-9.6,41.5),(4.2,41.5),(11.5,41.2),(8,52),(3,66),(-5,71),(-10.5,71),(-10.5,62.5),(-9.6,62.5)])]])      # one sweep of gravel from the portico to the arch, NORTH_VIEW.jpg
+    north=unary_union([D.intersection(box(-10.5,41.5,60,80)),box(4,26.5,11.4,41),*[Polygon(p) for p in ([(5,40.5),(12,40.5),(12,39.6),(25,39.6),(28,47),(26,53),(4,56)],[(-9.6,41.5),(4.2,41.5),(11.5,41.2),(8,52),(3,66),(-5,71),(-10.5,71),(-10.5,62.5),(-9.6,62.5)])]])      # one sweep of gravel from the portico to the arch, NORTH_VIEW.jpg; and all of the inner yard (owner, 2027-01-02)
     gate=Polygon([(-31,64),(-25,64),(-24,72),(-31,72)]).difference(way);mouth=Polygon(GATEWAY).difference(way)
     return [[tuple(q) for q in (g if g.geom_type=='Polygon' else max(g.geoms,key=lambda h:h.area)).exterior.coords] for g in(fore,Polygon([(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)]),mouth,north,gate,Polygon([(-7,5),(.5,5),(.5,23.3),(-7.4,23.3)]))]
 COURTS=_courts()
@@ -78,7 +78,7 @@ def grade_roads(z,gx,gy,fix,middle):
 # --- final terrain rule: ground under every building stays below its lowest floor
 NORTH_COURT_LEVEL=-1.72
 STRIP=1.0      # ground from the hedge (y 26) to the retaining wall south of the Middle Yard; model.py has the same STRIP
-SLITS=0.       # owner, 2027-01-02: the tunnel's small windows look out on this strip, so it lies .3 under their sills (depth inferred); only the way from the garden door crosses it at STRIP
+SLITS=0.       # owner, 2027-01-02: the tunnel's small windows look out on this strip, so it lies .3 under their sills (1 m under the old lawn: confirmed); only the way from the garden door crosses it at STRIP
 def ground_of(M):
     """Court levels, garden lawn and rings of buried rooms, all from model.json["ground"]; without the key: courts -.10 as before, and the photographed lawn at 2.2 (a new default, not the old terrain)."""
     g=M.get('ground') or {};return {k:float(g.get('courts',{}).get(k,-.10)) for k in('inner','middle','outer')},float(g.get('lawn',2.2)),[Polygon(r) for r in g.get('buried',[])]
@@ -244,7 +244,7 @@ if __name__=='__main__':
     L['gravel']|=L['lane'];L['lane'][:,int((-10-X0)/R):]=0      # the round drive is the forecourt's golden gravel, the rest grey (drone film 9oWChmnZHaY, 2:30)
     for p in COURTS: fill(L['gravel'],p,255)
     fill(L['cobble'],[(-39.1,38.2),(-16.8,38.2),(-16.8,64.3),(-39.1,64.3)],255);
-    fill(L['cobble'],[(4,26.5),(11.4,26.5),(11.4,41.0),(4,41.0)],255)
+    for a_,b_ in ((-46.3,-29.15),(-26.8,-17.45)): fill(L['cobble'],[(a_,25.95),(b_,25.95),(b_,28.8),(a_,28.8)],255)      # the strip outside the tunnel's windows is cobbled (owner, 2027-01-02)
     fill(L['lawn'],[(max(x,-13),y) for x,y in LAWN],255)   # mown lawn, off the aerial
     # --- heights
     rng=np.random.default_rng(1)
