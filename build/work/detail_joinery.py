@@ -838,7 +838,7 @@ def finish():
                 wz=next((zz for zz,_ in zones if zz['kind']=='window' and zz['floor']==fl and abs(c.z-zz['z0'])<.03 and inside(zz['ring'],c.x,c.y)),None);r=wz and next((ROOM.get((q_['wing'],fl,q_['room'])) for q_ in wz['con']),None)
                 if r: swap(b,i,wood(r,True))
             elif n.z>.5 and kind=='FloorSlab':
-                r=room_at(c.x,c.y,c.z+.06,.05) or near_room(c.x,c.y,c.z) or next((ROOM.get((f['wing'],f['floor'],f['code'])) for f in J['fires'] if abs(f['z0']-c.z)<.1 and math.dist(f['p'],(c.x,c.y))<1.1),None)      # last: the floor of a hearth recess
+                r=room_at(c.x,c.y,c.z+.06,.05) or next((q_ for a_,b_ in((.2,0),(-.2,0),(0,.2),(0,-.2)) for q_ in[room_at(c.x+a_,c.y+b_,c.z+.06,.05)] if q_),None) or near_room(c.x,c.y,c.z) or next((ROOM.get((f['wing'],f['floor'],f['code'])) for f in J['fires'] if abs(f['z0']-c.z)<.1 and math.dist(f['p'],(c.x,c.y))<1.1),None)      # beside a wall: a face half under it; last: the floor of a hearth recess
                 if fl==2 and w=='MainHouse' and 4.4<c.x<5.68 and 10.72<c.y<12.51: r=ROOM[('MainHouse',2,'MH-L2-u01')]      # lobby: the Study's boards run through to the hall flags (L2_hall_W_study_door_stair.jpg)
                 if not r: continue
                 s=r['spec'];ff=str(s.get('floor_finish') or '').lower();h=s.get('floor') or '#8d7b66';D=s.get('board_dir') or 'EW'

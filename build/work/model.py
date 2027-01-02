@@ -101,7 +101,7 @@ _o=_at(1,7.7,16.4);assert len(_o)==1;_q=box(6.90,15.97,8.42,17.03);WALL[1]=WALL[
 # the way through the house: what the scan shows and the plan reading missed
 _drop=lambda i,x,y:PL[i].update(ops=[o for o in PL[i]['ops'] if o not in _at(i,x,y)])
 def _op(i,kind,x0,y0,x1,y1,out,**k): PL[i]['ops'].append(dict(kind=kind,quad=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],w=(y1-y0 if out[0] else x1-x0),dep=x1-x0 if out[0] else y1-y0,u=[abs(out[1]),abs(out[0])],out=list(out),span=[],arc=k.pop('arc',0),c=[(x0+x1)/2,(y0+y1)/2],**k))
-_f=_at(2,-11.49,41.44);assert len(_f)==1;_f[0].update(quad=[[-11.25,40.90],[-12.82,40.90],[-12.82,41.90],[-11.25,41.90]],w=1.57,c=[-12.03,41.40]);_op(2,'cased',-11.25,40.90,-10.27,41.90,(0,1.),head=2.5)      # corridor end beside the chimney, read as one wide fireplace; it opens at full height (owner, 2027-01-02)
+_f=_at(2,-11.49,41.44);assert len(_f)==1;_f[0].update(quad=[[-11.25,40.95],[-12.82,40.95],[-12.82,41.865],[-11.25,41.865]],w=1.57,c=[-12.03,41.40]);_op(2,'cased',-11.25,40.90,-10.27,41.90,(0,1.),head=2.5)      # corridor end beside the chimney, read as one wide fireplace; it opens at full height (owner, 2027-01-02)
 for o in PL[2]['ops']:      # owner, 2027-01-02, "why all the boxes?": the hatching of the yard range's chimneys was read as hearths, up to 2.7 m wide and 1.05 high. Solid
     if o['c'][0]<-9.6 and (o['kind']=='fire' or o in _at(2,-26.8,33.6)): o['kind']='blind'
 _op(2,'door',-21.52,36.72,-21.10,37.62,(1.,0),arc=1)                                    # INFERRED: the plan draws a blank wall between two halves of one corridor; the owner says every room is reached indoors
@@ -146,8 +146,8 @@ _w,_l=(next(r for r in PL[2]['rooms'] if Polygon(r['poly']).contains(Point(p))) 
 _l=next(r for r in PL[2]['rooms'] if r['code']=='MY-L2010');_g=Polygon(_l['poly']);PL[2]['rooms'].append(dict(_l,code='WW-L2-u03',printed='',poly=_s(max(polys(_g.intersection(box(-9.62,30,0,40))),key=lambda p:p.area))));_l['poly']=_s(max(polys(_g.intersection(box(-20,30,-9.62,40))),key=lambda p:p.area))
 # owner, 2027-01-02: MH-L2015 and MH-L2016 were made into bathrooms; cleared out, one open space. Taken out: the two pairs of cubicles, the wall between the two bathrooms (y 20.2-20.6), the cubicle fronts and the
 # cupboard round the corridor door. All light partitions: none of them has a wall over it on the top floor (MH-L3018 runs across) or under it. Its doors stay: Billiards Room, corridor, north lobby
-_r=next(r for r in PL[2]['rooms'] if r['code']=='MH-L2016');OPEN=unary_union([Polygon(_r['poly']).buffer(.02,join_style=2),box(8.735,15.77,11.335,18.40),box(9.0,18.2,11.335,21.6)])
-WALL[2]=WALL[2].difference(OPEN).union(box(11.335,15.8,11.45,17.36)).difference(unary_union([Polygon(o['quad']) for o in PL[2]['ops'] if abs(o['c'][0]-11.6)<.1 and abs(o['c'][1]-16.6)<.1]));PL[2]['ops']=[o for o in PL[2]['ops'] if not OPEN.contains(Point(o['c']))]
+_r=next(r for r in PL[2]['rooms'] if r['code']=='MH-L2016');OPEN=unary_union([Polygon(_r['poly']).buffer(.02,join_style=2),box(8.735,15.755,11.39,18.40),box(9.0,18.2,11.39,22.0)])
+WALL[2]=WALL[2].difference(OPEN).union(box(11.39,15.7,11.45,17.60)).difference(unary_union([Polygon(o['quad']) for o in PL[2]['ops'] if abs(o['c'][0]-11.6)<.1 and abs(o['c'][1]-16.6)<.1]));PL[2]['ops']=[o for o in PL[2]['ops'] if not OPEN.contains(Point(o['c']))]
 PL[2]['rooms']=[r for r in PL[2]['rooms'] if r['code'] in('MH-L2015','MH-L2016') or not OPEN.contains(Polygon(r['poly']).representative_point())];PL[2]['rooms'].remove(_r);next(r for r in PL[2]['rooms'] if r['code']=='MH-L2015').update(poly=_s(OPEN.buffer(-.02,join_style=2)),holes=[],printed='')
 for _i,_y in((1,23.60),(2,23.95),(3,23.62)): FOOT[_i]=FOOT[_i].union(box(-9.50,23.10,-8.28,25.35));WALL[_i]=WALL[_i].union(box(-9.0,23.12,-8.25,_y))      # a drawing line had cut a slot through the West Wing's south wall by its corner, on every floor: open to the sky inside
 _at(3,16.44,14.26)[0]['kind']='blind'                                    # closet MH-L3001B: a 1.4 m door drawn against the bathroom's solid wall
@@ -369,7 +369,7 @@ for w in LV:
         hl=HOLES.get((w,i),Polygon())
         if i==1: fs_=fo.difference(EWR) if w=='MainHouse' else fo.union(EWR) if w=='EastWing' else fo
         else: fs_=fo
-        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(unary_union([box(4.25,23.55,12.1,24),box(9.02,23.178,14.3,24),box(12.187,22.83,14.197,24)]+[Polygon(r['poly']).buffer(.12).intersection(box(14.1,22,24,25)) for r in PL[1]['rooms'] if r['code'].startswith('EW')]) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
+        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(unary_union([box(4.25,23.50,12.1,24),box(9.02,23.10,14.5,24),box(12.17,22.83,14.215,24)]+[Polygon(r['poly']).buffer(.12).intersection(box(14.1,22,24,25)) for r in PL[1]['rooms'] if r['code'].startswith('EW')]) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
         if i==1 and w=='MainHouse' : pass
         top=max(LV[w]);low_top=None
         if i==top: add(w,i,'CeilingSlab',fo.difference(Point(P(3,540,795)).buffer(2.35,32) if w=='MainHouse' else Polygon()),zt,z1)
@@ -506,7 +506,7 @@ add('MiddleYard',2,'Walls',box(-10.345,33.45,-9.62,33.995).difference(unary_unio
 OPQ[('MiddleYard',2)]=OPQ[('MiddleYard',2)].union(box(-10.345,33.995,-9.60,34.875))
 # owner, 2027-01-02: the gap over the lean-to's roof, where its low passage meets the yard corridor, is a window: it looks south over the lead roof into the open air
 _q=box(-11.90,30.40,-10.15,30.62).difference(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['kind']=='Walls' and e['wing']=='WestWing' and e['floor']==1 and e['z0']<2.5<e['z1']]));_v=box(-11.60,30.3,-10.45,30.7)
-for g_,a_,b_ in((_q,YT,2.02),(_q.difference(_v),2.02,3.06),(_q,3.06,3.3)): add('WestWing',1,'Walls',g_,a_,b_);add('WestWing','Roof','Parapet',affinity.translate(g_.intersection(box(-20,30.4,0,30.45)),0,-.05),max(a_,YT+.25),b_,'ashlar')      # the outside is stone, above the roof's lead
+for g_,a_,b_ in((_q,YT,2.02),(_q.difference(_v),2.02,3.06),(_q,3.06,3.3)): add('WestWing',1,'Walls',g_,a_,b_)
 WINS.append(dict(wing='WestWing',floor=1,name='WestWing-L1-window-leanto',a=[-10.45,30.40],b=[-11.60,30.40],ai=[-10.45,30.62],bi=[-11.60,30.62],out=[0.,-1.],z0=2.02,z1=3.06,arch=False,ext=True))
 # owner, 2027-01-02, with a photograph: the door from the nursery corridor to the yard range is a jib door, flush with the corridor wall and finished like it
 next(d for d in DOORS if d['wing']=='WestWing' and d['floor']==2 and np.hypot(d['bi'][0]+3.28,d['bi'][1]-34.87)<.15)['jib']=True

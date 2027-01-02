@@ -163,7 +163,7 @@ for s in M['stairs']:
         o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=s['z0']-.02 if n<7 else max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
         b.box((o.x,o.y,zb),g*1.02,l,(0,0,zt-zb),'stone')
     if s['wing']!='SiteWalls' and n>5 and 'top flight' not in s['name']:   # iron balustrade + mahogany rail, open side only where a well exists
-        for sd in ((1,-1) if 'ST02' in s['name'] else (s['side'],) if s.get('side',1) else ()):
+        for sd in ((1,-1) if 'ST02' in s['name'] else (s.get('side',1),) if s.get('side',1) else ()):
             for i in range(n):
                 for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);baluster(b,s['name'],p,z,.88+r*(t-.5))
             p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'sh_mahog' if WOOD(s['name']) else 'iron')

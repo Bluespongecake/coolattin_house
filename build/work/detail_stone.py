@@ -533,7 +533,7 @@ def yard(g):
         for o in OPS:
             if abs(o['out'][1-i])<.7: continue
             d=(o['a'][1-i]+o['b'][1-i])/2;c=(o['a'][i]+o['b'][i])/2
-            if (abs(d-pl)<.75 or abs(d-pl)<1.1 and o['wing']=='MiddleYard') and u0<c<u1 and o['wing'] in('MiddleYard','OuterYard'): H.append((min(o['a'][i],o['b'][i]),max(o['a'][i],o['b'][i]),o['z0'],o['z1'],d,0,o))
+            if (abs(d-pl)<.75 or abs(d-pl)<1.1 and o['wing']=='MiddleYard') and u0<c<u1 and (o['wing'] in('MiddleYard','OuterYard') or o['name'].endswith('leanto')): H.append((min(o['a'][i],o['b'][i]),max(o['a'][i],o['b'][i]),o['z0'],o['z1'],d,0,o))
         H.sort(key=lambda h:abs(h[4]-pl));H=[h for n,h in enumerate(H) if not any(abs(h[0]+h[1]-k[0]-k[1])<1 and h[2]<k[3] and h[3]>k[2] for k in H[:n])]      # inner splays of the same opening
         for f,c,w_,a,e in YB:
             if f==name: H.append((c-w_/2,c+w_/2,a,e,pl-s*.09,1,None))
