@@ -125,7 +125,7 @@ function litMaterial(m) { // COLOR_0 holds sqrt(baked sky visibility + bounce): 
   c.onBeforeCompile = s => {
     s.uniforms.uFloor = uFloor; s.uniforms.uSky = uSky; 
     s.fragmentShader = 'uniform float uFloor; uniform vec3 uSky;\n' + s.fragmentShader.replace('#include <color_fragment>', '').replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-      vec3 av=vColor.rgb*vColor.rgb+uFloor; reflectedLight.indirectDiffuse=mix(uSky*BRDF_Lambert(material.diffuseColor),reflectedLight.indirectDiffuse*1.25,smoothstep(.12,.5,av.g))*av; reflectedLight.indirectSpecular*=av;`);
+      vec3 av=vColor.rgb*vColor.rgb; av+=uFloor*(1.-av); reflectedLight.indirectDiffuse=mix(uSky*BRDF_Lambert(material.diffuseColor),reflectedLight.indirectDiffuse*1.25,smoothstep(.12,.5,av.g))*av; reflectedLight.indirectSpecular*=av;`);
   }; c.customProgramCacheKey = () => 'lit'; return c;
 }
 const shown = o => { for (; o && o !== scene; o = o.parent) if (!o.visible) return false; return true; }, pause = () => new Promise(r => setTimeout(r));
@@ -188,14 +188,18 @@ function solar(day, hr) { // NOAA short form; hr is clock time (IST = UTC+1 betw
   const H = ((hr - dst) * 60 + eq + 4 * lo) / 4 - 180, h = H * Math.PI / 180, f = la * Math.PI / 180, alt = Math.asin(Math.sin(f) * Math.sin(dc) + Math.cos(f) * Math.cos(dc) * Math.cos(h)), az = Math.atan2(-Math.sin(h) * Math.cos(dc), Math.cos(f) * Math.sin(dc) - Math.sin(f) * Math.cos(dc) * Math.cos(h)); return { alt, az: (az + 2 * Math.PI) % (2 * Math.PI) };
 }
 function sunVec({ alt, az }) { const e = Math.sin(az), n = Math.cos(az), [s, c] = L.north; return P((e * c + n * s) * Math.cos(alt), (-e * s + n * c) * Math.cos(alt), Math.sin(alt)); }
+// How far the eye opens for the height of the sun (degrees): found by trying, so that the house from the air is about as bright as under the photographed sky, and dim but readable at dusk.
+const HEIGHT = [[-10, 30], [-4, 30], [0, 20], [2, 10], [6, 3.4], [10, 1.9], [14, 1.3], [18, 1.1], [27, .7], [37, .46], [49, .34], [60, .29]];
+let sunE = 1; const moon = new THREE.AmbientLight(0x9fb2d8, 0); scene.add(moon); // a little light after sunset, or the grounds are pitch black
+function byHeight(d) { let i = 1; while (i < HEIGHT.length - 1 && HEIGHT[i][0] < d) i++; const [a, p] = HEIGHT[i - 1], [b, q] = HEIGHT[i]; return p * (q / p) ** clamp((d - a) / (b - a), 0, 1); }
 function setSky(m) {
-  skyMode = m; $('sPhoto').classList.toggle('on', m === 'photo'); $('sSun').classList.toggle('on', m === 'sun');
+  skyMode = m; sunE = 1; moon.intensity = 0; $('sPhoto').classList.toggle('on', m === 'photo'); $('sSun').classList.toggle('on', m === 'sun');
   if (m === 'photo') { sunDir.copy(photoSky.dir); sunK = 1; scene.background = hdr; scene.environment = envPhoto; scene.environmentIntensity = 1.25; uSky.value.setRGB(2.9, 2.75, 2.5); sun.color.set(0xffeeda); if (skyMesh) skyMesh.visible = false; $('sunTxt').textContent = 'Photographed sky, afternoon light on the south front.'; }
   else {
     const day = +$('day').value, hr = +$('hr').value, s = solar(day, hr), deg = s.alt * 57.2958, dt = new Date(2025, 0, day); sunDir.copy(sunVec(s)); sunK = clamp((deg + .5) / 9, 0, 1);
     if (!skyMesh) { skyMesh = new Sky(); skyMesh.scale.setScalar(8000); skyMesh.renderOrder = 4; const u = skyMesh.material.uniforms; u.rayleigh.value = 1.1; u.mieCoefficient.value = .006; u.mieDirectionalG.value = .8; scene.add(skyMesh); }
-    skyMesh.visible = true; scene.background = null; skyMesh.material.uniforms.sunPosition.value.copy(sunDir); const t = new THREE.Scene(), k = skyMesh.clone(); k.scale.setScalar(100); t.add(k); const old = skyEnv; skyEnv = pm.fromScene(t, 0, .1, 1000); scene.environment = skyEnv.texture; old?.dispose(); scene.environmentIntensity = .75 * clamp((deg + 8) / 20, .02, 1); uSky.value.setRGB(3, 2.8, 2.55).multiplyScalar(scene.environmentIntensity); sun.color.setHSL(.09, clamp(1.1 - deg / 40, .15, .9), clamp(.6 + deg / 100, .6, .93));
-    $('sunTxt').textContent = `${dt.toLocaleDateString('en-IE', { day: 'numeric', month: 'long' })}, ${String(hr | 0).padStart(2, '0')}:${String(Math.round(hr % 1 * 60) % 60).padStart(2, '0')}. Sun ${deg > 0 ? deg.toFixed(0) + '° high, bearing ' + (s.az * 57.2958).toFixed(0) + '°' : 'below the horizon'}.`;
+    skyMesh.visible = true; scene.background = null; skyMesh.material.uniforms.sunPosition.value.copy(sunDir); const t = new THREE.Scene(), k = skyMesh.clone(); k.scale.setScalar(100); k.position.set(0, 0, 0); /* it follows the camera, and the light must not depend on where you stand */ t.add(k); const old = skyEnv, disc = skyMesh.material.uniforms.showSunDisc; disc.value = 0; skyEnv = pm.fromScene(t, 0, .1, 1000); disc.value = 1; /* the lamp is the sun already */ sunE = byHeight(deg); moon.intensity = .03 * clamp(1 - deg / 3, 0, 1); scene.environment = skyEnv.texture; old?.dispose(); scene.environmentIntensity = .75 * clamp((deg + 8) / 20, .02, 1); uSky.value.setRGB(3, 2.8, 2.55).multiplyScalar(scene.environmentIntensity); sun.color.setHSL(.09, clamp(1.1 - deg / 40, .15, .9), clamp(.6 + deg / 100, .6, .93));
+    $('sunTxt').textContent = `${dt.toLocaleDateString('en-IE', { day: 'numeric', month: 'long' })}, ${String(hr | 0).padStart(2, '0')}:${String(Math.round(hr % 1 * 60) % 60).padStart(2, '0')}. Sun ${deg > 0 ? deg.toFixed(0) + '° high, bearing ' + (s.az * 57.2958).toFixed(0) + '°' : 'below the horizon: press T for the torch'}.`;
   }
   shadowDirty = true;
 }
@@ -204,10 +208,10 @@ function light() {
   if (c.distanceTo(lastS) > S * .15 || shadowDirty) { shadowAge = 0; lastS.copy(c); const t = 2 * S / 4096, q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), sunDir), v = c.clone().applyQuaternion(q.clone().invert()); v.x = Math.round(v.x / t) * t; v.y = Math.round(v.y / t) * t; v.applyQuaternion(q); sun.target.position.copy(v); sun.position.copy(v).addScaledVector(sunDir, 260); const k = sun.shadow.camera; Object.assign(k, { left: -S, right: S, top: S, bottom: -S, near: 1, far: 560 }); k.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
   sun.intensity = 4.1 * sunK * Math.max(0, Math.sign(sunDir.y));
 }
-let ax = 0;
-function adapt(dt) { // the eye adjusting to dark rooms: sample baked light round the camera
-  if (room) { let s = 0, n = 0; for (let k = 0; k < 6; k++) { ax++; const a = ax * 2.4, e = Math.sin(ax * 1.7) * .5, h = W.cast(cam.position, V(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), 25); if (h) { s += h.geo.attributes.a?.getX(h.a) ?? 1; n++; } } if (n) amb += (clamp(s / n + uFloor.value, .008, 1) - amb) * Math.min(1, dt * 1.6); } else amb += (1 - amb) * Math.min(1, dt * 3);
-  renderer.toneMappingExposure = 1.02 * 2 ** expUser * Math.min(34, amb ** -.86);
+let ax = 0; const LOOK = 64, seen = new Float32Array(LOOK).fill(-1);
+function adapt(dt) { // the eye adjusting to dark rooms: baked light round the camera, always in the same 64 directions, so that it settles in about a second and then holds still
+  if (room) { for (let k = 0; k < 8; k++) { ax = (ax + 1) % LOOK; const a = ax * 2.4, e = Math.sin(ax * 1.7) * .5, h = W.cast(cam.position, V(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), 25); seen[ax] = h ? h.geo.attributes.a?.getX(h.a) ?? 1 : -1; } let s = 0, n = 0; for (const v of seen) if (v >= 0) { s += v; n++; } if (n) amb *= (clamp(s / n + uFloor.value, .008, 1) / amb) ** (1 - Math.exp(-4 * dt)); } else { seen.fill(-1); amb **= Math.exp(-4 * dt); }
+  renderer.toneMappingExposure = 1.02 * 2 ** expUser * Math.min(sunE > 1 ? 60 : 34, sunE * Math.min(34, amb ** -.86)); // at night a room stays dim
 }
 
 // ---------- rooms, plan map ----------
@@ -323,7 +327,7 @@ function ui() {
   $('spots').innerHTML = '<option value="">Go to a viewpoint…</option>' + SPOTS.map((s, i) => `<option value="${i}">${s[0]}</option>`).join(''); $('spots').onchange = e => { if (e.target.value !== '') spot(+e.target.value); e.target.value = ''; e.target.blur(); };
   $('codes').innerHTML = R.rooms.map(r => `<option value="${r.code}">${nameOf(r)}</option>`).join(''); $('find').onchange = e => { if (!e.target.value.trim()) return e.target.setCustomValidity(''); e.target.setCustomValidity(!roomBy(e.target.value) ? 'No room with that code or name' : goRoom(e.target.value) ? '' : 'There is no clear floor to stand on in that room'); e.target.reportValidity(); if (e.target.validity.valid) { e.target.value = ''; e.target.blur(); } };
   $('cut').onclick = () => setCut(cutLvl + 1); $('allOn').onclick = () => { setCut(0); $('layers').querySelectorAll('button').forEach(b => { if (b._g && !b._g[0].visible) b.click(); }); }; setCut(0);
-  $('sPhoto').onclick = () => setSky('photo'); $('sSun').onclick = () => setSky('sun'); for (const k of ['day', 'hr']) $(k).oninput = () => setSky('sun'); $('exp').oninput = e => expUser = +e.target.value;
+  $('sPhoto').onclick = () => { setSky('photo'); expUser = 0; $('exp').value = 0; }; $('sSun').onclick = () => setSky('sun'); for (const k of ['day', 'hr']) $(k).oninput = () => setSky('sun'); $('exp').oninput = e => expUser = +e.target.value;
   $('use').innerHTML = Object.entries(USES).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('use').onchange = e => { if (!room) { e.target.value = ''; return tell('Stand in a room first.'); } const r = room; if (e.target.value) uses[r.code] = e.target.value; else delete uses[r.code]; store.set('uses', uses); room = null; setRoom(r); drawTint(); e.target.blur(); }; $('tint').onclick = () => { tintOn = !tintOn; $('tint').classList.toggle('on', tintOn); $('tintK').hidden = !tintOn; drawTint(); }; $('tintK').innerHTML = Object.entries(USES).filter(([k]) => k).map(([k, v]) => `<span style="display:inline-block;width:49%"><i style="display:inline-block;width:9px;height:9px;background:${UC[k]};margin-right:5px"></i>${v}</span>`).join('') + 'Grey: no use set. From outside, slice through a floor to see the colours.';
   $('mk').innerHTML = MK.map((m, i) => `<span style="display:inline-block;width:49%"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${m[1]};margin-right:5px"></i>${i + 1} ${m[0]}</span>`).join(''); $('ruler').onclick = () => { if (mode === 'orbit') return tell('Measuring works in Walk and Fly.'); ruler = !ruler; r0 = null; $('ruler').classList.toggle('on', ruler); tell(!ruler ? '' : document.pointerLockElement === cv ? 'Aim and click two points.' : 'Click the view once to take hold of it, then aim and click two points.'); if (!ruler) ml.clear(); }; $('csv').onclick = csv;
   addEventListener('pointerup', () => { if (!cmp && document.activeElement?.type === 'range') document.activeElement.blur(); }); // the walking keys work again after a slider was dragged
@@ -345,7 +349,7 @@ const near = V();
 let last = performance.now(), frames = 0, fpsT = 0, fps = 0;
 function step(dt) {
   dt = clamp(dt, 0, .1); shadowAge += dt; if (!cmp && started) sim(dt); const p = cam.position;
-  uFloor.value = !room && !cmp && (cutLvl || Object.values(groups).some(g => !g.visible)) ? .55 : .014; // opened-up building seen from outside: light the rooms
+  uFloor.value = !room && !cmp && (cutLvl || Object.values(groups).some(g => !g.visible)) ? .16 : .014; // opened-up building seen from outside: light the rooms, but not what stands in daylight already
   for (const o of merge.indoor) { const b = o.geometry.boundingSphere; o.visible = uFloor.value > .1 || o.localToWorld(near.copy(b.center)).distanceTo(p) < b.radius + 25; }
   wind.value += dt; if (!cmp) setRoom(mode === 'orbit' ? undefined : roomAt(p.x, -p.z, p.y) ?? (room && inFoot(p.x, -p.z) && p.y > room.z0 && p.y < room.z1 + .3 ? room : undefined)); // a doorway still belongs to the room just left
   cam.updateMatrixWorld(); red?.update(); plants.userData.update(p, false, cam); grass.userData.cp.copy(p); const high = p.y - groundZ(clamp(p.x, -800, 660), clamp(-p.z, -940, 520)); grass.visible = high < 14 && !(room && high > 3); torch.position.copy(p); light(); adapt(dt); torch.intensity = torch.on ? 16 / Math.max(1, renderer.toneMappingExposure) : 0; if (skyMesh) skyMesh.position.copy(p); if ((mapT += dt) > .12 && !cmp) { mapT = 0; map.small(); }
