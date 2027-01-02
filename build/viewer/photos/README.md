@@ -1,0 +1,1 @@
+Put your own photographs here under the file names listed in cams.json (in this repository they are in `photos/` and `photos/Interiors/`; from the top folder: `cp photos/*.jp* photos/Interiors/*.jp* build/viewer/photos/`); git ignores them, and the viewer hides "Photo and model" when none are present.
