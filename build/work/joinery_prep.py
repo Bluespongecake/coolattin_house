@@ -160,7 +160,7 @@ for fl in (1,2,3):
         if o['kind']!='fire': continue
         x,y=o['c'];Q=Polygon(o['quad']).buffer(0)
         if x<-9 or y>45 or not Q.area: continue
-        fire(fl,x,y,o['w'],o['dep'],'plan hearth',True)
+        fire(fl,x,y,o['w'],o['dep'],'plan hearth',True,'MH-L3009' if fl==3 and math.dist((x,y),(13.42,3.57))<.3 else None)      # stands between two rooms; L3009_W.jpg, L3010_E.jpg
 for f in FIRES['_extra']: fire(f['floor'],*[float(v) for v in __import__('geom').warp(f['floor'],*f['c'])] if hasattr(__import__('geom'),'warp') else f['c'],f['w'],f['dep'],f['src'],f.get('cut',False),f.get('code'))
 print('fireplaces',[(f['code'],f['style'],f['cut']) for f in FP])
 # ---------- runs of skirting, dado and picture rail: the outline, less the openings and fittings
