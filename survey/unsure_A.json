@@ -236,5 +236,73 @@
    "SURVEY/img",
    "owner photos"
   ]
+ },
+ {
+  "code": "MY-ST001",
+  "floor": "L2",
+  "what": "head of this yard stair",
+  "where": [
+   -28.3,
+   31.4,
+   3.3
+  ],
+  "status": "plan_only",
+  "why": "the plan brings it up against the blank south wall with no floor beside it: it cannot be walked, the upper rooms are reached by the corridor",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "MY-ST002",
+  "floor": "L1",
+  "what": "half landing of this yard stair",
+  "where": [
+   -45.1,
+   46.9,
+   1.65
+  ],
+  "status": "plan_only",
+  "why": "a ground-floor wall and two doors stand where the landing should be: it cannot be walked, the upper rooms are reached by the corridor",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "WW-L1029",
+  "floor": "L1",
+  "what": "west window on the yard corridor",
+  "where": [
+   -9.3,
+   29.7,
+   0.8
+  ],
+  "status": "plan_only",
+  "why": "two windows are drawn one behind the other, 0.9 m apart; which is glazed and which shuttered is not seen",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
+ },
+ {
+  "code": "WW-L1027",
+  "floor": "L1",
+  "what": "door in the south-west corner",
+  "where": [
+   -2.0,
+   41.5,
+   -0.95
+  ],
+  "status": "plan_only",
+  "why": "leads out between two walls to ground 0.8 m lower; not passable, and what is there is not seen",
+  "sources_checked": [
+   "tour",
+   "SURVEY/img",
+   "owner photos"
+  ]
  }
 ]
