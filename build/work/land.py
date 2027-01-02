@@ -241,7 +241,7 @@ if __name__=='__main__':
         elif t.get('natural')=='tree_row' or t.get('barrier')=='hedge': rows.append(p)
     q=q19;L['lane']=np.zeros((N,N),np.uint8);fill(L['lane'],DRIVE,255)
     for ln,w in LANES: cv2.polylines(L['lane'],[P(chaikin(ln))],False,255,round(w/R),cv2.LINE_AA,shift=4)
-    L['gravel']|=L['lane']
+    L['gravel']|=L['lane'];L['lane'][:,int((-10-X0)/R):]=0      # the round drive is the forecourt's golden gravel, the rest grey (drone film 9oWChmnZHaY, 2:30)
     for p in COURTS: fill(L['gravel'],p,255)
     fill(L['cobble'],[(-39.1,38.2),(-16.8,38.2),(-16.8,64.3),(-39.1,64.3)],255);
     fill(L['cobble'],[(4,26.5),(11.4,26.5),(11.4,41.0),(4,41.0)],255)
@@ -361,7 +361,7 @@ if __name__=='__main__':
     lay('field',(.44,.47,.23));treeM=cv2.resize(tree.astype(np.float32),(N,N));treeM=np.maximum(G(treeM,3),G(L['wood']/255.,2)*.9)[...,None];col=col*(1-treeM)+np.array([.15,.125,.07])*treeM*(1+.12*n2[...,None])
     hill=(wy<0)&(wy>-55)&(wx>-35)&(wx<50);L['bank']=np.zeros((N,N),np.uint8);L['bank'][hill]=terraces(wx[hill],wy[hill])[3]*255;lay('bank',(.50,.48,.16),.85,n2[...,None]*.03)      # longer, drier grass on the steep parts
     st=(np.sign(np.sin((wx*.8+wy*.6)*2*np.pi/14))*.5)[...,None];lay('walled',(.40,.43,.2));lay('fairway',(.31,.44,.14),1,st*.022+n1[...,None]*.012);lay('tee',(.38,.47,.21),1,np.sign(np.sin(wx*3))[...,None]*.012);lay('green',(.41,.52,.25),1,np.sign(np.sin((wx-wy)*2.2))[...,None]*.012)
-    lay('lawn',(.42,.45,.16),1,n2[...,None]*.02+np.sign(np.sin(wy*2.6))[...,None]*.012);lay('path',(.44,.42,.38),.95);lay('gravel',(.60,.52,.40),1,n2[...,None]*.02);lay('lane',(.50,.49,.445),1,n2[...,None]*.02);L['fore']=np.zeros((N,N),np.uint8);[fill(L['fore'],p,255) for p in COURTS];lay('fore',(.60,.52,.40),1,n2[...,None]*.02);lay('cobble',(.42,.41,.37))
+    lay('lawn',(.42,.45,.16),1,n2[...,None]*.02+np.sign(np.sin(wy*2.6))[...,None]*.012);lay('path',(.44,.42,.38),.95);lay('gravel',(.60,.525,.38),1,n2[...,None]*.02);lay('lane',(.42,.43,.385),1,n2[...,None]*.02);L['fore']=np.zeros((N,N),np.uint8);[fill(L['fore'],p,255) for p in COURTS];lay('fore',(.60,.525,.38),1,n2[...,None]*.02);lay('cobble',(.42,.41,.37))
     L['yard']=np.zeros((N,N),np.uint8);fill(L['yard'],[(-91,43.5),(-46.4,43.5),(-46.4,59.4),(-91,59.4)],255);fill(L['yard'],COURTS[2],255);lay('yard',(.37,.33,.27),1,n2[...,None]*.035)      # Outer Yard: worn grey-brown gravel, ext_stableyard_E.jpg
     L['yard'][:]=0;fill(L['yard'],[(-54,44),(-46.4,44),(-46.4,59.4),(-54,59.4)],255);lay('yard',(.52,.49,.44),.8,n2[...,None]*.02)      # paler concrete at the east end; its edge is not surveyed
     lay('bunker',(.80,.73,.58),1,n2[...,None]*.02);lay('water',(.09,.12,.09))
