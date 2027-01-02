@@ -61,7 +61,8 @@ def leaf(g,i,k,wd,ht):
     """Middle Yard outside doors: vertical boards; the narrower ones stop at a transom under a glazed light"""
     d=g['M']['doors'][i]
     if d['wing']!='MiddleYard' or not d['ext']: return None
-    ht=2.34 if lite(d) else ht;q=(round(wd,2),round(ht,2))
+    ht=2.10 if lite(d) else ht   # MY pedestrian doors: boarded leaf up to the transom, glazed overlight above (Middle_yard_facing_south.jpeg)
+    q=(round(wd,2),round(ht,2))
     if q not in _LF:
         b=g['B']();n=max(2,round(wd/.14));b.box((0,-.02,.012),(wd,0,0),(0,.04,0),(0,0,ht-.02),'paint');b.box((wd-.07,-.045,1.0),(.03,0,0),(0,.09,0),(0,0,.10),'iron')
         for j in range(1,n): b.box((wd*j/n-.004,-.0205,.02),(.008,0,0),(0,.041,0),(0,0,ht-.05),'stoned')
@@ -493,7 +494,7 @@ def court(g):
     fr2=[back[-1]]+fr+[back[0]];sweep(rf,fr2[::-1] if False else fr2,[(0,1.5),(0,1.78),(-.28,1.78),(-.28,1.5)],'stoneg')
     for x,y in ((-1.35,58.05),(-.35,57.1)): lathe(rf,x,y,[(.55,1.55),(.55,1.75),(.02,2.05)],'glass' if False else 'leadw',4)
 # ---------------------------------------------------------------- Middle Yard. C = Survey C (solved owner photo, +-7 cm in the yard; E = by eye); PLAN for wall planes
-YL=dict(set=-.10,band=(2.37,2.67),bed=6.0,top=6.43,ridge=8.10,sill=(3.90,5.30),wall=1.30)
+YL=dict(set=-.10,band=(3.00,3.28),bed=6.0,top=6.43,ridge=8.10,sill=(3.90,5.30),wall=1.30)   # band: lintel/string course over the south-range carriage doors, 3.10-3.38 m above the cobbles (-0.10)
 YF=dict(Sin=('y',1,38.55,-38.76,-17.18,'yashlar'),Ein=('x',-1,-17.18,38.55,64.28,'yashlar'),Win=('x',1,-38.76,38.55,64.28,'yashlar'),Smid=('y',-1,30.66,-38.95,-17.05,'yashlar'),SgW=('y',-1,30.36,-46.60,-38.95,'yashlar'),SgE=('y',-1,30.36,-17.05,-9.60,'yashlar'),
  Eout=('x',1,-9.50,41.52,64.28,'rubbleg'),Wout=('x',-1,-46.60,30.36,64.28,'rubbleg'),NgE=('y',1,64.28,-17.18,-9.50,'yashlar'),NgW=('y',1,64.28,-46.60,-38.76,'yashlar'))      # facing axis, sign, plane, from, to, stone
 YB=[('Sin',-23.10,1.09,*YL['sill']),('Sin',-32.80,1.09,*YL['sill']),('Ein',58.6,1.09,*YL['sill']),('Win',58.5,1.09,*YL['sill']),('NgE',-11.45,1.15,.2,2.1),('NgE',-15.05,1.15,.2,2.1),('Wout',33.0,1.1,*YL['sill'])]       # blind panels, C
@@ -524,9 +525,9 @@ def yard(g):
             if bl: F(b,[pt(a,d,e),pt(c,d,e),pt(c,d,f),pt(a,d,f)],out,'yashlar')
             if e>-1.0: T=tr if e>3.2 else t1;T.box(V(pt(a-.09,min(pl,pl+s*.08),e-.15)),V(ue)*(c-a+.18),V(pt(0,.08+.0,0)),V((0,0,.15)),'stoneg')
     # cart bays: one granite lintel band, square granite piers between the openings (centres from the openings themselves)
-    y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.035,z0,z1,'stoneg')
+    y=YF['Sin'][2];z0,z1=YL['band'];bx(t1,-38.76,-17.18,y,y+.08,z0,z1,'stoneg')
     D=sorted((min(o['a'][0],o['b'][0]),max(o['a'][0],o['b'][0])) for o in M['doors'] if o['wing']=='MiddleYard' and o['ext'] and o['floor']==1 and o['out'][1]>.8 and 37<o['a'][1]<39)
-    for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.02,-1.75,z0,'stoneg')
+    for p,r in zip(D,D[1:]): bx(t1,p[1],r[0],y,y+.06,YL['set'],z0,'stoneg')   # granite piers from cobble level up to the band
     bx(t1,-38.76,-17.18,y+.02,y+1.1,-1.35,YL['set']+.03,'stoneg')       # flagged strip along the bays
     # cornice round everything, gables, roofs
     P=[(-9.50,41.52),(-9.50,64.28),(-17.18,64.28),(-17.18,38.55),(-38.76,38.55),(-38.76,64.28),(-46.60,64.28),(-46.60,30.36),(-38.95,30.36),(-38.95,30.66),(-17.05,30.66),(-17.05,30.36),(-9.60,30.36)]
@@ -551,7 +552,7 @@ def yard(g):
         for i in range(n):
             t=(i+.5)/n;px,py=(x-lx/2+lx*t,y) if lx>ly else (x,y-ly/2+ly*t);lathe(b,px,py,[(.13,zc-.05),(.12,zc+.05),(.10,zc+.36),(.125,zc+.39),(.125,zc+.45),(.08,zc+.45)],'pot',14,True)
     for d in [d for d in M['doors'] if lite(d)]:      # frame, transom and light, two rows of four
-        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=2.36
+        jb,gl=bld('MiddleYard',1,'Joinery'),bld('MiddleYard',1,'Glass');a,c=V((*d['a'],d['z0'])),V((*d['b'],d['z0']));u=c-a;W=u.length;u/=W;o=V((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(V((*d['ai'],0))-V((*d['a'],0))).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];Z=V((0,0,1));t=2.10   # transom: boarded leaf 2.10 m, glazed overlight up to the 2.75 m head
         for q in (0,W-.05): jb.box(p+u*q-o*.05,u*.05,o*.10,Z*h,'paint')
         for q,w_ in ((t,.08),(h-.05,.05)): jb.box(p-o*.05+Z*q,u*W,o*.10,Z*w_,'paint')
         for q in (.25,.5,.75): jb.box(p+u*(W*q-.011)-o*.02+Z*t,u*.022,o*.04,Z*(h-t),'paint')
