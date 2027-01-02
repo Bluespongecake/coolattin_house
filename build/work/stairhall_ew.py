@@ -189,6 +189,7 @@ def build(g,K,nb):
     for c in SIDE: arch(c,-X,RA,lambda _,c=c:V((PE,c,0)),depth=.64);arch(c,X,RA,lambda _,c=c:V((14.55,c,0)),depth=.02,base=F)
     for c in WINX: arch(c,-Y,RN,lambda _,c=c:V((c,PN,0)),depth=.17)
     arch(15.59,Y,RC-.0,lambda _:V((15.59,PS,0)),depth=.66);arch(13.0,Y,.80,lambda _:V((13.0,P0,0)),depth=.31,base=F)
+    arch(15.59,-Y,RC,lambda _:V((15.59,35.66,0)),depth=.02,base=F);arch(13.0,-Y,.80,lambda _:V((13.0,25.90,0)),depth=.02,base=F)      # the same two arches from the corridors: a bare stepped edge showed
     def tall(x,y,n_,base=L,hw=.215):
         S_=Z.cross(n_);P=lambda s,d:tuple((V((x,y,0))+S_*s+n_*d).xy);U=[P(-hw,-.03),P(-hw,.062),P(hw,.062),P(hw,-.03)];zt=F+FRZ
         tr.run(U,[(0,.22),(0,(zt-base-.24)/2),(0,zt-base-.24)],base,OC);tr.run(U,[(.034,0),(.034,.15),(.02,.17),(.014,.19),(0,.22)],base,WH);tr.run(U,[(0,-.24),(.010,-.232),(.010,-.215),(0,-.208),(0,-.12),(.014,-.11),(.036,-.06),(.050,-.04),(.050,0),(-.1,0)],zt,WH)
