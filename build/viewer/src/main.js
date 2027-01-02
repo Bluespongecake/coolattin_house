@@ -67,11 +67,12 @@ async function terrain(tex) {
         vec2 cu=(pl-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)});
         vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; vec4 dv=drv(pl); vec2 cs=vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}), co=vec2(${C[0].toFixed(1)},${C[1].toFixed(1)});
         bool by=dv.w>.5&&abs(dv.x)<1.4; vec2 pa=by?drvAway(pl,dv.x,1.4):pl; vec3 base=textureLod(gT,(pa-co)/cs,by?0.:log2(max(length(fwidth(cu))*4916.,1.))).rgb;
+        float lk=gEdge(pl,dv.z); if(dv.w>.5&&dv.x>0.&&abs(dv.z)<1.4){ vec2 cd=drvDir(pl,vec3(0.,0.,1.)); base=mix(textureLod(gT,(pa-cd*(1.4+dv.z)-co)/cs,0.).rgb,textureLod(gT,(pa+cd*(1.4-dv.z)-co)/cs,0.).rgb,lk); } /* lane and court gravel meet at a line */
         float ge=dv.w>.5?gEdge(pl,dv.x):smoothstep(.34,.46,a.r+(gN(pl*2.3)-.5)*.16); ge*=1.-a.b; a.r=ge; float fd_=1.-smoothstep(30.,140.,distance(cameraPosition,vW));
         vec3 gr=mix(det(gd,pl*.45),det(gd,pl*.083+.3),.45),sa=det(sd,pl*.5)*.6+det(sd,pl*.11)*.4;
         vec3 d=mix(gr,vec3(1.),b.r*.5); d=mix(d,mix(det(fd,pl*.4),det(fd,pl*.09),.4),a.g); d=mix(d,sa,b.g); d=mix(d,det(cd,pl*.42),a.b); d=mix(d,vec3(1.),b.b);
         diffuseColor.rgb=base*mix(vec3(1.),d,.85); vec3 gn_=vec3(0.);
-        if(ge>0.){ vec3 gc=gravel(pl,base,vec3(.10,.135,.022),dv.w>.5?dv.x:2.,dv.y,dv.z,sd,gd,gn_); diffuseColor.rgb=mix(diffuseColor.rgb,gc,ge); }
+        if(ge>0.){ vec3 gc=gravel(pl,base,vec3(.10,.135,.022),dv.w>.5?dv.x:2.,dv.y,dv.w>.5?lk:0.,sd,gd,gn_); diffuseColor.rgb=mix(diffuseColor.rgb,gc,ge); }
         float k=1.-max(a.r,a.b); dN=(texture2D(gn,pl*.45).xyz*2.-1.)*k*(1.-b.r*.55)*.7+vec3(gn_.xy,0.)*a.r*.9+(texture2D(cn,pl*.42).xyz*2.-1.)*a.b; dN*=fd_*(1.-b.b); dR=mix(1.,.08,b.b);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=dR;').replace('#include <normal_fragment_maps>', 'normal=normalize(normal+(viewMatrix*vec4(dN.x,0.,-dN.y,0.)).xyz);');
   };
@@ -120,9 +121,9 @@ function grassBlades() { // blades wrap round the camera; height and cover are r
            z=mix(mix(texelFetch(dT,di,0).r,texelFetch(dT,di+ivec2(1,0),0).r,df.x),mix(texelFetch(dT,di+ivec2(0,1),0).r,texelFetch(dT,di+ivec2(1,1),0).r,df.x),df.y);
          }
        }
-      vec2 cu=(q-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}); vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; vec4 dv=drv(q); float mid=step(.6,dv.z)*step(dv.y,.16+.24*rn.w)*step(0.,dv.x); if(dv.w>.5) a.r=dv.x>-.03?1.-mid:0.; float on=step(0.,u.x)*step(0.,u.y)*step(u.x,W)*step(u.y,W)*(1.-step(.5,texture2D(ft,u/W).r))*step(max(max(a.r,a.b),max(b.g,b.b)),.35)*step(rn.w,1.-a.g*.9);
-      float H=mix(.13,.045,max(b.r,mid))*(.5+rn.z)*on*(1.-smoothstep(S*.33,S*.5,distance(q,c))); float an=rn.w*6.283; vec3 transformed=vec3(position.x*cos(an)*step(.001,H),position.y*H,position.x*sin(an)*step(.001,H)); float bd=position.y*position.y*H; transformed.xz+=vec2(cos(an*3.),sin(an*3.))*bd*.6+vec2(sin(uT*1.7+q.x*.7),cos(uT*1.3+q.y*.6))*bd*.12; transformed+=vec3(q.x,z,-q.y);
-      vec2 pa=dv.w>.5&&dv.x<0.&&dv.x>-1.4?drvAway(q,dv.x,1.4):q; gc=mix(texture2D(gT,(pa-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)})).rgb,vec3(.10,.135,.022),mid)*(.75+.65*position.y)*(.85+.3*rn.z);`);
+      vec2 cu=(q-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)}); vec3 a=texture2D(m1,cu).rgb,b=texture2D(m2,cu).rgb; vec4 dv=drv(q); if(dv.w>.5) a.r=step(-.03,dv.x); /* no blades on a road */ float on=step(0.,u.x)*step(0.,u.y)*step(u.x,W)*step(u.y,W)*(1.-step(.5,texture2D(ft,u/W).r))*step(max(max(a.r,a.b),max(b.g,b.b)),.35)*step(rn.w,1.-a.g*.9);
+      float H=mix(.13,.045,b.r)*(.5+rn.z)*on*(1.-smoothstep(S*.33,S*.5,distance(q,c))); float an=rn.w*6.283; vec3 transformed=vec3(position.x*cos(an)*step(.001,H),position.y*H,position.x*sin(an)*step(.001,H)); float bd=position.y*position.y*H; transformed.xz+=vec2(cos(an*3.),sin(an*3.))*bd*.6+vec2(sin(uT*1.7+q.x*.7),cos(uT*1.3+q.y*.6))*bd*.12; transformed+=vec3(q.x,z,-q.y);
+      vec2 pa=dv.w>.5&&dv.x<0.&&dv.x>-1.4?drvAway(q,dv.x,1.4):q; gc=texture2D(gT,(pa-vec2(${C[0].toFixed(1)},${C[1].toFixed(1)}))/vec2(${(C[2] - C[0]).toFixed(1)},${(C[3] - C[1]).toFixed(1)})).rgb*(.75+.65*position.y)*(.85+.3*rn.z);`);
     s.fragmentShader = 'varying vec3 gc;\n' + s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.rgb=gc;').replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);');
   };
   const o = new THREE.Mesh(ig, m); o.name = 'Grass'; o.frustumCulled = false; o.renderOrder = 3; o.receiveShadow = true; scene.add(o); o.userData.cp = cam2.value; return o;
@@ -229,7 +230,7 @@ function adapt(dt) { // the eye adjusting to dark rooms: baked light round the c
 // ---------- rooms, plan map ----------
 const inPoly = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 const roomAt = (x, y, z) => R.rooms.find(r => z > r.z0 - .4 && z < r.z1 + .25 && inPoly(r.poly, x, y));
-const NAMES = { 'MH-L2010': 'Library', 'MH-L2011': 'Drawing Room', 'MH-L2009': 'Dining Room', 'MH-L2-u01': "Lady Juliet's Study", 'MH-ST02': 'Stair hall', 'MH-L2017': 'Billiards Room', 'MH-L2007': 'Dressing Room',
+const NAMES = { 'MH-L2010': 'Library', 'MH-L2011': 'Drawing Room', 'MH-L2009': 'Dining Room', 'MH-L2-u01': "Lady Juliet's Study", 'MH-ST02': 'Stair hall', 'MH-L2017': 'Billiards Room', 'MH-L2015': 'one room with MH-L2016', 'MH-L2007': 'Dressing Room',
   'MH-L3004': 'Master Bedroom', 'MH-L3015': "Lady Juliet's Bedroom", 'MH-L1008': "Servants' Hall", 'MH-L1-NE': "Butler's Pantry", 'MH-L1010': 'Beer Cellar', 'MH-L1011': 'Coal Cellar', 'MH-L1012': 'Linen Room', 'MH-L1014': 'Wine Cellar', 'MH-L1017': "Housekeeper's Room", 'MH-L1020': 'The Still Room',
   'EW-L1001': 'Main Hall', 'EW-L1002': 'Morning Room', 'EW-L2001': "Lady Fitzwilliam's Room", 'EW-L2005': 'Living Room', 'WW-L1023': 'Main Kitchen', ...Object.fromEntries([18, 19, 20, 21, 23, 24, 25].map(n => ['WW-L20' + n, 'Nursery'])) }, // the tour's own room names (tour_name in survey/rooms_*.json; the ones in small letters there are descriptions, not names). The floor plan's code is always the main label on the maps
   nameOf = r => r.name || NAMES[r.code] || '';

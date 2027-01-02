@@ -136,9 +136,10 @@ for e in M['elements']:
             ex=detail_stone.extmat(w,f,c,n)
             h=infoot(f,c[0]+n[0]*.14,c[1]+n[1]*.14)
             if h is None: return ex
+            if f==3 and (w=='WestWing' and c[0]>4.05 or w=='MainHouse' and n[1]>.8 and 3.4<c[0]<4.7 and c[1]>23.3): return ex      # both walls over the link's flat roof, and the joints in the first, are outdoors (owner, 2027-01-02)
             if h==w: return 'plaster'
             zt=M['levels'][h];zt=max(v[1] for v in zt.values());return ('plaster',zt,ex)
-        cap='ashlar' if w!='MainHouse' else 'cement'
+        cap='ashlar' if w=='SiteWalls' else 'plaster' if w=='MiddleYard' else 'ashlar' if w!='MainHouse' else 'cement'      # the yard range's wall tops show only indoors: ledges round the stairs, window boards (owner, 2027-01-02: they looked like marble)
         if w=='WestWing' and any(1.9<p[0]<4.2 and 23.5<p[1]<25.8 for p in e['ext']): cap='plaster'     # ledges beside the link stair
         fl='flags' if (f==1 or w=='OuterYard') else 'boards'
         if k=='Walls': b.prism(e['ext'],e['holes'],e['z0'],e['z1'],fm,cap,'plaster' if w!='OuterYard' and e['z0']>M['levels'][w][str(f)][0]+.1 else cap)   # lintel soffits are plastered
@@ -160,19 +161,19 @@ for s in M['stairs']:
     if SH_.skip('stair',s): continue
     b=bld(s['wing'],s['floor'],'Stairs');a,c=Vector((*s['a'],0)),Vector((*s['b'],0));d=c-a;n=s['n'];g=d/n;l=Vector((-d.y,d.x,0)).normalized()*s['width'];r=(s['z1']-s['z0'])/n
     for i in range(n):
-        o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
+        o=a+g*i-l/2;zt=s['z0']+r*(i+1);zb=s['z0']-.02 if n<7 else max(s['z0']-.02 if i<2 else zt-r-.17,zt-r-.17)
         b.box((o.x,o.y,zb),g*1.02,l,(0,0,zt-zb),'stone')
     if s['wing']!='SiteWalls' and n>5 and 'top flight' not in s['name']:   # iron balustrade + mahogany rail, open side only where a well exists
-        for sd in ((1,-1) if 'ST02' in s['name'] else (1,)):
+        for sd in ((1,-1) if 'ST02' in s['name'] else (s.get('side',1),) if s.get('side',1) else ()):
             for i in range(n):
                 for t in (.25,.75): p=a+g*(i+t)+l*sd*.46;z=s['z0']+r*(i+1);baluster(b,s['name'],p,z,.88+r*(t-.5))
             p=a+l*sd*.46;q=c+l*sd*.46;u=l.normalized()*.06;b.box((p.x-u.x/2,p.y-u.y/2,s['z0']+r*.5+.88),Vector((q.x-p.x,q.y-p.y,s['z1']-s['z0'])),u,(0,0,.05),'sh_mahog' if WOOD(s['name']) else 'iron')
 # guards round the open wells of the two service stairs (web_int_service_stair_2026.jpg, Link_L2L3_flight1_E.jpg; plan lines: survey/stairs_L1_L3.md 5.1, 5.3)
 for nm,w,f,z,x0,y0,x1,y1 in (('MH-ST03','MainHouse',2,3.5,15.53,18.38,15.53,21.52),('MH-ST03','MainHouse',2,3.5,15.53,21.52,16.46,21.52),('MH-ST03','MainHouse',2,3.5,15.53,18.38,16.16,18.38),('MH-ST03','MainHouse',3,8.5,15.52,18.58,17.44,18.58),
-                             ('MH-ST004','EastWing',2,5.95,4.92,25.02,8.38,25.02),('MH-ST004','EastWing',2,5.95,4.88,23.97,4.88,25.02)):
+                             ('MH-ST004','EastWing',2,5.95,4.92,25.02,8.38,25.02),('MH-ST004','EastWing',2,5.95,4.88,23.97,4.88,25.02),*(('MY',w_,f_,z_,*a_,*b_) for w_,f_,a_,b_,z_ in M['rails'])):
     b=bld(w,f,'Balustrade');p,q=Vector((x0,y0,z)),Vector((x1,y1,z));d=q-p;k=max(2,round(d.length/.15));u=Vector((-d.y,d.x,0)).normalized()*.06
     for i in range(k+1): baluster(b,nm,p+d*i/k,z,.90)
-    b.box(p-u/2+Vector((0,0,.90)),d,u,(0,0,.05),'sh_mahog')
+    b.box(p-u/2+Vector((0,0,.90)),d,u,(0,0,.05),'sh_mahog' if WOOD(nm) else 'iron')
 # ---------- gallery balustrade round the main stair well
 # ---------- roofs
 DC=M['dome']['c'];DR=M['dome']['r']
@@ -297,7 +298,7 @@ def leaf(wd,ht,m):
     ob=b.obj('leafmesh',None);me=ob.data;bpy.data.objects.remove(ob);leafmesh[k]=me;return me
 for i,d in enumerate(D):
     is_jib=(d['name']=='MainHouse-L2-cased-3')
-    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*min(dep*.5,.25);h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
+    a,c=Vector((*d['a'],0)),Vector((*d['b'],0));u=c-a;W=u.length;u/=W;o=Vector((*d['out'],0));o=(o-u*o.dot(u)).normalized();dep=(Vector((*d['ai'],0))-a).length;p=a-o*(dep-.021 if d.get('jib') else min(dep*.5,.25));h=d['z1']-d['z0'];par=empty(f"{d['wing']}_L{d['floor']}_Doors",node(d['wing'],d['floor']))
     sk=skip('door',d);fb=B() if sk else bld(d['wing'],d['floor'],'Joinery');f=.05;m='doorext' if d['ext'] else 'door';hf=h   # skipped: the frame goes to a scrap builder, the leaves below still hang
     if d['fan']:
         hf=2.55;fb.box(p-o*.05+Vector((0,0,d['z0']+hf)),u*W,o*.1,(0,0,.09),'white');gb=B() if sk else bld(d['wing'],d['floor'],'Glass');gb.face([p+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z0']+hf)),p+u*W+Vector((0,0,d['z1'])),p+Vector((0,0,d['z1']))],'glass')

@@ -35,7 +35,7 @@ for r in M['rooms']:
     p=Polygon(r['poly'],r['holes']).buffer(0);W=solid(r['z1']-.04);x0,y0,x1,y1=p.bounds
     free=box(x0-.6,y0-.6,x1+.6,y1+.6).difference(W).buffer(-.005,join_style=2).buffer(.005,join_style=2);c=p.representative_point()
     q=[g for g in polys(free) if g.contains(c)];out=q[0] if q else p
-    if out.area>p.area*1.6+1 or out.area<p.area*.6: out=p          # not sealed at the top: fall back to the plan outline
+    if out.area>p.area*1.6+1 or out.area<p.area*.6: out=max(polys(q[0].intersection(p.buffer(.08,join_style=2))),key=lambda g:g.area) if q and q[0].area>p.area else p          # not sealed at the top: the walls that are there, and the plan's outline across the gaps
     out=out.buffer(.05,join_style=2).buffer(-.05,join_style=2)       # drop slivers and arrowhead nibs
     out=max(polys(out),key=lambda g:g.area).simplify(.004)
     RM.append(dict(code=r['code'],wing=r['wing'],floor=r['floor'],z0=r['z0'],z1=r['z1'],P=out,area=r['area']))

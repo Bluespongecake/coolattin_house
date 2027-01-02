@@ -2,7 +2,7 @@
 import sys;sys.path.insert(0,'work');sys.argv=['x','none']
 import json,numpy as np,shapely
 from shapely.geometry import Polygon
-from land import ground_of,C,STRIP
+from land import ground_of,C,STRIP,SLITS
 M=json.load(open(C+'work/model.json'));D=json.load(open(C+'out/land.json'))['detail'];z=np.array(D['z']).reshape(D['n'][::-1])
 X,Y=np.meshgrid(D['x0']+np.arange(D['n'][0])*D['step'],D['y0']+np.arange(D['n'][1])*D['step']);at=lambda x,y:z[round((y-D['y0'])/D['step']),round((x-D['x0'])/D['step'])]
 courts,lawn,rings=ground_of(M);bad=[]
@@ -19,8 +19,11 @@ for w in M['windows']:      # the sunken strip south of the Middle Yard keeps it
     x,y=[(w['a'][i]+w['b'][i])/2+w['out'][i]*.6 for i in(0,1)]
     if -46<x<-12.6 and 26<y<31 and w['z0']<1.6 and at(x,y)>w['z0']: bad.append((w['name'],'window buried',at(x,y),w['z0']))
 if max(at(x,y) for x in np.arange(12,16,.25) for y in (39.75,*np.arange(40,48,.5)))>-1.5: bad.append('soil heaped on the north forecourt by the screen wall (issue 13)')
-g=min(at(x,y) for x in np.arange(-45,-18,.5) for y in np.arange(22,28.7,.25))
-if g<STRIP-.15: bad.append(('the lawn falls away before the retaining wall',float(g)))
+g=min(at(x,y) for x in np.arange(-45,-18,.5) for y in np.arange(22,25.6,.25))
+if g<STRIP-.15: bad.append(('the lawn falls away before the tunnel',float(g)))
+t=M['tunnel'];g=max(at(x+d,y) for x in t['slits'] for d in(-.25,0,.25) for y in(26.25,26.75,27.5))
+if g>t['spring']-.25-.2: bad.append(("the tunnel's windows are buried",float(g)))
+if abs(at(-28,27.5)-STRIP)>.05: bad.append(('no way across from the garden door to the lawn',float(at(-28,27.5))))
 # outside doors and windows of the laundry house, south side: the ground stays below them
 early=[]
 for w in M['windows']+M['doors']:
@@ -59,4 +62,5 @@ for x,y,X1,Y1,h in((-58,4,-58,-1,2.2),(-40,4,-40,-1,1.5),(-25,4,-25,-1,.9),(-61,
     if at(X1,Y1)-at(x,y)<h: bad.append(('the west lawn is not sunk at',x,y,float(at(x,y)),float(at(X1,Y1))))
 v=z[(X>-55)&(X<-14)&(Y>3)&(Y<19)]
 if np.ptp(v)>.1: bad.append(('the west lawn is not level',float(v.min()),float(v.max())))
+import estate_checks;bad+=estate_checks.faults()      # roads: every end meets something, no step along or across, no crown over the gravel
 print(*bad,sep='\n');print('ground ok' if not bad else f'{len(bad)} faults');sys.exit(bool(bad))

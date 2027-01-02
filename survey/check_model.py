@@ -10,7 +10,7 @@ from shapely.prepared import prep
 B=os.environ.get('BUILD',os.path.expanduser('~/Library/Caches/coollattin-build'));VB='-v' in sys.argv
 M=json.load(open(B+'/work/model.json'));LV=M['levels'];W3=('MainHouse','EastWing','WestWing')
 PL={i:json.load(open(f'{B}/work/plan{i}.json')) for i in(1,2,3)}
-OK={('floor_missing','MH-L2-u04'),('ceiling_missing','MH-L2-u04'),('ceiling_missing','MH-L1007'),('ceiling_missing','MH-L1007B')} # the open well of the back stair
+OK={('floor_missing','MH-L2-u04'),('ceiling_missing','MH-L2-u04'),('ceiling_missing','MH-L1007'),('ceiling_missing','MH-L1007B'),('door_overlaps_opening','WestWing-L1-extdoor-north')} # the open well of the back stair; the barred light stands over its door, not in it
 #                         # e.g. {('blind_or_blocked_opening','MainHouse-L3-...')}
 SER={};WRN={}
 def hit(cat,name,at,note='',warn=False):
