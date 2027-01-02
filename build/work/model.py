@@ -122,6 +122,7 @@ for q_ in ([[18.40,40.77],[19.08,41.47],[18.64,42.09],[18.03,41.49]],[[21.20,41.
     n_=np.array(q_[2])+q_[3]-q_[0]-q_[1];n_/=np.hypot(*n_);t_=np.array([-n_[1],n_[0]])*.03;t_=t_ if t_@(np.array(q_[1])-q_[0])>0 else -t_;q_=[(np.array(p)+s*t_+o*n_).tolist() for p,s,o in zip(q_,(-1,1,1,-1),(0,0,.03,.03))];PL[2]['ops'].append(dict(kind='window',quad=q_,w=.95,dep=.8,u=[float(-n_[1]),float(n_[0])],out=n_.tolist(),span=[],arc=0,c=np.mean(q_,0).tolist()))
 _at(1,20.19,40.23)[0]['head']=3.42;_at(1,17.05,37.36)[0]['seg']=(3.15,.40)                # EWL1001_E.jpg, web_int_eastwing_vaulted_hall_steps.jpg: glazed doors under an overlight; segmental arch to the stair
 for x_,y_,o_ in((13.42,3.57,[-1.,0.]),(20.97,7.76,[0.,1.]),(1.59,15.25,[0.,1.])): _at(3,x_,y_)[0]['out']=o_                # family floor hearths: the side away from the room, which the plan reading left open
+_o=_at(1,-2.0,41.5);assert len(_o)==1;_op(1,'blind',-2.39,40.90,-1.62,41.52,(-1.,0));_o[0].update(kind='extdoor',quad=[[-2.39,41.56],[-1.70,41.56],[-1.70,42.56],[-2.39,42.56]],w=1.,c=[-2.045,42.06],u=[0.,1.],out=[-1.,0.],head=2.1)      # owner, 2027-01-02: a door to the small court (Inner Yard 1.jpeg, far right). Half of it stood behind the north wall, which the photographs bring forward to y 41.49: moved clear of it
 for x_ in(19.0,21.34): _at(1,x_,41.08)[0]['kind']='cased'                                  # East Wing porch: open recesses on the scan (plan2_EWL1.png), not doors on to a blank wall
 for x_,y_ in ((-10.02,29.62),(-10.02,25.80),(-9.13,29.73),(-9.13,25.90),(-12.41,27.02),(-12.41,29.75)):
     for o_ in _at(1,x_,y_): o_.update(z=(LG+.9,LG+2.5),kind='window' if x_<-12 else 'intwindow')     # shuttered windows, not doors: they have sills in the scan
@@ -236,7 +237,7 @@ for w in LV:
             if w=='WestWing' and i==3 and o['c'][1]<22.95: continue      # drawn projecting frame; the splay behind it is the opening
             if w=='EastWing' and i==1 and o['kind']=='door' and 40.0<o['c'][1]<42.0 and (abs(o['c'][0]-18.65)<.4 or abs(o['c'][0]-21.73)<.4): continue   # EW-3: drop blocked vestibule flank doors into solid portico wall
             if w=='WestWing' and i==3 and o['kind']=='intwindow' and abs(o['c'][0]-2.69)<.4 and abs(o['c'][1]-35.88)<.4: continue  # WW-2: drop intwindow-30 overlapping door-16 at (2.69, 35.88)
-            if w=='WestWing' and i==1 and o['kind']=='intwindow' and ((abs(o['c'][0]+2.08)<.4 and abs(o['c'][1]-43.90)<.4)): continue  # WW-3: drop L1 intwindows blocked by solid walls
+            if w=='WestWing' and i==1 and o['kind']=='intwindow' and ((abs(o['c'][0]+2.08)<.4 and abs(o['c'][1]-43.90)<.4)): o=dict(o,kind='window',z=(.02,2.3),out=[-1.,0.])  # a sash like its two neighbours (Inner Yard 1.jpeg): left out, it was a hole in the wall
             if w=='WestWing' and i==2 and o['kind'] in ('window','intwindow') and abs(o['c'][0]+9.53)<.4 and 43.0<o['c'][1]<48.0: continue  # WW-3: drop L2 windows blocked by Middle Yard east wall
             if w=='MiddleYard' and i==2 and o['kind']=='door' and 34.3<o['c'][1]<36.3 and -31.9<o['c'][0]<-29.1 and o['w']>1: continue      # the insides of two closets, read as four more doors against their solid walls
             if w=='MiddleYard' and i==1 and o['kind']=='extdoor' and o['c'][1]<32: o=dict(o,base=(YD+3.3)/2,head=(YD+3.3)/2+2.06-z0)          # garden door, on the stair's half landing
@@ -338,7 +339,6 @@ for w in LV:
                     if f_ and not(w=='EastWing' and i==2 and ((f_['c'][0]<13.2 and f_['c'][1]>27) or (f_['c'][1]>39 and f_['c'][0]<16.6))):      # the arched windows by the north stair are finished by stairhall_ew
                         s,h=(f_['z'][0]-z0,f_['z'][1]-z0) if 'z' in f_ else WIN[(w,i)] if w!='WestWing' or i>1 or o['c'][1]<41.5 else (.02-LG,2.3-LG);print('splay',nm,np.round(o['c'],2),'sill',round(s,2),'head',round(h,2))
                         if 'z' in f_ or w!='WestWing': add(w,i,'Walls',q,z0,z0+s-.004)
-                if k=='extdoor' and w=='EastWing' and i==1 and abs(o['c'][0]-11.4)<.3 and abs(o['c'][1]-27.73)<.3: h=2.7-LG      # court door at the head of the hall steps: its threshold is at 0, not on the hall floor, and it stood 1.75 m high
                 h=o.get('head',h);zb=o.get('base',z0)
                 if zb>z0+.01: add(w,i,'Walls',q,z0,zb)
                 gal=w=='MainHouse' and i==3 and 5.6<o['c'][0]<14.6 and 7.6<o['c'][1]<16.2 and o['w']>.8
@@ -476,7 +476,7 @@ for r in ROOMS:
 for r in ROOMS: r['void']=r['void'] or r['code']=='WW-L2-u01'      # not rooms: stairwells seen through the floor above, and a shaft the plan draws with no door
 # ---- foundations down to the graded ground, SE retaining wall
 for w_ in LV:
-    f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon()).buffer(.4,join_style=2)).difference(unary_union([Polygon(r['poly']).buffer(.13) for r in ROOMS if r['floor']==1 and r['wing']!=w_])).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else _pit if w_=='OuterYard' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
+    f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon()).buffer(.4,join_style=2)).difference(unary_union([Polygon(r['poly']).buffer(.13) for r in ROOMS if r['floor']==1 and r['wing']!=w_])).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else _pit if w_=='OuterYard' else Polygon()),-3.0,LV[w_][1][0]-.25,{'MainHouse':'cement','WestWing':'ashlarw'}.get(w_,'ashlar'))
 # ADDED, owner 2027-01-01 (not on any floor plan): the doorway from the north court ("inner yard") through the yard's east range, by passage MY-L1003, to the Middle Yard. Place and head
 # from the drone film and tour ext_westwing_court_yardrange2. The court lies at -1.72 and the passage at YD: steps just inside the door CONFIRMED by the owner 2027-01-02; their number (4) and exact place are inferred
 NDY=(46.75,47.75);NDX=(-9.5,-9.95,-10.73);NDZ=-1.67      # jambs | outer face, first and last riser | threshold
@@ -491,6 +491,16 @@ add('MiddleYard',1,'Foundation',box(NDX[2]-.15,NDY[0],NDX[2],NDY[1]),NDZ-.3,YD-.
 for y_ in (NDY[0]-.15,NDY[1]): add('MiddleYard',1,'Foundation',box(-9.64,y_,-9.53,y_+.15),NDZ-.3,YD+.02,'ashlar')      # jambs, in place of that sliver, kept behind the stone face
 flight('MiddleYard',1,(NDX[1],sum(NDY)/2),(NDX[2],sum(NDY)/2),NDY[1]-NDY[0],NDZ,YD,4,'MY-L1003 steps')
 DOORS.append(dict(wing='MiddleYard',floor=1,name='MiddleYard-L1-extdoor-added',a=[NDX[0],NDY[0]],b=[NDX[0],NDY[1]],ai=[NDX[1],NDY[0]],bi=[NDX[1],NDY[1]],out=[1.,0.],z0=NDZ,z1=.60,ext=True,dbl=False,arcs=1,wide=False,fan=False,added='Owner, 1 January 2027: this door exists but is on no floor plan'))
+# The inner yard is one level, rectangle and curve (owner, 2027-01-02; both Inner Yard photographs, barred sills 1.6 m up in ext_court_between_wings_link_north_wall_4k.jpg). Doors on to it from the wings' floor get stone steps outside: three, number inferred
+YARD=-1.72
+def outsteps(w,ax,p,s,c0,c1):      # ax: axis you walk along | p: wall face | s: outward sign | c0,c1: sides
+    for k in range(3): u=sorted((p+s*.3*k,p+s*.3*(k+1)));add(w,1,'Stairs',box(u[0],c0,u[1],c1) if ax=='x' else box(c0,u[0],c1,u[1]),YARD-.2,LG-(LG-YARD)*(k+1)/4,'stone')
+outsteps('EastWing','x',11.25,-1,27.06,28.41);outsteps('WestWing','x',-2.39,-1,41.50,42.66)
+# small court north of the West Wing: the kitchen wing's north door under its barred overlight (floor plan 1), and the plank gate in the court wall (wall: detail_stone.court, CT). Owner, 2027-01-02: all three doors open
+cutw(box(-8.90,40.25,-7.85,41.55),lambda e:e['wing']=='WestWing' and e['floor']==1,LG,1.92);add('WestWing',1,'Walls',box(-8.90,41.19,-7.85,41.49),1.10,1.24);outsteps('WestWing','y',41.49,1,-9.0,-7.75)
+DOORS.append(dict(wing='WestWing',floor=1,name='WestWing-L1-extdoor-north',a=[-8.90,41.49],b=[-7.85,41.49],ai=[-8.90,40.30],bi=[-7.85,40.30],out=[0.,1.],z0=LG,z1=1.10,ext=True,dbl=False,arcs=1,wide=False,fan=False))
+WINS.append(dict(wing='WestWing',floor=1,name='WestWing-L1-window-overlight',a=[-8.90,41.49],b=[-7.85,41.49],out=[0.,1.],z0=1.24,z1=1.92,arch=False,ext=True,ai=[-8.90,41.19],bi=[-7.85,41.19]))
+DOORS.append(dict(wing='WestWing',floor=1,name='WestWing-L1-extdoor-gate',a=[-8.65,46.22],b=[-7.70,46.22],ai=[-8.65,45.70],bi=[-7.70,45.70],out=[0.,1.],z0=YARD+.1,z1=.25,ext=True,dbl=False,arcs=1,wide=False,fan=False,plank=True))
 for e_ in [e for e in EL if e['wing']=='MainHouse' and e['floor']==1 and e['kind']=='Walls' and e['z0']==0]:                         # the East Wing's lower floor runs up to this wall .95 below the Main House's: carry the wall down to it
     for p_ in polys(Polygon(e_['ext'],e_['holes']).buffer(0).intersection(box(11.3,22.95,22.95,23.66))): add('EastWing',1,'Walls',p_,LG,0)
 add('EastWing',1,'Walls',box(16.64,23.18,17.27,23.42),LG,0)
@@ -598,6 +608,7 @@ for p in polys(site.buffer(-.04).buffer(.04)):
     c=p.representative_point();y=c.y
     if y<31.2 and c.x<-9: continue                         # walls of the sunken area south of the Middle Yard: read from the plan in broken pieces
     if y<1.2: continue                                   # ashlar walls by detail_stone
+    if 3.9<c.x<12 and 25<y<38: [add('EastWing',1,'Walls',r,LG,3.2) for r in polys(p.intersection(box(11.25,25,12,39.8)))];continue      # the piers between the East Wing's court windows, set back .15 when the wing was shifted to the scan: the wall's own stone, not a rubble facing
     elif c.x>-9.7 and y>36 : continue                      # curved screen wall by detail_stone
     elif 63<y<64 and -39<c.x<-17: continue                 # yard gate wall by detail_stone
     else: z0,z1,m=-1.2,2.6,'rubble'
@@ -608,7 +619,9 @@ STRIP=1.0      # the ground between the garden's retaining wall and this sunken 
 _ar=unary_union([box(-17.28,26.13,-12.40,30.80),box(-45.79,29.15,-17.28,30.80)]).difference(unary_union(list(FOOT[1].geoms) if hasattr(FOOT[1],'geoms') else [FOOT[1]]))
 _aw=_ar.buffer(.5,join_style=2).difference(_ar).difference(FOOT[1]).intersection(box(-46.40,25.6,-12.40,30.40))
 add('SiteWalls',1,'Floors',_ar,YD-.17,YD-.07,'cobble');add('SiteWalls',1,'Walls',_aw,YD-.17,STRIP+.05,'rubble');add('SiteWalls',1,'Coping',_aw,STRIP+.05,STRIP+.15,'limestone')      # EST: top just over the strip
-for x in (-29.19,-26.94): add('SiteWalls',1,'Walls',box(x,29.15,x+.29,30.62),YD-.17,1.0,'rubble')
+for x in (-29.19,-26.94): add('SiteWalls',1,'Walls',box(x,29.15,x+.29,30.62),YD-.17,1.0,'rubble');add('SiteWalls',1,'Walls',box(x,26.15,x+.29,28.65),-.5,1.0,'rubble')      # the way from the garden door to the lawn crosses the sunk strip, where the plan leaves out a tunnel window
+add('SiteWalls',1,'Paving',box(-28.90,26.13,-26.94,26.48),.8,1.22,'limestone')      # a step up on to the tunnel's roof, .44 above the way
+add('SiteWalls',1,'Walls',box(-46.40,26.15,-45.79,28.65),-.5,STRIP+.05,'rubble');add('SiteWalls',1,'Coping',box(-46.40,26.15,-45.79,28.65),STRIP+.05,STRIP+.15,'limestone')      # west end of the strip, floor plan 1
 _ar=unary_union([_ar.buffer(.35,join_style=2).intersection(box(-46.3,26.0,-12.3,31.1)),_aw.buffer(-.12)])      # the cut in the ground runs into the walls
 # ---- porticoes, bridge, garden steps ----------------------------------------------
 CY=[]
@@ -677,18 +690,8 @@ for e in EL:
 
 for e in EL:
     pass
-# The lower East Wing meets the common inner courtyard through an internal landing and steps.
-for d in DOORS:
-    if d['wing']=='EastWing' and d['floor']==1 and d['ext'] and abs((d['a'][0]+d['b'][0])/2-11.25)<.1 and abs((d['a'][1]+d['b'][1])/2-27.73)<.1:
-        old=d['z0'];d['z0']=0.0
-        ya,yb=sorted((d['a'][1],d['b'][1]));nr=5
-        add('EastWing',1,'Stairs',box(11.20,ya,12.25,yb),old-.10,-.005,'stone','Inner courtyard threshold')
-        for j in range(1,nr):
-            x=12.25+(j-1)*.28
-            add('EastWing',1,'Stairs',box(x,ya,x+.28,yb),old-.10,-.005+j*(old+.005)/nr,'stone','Inner courtyard internal step')
 DOORS.append(dict(wing='EastWing',floor=1,name='EastWing-L1-north-door',a=[20.86,42.65],b=[19.24,42.65],ai=[20.86,42.25],bi=[19.24,42.25],out=[0.,1.],z0=-.93,z1=1.70,ext=True,dbl=True,arcs=2,wide=False,fan=False))      # north doorway: leaves and frame by joinery, doorcase and overlight by detail_stone
 _core=unary_union([Polygon(e['ext'],e['holes']).buffer(.02) for e in [dict(ext=ring(p),holes=hol(p)) for w in LV for p in polys(FOOT[2].intersection(reg(2)[w]))]]).buffer(-.25)
-add('WestWing',1,'Walls',box(-2.40,43.35,-2.08,44.45),1.15,3.2)      # no lintel stood over this doorway to the yard: the room's inside finish showed outdoors
 # nothing solid between an outside window and the room it lights: slivers of wall, or a partition drawn into the recess (checked by survey/check_windows_wall_behind.py)
 for v in WINS:
     if not v.get('ext') or v.get('dummy'): continue
@@ -707,7 +710,7 @@ _h=HOLES.get(('MiddleYard',1),Polygon()).intersection(box(-12.7,36.5,-9.4,38.7))
 for p in polys(unary_union([Polygon(e['ext'],e['holes']).buffer(0) for e in EL if e['wing']=='MiddleYard' and e['floor']==1 and e['kind']=='Walls' and abs(e['z0']-YD)<1e-6]).intersection(_h.buffer(.4,join_style=2)).difference(_low.buffer(.001))): add('MiddleYard',1,'Walls',p,LG,YD)
 # rounding can fold a corner onto its neighbour: split such outlines at the fold
 EL[:]=[x for e in EL for x in ([e] if Polygon(e['ext'],e['holes']).is_valid else [dict(e,ext=ring(p),holes=hol(p)) for p in polys(Polygon(e['ext'],e['holes']).buffer(0))])]
-json.dump(dict(bows=BOWC,core=[q for p in polys(_core) for q in [ring(p)]+hol(p)],elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,tunnel=TUN,ground=dict(courts=dict(inner=-.10,middle=round(YD-.03,3),outer=-.10),lawn=2.2,buried=[ring(_tp.buffer(.3,join_style=2).intersection(box(-60,20,-12.24,37.2)).union(box(TUN['x0'],37,TUN['x1'],37.55)))]),intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)}|{'SiteWalls1':[dict(ext=ring(box(-12.355,23.75,-12.2,25.07)),holes=[])]+[dict(ext=ring(p),holes=hol(p)) for p in polys(_ar)]},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
+json.dump(dict(bows=BOWC,core=[q for p in polys(_core) for q in [ring(p)]+hol(p)],elements=EL,windows=WINS,doors=DOORS,stairs=ST,roofs=RF,cylinders=CY,chimneys=CH,portico=PO,tunnel=TUN,ground=dict(courts=dict(inner=YARD,middle=round(YD-.03,3),outer=-.10),lawn=2.2,buried=[ring(_tp.buffer(.3,join_style=2).intersection(box(-60,20,-12.24,37.2)).union(box(TUN['x0'],37,TUN['x1'],37.55)))]),intcols=colm,rooms=ROOMS,foot={w+str(i):[dict(ext=ring(p),holes=hol(p)) for p in polys(FOOT[i].intersection(reg(i)[w]))] for i in (1,2,3) for w in reg(i)}|{'SiteWalls1':[dict(ext=ring(box(-12.355,23.75,-12.2,25.07)),holes=[])]+[dict(ext=ring(p),holes=hol(p)) for p in polys(_ar)]},levels={k:{str(a):b for a,b in v.items()} for k,v in LV.items()},dome=dict(c=list(P(3,540,795)),r=2.3,z=12.7)),open(f'{H}/model.json','w'))
 import collections;print(len(EL),'solids',len(WINS),'windows',len(DOORS),'doors',len(ROOMS),'rooms');print({k:round(sum(r['area'] for r in ROOMS if r['wing']==k)) for k in LV});print('EW x',ex0,exm,ex1,'N',eyn,eyN,'MY',yb,xW1,xE0,yr,'OY',s,w_,n1,n2)
 
 #STONE

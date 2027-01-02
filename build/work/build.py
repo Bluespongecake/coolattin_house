@@ -136,6 +136,7 @@ for e in M['elements']:
             ex=detail_stone.extmat(w,f,c,n)
             h=infoot(f,c[0]+n[0]*.14,c[1]+n[1]*.14)
             if h is None: return ex
+            if f==3 and (w=='WestWing' and c[0]>4.05 or w=='MainHouse' and n[1]>.8 and 3.4<c[0]<4.7 and c[1]>23.3): return ex      # both walls over the link's flat roof, and the joints in the first, are outdoors (owner, 2027-01-02)
             if h==w: return 'plaster'
             zt=M['levels'][h];zt=max(v[1] for v in zt.values());return ('plaster',zt,ex)
         cap='ashlar' if w!='MainHouse' else 'cement'
