@@ -478,7 +478,7 @@ for r in ROOMS: r['void']=r['void'] or r['code']=='WW-L2-u01'      # not rooms: 
 for w_ in LV:
     f_=FOOT[1].intersection(reg(1)[w_]).buffer(.02);add(w_,1,'Foundation',f_.difference(f_.buffer(-.35,join_style=2)).difference(HOLES.get((w_,1),Polygon()).buffer(.4,join_style=2)).difference(unary_union([Polygon(r['poly']).buffer(.13) for r in ROOMS if r['floor']==1 and r['wing']!=w_])).difference(box(4.25,23.55,12.1,24) if w_=='MainHouse' else _pit if w_=='OuterYard' else Polygon()),-3.0,LV[w_][1][0]-.25,'cement' if w_=='MainHouse' else 'ashlar')
 # ADDED, owner 2027-01-01 (not on any floor plan): the doorway from the north court ("inner yard") through the yard's east range, by passage MY-L1003, to the Middle Yard. Place and head
-# from the drone film and tour ext_westwing_court_yardrange2. The court lies at -1.72 and the passage at YD: steps in the wall's thickness are INFERRED, nobody has pictured them
+# from the drone film and tour ext_westwing_court_yardrange2. The court lies at -1.72 and the passage at YD: steps just inside the door CONFIRMED by the owner 2027-01-02; their number (4) and exact place are inferred
 NDY=(46.75,47.75);NDX=(-9.5,-9.95,-10.73);NDZ=-1.67      # jambs | outer face, first and last riser | threshold
 _dq=box(-10.40,NDY[0],-9.30,NDY[1]);_pt=box(NDX[2],NDY[0],-9.30,NDY[1])
 cutw(_dq,lambda e:e['wing'] in('MiddleYard','WestWing') and e['floor']==1,-9,.60);cutw(box(-10.40,NDY[0],NDX[1],NDY[1]),lambda e:e['wing']=='MiddleYard' and e['floor']==1,.5,1.15)      # inner part of the head is higher, over the steps
