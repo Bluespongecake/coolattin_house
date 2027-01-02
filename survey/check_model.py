@@ -15,7 +15,7 @@ OK={('floor_missing','MH-L2-u04'),('ceiling_missing','MH-L2-u04'),('ceiling_miss
 SER={};WRN={}
 def hit(cat,name,at,note='',warn=False):
     if (cat,name) not in OK: (WRN if warn else SER).setdefault(cat,[]).append((name,[round(float(v),2) for v in at],note))
-for c in 'opening_without_lintel_or_frame door_into_wall door_onto_void door_overlaps_opening double_door_not_on_plan window_blocked opening_onto_stairwell stair_through_wall stair_headroom stair_no_arrival floor_missing ceiling_missing room_unreachable roof_inside_room unlit_room reversed_faces false_internal_window missing_stair skirting_across_opening floor_step_in_room'.split(): SER[c]=[]
+for c in 'opening_without_lintel_or_frame door_into_wall door_onto_void door_overlaps_opening double_door_not_on_plan window_blocked opening_onto_stairwell stair_through_wall stair_headroom stair_no_arrival floor_missing ceiling_missing roof_inside_room unlit_room reversed_faces false_internal_window missing_stair skirting_across_opening floor_step_in_room'.split(): SER[c]=[]
 for c in 'internal_window double_door_drawn_single cased_opening_into_wall fireplace_bare_hole door_swings_into_wall narrow_door plan_arrowhead_nib coplanar_zfight stretched_uv dark_room glowing_door'.split(): WRN[c]=[]
 poly=lambda e:Polygon(e['ext'],e['holes']).buffer(0)
 EL=[(e,poly(e)) for e in M['elements'] if e['wing'] in W3];TR=STRtree([p for _,p in EL])
@@ -145,15 +145,7 @@ for i in PL:                   # dimension arrowheads merged into the walls: sma
         if r['floor']!=i: continue
         d=p.buffer(.15).buffer(-.15).difference(p.buffer(.004));cs=[g for g in getattr(d,'geoms',[d]) if .001<g.area<.02 and max(np.ptp(np.array(g.exterior.coords),0))<.25]
         if cs: hit('plan_arrowhead_nib',r['code'],(*cs[0].centroid.coords[0],r['z0']),f'{len(cs)} nib(s)',True)
-for f in(1,2,3):
-    fr=unary_union([Polygon(p['ext'],p['holes']) for w in W3 if str(f) in LV[w] for p in M['foot'][w+str(f)]]).buffer(.05)
-    ob=[p for e,p in WE if e['floor']==f and any(e['z0']<LV[e['wing']][str(f)][0]+h<e['z1'] for h in(.72,1.45))]
-    ob+=[Polygon(t[0]) for t in treads if t[3]['floor']==f and t[1]>LV[t[3]['wing']][str(f)][0]+.75 and t[2]<LV[t[3]['wing']][str(f)][0]+1.5]
-    g=fr.difference(unary_union(ob)).buffer(-.27);g=list(getattr(g,'geoms',[g]))
-    if not g: continue
-    mn=max(g,key=lambda k:k.area)
-    for r,p in RM:
-        if r['floor']==f and not r['code'].endswith('ST004') and p.intersection(mn).area<.02: hit('room_unreachable',r['code'],(*r['c'],r['z0']),f'{r["area"]} m2 cut off from the rest of level {f}')
+# rooms cut off from the rest: survey/reach.mjs walks the finished model, stairs and changes of level included
 # ---- mesh checks on the GLB
 raw=open(B+'/out/house_raw.glb','rb').read();jl=struct.unpack('<I',raw[12:16])[0];G=json.loads(raw[20:20+jl]);bn=raw[28+jl:]
 TY={5120:np.int8,5121:np.uint8,5122:np.int16,5123:np.uint16,5125:np.uint32,5126:np.float32};NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
