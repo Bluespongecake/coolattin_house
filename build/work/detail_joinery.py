@@ -571,13 +571,13 @@ def drawing_ceiling(r,b,m):
         dpt=max([abs(p[1]-cy) for p in r['ring'] if abs(p[0]-xb)<.4 and abs(p[1]-cy)<1]+[0]);column(bf,xb,cy+e*(dpt+.03),r['z0'],bz0,.2,False);yc=min((c[1] for c in col),key=lambda v:abs(v-cy))-e*.341;bx(bf,F(V((xb,0,r['z0'])),V((1,0,0)),V((0,-1,0))),-.341,0,.341,.17,-cy,-yc,'j_white',True)      # one plinth under the pair
 def column(b,x,y,z0,z1,r,base=True):
     m='j_white';c=V((x,y,0));f=F(V((x,y,z0)),V((1,0,0)),V((0,-1,0)))
-    if base: bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True);lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35)],m,24)
+    if base: bx(b,f,-r*1.45,0,r*1.45,.17,-r*1.45,r*1.45,m,True);lathe(b,c,Z,[(r*1.38,z0+.17),(r*1.42,z0+.2),(r*1.38,z0+.235),(r*1.15,z0+.25),(r*1.15,z0+.28),(r*1.24,z0+.3),(r*1.2,z0+.33),(r*1.02,z0+.35),(r*.85,z0+.352)],m,24)      # closed in under the flutes: the red wall pier inside showed through
     n=20;za,zb=z0+(.35 if base else .17),z1-.42;ring=lambda t,k:r*(1-.14*t*t)*(1 if k%4 in(0,1) else .94)          # twenty flutes, arrises kept
     R=[]
     for t in(0,.33,.66,1): R.append([V((x+ring(t,k)*math.cos(2*math.pi*(k+.0)/(n*4)),y+ring(t,k)*math.sin(2*math.pi*k/(n*4)),za+(zb-za)*t)) for k in range(n*4)])
     for A,B_ in zip(R,R[1:]):
         for k in range(n*4): j=(k+1)%(n*4);q(b,[A[k],A[j],B_[j],B_[k]],(A[k]+A[j])/2-V((x,y,A[k].z)),m)
-    lathe(b,c,Z,[(r*.87,zb),(r*.98,zb+.02),(r*.98,zb+.05),(r*.88,zb+.06),(r*.9,zb+.16),(r*1.0,zb+.3),(r*1.12,zb+.36)],m,24)
+    lathe(b,c,Z,[(r*.78,zb-.001),(r*.87,zb),(r*.98,zb+.02),(r*.98,zb+.05),(r*.88,zb+.06),(r*.9,zb+.16),(r*1.0,zb+.3),(r*1.12,zb+.36)],m,24)
     for a in range(4):                               # corner volutes and leaves
         t=math.pi/4+a*math.pi/2;dr=V((math.cos(t),math.sin(t),0));lathe(b,V((x,y,zb+.27))+dr*r*1.18-Z.cross(dr)*.035,Z.cross(dr),[(0,-.002),(.075,0),(.075,.07),(0,.072)],m,12)
         for s in range(3): t2=t+(s-1)*.52;d2_=V((math.cos(t2),math.sin(t2),0));f=F(V((x,y,zb+.06))+d2_*r*.88,Z.cross(d2_),d2_);q(b,[f(-.045,0,.0),f(.045,0,.0),f(.05,.1,.02),f(-.05,.1,.02)],d2_,m);q(b,[f(-.05,.1,.02),f(.05,.1,.02),f(.02,.16,.055),f(-.02,.16,.055)],d2_,m)

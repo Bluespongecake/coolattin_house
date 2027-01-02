@@ -293,6 +293,8 @@ def finishes(g,V):                                             # recolour the ge
             off=0;TH=thresholds(f)
             for i,q in enumerate(b.f):
                 o0=off;off+=len(q);p=[V(b.v[j]) for j in q];c=sum(p,V((0,0,0)))/len(p)
+                if k=='FloorSlab':                             # a floor cell notched round a doorway has its middle by area, not by corners: the hall's flags lay out over the Billiards Room's boards (owner, 2027-01-02)
+                    t=[(.5*((u-p[0]).cross(v-p[0])).z,(p[0]+u+v)/3) for u,v in zip(p[1:],p[2:])];A=sum(a for a,_ in t);c=sum((m*a for a,m in t),V((0,0,0)))/A if abs(A)>1e-6 else c
                 if not inhall(c.x,c.y,.004) and not(k=='FloorSlab' and (any(a<c.x<e and d<c.y<h for a,d,e,h in TH) or b.ms[b.m[i]]=='boards' and inhall(c.x,c.y,1.1))): continue      # with the sills, and the odd corners there that belong to no room
                 n=(p[1]-p[0]).cross(p[2]-p[0])
                 if n.length<1e-9: continue
@@ -504,6 +506,7 @@ def lower(g,K,nb):                                             # principal floor
         rw=([(.12,.70),(.80,1.45),(1.55,head-.12)] if head>2.1 else [(.12,.62),(.72,1.25),(1.35,head-.12)]) if big else []
         for e in(-1,1): hj.pan((lambda a,b,c_:L(-(W2-c_),b,-a)) if e<0 else (lambda a,b,c_:L(W2-c_,b,-(D-a))),0,0,D,head,[(.09,D-.09)] if big else [],rw,WH)
         hj.pan(lambda a,b,c_:L(-a,head-.003-c_,-b),-h,0,h,D,[(-h+.1,-.05),(.05,h-.1)] if big else [],[(.09,D-.09)] if big else [],WH)
+        for a_,b_,z_,y_ in((-h-.06,-W2,0,head+.06),(W2,h+.06,0,head+.06),(-h,h,head-.003,head+.06)): hj._f([L(b_,z_,-D-.002),L(a_,z_,-D-.002),L(a_,y_,-D-.002),L(b_,y_,-D-.002)],WH)      # the far edge of the lining, out to the room's architrave: a strip of the hall's yellow wall showed between
         if k=='case':                                           # two-fascia architrave, fret frieze, cornice [dining_room_entrance_detail.jpeg]
             ap=[(-.004,-.01),(-.004,.018),(.006,.024),(.062,.024),(.066,.032),(.076,.034),(.132,.036),(.138,.046),(.160,.058),(.175,.058),(.175,-.01)]
             hj.loft([[L(sg*(h+w_),(z_+w_) if zf else 0,d) for w_,d in ap] for sg,zf,z_ in((-1,0,0),(-1,1,head),(1,1,head),(1,0,0))],WH)
