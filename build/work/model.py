@@ -369,7 +369,7 @@ for w in LV:
         hl=HOLES.get((w,i),Polygon())
         if i==1: fs_=fo.difference(EWR) if w=='MainHouse' else fo.union(EWR) if w=='EastWing' else fo
         else: fs_=fo
-        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(unary_union([box(4.25,23.50,12.1,24),box(9.02,23.10,14.5,24),box(12.17,22.83,14.215,24)]+[Polygon(r['poly']).buffer(.12).intersection(box(14.1,22,24,25)) for r in PL[1]['rooms'] if r['code'].startswith('EW')]) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
+        add(w,i,'FloorSlab',(fo.intersection(FOOT[i-1]) if i>1 and w=='MainHouse' else fs_).difference(hl).difference(unary_union([box(4.25,23.50,12.1,24),box(8.85,23.10,14.5,24),box(12.17,22.83,14.215,24)]+[Polygon(r['poly']).buffer(.12).intersection(box(14.1,22,24,25)) for r in PL[1]['rooms'] if r['code'].startswith('EW')]) if (w,i)==('MainHouse',1) else Polygon()),z0-sl(w,i-1) if i>1 else z0-.25,z0)
         if i==1 and w=='MainHouse' : pass
         top=max(LV[w]);low_top=None
         if i==top: add(w,i,'CeilingSlab',fo.difference(Point(P(3,540,795)).buffer(2.35,32) if w=='MainHouse' else Polygon()),zt,z1)
